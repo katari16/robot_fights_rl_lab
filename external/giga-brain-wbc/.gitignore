@@ -1,0 +1,65 @@
+# Local data, credentials, machine configuration and downloaded dependencies
+/data
+/tests
+/local/
+/deploy/unitree_g1/third_party/
+/deploy/teleop/pico/third_party/
+/deploy/teleop/rtc/third_party/
+/models/
+/checkpoints/
+/reference/
+.env
+.env.*
+*.pem
+*.key
+# Training/evaluation outputs
+/logs_rl/
+/logs_eval/
+/outputs/
+/evaluation/data/
+/evaluation/results/
+/wandb/
+*.log
+*.mp4
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.pkl
+*.npz
+*.npy
+!giga_brain_wbc/assets/g1/recovery_collision_proxy.npz
+# Build, generated simulation assets and editor caches
+__pycache__/
+*.py[cod]
+*.so
+*.a
+*.o
+*.egg-info/
+build/
+dist/
+target/
+*.usd
+*.usda
+*.usdc
+.pytest_cache/
+.ruff_cache/
+.cache/
+.coverage
+# No trailing slash: a trailing "/" only matches directories, so a symlink such
+# as .venv-eval (a link to a venv) would stay unignored.
+.venv*
+.vscode/
+.idea/
+MUJOCO_LOG.TXT
+.DS_Store
+
+# Deployment recordings and TensorRT cache
+logs/
+recordings/
+*.trt
+*.plan
+
+/deploy/unitree_g1/models/

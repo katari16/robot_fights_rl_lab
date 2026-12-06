@@ -1,0 +1,984 @@
+<?xml version="1.0" ?>
+<robot name="l01_29dof">
+  <link name="torso_link">
+    <inertial>
+      <origin xyz="0.00198195 -0.00006159 -0.02381264" rpy="0 0 0"/>
+      <mass value="12.26540089"/>
+      <inertia ixx="0.17867165" ixy="0.00000706" ixz="0.00278194" iyy="0.14794014" iyz="0.00030563" izz="0.07274648"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/torso_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.75294 0.75294 0.75294 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/torso_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <link name="waist_y_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.06620328"/>
+      <inertia ixx="1.106e-05" ixy="0" ixz="0" iyy="1.847e-05" iyz="0" izz="2.803e-05"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="waist_y_joint" type="revolute">
+    <origin xyz="0 0 -0.2265" rpy="0 0 0"/>
+    <parent link="torso_link"/>
+    <child link="waist_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="0.5236" effort="90" velocity="20"/>
+  </joint>
+
+  <link name="waist_x_link">
+    <inertial>
+      <origin xyz="-0.00930435 0 -0.01487864" rpy="0 0 0"/>
+      <mass value="0.24344947"/>
+      <inertia ixx="0.0001527" ixy="0" ixz="2.968e-05" iyy="0.00021777" iyz="0" izz="0.00028814"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_x_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="waist_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="waist_y_link"/>
+    <child link="waist_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.2618" upper="0.2618" effort="100" velocity="20"/>
+  </joint>
+
+  <link name="waist_z_link">
+    <inertial>
+      <origin xyz="0.00009421 -0.00032244 -0.12837742" rpy="0 0 0"/>
+      <mass value="5.70320510"/>
+      <inertia ixx="0.02404626" ixy="-0.00014914" ixz="-0.00010586" iyy="0.01972517" iyz="0.00016543" izz="0.01652688"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/waist_z_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="waist_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="waist_x_link"/>
+    <child link="waist_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="l_hip_y_link">
+    <inertial>
+      <origin xyz="-0.02383805 -0.00383432 0.00144574" rpy="0 0 0"/>
+      <mass value="1.77165506"/>
+      <inertia ixx="0.00278477" ixy="0.00010085" ixz="-0.00002557" iyy="0.00212219" iyz="0.00004459" izz="0.00226338"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_y_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_hip_y_joint" type="revolute">
+    <origin xyz="0 0.136 -0.156" rpy="0 0 0"/>
+    <parent link="waist_z_link"/>
+    <child link="l_hip_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="l_hip_x_link">
+    <inertial>
+      <origin xyz="0.02156446 -0.00176496 -0.03938617" rpy="0 0 0"/>
+      <mass value="0.38629804"/>
+      <inertia ixx="0.00073791" ixy="0.00000307" ixz="-0.00012770" iyy="0.00074616" iyz="-0.00001302" izz="0.00053469"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_x_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_hip_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_hip_y_link"/>
+    <child link="l_hip_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.48869" upper="3.0543" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="l_hip_z_link">
+    <inertial>
+      <origin xyz="0.00395805 -0.00894908 -0.22681882" rpy="0 0 0"/>
+      <mass value="3.33227860"/>
+      <inertia ixx="0.03543289" ixy="-0.00009665" ixz="0.00001873" iyy="0.03617291" iyz="-0.00295622" izz="0.00480781"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_hip_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_hip_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_hip_x_link"/>
+    <child link="l_hip_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="l_knee_y_link">
+    <inertial>
+      <origin xyz="0.00691840 0.00437846 -0.14270476" rpy="0 0 0"/>
+      <mass value="2.23377720"/>
+      <inertia ixx="0.01308423" ixy="0.00007044" ixz="-0.00026925" iyy="0.01316675" iyz="-0.00102568" izz="0.00242763"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_knee_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_knee_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_knee_y_joint" type="revolute">
+    <origin xyz="0 0 -0.32" rpy="0 0 0"/>
+    <parent link="l_hip_z_link"/>
+    <child link="l_knee_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.087266" upper="2.618" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="l_ankle_y_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01268984"/>
+      <inertia ixx="1.31e-06" ixy="0" ixz="0" iyy="5.9e-07" iyz="0" izz="1.55e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_ankle_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_ankle_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_ankle_y_joint" type="revolute">
+    <origin xyz="0 0 -0.32" rpy="0 0 0"/>
+    <parent link="l_knee_y_link"/>
+    <child link="l_ankle_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.87266" upper="0.7854" effort="50" velocity="20"/>
+  </joint>
+
+  <link name="l_ankle_x_link">
+    <inertial>
+      <origin xyz="0.02726329 0 -0.02248986" rpy="0 0 0"/>
+      <mass value="0.57790806"/>
+      <inertia ixx="0.00030638" ixy="-0.00000003" ixz="0.00007553" iyy="0.00246289" iyz="0" izz="0.00254217"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_ankle_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_ankle_x_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_ankle_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_ankle_y_link"/>
+    <child link="l_ankle_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.34907" upper="0.34907" effort="20" velocity="20"/>
+  </joint>
+
+  <link name="r_hip_y_link">
+    <inertial>
+      <origin xyz="-0.02383847 0.00269175 -0.00053280" rpy="0 0 0"/>
+      <mass value="1.77167710"/>
+      <inertia ixx="0.00280122" ixy="-0.00011131" ixz="-0.00004367" iyy="0.00212913" iyz="-0.00005484" izz="0.00227294"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_y_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_hip_y_joint" type="revolute">
+    <origin xyz="0 -0.136 -0.156" rpy="0 0 0"/>
+    <parent link="waist_z_link"/>
+    <child link="r_hip_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="r_hip_x_link">
+    <inertial>
+      <origin xyz="0.02156500 0.00176428 -0.03938633" rpy="0 0 0"/>
+      <mass value="0.38630566"/>
+      <inertia ixx="0.00073792" ixy="-0.00000306" ixz="-0.00012770" iyy="0.00074616" iyz="0.00001302" izz="0.00053471"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_x_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_hip_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_hip_y_link"/>
+    <child link="r_hip_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.0543" upper="0.48869" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="r_hip_z_link">
+    <inertial>
+      <origin xyz="0.00335083 0.00894884 -0.22787032" rpy="0 0 0"/>
+      <mass value="3.33225372"/>
+      <inertia ixx="0.03608601" ixy="0.00012407" ixz="-0.00017951" iyy="0.03683720" iyz="0.00300365" izz="0.00481888"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_hip_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_hip_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_hip_x_link"/>
+    <child link="r_hip_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="r_knee_y_link">
+    <inertial>
+      <origin xyz="0.00690333 -0.00397302 -0.14271103" rpy="0 0 0"/>
+      <mass value="2.23401697"/>
+      <inertia ixx="0.01309413" ixy="-0.00007952" ixz="-0.00026969" iyy="0.01317113" iyz="0.00102308" izz="0.00243813"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_knee_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_knee_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_knee_y_joint" type="revolute">
+    <origin xyz="0 0 -0.32" rpy="0 0 0"/>
+    <parent link="r_hip_z_link"/>
+    <child link="r_knee_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.087266" upper="2.618" effort="150" velocity="20"/>
+  </joint>
+
+  <link name="r_ankle_y_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01268984"/>
+      <inertia ixx="1.31e-06" ixy="0" ixz="0" iyy="5.9e-07" iyz="0" izz="1.55e-06"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_ankle_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_ankle_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_ankle_y_joint" type="revolute">
+    <origin xyz="0 0 -0.32" rpy="0 0 0"/>
+    <parent link="r_knee_y_link"/>
+    <child link="r_ankle_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.87266" upper="0.7854" effort="50" velocity="20"/>
+  </joint>
+
+  <link name="r_ankle_x_link">
+    <inertial>
+      <origin xyz="0.02726329 0 -0.02248986" rpy="0 0 0"/>
+      <mass value="0.57790806"/>
+      <inertia ixx="0.00030638" ixy="-0.00000003" ixz="0.00007553" iyy="0.00246289" iyz="0.00000000" izz="0.00254217"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_ankle_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_ankle_x_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_ankle_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_ankle_y_link"/>
+    <child link="r_ankle_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.34907" upper="0.34907" effort="20" velocity="20"/>
+  </joint>
+
+  <link name="l_shoulder_y_link">
+    <inertial>
+      <origin xyz="-0.02320244 -0.00283357 0.00069562" rpy="0 0 0"/>
+      <mass value="1.01509322"/>
+      <inertia ixx="0.00110146" ixy="0.00006863" ixz="-0.00001609" iyy="0.00089993" iyz="0.00001668" izz="0.00097116"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_shoulder_y_joint" type="revolute">
+    <origin xyz="0 0.178 0.087" rpy="0 0 0"/>
+    <parent link="torso_link"/>
+    <child link="l_shoulder_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="l_shoulder_x_link">
+    <inertial>
+      <origin xyz="0.01150706 0.00000855 -0.02526851" rpy="0 0 0"/>
+      <mass value="0.19905624"/>
+      <inertia ixx="0.00024184" ixy="0" ixz="-0.00004034" iyy="0.00021671" iyz="0.00000002" izz="0.00015058"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_x_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_shoulder_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_shoulder_y_link"/>
+    <child link="l_shoulder_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.34907" upper="3.0543" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="l_shoulder_z_link">
+    <inertial>
+      <origin xyz="-0.00181017 -0.00442765 -0.18090371" rpy="0 0 0"/>
+      <mass value="1.86397497"/>
+      <inertia ixx="0.01311019" ixy="0.00002942" ixz="0.00000234" iyy="0.01329276" iyz="-0.00067010" izz="0.00165885"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_shoulder_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_shoulder_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_shoulder_x_link"/>
+    <child link="l_shoulder_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="l_elbow_y_link">
+    <inertial>
+      <origin xyz="0.02797221 0.01633564 0.00078665" rpy="0 0 0"/>
+      <mass value="0.17397683"/>
+      <inertia ixx="0.00016923" ixy="0.00005612" ixz="-0.00000270" iyy="0.00019672" iyz="0.00000222" izz="0.00021062"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_elbow_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_elbow_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="l_elbow_y_joint" type="revolute">
+    <origin xyz="0 0 -0.256" rpy="0 0 0"/>
+    <parent link="l_shoulder_z_link"/>
+    <child link="l_elbow_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.95993" upper="1.6581" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="l_wrist_x_link">
+    <inertial>
+      <origin xyz="-0.12413394 -0.00145684 0.00000102" rpy="0 0 0"/>
+      <mass value="1.51767426"/>
+      <inertia ixx="0.00133824" ixy="0.00006268" ixz="0.00001455" iyy="0.00434877" iyz="0.00000055" izz="0.00474029"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_x_link_part.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_wrist_x_joint" type="revolute">
+    <origin xyz="0.256 0 0" rpy="0 0 0"/>
+    <parent link="l_elbow_y_link"/>
+    <child link="l_wrist_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="l_wrist_y_link">
+    <inertial>
+      <origin xyz="0.00034030 -0.00049486 -0.00166511" rpy="0 0 0"/>
+      <mass value="0.56820245"/>
+      <inertia ixx="0.00032832" ixy="0.00000007" ixz="0.00000055" iyy="0.00032458" iyz="-0.00000064" izz="0.00031480"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_y_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_wrist_y_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_wrist_x_link"/>
+    <child link="l_wrist_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.309" upper="1.309" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="l_wrist_z_link">
+    <inertial>
+      <origin xyz="0.02726921 0 0.01870701" rpy="0 0 0"/>
+      <mass value="0.12821757"/>
+      <inertia ixx="0.00009412" ixy="0" ixz="0.00003383" iyy="0.00011919" iyz="0" izz="0.00010461"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/l_wrist_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="l_wrist_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="l_wrist_y_link"/>
+    <child link="l_wrist_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.7854" upper="0.7854" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="r_shoulder_y_link">
+    <inertial>
+      <origin xyz="-0.02320297 0.00283352 0.00069586" rpy="0 0 0"/>
+      <mass value="1.01510622"/>
+      <inertia ixx="0.00110148" ixy="-0.00006864" ixz="-0.00001608" iyy="0.00089995" iyz="-0.00001667" izz="0.00097119"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_shoulder_y_joint" type="revolute">
+    <origin xyz="0 -0.178 0.087" rpy="0 0 0"/>
+    <parent link="torso_link"/>
+    <child link="r_shoulder_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="r_shoulder_x_link">
+    <inertial>
+      <origin xyz="0.01150701 -0.00000848 -0.02526853" rpy="0 0 0"/>
+      <mass value="0.19905611"/>
+      <inertia ixx="0.00024184" ixy="0" ixz="-0.00004034" iyy="0.00021671" iyz="-0.00000002" izz="0.00015058"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_x_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_shoulder_x_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_shoulder_y_link"/>
+    <child link="r_shoulder_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-3.0543" upper="0.34907" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="r_shoulder_z_link">
+    <inertial>
+      <origin xyz="-0.00148753 0.00444873 -0.18091974" rpy="0 0 0"/>
+      <mass value="1.86418489"/>
+      <inertia ixx="0.01309940" ixy="-0.00002660" ixz="-0.00005323" iyy="0.01328559" iyz="0.00066666" izz="0.00165708"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_shoulder_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_shoulder_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_shoulder_x_link"/>
+    <child link="r_shoulder_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-2.8798" upper="2.8798" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="r_elbow_y_link">
+    <inertial>
+      <origin xyz="0.02797157 -0.01633561 0.00078592" rpy="0 0 0"/>
+      <mass value="0.17397825"/>
+      <inertia ixx="0.00016923" ixy="-0.00005612" ixz="-0.00000271" iyy="0.00019673" iyz="-0.00000222" izz="0.00021063"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_elbow_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <!-- <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_elbow_y_link.STL"/>
+      </geometry>
+    </collision> -->
+  </link>
+  <joint name="r_elbow_y_joint" type="revolute">
+    <origin xyz="0 0 -0.256" rpy="0 0 0"/>
+    <parent link="r_shoulder_z_link"/>
+    <child link="r_elbow_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.95993" upper="1.6581" effort="45" velocity="20"/>
+  </joint>
+
+  <link name="r_wrist_x_link">
+    <inertial>
+      <origin xyz="-0.12371112 0.00143995 -0.00000101" rpy="0 0 0"/>
+      <mass value="1.51767447"/>
+      <inertia ixx="0.00133832" ixy="-0.00010358" ixz="0.00001464" iyy="0.00438974" iyz="-0.00000023" izz="0.00478134"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_x_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_x_link_part.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_wrist_x_joint" type="revolute">
+    <origin xyz="0.256 0 0" rpy="0 0 0"/>
+    <parent link="r_elbow_y_link"/>
+    <child link="r_wrist_x_link"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-2.8798" upper="2.8798" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="r_wrist_y_link">
+    <inertial>
+      <origin xyz="0.00034042 -0.00062280 -0.00164658" rpy="0 0 0"/>
+      <mass value="0.56787750"/>
+      <inertia ixx="0.00032774" ixy="0.00000005" ixz="0.00000055" iyy="0.00032407" iyz="-0.00000116" izz="0.00031444"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_y_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_wrist_y_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_wrist_x_link"/>
+    <child link="r_wrist_y_link"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.309" upper="1.309" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="r_wrist_z_link">
+    <inertial>
+      <origin xyz="0.02726939 0 0.01870723" rpy="0 0 0"/>
+      <mass value="0.12821872"/>
+      <inertia ixx="0.00009411" ixy="0" ixz="0.00003383" iyy="0.00011919" iyz="0" izz="0.00010461"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/r_wrist_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="r_wrist_z_joint" type="revolute">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="r_wrist_y_link"/>
+    <child link="r_wrist_z_link"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-0.7854" upper="0.7854" effort="21" velocity="20"/>
+  </joint>
+
+  <link name="head_z_link">
+    <inertial>
+      <origin xyz="2.48e-06 -2.072e-05 -0.07141233" rpy="0 0 0"/>
+      <mass value="0.49184369"/>
+      <inertia ixx="0.00253020" ixy="-0.00000025" ixz="0.00000158" iyy="0.00139841" iyz="0.00000004" izz="0.00138587"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/head_z_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/head_z_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_z_joint" type="fixed">
+    <origin xyz="0 0 0.2995" rpy="0 0 0"/>
+    <parent link="torso_link"/>
+    <child link="head_z_link"/>
+  </joint>
+
+  <link name="head_y_link">
+    <inertial>
+      <origin xyz="0.00693497 0.00114433 -0.00987703" rpy="0 0 0"/>
+      <mass value="1.52125552"/>
+      <inertia ixx="0.00308755" ixy="0.00000240" ixz="0.00012828" iyy="0.00365045" iyz="-0.00001100" izz="0.00268972"/>
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/head_y_link.STL"/>
+      </geometry>
+      <material name="">
+        <color rgba="0.752941176470588 0.752941176470588 0.752941176470588 1"/>
+      </material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="./meshes/head_y_link.STL"/>
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_y_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="head_z_link"/>
+    <child link="head_y_link"/>
+  </joint>
+
+  <link name="mid360_link"/>
+  <joint name="mid360_joint" type="fixed">
+    <origin xyz="0 0 -0.081" rpy="3.1416 0 0"/>
+    <parent link="head_y_link"/>
+    <child link="mid360_link"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+  <link name="d435i_link"/>
+  <joint name="d435i_joint" type="fixed">
+    <origin xyz="0.0628 0.0175 -0.048" rpy="-1.5708 0 -1.5708"/>
+    <parent link="head_y_link"/>
+    <child link="d435i_link"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+  <link name="torso_front_bottom_d435i_link"/>
+  <joint name="torso_front_bottom_d435i_joint" type="fixed">
+    <origin xyz="0.06832444 0 -0.20580362" rpy="0 2.7053 0"/>
+    <parent link="torso_link"/>
+    <child link="torso_front_bottom_d435i_link"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+  <link name="imu_link"/>
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <parent link="torso_link"/>
+    <child link="imu_link"/>
+    <axis xyz="0 0 0"/>
+  </joint>
+
+</robot>

@@ -1,0 +1,237 @@
+inputs:
+  selection:
+    scan_interval_ms: 100
+    promote_stable_ms: 500
+
+sources:
+  crsf:
+    type: crsf
+    device: /dev/ttyCRSF
+    baud_rate: 921600
+    priority: 100
+    ready_timeout_ms: 1000
+    loss_timeout_ms: 300
+    cooldown_ms: 1000
+    signals:
+      crsf.left_x: {from: crsf.channel.1}
+      crsf.right_y: {from: crsf.channel.6}
+      crsf.button_group_a: {from: crsf.channel.8}
+      crsf.button_group_b: {from: crsf.channel.9}
+
+  gamepad:
+    type: joystick
+    device: /dev/input/jsBattleDragon
+    priority: 50
+    ready_timeout_ms: 1000
+    loss_timeout_ms: 300
+    cooldown_ms: 1000
+    signals:
+      gamepad.left_y: {from: js.axis.3}
+      gamepad.left_x: {from: js.axis.0}
+      gamepad.yaw: {from: js.axis.6}
+      gamepad.lb: {from: js.button.6}
+      gamepad.rb: {from: js.button.7}
+      gamepad.a: {from: js.button.0}
+      gamepad.b: {from: js.button.1}
+      gamepad.x: {from: js.button.3}
+
+  keyboard:
+    type: keyboard
+    priority: 0
+    ready_timeout_ms: 1000
+    loss_timeout_ms: 300
+    cooldown_ms: 1000
+    poll_timeout_us: 20000
+    hold_ms: 200
+    stop: space
+    signals:
+      keyboard.vx: {from: keyboard.axis, negative: s, positive: w}
+      keyboard.vy: {from: keyboard.axis, negative: d, positive: a}
+      keyboard.yaw: {from: keyboard.axis, negative: e, positive: q}
+      keyboard.normal: {from: keyboard.key, key: n, hold_ms: 200}
+      keyboard.zero_torque: {from: keyboard.key, key: z}
+      keyboard.pd_brake: {from: keyboard.key, key: p}
+      keyboard.giga_wbc: {from: keyboard.key, key: g}
+
+curves:
+  stick:
+    type: expo
+    deadzone: 0.03
+    expo: 0.0
+    limit: [-1.0, 1.0]
+    calibration:
+      input: [-1.0, 0.0, 1.0]
+      output: [-1.0, 0.0, 1.0]
+
+controls:
+  move.vx:
+    type: analog
+    mix: max_abs
+    inputs:
+      - source: gamepad.left_y
+        direction: -1
+        curve: stick
+      - source: crsf.right_y
+        direction: -1
+        curve: stick
+      - source: keyboard.vx
+    deadzone: 0.03
+    min: -1.0
+    max: 1.0
+    alpha: 0.03
+
+  move.vy:
+    type: analog
+    mix: max_abs
+    inputs:
+      - source: gamepad.left_x
+        direction: -1
+        curve: stick
+      - source: crsf.left_x
+        direction: -1
+        curve: stick
+      - source: keyboard.vy
+    deadzone: 0.03
+    min: -1.0
+    max: 1.0
+    alpha: 0.03
+
+  move.yaw:
+    type: analog
+    mix: max_abs
+    inputs:
+      - source: gamepad.yaw
+        direction: -1
+        curve: stick
+      - source: keyboard.yaw
+    deadzone: 0.03
+    min: -1.0
+    max: 1.0
+    alpha: 0.05
+
+  crsf.yaw:
+    type: analog
+    mix: sum
+    inputs:
+      - name: dpad_left
+        when: [crsf.button_group_b=dpad_left]
+        value: 1.0
+      - name: dpad_right
+        when: [crsf.button_group_b=dpad_right]
+        value: -1.0
+    min: -1.0
+    max: 1.0
+    alpha: 0.05
+
+  gamepad.lb_event: {type: bool, inputs: [{source: gamepad.lb}]}
+  gamepad.rb_event: {type: bool, inputs: [{source: gamepad.rb}]}
+  gamepad.a_event: {type: bool, inputs: [{source: gamepad.a}]}
+  gamepad.b_event: {type: bool, inputs: [{source: gamepad.b}]}
+  gamepad.x_event: {type: bool, inputs: [{source: gamepad.x}]}
+
+  crsf.button_group_a:
+    type: enum
+    default: idle
+    hysteresis: 0.03
+    inputs: [{source: crsf.button_group_a}]
+    positions:
+      a: [-1.0, -0.846]
+      b: [-0.845, -0.602]
+      x: [-0.601, -0.358]
+      y: [-0.357, -0.118]
+      idle: [-0.117, 0.114]
+      lstick: [0.115, 0.351]
+      rstick: [0.352, 1.0]
+
+  crsf.button_group_b:
+    type: enum
+    default: idle
+    hysteresis: 0.03
+    inputs: [{source: crsf.button_group_b}]
+    positions:
+      lb: [-1.0, -0.846]
+      rb: [-0.845, -0.602]
+      back: [-0.601, -0.358]
+      start: [-0.357, -0.118]
+      idle: [-0.117, 0.114]
+      dpad_up: [0.115, 0.351]
+      dpad_down: [0.352, 0.596]
+      dpad_left: [0.597, 0.841]
+      dpad_right: [0.842, 1.0]
+
+  crsf.lb_event:
+    type: bool
+    inputs: [{when: [crsf.button_group_b=lb], value: true}]
+  crsf.rb_event:
+    type: bool
+    inputs: [{when: [crsf.button_group_b=rb], value: true}]
+  crsf.a_event:
+    type: bool
+    inputs: [{when: [crsf.button_group_a=a], value: true}]
+  crsf.b_event:
+    type: bool
+    inputs: [{when: [crsf.button_group_a=b], value: true}]
+  crsf.x_event:
+    type: bool
+    inputs: [{when: [crsf.button_group_a=x], value: true}]
+
+  shoulder.left_event:
+    type: bool
+    inputs: [{when: {any: [gamepad.lb_event, crsf.lb_event]}, value: true}]
+  shoulder.right_event:
+    type: bool
+    inputs: [{when: {any: [gamepad.rb_event, crsf.rb_event]}, value: true}]
+  button.a_event:
+    type: bool
+    inputs: [{when: {any: [gamepad.a_event, crsf.a_event]}, value: true}]
+  button.b_event:
+    type: bool
+    inputs: [{when: {any: [gamepad.b_event, crsf.b_event]}, value: true}]
+  button.x_event:
+    type: bool
+    inputs: [{when: {any: [gamepad.x_event, crsf.x_event]}, value: true}]
+
+  keyboard.normal_event: {type: bool, inputs: [{source: keyboard.normal}]}
+  keyboard.zero_torque_event: {type: bool, inputs: [{source: keyboard.zero_torque}]}
+  keyboard.pd_brake_event: {type: bool, inputs: [{source: keyboard.pd_brake}]}
+  keyboard.giga_wbc_event: {type: bool, inputs: [{source: keyboard.giga_wbc}]}
+
+outputs:
+  conflict_policy: first_wins
+  publish_on_change: true
+
+  analog:
+    vx: move.vx
+    vy: move.vy
+    yaw:
+      controls: [move.yaw, crsf.yaw]
+      mix: max_abs
+
+  edge: []
+
+  level:
+    - output: btn_1=1
+      when:
+        any:
+          - [shoulder.right_event, button.x_event, {released: shoulder.left_event}]
+          - [keyboard.normal_event]
+    - output: btn_2=1
+      when:
+        any:
+          - [shoulder.right_event, button.a_event, {released: shoulder.left_event}]
+          - [keyboard.zero_torque_event]
+    - output: btn_3=1
+      when:
+        any:
+          - [shoulder.right_event, button.b_event, {released: shoulder.left_event}]
+          - [keyboard.pd_brake_event]
+    - output: btn_9=1
+      when:
+        - button.x_event
+        - released: shoulder.left_event
+        - released: shoulder.right_event
+    - output: btn_10=9
+      when:
+        any:
+          - [shoulder.left_event, shoulder.right_event, button.x_event]
+          - [keyboard.giga_wbc_event]

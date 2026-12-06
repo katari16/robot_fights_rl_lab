@@ -1,0 +1,18 @@
+# @package _global_
+defaults:
+- tracking
+- _self_
+num_envs: 512
+manager_env:
+  commands:
+    motion:
+      motion_lib_cfg:
+        override_num_motions_to_load: 512
+        terrain_type_sampling:
+          enable: true
+      freeze_motion_sampling_on_episode_reset: true
+  config:
+    env_spacing: 10.0
+    motion_terrain_enabled: true
+    motion_terrain_collision_filter_mode: env_group
+exp_var: terrain
