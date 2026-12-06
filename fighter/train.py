@@ -13,7 +13,7 @@ os.environ.setdefault("MPLCONFIGDIR","/tmp/robot-fights-mpl")
 import torch
 from sb3_contrib import MaskablePPO
 from stable_baselines3.common.monitor import Monitor
-from fighter.env import SkillFightEnv
+from fighter.env import SkillFightEnv, SkillDecisionEnv
 from fighter.world import World
 from fighter.checkpoint import verify
 
@@ -32,16 +32,25 @@ def main():
     parser.add_argument("--gae-lambda",type=float,default=.95)
     parser.add_argument("--entropy",type=float,default=.015)
     parser.add_argument("--robot",choices=["benchmark","boxing"],default="boxing")
+    parser.add_argument("--decision-events",action="store_true",help="Collect only decisions at which another skill can begin")
+    parser.add_argument("--gamma",type=float)
     args=parser.parse_args()
     if args.rounds<1 or args.steps_per_round<1:parser.error("Training counts must be positive")
     if args.output.exists():parser.error("Use a new output directory")
-    raw=SkillFightEnv(world=World(robot_model=args.robot))
+    raw=(SkillDecisionEnv if args.decision_events else SkillFightEnv)(world=World(robot_model=args.robot))
     if not {"left_punch","right_punch","right_kick"}.issubset(raw.names):
         parser.error("Qualify the punch and kick skills before training the fighter")
+    qualification=Path(__file__).parent/"skills"/("boxing-qualification.json" if args.robot=="boxing" else "qualification.json")
+    qualified=json.loads(qualification.read_text())
+    for name in raw.names:
+        if name=="hold":continue
+        digest=hashlib.sha256((Path(__file__).parent/"skills"/f"{name}.npz").read_bytes()).hexdigest()
+        if qualified.get("admitted",{}).get(name,{}).get("sha256")!=digest:
+            parser.error(f"{name} has not passed qualification on {args.robot}")
     torch.set_num_threads(2)
     args.output.mkdir(parents=True)
     env=Monitor(raw,str(args.output/"episodes.csv"))
-    config=dict(n_steps=args.rollout_steps,batch_size=64,n_epochs=args.epochs,gamma=.995,gae_lambda=args.gae_lambda,learning_rate=args.learning_rate,ent_coef=args.entropy)
+    config=dict(n_steps=args.rollout_steps,batch_size=64,n_epochs=args.epochs,gamma=args.gamma if args.gamma is not None else (1. if args.decision_events else .995),gae_lambda=args.gae_lambda,learning_rate=args.learning_rate,ent_coef=args.entropy)
     if args.resume:
         verify(args.resume,raw.names)
         policy=MaskablePPO.load(args.resume,env=env,device="cpu",seed=args.seed,**config)
@@ -51,7 +60,7 @@ def main():
         verify(anchor,raw.names)
         raw.pool.append(MaskablePPO.load(anchor,device="cpu"))
     policy.save(args.output/"initial.zip")
-    manifest={"robot_model":args.robot,"config":config,"resume":str(args.resume) if args.resume else None,"anchors":[str(p) for p in args.anchors],"match_clock":"terminal","seed":args.seed,"actions":raw.names,"rounds":args.rounds,"steps_per_round":args.steps_per_round,"decision_dt":.2,"initial_separation_m":raw.separation,"episode_seconds":raw.episode_steps*.2,"controller":"frozen GigaBrain-WBC-0.5","opponent_mixture":{"hold":.2,"random":.3,"historical":.5},"snapshots":[],"training_started":time.time(),"skills_sha256":{n:hashlib.sha256((Path(__file__).parent/"skills"/f"{n}.npz").read_bytes()).hexdigest() for n in raw.names if n!="hold"}}
+    manifest={"sample_unit":"skill_decisions" if args.decision_events else "5hz_ticks","qualification_sha256":hashlib.sha256(qualification.read_bytes()).hexdigest(),"source_sha256":{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")},"robot_model":args.robot,"config":config,"resume":str(args.resume) if args.resume else None,"anchors":[str(p) for p in args.anchors],"match_clock":"terminal","seed":args.seed,"actions":raw.names,"rounds":args.rounds,"steps_per_round":args.steps_per_round,"decision_dt":.2,"initial_separation_m":raw.separation,"episode_seconds":raw.episode_steps*.2,"controller":"frozen GigaBrain-WBC-0.5","opponent_mixture":{"hold":.2,"random":.3,"historical":.5},"snapshots":[],"training_started":time.time(),"skills_sha256":{n:hashlib.sha256((Path(__file__).parent/"skills"/f"{n}.npz").read_bytes()).hexdigest() for n in raw.names if n!="hold"}}
     (args.output/"run.json").write_text(json.dumps(manifest,indent=2)+"\n")
     start=time.monotonic()
     initial_timesteps=policy.num_timesteps
@@ -67,6 +76,7 @@ def main():
         manifest["snapshots"].append(path.name)
         manifest["timesteps"]=policy.num_timesteps
         manifest["new_timesteps"]=policy.num_timesteps-initial_timesteps
+        manifest["physical_control_ticks"]=raw.physics_ticks_total
         manifest["elapsed_seconds"]=time.monotonic()-start
         (args.output/"run.json").write_text(json.dumps(manifest,indent=2)+"\n")
     env.close()

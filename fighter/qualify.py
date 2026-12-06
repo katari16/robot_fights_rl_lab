@@ -123,6 +123,7 @@ def main():
             shutil.copyfile(args.candidates/f"{candidate}.npz",destination/f"{family}.npz")
             report["admitted"][family]={"candidate":candidate,"sha256":hashlib.sha256((destination/f"{family}.npz").read_bytes()).hexdigest()}
         (destination/"qualification.json").write_text(json.dumps(report,indent=2)+"\n")
+        (destination/f"{args.robot}-qualification.json").write_text(json.dumps(report,indent=2)+"\n")
     if not report["skills"]:
         raise ValueError("No candidates to evaluate")
 

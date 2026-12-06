@@ -7,7 +7,7 @@ from unittest.mock import patch
 import numpy as np
 from stable_baselines3.common.env_checker import check_env
 from fighter.controller import Policy
-from fighter.env import SkillFightEnv
+from fighter.env import SkillFightEnv, SkillDecisionEnv
 from fighter.model import library, nominal, build_spec
 from fighter.world import World
 
@@ -112,6 +112,30 @@ class BoxingContractTests(ContractTests):
             for side in ["left","right"]:
                 geom=boxing.geom(f"g1_{i}/{side}_hand_collision")
                 self.assertEqual(int(boxing.mesh_facenum[int(geom.dataid[0])]),156)
+
+
+class DecisionEventTests(unittest.TestCase):
+    def test_decision_rollout_preserves_physics_and_match_return(self):
+        shared=Policy()
+        tick=SkillFightEnv(world=World(policy=shared,robot_model="boxing"),opponent="random")
+        event=SkillDecisionEnv(world=World(policy=shared,robot_model="boxing"),opponent="random")
+        for env in [tick,event]:env.reset(seed=814,options={"side":0,"separation":.6})
+        action=tick.names.index("left_punch")
+        obs,total,terminated,truncated,info=tick.step(action)
+        while not (terminated or truncated) and not tick.world.ready(0):
+            obs,reward,terminated,truncated,info=tick.step(0);total+=reward
+        actual,reward,done,cut,details=event.step(action)
+        np.testing.assert_array_equal(event.world.data.qpos,tick.world.data.qpos)
+        np.testing.assert_array_equal(actual,obs)
+        self.assertEqual((reward,done,cut),(total,terminated,truncated))
+        self.assertEqual(details["elapsed_control_ticks"],tick.world.steps)
+
+    def test_match_can_end_during_an_unfinished_skill(self):
+        env=SkillDecisionEnv(episode_seconds=.4,opponent="hold")
+        env.reset(seed=92)
+        _,_,done,cut,info=env.step(env.names.index("right_kick"))
+        self.assertTrue(done);self.assertFalse(cut)
+        self.assertEqual(info["elapsed_control_ticks"],20)
 
 
 if __name__=="__main__":unittest.main()

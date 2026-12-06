@@ -31,6 +31,7 @@ class SkillFightEnv(gym.Env):
         self.fallen_ticks = np.zeros(2,dtype=int)
         self.decisions = 0
         self.recording = None
+        self.physics_ticks_total = 0
         self.key_bodies = [[self.world.model.body(f"g1_{i}/{name}").id for name in ("torso_link","left_wrist_yaw_link","right_wrist_yaw_link","left_ankle_roll_link","right_ankle_roll_link")] for i in range(2)]
 
     def masks_for(self,i):
@@ -94,6 +95,7 @@ class SkillFightEnv(gym.Env):
             for i in range(2):
                 self.fallen_ticks[i]=0 if self.world.upright(i) else self.fallen_ticks[i]+1
         self.decisions+=1
+        self.physics_ticks_total+=self.low_ticks
         fallen=self.fallen_ticks>=75
         outside=np.array([abs(self.world.data.qpos[36*i])>2.2 or abs(self.world.data.qpos[36*i+1])>1.5 for i in range(2)])
         lost=fallen|outside
@@ -114,3 +116,22 @@ class SkillFightEnv(gym.Env):
         if terminated or truncated:reward+=5*outcome
         info={"score":self.world.score.tolist(),"outcome":outcome,"side":own,"opponent":self.opponent_kind,"falls":fallen.tolist(),"ring_out":outside.tolist(),"contacts":len(self.world.events),"peak_contact_force_n":self.world.peak_contact_force}
         return self.observe(own),reward,terminated,truncated,info
+
+
+class SkillDecisionEnv(SkillFightEnv):
+    """Collect a learning sample only when the agent can choose another move.
+
+    Physics and the opponent still advance at their original rates. Rewards
+    accumulate without discount inside a skill. With gamma=1 this preserves
+    the finite match's undiscounted return, while removing forced hold samples.
+    """
+
+    def step(self, action):
+        obs,reward,terminated,truncated,info=super().step(action)
+        elapsed=self.low_ticks
+        while not (terminated or truncated) and not self.world.ready(self.agent_side):
+            obs,extra,terminated,truncated,info=super().step(0)
+            reward+=extra
+            elapsed+=self.low_ticks
+        info['elapsed_control_ticks']=elapsed
+        return obs,reward,terminated,truncated,info
