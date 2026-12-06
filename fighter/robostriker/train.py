@@ -26,6 +26,9 @@ def main():
     parser.add_argument("--anchor-weight", type=float, default=0.02)
     parser.add_argument("--filtered-reward", action="store_true", help="Use measured strike events in place of net-force reward matching")
     parser.add_argument("--terminal-bonus", type=float, default=0.0, help="Unscaled win-minus-loss reward at the terminal physics state")
+    parser.add_argument("--balance-weight", type=float, help="Enable the preview's torso-upright reward with this weight")
+    parser.add_argument("--original-weight", type=float, help="Fixed sampling probability for the two original opponents combined")
+    parser.add_argument("--amp-weight", type=float, default=0.0, help="Effective motion-style weight; 0.02 matches preview 0.2 * 0.1 scaling")
     parser.add_argument("--save-every", type=int, default=50)
     parser.add_argument("--start-role", choices=("ego", "opponent"), help="Defaults to opponent for release, ego for a local candidate")
     parser.add_argument("--checkpoint", type=Path, default=RELEASE)
@@ -45,13 +48,14 @@ def main():
     launcher = AppLauncher(args, fast_shutdown=True)
     try:
         import torch
-        from learning import advantages, ppo_update
+        from learning import advantages, ppo_update, opponent_probabilities
         from metrics import RolloutMetrics
         from policies import load_role
         from runtime import make_environment, make_runner
 
         torch.set_num_threads(8)
-        env = make_environment(args.num_envs, args.seed, training=True, filtered_reward=args.filtered_reward)
+        env = make_environment(args.num_envs, args.seed, training=True, filtered_reward=args.filtered_reward,
+                               balance_weight=args.balance_weight)
         base = env.unwrapped
         from robot_audit import audit_robot
         (args.output / "robot.json").write_text(json.dumps(audit_robot(base), indent=2) + "\n")
@@ -83,7 +87,19 @@ def main():
             norm.load_state_dict(original[f"taskpolicy_obs_normalizer_{role}_state_dict"])
             norm.eval()
             pool.append((f"release_{role}", network, norm))
-        opponent_ids = torch.randint(len(pool), (args.num_envs,), device=env.device)
+        def sample_opponents(count):
+            if args.original_weight is None:
+                return torch.randint(len(pool), (count,), device=env.device)
+            if count == 0:
+                return torch.empty(0, dtype=torch.long, device=env.device)
+            return torch.multinomial(opponent_probabilities(len(pool), args.original_weight, env.device), count, replacement=True)
+        opponent_ids = sample_opponents(args.num_envs)
+        style = None
+        if args.amp_weight:
+            from style import MotionStyle
+            style = MotionStyle(base, SOURCE / "source/whole_body_tracking/whole_body_tracking/motions/boxing_20251226",
+                                initial.get("local_amp_state_dict"))
+            print(f"Local AMP enabled: {len(style.sources)} clips, {len(style.demo)} pairs, effective weight {args.amp_weight}", flush=True)
         metrics = RolloutMetrics(base, args.output)
         original_rewards = base._get_rewards
         def measured_rewards():
@@ -99,6 +115,8 @@ def main():
                 b = base.extras["robot_B"]["dones"]["falldone"].float()
                 result["robot_A"] += args.terminal_bonus * (b-a)
                 result["robot_B"] += args.terminal_bonus * (a-b)
+            if style is not None:
+                result["robot_A"] = 0.8 * result["robot_A"] + args.amp_weight * style.reward_before_reset()
             return result
         base._get_rewards = measured_rewards
         _, extras = env.get_observations()
@@ -111,6 +129,11 @@ def main():
         manifest["source_commit"] = "52f54137770ff632391dd091e973ceb098ba3f98"
         manifest["code_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")}
         manifest["restart_semantics"] = "weights and Adam state continue; episodes, behavior anchor and opponent history start afresh"
+        if style is not None:
+            manifest["method"] = "PPO league with reconstructed AMP, frozen motor hierarchy and behavior anchor; no NFSP claim"
+            manifest["motion_reference_hashes"] = style.sources
+            manifest["motion_reference_pairs"] = len(style.demo)
+            manifest["restart_semantics"] += "; AMP network and Adam continue, negative replay restarts"
         (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
 
         def inputs(extras, agent, role):
@@ -133,6 +156,10 @@ def main():
             checkpoint.pop("avg_model_state_dict_opponent", None)
             checkpoint["local_experiment"] = {"iteration": iteration, "manifest": manifest,
                                               "pool": [p[0] for p in pool], "seed": args.seed}
+            if style is not None:
+                checkpoint["local_amp_state_dict"] = style.state_dict()
+            else:
+                checkpoint.pop("local_amp_state_dict", None)
             target = args.output / f"candidate_{iteration:05d}.pt"
             temporary = target.with_suffix(".tmp")
             torch.save(checkpoint, temporary)
@@ -162,10 +189,12 @@ def main():
                     op_prior, _ = policy.act_inference_prior(runner.prior_obs_normalizer(ob["prior"].reshape(args.num_envs, -1)))
                     op_action = policy.decoder(torch.cat((runner.decoder_obs_normalizer(ob["decoder"]), torch.nn.functional.normalize(z_opponent + op_prior, dim=-1)), dim=-1))
                     _, rewards, done, next_extras = env.step({"robot_A": action, "robot_B": op_action})
+                    if style is not None:
+                        style.after_step(done)
                     rows.append((obs, cobs, latent, logp, value, rewards["robot_A"].clone(), done.clone(), anchor(obs)))
                     # Keep opponent identity for the whole bout; original actors
                     # remain in the pool after every historical snapshot.
-                    opponent_ids[done] = torch.randint(len(pool), (int(done.sum()),), device=env.device)
+                    opponent_ids[done] = sample_opponents(int(done.sum()))
                     extras = next_extras
             with torch.no_grad():
                 last_value = critic(inputs(extras, "robot_A", "ego")[1]).squeeze(-1)
@@ -174,10 +203,13 @@ def main():
                 flatten = lambda x: x.flatten(0, 1)
                 batch = tuple(flatten(x) for x in (columns[0], columns[1], columns[2], columns[3], columns[4], adv, ret, columns[7]))
             stats = ppo_update(actor, critic, log_std, optimizer, batch, anchor_weight=args.anchor_weight)
+            style_stats = style.update() if style is not None else None
             record = {"iteration": iteration, "samples": iteration * args.num_envs * args.rollout_steps,
                       "elapsed_s": time.monotonic() - start, "mean_reward": columns[5].mean().item(),
                       "bouts": len(metrics.bouts), "pool_size": len(pool), "updates": len(stats),
                       "loss": {k: sum(s[k] for s in stats) / len(stats) for k in stats[0]} if stats else {}}
+            if style_stats is not None:
+                record["motion_discriminator"] = style_stats
             with (args.output / "progress.jsonl").open("a") as f:
                 f.write(json.dumps(record) + "\n")
             if iteration % 10 == 0:

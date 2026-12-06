@@ -3,6 +3,18 @@
 import torch
 
 
+def opponent_probabilities(count, original_weight, device):
+    if count < 2:
+        raise ValueError("Both original fighters must remain in the population")
+    if original_weight is None or count == 2:
+        return torch.full((count,), 1/count, device=device)
+    if not 0 < original_weight <= 1:
+        raise ValueError("Original-opponent weight must be in (0, 1]")
+    weights = torch.full((count,), (1-original_weight)/(count-2), device=device)
+    weights[:2] = original_weight/2
+    return weights
+
+
 def advantages(rewards, values, dones, last_value, gamma=0.99, lam=0.95):
     """All bout endings are terminal; never bootstrap from an autoreset state."""
     result = torch.zeros_like(rewards)

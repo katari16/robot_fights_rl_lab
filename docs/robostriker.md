@@ -19,6 +19,8 @@ The preview contains one Stage 3 checkpoint. It does not include the comparison 
 
 The authors' public Drive files are downloaded into the ignored upstream checkout. Their IDs and SHA256 hashes are in [the asset manifest](../fighter/robostriker/assets.json). They are not republished here.
 
+The dependency file is a complete snapshot of the tested headless environment, installed with `--no-deps`. Isaac Sim 5.1 and Isaac Lab 2.3.2 declare conflicting web-stack pins; the snapshot's newer W&B also conflicts with Isaac Sim's Click pin. `uv pip check` reports these two incompatibilities. Policy inference, local PPO, contact measurements and rendering are tested; the FastAPI server and W&B logging are not used by these scripts.
+
 ```mermaid
 flowchart LR
     S[Robot and opponent observations] --> N[Frozen normalization]
@@ -73,7 +75,11 @@ The local learner restores the strategy actor, critic and Adam state. It freezes
 
 The preview stores punch history on the environment, shared by both agents. Training isolates that history by robot and clears it on reset. `--filtered-reward --terminal-bonus 5` additionally replaces net-force matching with one reward per measured wrist-to-opponent-torso strike, subtracts the opponent's strikes, and adds a terminal win/loss bonus. These changes are explicit local experiments.
 
-This learner does not reconstruct the missing AMP discriminator or NFSP reservoir. `--checkpoint` starts a new training branch with the saved weights and optimizer; episodes, opponent history and the behavior anchor restart. Local candidates default to their trained ego actor. The original checkpoint defaults to its opponent actor. Nothing overwrites the original artifact.
+By default, the learner omits AMP. `--amp-weight 0.02` reconstructs a new discriminator from 86 released boxing clips, containing 88,226 adjacent frame pairs. This is the preview configuration's effective style coefficient, 0.2 × 0.1; task reward is multiplied by 0.8. Both reference and simulated features use body-frame root angular velocity, absolute joint position and joint velocity, in previous/current order. Clip and episode boundaries never form a training pair. This corrects the preview's mismatched angular-velocity frame, angle convention and history ordering. Reference statistics stay fixed. A replay buffer supplies previous generated motions, and checkpoints save the new discriminator and its optimizer. Its missing original weights are not recovered.
+
+`--original-weight 0.75` keeps the two original opponents at a combined 75% sampling probability as historical opponents accumulate. `--balance-weight` optionally enables the preview's torso-upright reward; its default remains unchanged. The local learner does not implement NFSP's supervised average strategy or strategy reservoir.
+
+`--checkpoint` starts a new training branch with the saved weights and optimizer; episodes, opponent history and the behavior anchor restart. AMP weights and optimizer continue when present, while negative replay restarts. Local candidates default to their trained ego actor. The original checkpoint defaults to its opponent actor. Nothing overwrites the original artifact.
 
 ## Paired evaluation
 
@@ -90,6 +96,8 @@ OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
 Both sides and both original opponents are evaluated by default. Only the first complete bout from each parallel environment contributes to the comparison. Counting every reset would overrepresent short bouts. The report includes wins, draws, losses, falls, engagement, orientation stability and the local landing measure. A censored bout invalidates a completed comparison. GPU contacts are not bitwise deterministic, even with repeated seeds.
 
 With `--batch`, `--num-envs` applies to each candidate/opponent/seed/side combination. All combinations share one simulation, with initial pose, friction, COM and default-angle perturbations matched within each seed. Observation noise and later pushes are sampled independently. The batch protocol is recorded separately from sequential evaluation.
+
+`compare.py <evaluation-directory> --baseline <checkpoint>` calculates bootstrap intervals for score and fall-rate differences. It resamples starting environments within seeds, keeping each environment's opponent and side comparisons together. The promotion gate requires a positive score-improvement interval and an upper fall-increase bound no greater than two percentage points. Development seeds select candidates; unused seeds must confirm a promotion.
 
 Use new directories for every run. Model files and raw outputs stay local and ignored by Git; the experiment diary publishes the smaller reports and recordings. Tests for terminal handling, contact attribution, reward-state isolation and frozen weights run with:
 

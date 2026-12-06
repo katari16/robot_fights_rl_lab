@@ -3,12 +3,19 @@
 import unittest
 from types import SimpleNamespace
 import torch
-from learning import advantages, ppo_update
+from learning import advantages, ppo_update, opponent_probabilities
 from reward_state import AgentRewardView, reset_punch_state
 from evaluation import first_bouts, summarize
 
 
 class LearningTest(unittest.TestCase):
+    def test_original_opponents_keep_their_weight_as_population_grows(self):
+        for n in (3, 10, 100):
+            weights = opponent_probabilities(n, 0.75, "cpu")
+            self.assertAlmostEqual(weights[:2].sum().item(), 0.75)
+            self.assertAlmostEqual(weights.sum().item(), 1., places=6)
+        self.assertEqual(opponent_probabilities(2, 0.75, "cpu").tolist(), [0.5, 0.5])
+
     def test_terminal_gae_never_bootstraps_from_reset(self):
         reward = torch.tensor([[2.], [3.]])
         value = torch.tensor([[1.], [1000.]])

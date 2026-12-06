@@ -1,7 +1,7 @@
 """Shared construction of the pinned environment and released controller."""
 
 
-def make_environment(num_envs, seed, video=False, training=False, filtered_reward=False):
+def make_environment(num_envs, seed, video=False, training=False, filtered_reward=False, balance_weight=None):
     import isaaclab.sim as sim_utils
     from environment import CompatibleCombatEnv
     from whole_body_tracking.tasks.combat.config.g1_vs_g1.g1_vs_g1_env_cfg import G1vsG1EnvCfg_SMPLREW
@@ -15,6 +15,8 @@ def make_environment(num_envs, seed, video=False, training=False, filtered_rewar
         from reward_state import isolated_punch_reward
         for reward_cfg in cfg.rewards.values():
             reward_cfg.complete_punch_reward.func = isolated_punch_reward
+            if balance_weight is not None:
+                reward_cfg.balance.weight = balance_weight
             if filtered_reward:
                 # The learner adds one event per measured strike instead of
                 # correlating unrelated net forces on fists and torso.
