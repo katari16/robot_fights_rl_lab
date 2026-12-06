@@ -55,6 +55,15 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def league_paths(path):
+    """Resolve exported populations relative to their manifest, not the cwd."""
+    path = Path(path).resolve()
+    return [
+        str((path.parent / checkpoint).resolve())
+        for checkpoint in json.loads(path.read_text())["checkpoints"]
+    ]
+
+
 class FighterPufferEnv(pufferlib.PufferEnv):
     def __init__(
         self,
@@ -84,7 +93,7 @@ class FighterPufferEnv(pufferlib.PufferEnv):
         self.default_seed = seed
 
     def _refresh(self):
-        paths = json.loads(self.league.read_text())["checkpoints"]
+        paths = league_paths(self.league)
         for path in paths:
             if path not in self.opponents:
                 verify(path, self.names)
@@ -418,9 +427,7 @@ def main():
     export(policy, initial, output / "initial.zip", 0)
     anchors = [str(p.resolve()) for p in [initial, *args.anchors]]
     if args.resume_run:
-        anchors.extend(
-            json.loads((args.resume_run / "league.json").read_text())["checkpoints"]
-        )
+        anchors.extend(league_paths(args.resume_run / "league.json"))
         anchors = list(dict.fromkeys(anchors))
     league = output / "league.json"
     league.write_text(json.dumps({"checkpoints": anchors}))

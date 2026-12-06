@@ -21,12 +21,25 @@ if HAS_PUFFER:
         FighterPufferEnv,
         SkillPolicy,
         probabilities,
+        league_paths,
         REWARD_SCALE,
     )
 
 
 @unittest.skipUnless(HAS_PUFFER, "requires the puffer optional dependency")
 class PufferTests(unittest.TestCase):
+    def test_population_paths_survive_moving_the_run(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "league.json"
+            absolute = Path(directory) / "external.zip"
+            path.write_text(
+                json.dumps({"checkpoints": ["anchors/actor.zip", str(absolute)]})
+            )
+            self.assertEqual(
+                league_paths(path),
+                [str(Path(directory) / "anchors/actor.zip"), str(absolute)],
+            )
+
     def test_actor_masks_match_saved_baseline(self):
         source = MaskablePPO.load(
             "fighter/checkpoints/mjlab_128/round_00.zip", device="cpu"
