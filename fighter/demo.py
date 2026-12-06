@@ -12,6 +12,8 @@ import threading
 import time
 import webbrowser
 
+import numpy as np
+
 from fighter.world import World
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +37,22 @@ def build(world, output):
     module_spec = importlib.util.spec_from_file_location("mjswan_archive", source)
     module = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(module)
-    module.to_zip_deflated(world.spec, str(output / "scene.mjz"))
-    collision_view = world.spec.copy()
+    # mjswan briefly initializes its scene before pause/setPose. Give it a
+    # separated standing keyframe, so that initialization never starts with two
+    # interpenetrating robots at the origin. This archive is a renderer input;
+    # the authoritative world continues in the Python physics backend.
+    view_spec = world.spec.copy()
+    for i in range(2):
+        root = view_spec.body(f"g1_{i}/pelvis")
+        root.pos = world.data.qpos[36 * i : 36 * i + 3]
+        root.quat = world.data.qpos[36 * i + 3 : 36 * i + 7]
+    view_spec.add_key(
+        name="standing",
+        qpos=world.data.qpos,
+        ctrl=np.r_[world.data.qpos[7:36], world.data.qpos[43:72]],
+    )
+    module.to_zip_deflated(view_spec, str(output / "scene.mjz"))
+    collision_view = view_spec.copy()
     for body in collision_view.bodies:
         if not body.name.startswith(("g1_0/", "g1_1/")):
             continue
