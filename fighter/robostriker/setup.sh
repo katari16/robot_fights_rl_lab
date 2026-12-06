@@ -17,7 +17,7 @@ if [ ! -d "$ROBOSTRIKER_LAB_DIR" ]; then
 fi
 test "$(git -C "$ROBOSTRIKER_LAB_DIR" rev-parse HEAD)" = "$ROBOSTRIKER_LAB_COMMIT"
 "$ROBOSTRIKER_UV" pip install --python "$ROBOSTRIKER_PYTHON" \
-    -r fighter/robostriker/requirements.lock --extra-index-url https://pypi.nvidia.com \
+    --no-deps -r fighter/robostriker/requirements.lock --extra-index-url https://pypi.nvidia.com \
     --extra-index-url https://download.pytorch.org/whl/cu128 --index-strategy unsafe-best-match
 printf 'setuptools<81\n' > fighter/robostriker/.venv/build-constraints.txt
 "$ROBOSTRIKER_UV" pip install --python "$ROBOSTRIKER_PYTHON" \

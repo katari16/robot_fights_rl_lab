@@ -21,6 +21,8 @@ def main():
     revision = subprocess.check_output(["git", "-C", str(SOURCE), "rev-parse", "HEAD"], text=True).strip()
     if revision != REVISION:
         raise RuntimeError(f"Expected upstream {REVISION}; found {revision}. Preserve local work before changing revisions.")
+    if subprocess.run(["git", "-C", str(SOURCE), "diff", "--quiet", "HEAD", "--"]).returncode:
+        raise RuntimeError("Tracked upstream source has local edits. Preserve them before claiming a pinned reproduction.")
     entries = json.loads(Path(__file__).with_name("assets.json").read_text())
     base = SOURCE / "source/whole_body_tracking/whole_body_tracking"
     for entry in entries:
