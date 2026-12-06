@@ -39,8 +39,21 @@ def build(world, output):
 
 
 class LiveSimulation:
-    def __init__(self, world):
+    def __init__(self, world, policy_path=None):
         self.world = world
+        self.selector = None
+        self.policy_name = None
+        if policy_path:
+            import torch
+            from fighter.checkpoint import load, verify
+            from fighter.env import SkillFightEnv
+            torch.set_num_threads(2)
+            self.observer = SkillFightEnv(world=world)
+            run = verify(policy_path,self.observer.names)
+            if run.get("robot_model","benchmark") != world.robot_model:
+                raise ValueError("Policy robot variant differs; choose --robot or train for this model")
+            self.selector = load(policy_path, self.observer.names)
+            self.policy_name = Path(policy_path).name
         self.lock = threading.Lock()
         self.paused = False
         self.error = None
@@ -52,7 +65,12 @@ class LiveSimulation:
             start = time.monotonic()
             with self.lock:
                 if not self.paused and self.error is None:
-                    try:self.world.step()
+                    try:
+                        if self.selector is not None and self.world.steps % 10 == 0:
+                            self.observer.decisions = self.world.steps // 10
+                            action, _ = self.selector.predict(self.observer.observe(1), action_masks=self.observer.masks_for(1), deterministic=True)
+                            self.world.command(1, self.observer.names[int(action)])
+                        self.world.step()
                     except Exception as exc:
                         self.error = str(exc)
                         self.paused = True
@@ -63,13 +81,15 @@ class LiveSimulation:
             return dict(qpos=self.world.data.qpos.tolist(), time=self.world.steps*.02,
                         skills=list(self.world.clips), active=[c.skill for c in self.world.controllers],
                         ready=[self.world.ready(i) for i in range(2)], score=self.world.score.tolist(),
-                        paused=self.paused, error=self.error)
+                        paused=self.paused, error=self.error, policy=[None,self.policy_name])
 
     def command(self, message):
         with self.lock:
             kind = message.get("type")
             if kind == "skill":
                 player, skill = message.get("player"), message.get("skill")
+                if player == 1 and self.selector is not None:
+                    raise ValueError("Robot 2 is controlled by the policy")
                 if player not in (0, 1) or skill not in self.world.clips:
                     raise ValueError("Invalid player or skill")
                 accepted = self.world.command(player, skill)
@@ -85,8 +105,8 @@ class LiveSimulation:
             return {"accepted": accepted}
 
 
-def serve(world, output, port, browser=True):
-    live = LiveSimulation(world)
+def serve(world, output, port, browser=True, policy_path=None):
+    live = LiveSimulation(world, policy_path)
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self, *_):pass
         def end_headers(self):
@@ -129,7 +149,9 @@ if __name__ == "__main__":
     parser.add_argument("--port",type=int,default=18767)
     parser.add_argument("--no-browser",action="store_true")
     parser.add_argument("--build-only",action="store_true")
+    parser.add_argument("--policy",type=Path,help="Control robot 2 with a saved skill selector")
+    parser.add_argument("--robot",choices=["benchmark","boxing"],default="boxing")
     args=parser.parse_args()
-    world=World()
+    world=World(robot_model=args.robot)
     build(world,args.output)
-    if not args.build_only:serve(world,args.output,args.port,not args.no_browser)
+    if not args.build_only:serve(world,args.output,args.port,not args.no_browser,args.policy)

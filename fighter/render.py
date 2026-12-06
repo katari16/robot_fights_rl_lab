@@ -14,7 +14,9 @@ from fighter.model import build_spec
 
 
 def render(paths, output, width=1280, height=720, max_seconds=None):
-    model = build_spec().compile()
+    with np.load(paths[0],allow_pickle=False) as first:
+        robot_model=str(first["robot_model"]) if "robot_model" in first else "benchmark"
+    model = build_spec(robot_model).compile()
     data = mujoco.MjData(model)
     model.vis.global_.offwidth, model.vis.global_.offheight = width, height
     camera = mujoco.MjvCamera()
@@ -29,6 +31,8 @@ def render(paths, output, width=1280, height=720, max_seconds=None):
         for path in paths:
             raw = np.load(path, allow_pickle=False)
             poses, fps = raw["qpos"], float(raw["fps"][0])
+            if (str(raw["robot_model"]) if "robot_model" in raw else "benchmark")!=robot_model:raise ValueError("Cannot mix robot variants in one recording")
+            camera.distance,camera.elevation=(3.4,-40) if "score" in raw else (4.7,-23)
             if poses.ndim != 2 or poses.shape[1] != 72:
                 raise ValueError("Rendering requires measured two-robot states")
             n = round(len(poses)/fps*30)
@@ -49,6 +53,7 @@ def render(paths, output, width=1280, height=720, max_seconds=None):
                     draw.text((32,height-86)," / ".join(raw["active"][index]).replace("_"," "),font=font,fill="#b9c9d6")
                 draw.text((32, height-58),detail,font=font,fill="#b9c9d6")
                 writer.append_data(np.asarray(img))
+                if frame==round(n*.35):img.save(output.with_suffix(".poster.jpg"))
                 if frame in [round(n*.35), round(n*.5), round(n*.65)]:
                     sheets.append(img.resize((640,360)))
                 if .25*n <= frame < .7*n and frame%3==0:
