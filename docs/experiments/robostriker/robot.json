@@ -11,6 +11,7 @@
   },
   "replace_cylinders_with_capsules": true,
   "self_collision": true,
+  "gpu_max_rigid_patch_count": 327680,
   "imported_colliders": [
     {
       "path": "/World/envs/env_0/robotA/pelvis/collisions/mesh_0/sphere",
@@ -660,5 +661,9 @@
     22.0,
     22.0,
     22.0
-  ]
+  ],
+  "audit_source": {
+    "evaluation": "development-comparison-balance",
+    "num_envs": 5120
+  }
 }
