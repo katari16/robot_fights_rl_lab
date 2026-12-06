@@ -66,6 +66,26 @@ class LearningTest(unittest.TestCase):
         self.assertEqual(result["score"], 0.75)
         self.assertEqual(result["local_landing_rate"], 0.5)
 
+    def test_entropy_can_be_disabled_during_finetuning(self):
+        for coefficient in (0., .005):
+            torch.manual_seed(17)
+            actor, critic = torch.nn.Linear(3, 2), torch.nn.Linear(3, 1)
+            std = torch.nn.Parameter(torch.zeros(2))
+            optimizer = torch.optim.Adam([*actor.parameters(), *critic.parameters(), std], lr=.001)
+            obs = torch.randn(32, 3)
+            with torch.no_grad():
+                mean = actor(obs)
+                dist = torch.distributions.Normal(mean, std.exp())
+                action = dist.sample()
+                value = critic(obs).squeeze(-1)
+                batch = (obs, obs, action, dist.log_prob(action).sum(-1), value,
+                         torch.zeros(32), value.clone(), mean)
+            ppo_update(actor, critic, std, optimizer, batch, epochs=1, entropy_coef=coefficient)
+            if coefficient:
+                self.assertTrue((std > 0).all())
+            else:
+                self.assertTrue(torch.equal(std, torch.zeros_like(std)))
+
 
 if __name__ == "__main__":
     unittest.main()

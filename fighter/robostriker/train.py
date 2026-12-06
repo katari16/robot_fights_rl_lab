@@ -24,6 +24,8 @@ def main():
     parser.add_argument("--rollout-steps", type=int, default=24)
     parser.add_argument("--learning-rate", type=float, default=3e-5)
     parser.add_argument("--anchor-weight", type=float, default=0.02)
+    parser.add_argument("--entropy-coef", type=float, default=0.005)
+    parser.add_argument("--initial-noise-scale", type=float, default=1.0, help="Scale the starting latent standard deviation; deterministic actor remains unchanged")
     parser.add_argument("--filtered-reward", action="store_true", help="Use measured strike events in place of net-force reward matching")
     parser.add_argument("--terminal-bonus", type=float, default=0.0, help="Unscaled win-minus-loss reward at the terminal physics state")
     parser.add_argument("--balance-weight", type=float, help="Enable the preview's torso-upright reward with this weight")
@@ -36,6 +38,10 @@ def main():
     from isaaclab.app import AppLauncher
     AppLauncher.add_app_launcher_args(parser)
     args = parser.parse_args()
+    if not 0 < args.initial_noise_scale <= 1:
+        parser.error("--initial-noise-scale must be in (0, 1]")
+    if args.entropy_coef < 0:
+        parser.error("--entropy-coef must be nonnegative")
     args.headless = True
     args.output = args.output.resolve()
     args.checkpoint = args.checkpoint.resolve()
@@ -70,6 +76,8 @@ def main():
         actor, critic, log_std = policy.taskpolicy_ego, policy.critic_ego, policy.std_ego
         if policy.noise_std_type != "log":
             raise ValueError("This learner expects the released log-standard-deviation policy")
+        with torch.no_grad():
+            log_std.add_(torch.log(torch.tensor(args.initial_noise_scale, device=env.device)))
         actor.requires_grad_(True)
         critic.requires_grad_(True)
         log_std.requires_grad_(True)
@@ -202,11 +210,14 @@ def main():
                 adv, ret = advantages(columns[5], columns[4], columns[6], last_value)
                 flatten = lambda x: x.flatten(0, 1)
                 batch = tuple(flatten(x) for x in (columns[0], columns[1], columns[2], columns[3], columns[4], adv, ret, columns[7]))
-            stats = ppo_update(actor, critic, log_std, optimizer, batch, anchor_weight=args.anchor_weight)
+            stats = ppo_update(actor, critic, log_std, optimizer, batch, anchor_weight=args.anchor_weight,
+                               entropy_coef=args.entropy_coef)
             style_stats = style.update() if style is not None else None
             record = {"iteration": iteration, "samples": iteration * args.num_envs * args.rollout_steps,
                       "elapsed_s": time.monotonic() - start, "mean_reward": columns[5].mean().item(),
                       "bouts": len(metrics.bouts), "pool_size": len(pool), "updates": len(stats),
+                      "latent_std_mean": log_std.detach().exp().mean().item(),
+                      "anchor_mean_rms": columns[7].square().mean().sqrt().item(),
                       "loss": {k: sum(s[k] for s in stats) / len(stats) for k in stats[0]} if stats else {}}
             if style_stats is not None:
                 record["motion_discriminator"] = style_stats

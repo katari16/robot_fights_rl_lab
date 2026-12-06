@@ -28,7 +28,7 @@ def advantages(rewards, values, dones, last_value, gamma=0.99, lam=0.95):
     return result, result + values
 
 
-def ppo_update(actor, critic, log_std, optimizer, batch, *, epochs=4, minibatch=4096, anchor_weight=0.02, target_kl=0.02):
+def ppo_update(actor, critic, log_std, optimizer, batch, *, epochs=4, minibatch=4096, anchor_weight=0.02, target_kl=0.02, entropy_coef=0.005):
     obs, critic_obs, actions, logp, old_value, adv, returns, anchor_mean = batch
     adv = (adv - adv.mean()) / (adv.std(unbiased=False) + 1e-8)
     stats = []
@@ -51,7 +51,7 @@ def ppo_update(actor, critic, log_std, optimizer, batch, *, epochs=4, minibatch=
             value_loss = torch.maximum((value - returns[idx]).square(), (clipped - returns[idx]).square()).mean()
             anchor_loss = (mean - anchor_mean[idx]).square().mean()
             entropy = distribution.entropy().sum(-1).mean()
-            loss = pg + value_loss + anchor_weight * anchor_loss - 0.005 * entropy
+            loss = pg + value_loss + anchor_weight * anchor_loss - entropy_coef * entropy
             if not torch.isfinite(loss):
                 raise FloatingPointError("Nonfinite PPO loss")
             optimizer.zero_grad(set_to_none=True)
