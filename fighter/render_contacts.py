@@ -15,7 +15,9 @@ from fighter.model import build_spec
 
 
 def render(directory, output):
-    model = build_spec("boxing").compile()
+    with np.load(directory / "left_punch-on.npz", allow_pickle=False) as first:
+        robot_model = str(first["robot_model"])
+    model = build_spec(robot_model).compile()
     model.vis.global_.offwidth, model.vis.global_.offheight = 1280, 720
     data = mujoco.MjData(model)
     camera = mujoco.MjvCamera()

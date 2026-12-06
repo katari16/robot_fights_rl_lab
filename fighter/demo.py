@@ -49,15 +49,23 @@ def build(world, output):
     view_spec.add_key(
         name="standing",
         qpos=world.data.qpos,
-        ctrl=np.r_[world.data.qpos[7:36], world.data.qpos[43:72]],
+        ctrl=(
+            np.zeros(world.model.nu)
+            if world.motors
+            else np.r_[world.data.qpos[7:36], world.data.qpos[43:72]]
+        ),
     )
     module.to_zip_deflated(view_spec, str(output / "scene.mjz"))
     collision_view = view_spec.copy()
+    # This archive is a pose renderer. Explicit self/floor pairs may reference
+    # hidden checkpoint proxies, so omit them from the display-only copy.
+    for pair in list(collision_view.pairs):
+        collision_view.delete(pair)
     for body in collision_view.bodies:
         if not body.name.startswith(("g1_0/", "g1_1/")):
             continue
         for geom in list(body.geoms):
-            if "collision" in geom.name:
+            if "collision" in geom.name and geom.group != 5:
                 geom.group = 2
                 geom.rgba = (
                     [0.15, 0.8, 0.65, 1]
@@ -189,7 +197,11 @@ class LiveSimulation:
                     raise ValueError("Invalid player or skill")
                 accepted = self.world.command(player, skill)
             elif kind == "contact_demo":
-                self.world.reset(0.65)
+                self.world.reset(
+                    0.55
+                    if self.world.robot_model in ("boxing_cad", "boxing_agile")
+                    else 0.65
+                )
                 self.demo_skills = ["left_punch", "right_punch", "right_kick"]
                 self.next_demo_step = 50
                 self.error = None
@@ -199,7 +211,14 @@ class LiveSimulation:
                 self.paused = not self.paused
                 accepted = True
             elif kind == "reset":
-                separation = float(message.get("separation", 0.65))
+                separation = float(
+                    message.get(
+                        "separation",
+                        0.55
+                        if self.world.robot_model in ("boxing_cad", "boxing_agile")
+                        else 0.65,
+                    )
+                )
                 self.demo_skills = []
                 self.next_demo_step = 0
                 self.world.reset(separation)
@@ -281,13 +300,21 @@ if __name__ == "__main__":
     parser.add_argument(
         "--policy", type=Path, help="Control robot 2 with a saved skill selector"
     )
-    parser.add_argument("--robot", choices=["benchmark", "boxing"], default="boxing")
+    parser.add_argument(
+        "--robot",
+        choices=["benchmark", "boxing", "boxing_cad", "boxing_agile"],
+        default="boxing_agile",
+    )
     parser.add_argument("--backend", choices=["mjlab", "mujoco"], default="mjlab")
     parser.add_argument("--device", default="cuda:0")
-    parser.add_argument("--separation", type=float, default=0.65)
+    parser.add_argument("--separation", type=float)
     args = parser.parse_args()
     world = World(robot_model=args.robot, backend=args.backend, device=args.device)
-    world.reset(args.separation)
+    world.reset(
+        args.separation
+        if args.separation is not None
+        else (0.55 if args.robot in ("boxing_cad", "boxing_agile") else 0.65)
+    )
     build(world, args.output)
     if not args.build_only:
         serve(world, args.output, args.port, not args.no_browser, args.policy)

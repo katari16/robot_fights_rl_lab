@@ -32,7 +32,7 @@ def contact_trial(world, skill, separation):
 
 
 def trial(world, skill, seed=0, push_n=0.0, save=None):
-    world.reset()
+    world.reset(actuator_seed=seed)
     for i in range(2):
         world.command(i, skill)
     poses, errors, saturation, speed, upright, limbs = [], [], [], [], [], []
@@ -147,6 +147,7 @@ def trial(world, skill, seed=0, push_n=0.0, save=None):
         "minimum_root_height_m": float(poses[:, [2, 38]].min()),
         "maximum_limb_height_m": limbs[:, :, :, 2].max(axis=(0, 1)).tolist(),
         "hardware_validated": False,
+        "actuator_delay_steps": world.motors.delay.tolist() if world.motors else None,
     }
     if save:
         np.savez_compressed(
@@ -171,7 +172,11 @@ def main():
     parser.add_argument(
         "--skills", nargs="+", help="Evaluate only these candidate names"
     )
-    parser.add_argument("--robot", choices=["benchmark", "boxing"], default="benchmark")
+    parser.add_argument(
+        "--robot",
+        choices=["benchmark", "boxing", "boxing_cad", "boxing_agile"],
+        default="benchmark",
+    )
     parser.add_argument("--backend", choices=("mjlab", "mujoco"), default="mujoco")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument(
@@ -200,6 +205,10 @@ def main():
         "skills": {},
         "contact_trials": {},
         "promoted": {},
+        "source_sha256": {
+            p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+            for p in ROOT.glob("*.py")
+        },
     }
     for skill in clips:
         if skill == "hold" or (args.skills and skill not in args.skills):

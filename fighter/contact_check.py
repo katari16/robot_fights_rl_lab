@@ -11,13 +11,20 @@ from fighter.controller import Policy
 from fighter.world import World
 
 
-def check(output, backend="mjlab", device="cuda:0", skills=None):
+def check(
+    output,
+    backend="mjlab",
+    device="cuda:0",
+    skills=None,
+    robot_model="boxing",
+    separation=0.65,
+):
     output.mkdir(parents=True, exist_ok=True)
     policy = Policy()
     worlds = {
         enabled: World(
             policy=policy,
-            robot_model="boxing",
+            robot_model=robot_model,
             backend=backend,
             device=device,
             robot_contacts=enabled,
@@ -27,8 +34,8 @@ def check(output, backend="mjlab", device="cuda:0", skills=None):
     report = {
         "backend": backend,
         "device": device,
-        "robot_model": "boxing",
-        "separation_m": 0.65,
+        "robot_model": robot_model,
+        "separation_m": separation,
         "settle_seconds": 1,
         "source_sha256": {
             p.name: hashlib.sha256(p.read_bytes()).hexdigest()
@@ -44,7 +51,7 @@ def check(output, backend="mjlab", device="cuda:0", skills=None):
     for skill in skills or ("left_punch", "right_punch", "right_kick"):
         trajectories = {}
         for enabled, world in worlds.items():
-            world.reset(0.65)
+            world.reset(separation)
             for _ in range(50):
                 world.step()
             start = world.data.qpos.copy()
@@ -102,7 +109,7 @@ def check(output, backend="mjlab", device="cuda:0", skills=None):
                 output / f"{skill}-{'on' if enabled else 'off'}.npz",
                 **rows,
                 fps=[50],
-                robot_model="boxing",
+                robot_model=robot_model,
                 backend=backend,
                 robot_contacts=enabled,
                 label=f"{backend} / {skill} / contacts {'on' if enabled else 'off'}",
@@ -144,5 +151,11 @@ if __name__ == "__main__":
     parser.add_argument("--backend", choices=("mjlab", "mujoco"), default="mjlab")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--skills", nargs="+")
+    parser.add_argument(
+        "--robot", choices=("boxing", "boxing_cad", "boxing_agile"), default="boxing"
+    )
+    parser.add_argument("--separation", type=float, default=0.65)
     args = parser.parse_args()
-    check(args.output, args.backend, args.device, args.skills)
+    check(
+        args.output, args.backend, args.device, args.skills, args.robot, args.separation
+    )

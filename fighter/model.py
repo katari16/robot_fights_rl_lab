@@ -16,9 +16,12 @@ from evaluation.simulation.environment import (
 from simulation.arena import make_spec
 
 
-@lru_cache(maxsize=2)
+ROBOT_MODELS = ("benchmark", "boxing", "boxing_cad", "boxing_agile")
+
+
+@lru_cache(maxsize=4)
 def build_spec(robot_model="benchmark"):
-    if robot_model not in ("benchmark", "boxing"):
+    if robot_model not in ROBOT_MODELS:
         raise ValueError("Unknown robot model")
     spec = make_spec(include_robots=False)
     floor = spec.geom("mat")
@@ -54,7 +57,7 @@ def build_spec(robot_model="benchmark"):
                 )
                 robot.delete(pair)
         robot.delete(robot.geom("floor"))
-        if robot_model == "boxing":
+        if robot_model.startswith("boxing"):
             from fighter.gloves import fit
 
             fit(robot, i)
@@ -62,6 +65,29 @@ def build_spec(robot_model="benchmark"):
             if "collision" in geom.name:
                 # Keep upstream explicit self/floor contacts; add opponent and ring contacts.
                 geom.contype, geom.conaffinity = 2 << i, (4 >> i) | 8
+        if robot_model in ("boxing_cad", "boxing_agile"):
+            from fighter.cad import fit as fit_cad
+
+            fit_cad(robot, i)
+            # Keep the checkpoint's foot-ground support contacts. All other
+            # floor impacts use the corrected CAD shells, not the old capsules.
+            floor_pairs = [
+                p for p in floor_pairs if "foot" in p[0] or "hand_collision" in p[0]
+            ]
+            floor_pairs.extend(
+                (
+                    g.name,
+                    3,
+                    np.array([1.0, 1.0, 0.005, 0.0001, 0.0001]),
+                    np.array([0.02, 1]),
+                )
+                for g in robot.geoms
+                if g.name.endswith("_collision_cad") and "foot_collision" not in g.name
+            )
+            for geom in robot.geoms:
+                if "hand_collision" in geom.name:
+                    geom.condim = 3
+                    geom.friction = [0.6, 0.005, 0.0001]
         spec.attach(robot, prefix=f"g1_{i}/", frame=spec.worldbody.add_frame())
         for name, condim, friction, solref in floor_pairs:
             spec.add_pair(
@@ -108,6 +134,10 @@ def build_spec(robot_model="benchmark"):
     for joint in spec.joints:
         joint.solref_limit[0] = max(joint.solref_limit[0], 0.01)
     floor.friction = [1.0, 0.005, 0.0001]
+    if robot_model == "boxing_agile":
+        from fighter.actuators import configure
+
+        configure(spec)
     return spec
 
 

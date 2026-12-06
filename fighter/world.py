@@ -22,6 +22,11 @@ class World:
         self.robot_model = robot_model
         self.spec = build_spec(robot_model).copy()
         self.model = self.spec.compile()
+        self.motors = None
+        if robot_model == "boxing_agile":
+            from fighter.actuators import AgileMotors
+
+            self.motors = AgileMotors(self.model)
         self.backend = backend
         self.robot_contacts = robot_contacts
         if not robot_contacts:
@@ -45,10 +50,12 @@ class World:
         self.geom_names = [self.model.geom(i).name for i in range(self.model.ngeom)]
         self.reset()
 
-    def reset(self, separation=2.1, yaw=0.0):
+    def reset(self, separation=2.1, yaw=0.0, *, actuator_seed=0, motor_delay=None):
         if not 0.5 <= separation <= 3:
             raise ValueError("Separation must be between 0.5 and 3 m")
         mujoco.mj_resetData(self.model, self.data)
+        if self.motors is not None:
+            self.motors.reset(actuator_seed, motor_delay)
         for i, controller in enumerate(self.controllers):
             self.data.qpos[36 * i : 36 * i + 36] = nominal()
             self.data.qpos[36 * i] = (-0.5 if i == 0 else 0.5) * separation
@@ -133,6 +140,15 @@ class World:
                 target = any(
                     n.startswith(f"g1_{1 - i}/torso_collision")
                     or n.startswith(f"g1_{1 - i}/pelvis_collision")
+                    or (
+                        self.robot_model in ("boxing_cad", "boxing_agile")
+                        and n.startswith(
+                            (
+                                f"g1_{1 - i}/head_link_collision_cad",
+                                f"g1_{1 - i}/logo_link_collision_cad",
+                            )
+                        )
+                    )
                     for n in names
                 )
                 if own and target:
@@ -160,8 +176,15 @@ class World:
             for i, vector in enumerate(push):
                 self.data.xfrc_applied[self.torso[i], :3] = vector
         self.contacts = []
-        self.physics.set_control()
+        targets = self.data.ctrl.copy()
+        if self.motors is None:
+            self.physics.set_control()
         for _ in range(4):
+            if self.motors is not None:
+                self.data.ctrl[:] = self.motors.compute(
+                    targets, self.data.qpos, self.data.qvel
+                )
+                self.physics.set_control()
             self.physics.step()
             self._contacts()
             self.peak_effort_ratio = max(

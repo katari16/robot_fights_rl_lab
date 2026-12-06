@@ -211,7 +211,7 @@ if __name__ == "__main__":
     )
     parser.add_argument(
         "--robot",
-        choices=["benchmark", "boxing"],
+        choices=["benchmark", "boxing", "boxing_cad", "boxing_agile"],
         help="Explicit transfer evaluation on another model",
     )
     parser.add_argument(

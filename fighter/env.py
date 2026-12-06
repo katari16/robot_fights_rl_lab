@@ -123,7 +123,12 @@ class SkillFightEnv(gym.Env):
         options = options or {}
         self.agent_side = int(options.get("side", self.np_random.integers(2)))
         self.world.reset(
-            float(options.get("separation", self.np_random.uniform(*self.separation)))
+            float(options.get("separation", self.np_random.uniform(*self.separation))),
+            **(
+                {"actuator_seed": int(self.np_random.integers(2**31))}
+                if self.world.motors is not None
+                else {}
+            ),
         )
         self.fallen_ticks[:] = 0
         self.decisions = 0
