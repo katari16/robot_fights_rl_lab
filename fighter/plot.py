@@ -25,10 +25,12 @@ def plot(manifest, output):
         )
     if not groups:
         return
+    columns = min(len(groups), 2) if len(groups) > 3 else len(groups)
+    row_count = (len(groups) + columns - 1) // columns
     fig, axes = plt.subplots(
-        1, len(groups), figsize=(11, 3.8), sharey=True, squeeze=False
+        row_count, columns, figsize=(11, 3.8 * row_count), sharey=True, squeeze=False
     )
-    for ax, (name, rows) in zip(axes[0], groups.items()):
+    for ax, (name, rows) in zip(axes.flat, groups.items()):
         bottom = np.zeros(len(rows))
         x = np.arange(len(rows))
         for field, color, label in [
@@ -51,10 +53,18 @@ def plot(manifest, output):
         ax.grid(axis="y", alpha=0.15)
         ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
-    axes[0, 0].set_ylabel("Development matches (%)")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Development matches (%)")
+    for ax in list(axes.flat)[len(groups) :]:
+        fig.delaxes(ax)
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, ncol=3, loc="upper center", frameon=False)
-    fig.subplots_adjust(top=0.8, bottom=0.22, wspace=0.15)
+    fig.subplots_adjust(
+        top=0.9 if row_count > 1 else 0.8,
+        bottom=0.12 if row_count > 1 else 0.22,
+        wspace=0.2,
+        hspace=0.6,
+    )
     fig.savefig(output, bbox_inches="tight", facecolor="white")
     if output.suffix == ".svg":
         output.write_text(

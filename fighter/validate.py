@@ -7,14 +7,15 @@ import numpy as np
 from fighter.world import World
 
 
-def validate(output, transitions=True, robot_model="benchmark"):
+def validate(output, transitions=True, robot_model="benchmark", backend="mujoco"):
     output.mkdir(parents=True, exist_ok=True)
-    world = World(robot_model=robot_model)
+    world = World(robot_model=robot_model, backend=backend)
     names = [n for n in world.clips if n != "hold"]
     if not names:
         raise ValueError("Qualify skills first")
     report = {
         "robot_model": robot_model,
+        "physics_backend": backend,
         "transitions": [],
         "contacts": [],
         "hardware_validated": False,
@@ -93,6 +94,11 @@ if __name__ == "__main__":
         "--output", type=Path, default=Path(__file__).parent / "output/interaction"
     )
     parser.add_argument("--skip-transitions", action="store_true")
-    parser.add_argument("--robot", choices=["benchmark", "boxing"], default="benchmark")
+    parser.add_argument(
+        "--robot",
+        choices=["benchmark", "boxing", "boxing_cad", "boxing_agile"],
+        default="benchmark",
+    )
+    parser.add_argument("--backend", choices=["mujoco", "mjlab"], default="mujoco")
     args = parser.parse_args()
-    validate(args.output, not args.skip_transitions, args.robot)
+    validate(args.output, not args.skip_transitions, args.robot, args.backend)

@@ -61,4 +61,21 @@ Training resumed in mjlab from the earlier mixed punch/kick selector, with activ
 
 After 128 skill-decision samples, both matches against the cyclic attacker were draws. The transferred starting policy drew once and lost once. Direct matches between the two selectors were also draws. This one-seed, two-side check is diagnostic; it does not establish a stronger fighter. Right punches still dominate the new policy.
 
-The [experimental checkpoints](../fighter/checkpoints/mjlab_128/README.md), complete comparison and recorded physics video are included. The second scheduled round saved a checkpoint at 256 skill decisions. It has not yet been evaluated and is not included in these performance claims. [Completed run metadata](results/fighter/mjlab-256-run.json).
+The [experimental checkpoints](../fighter/checkpoints/mjlab_128/README.md), complete comparison and recorded physics video are included. The second scheduled round saved a checkpoint at 256 skill decisions. Its later evaluation is recorded below. [Completed run metadata](results/fighter/mjlab-256-run.json).
+
+
+## 11. Evaluate the 256-decision checkpoint
+
+On seeds 2001–2003 and both sides, the old-geometry checkpoint won five and drew one against random actions, and won two, drew three and lost one against the cyclic attacker. There were no falls. Right punches still dominated. This remains a small diagnostic sample; it does not establish a robust strategy.
+
+## 12. Correct the physical model
+
+Pinned Unitree's mode 15 URDF and CAD. The old body-contact capsules did not describe the surfaces meeting the opponent. Replaced them with conservative convex shells, checked all articulated joint frames, and preserved the controller's inertias and foot support contacts. Added WBC-AGILE's delayed DC motor equations with mode 15 limits and GigaBrain gains. [Exact sources and adaptation](g1_physics.md).
+
+Guard, both punches and the right kick passed clean and 40 N disturbance trials. The punches now miss at 0.65 m. At 0.55 m, the right punch reaches the actual head shell, so the new boxing profile explicitly counts head and body targets. Historical scores retain their old rules.
+
+With corrected shells and one second of settling, the kick displaced the opponent 18.3 cm with contact and 1.1 cm without; its peak force was 557 N. Punch peaks were 111 N and 82 N. Maximum penetration in that kick trial was 13.4 mm. These are uncalibrated solver measurements, not hardware impact predictions. [Contact report](results/fighter/mode15-agile-contacts.json).
+
+## 13. Change collection and opponents
+
+Integrated the actual PufferLib 3 PuffeRL learner, retaining physical mjlab workers and frozen GigaBrain controllers. Skill-decision samples avoid learning repeatedly from forced holds. Opponents include random actions, three fixed strike specialists and immutable past checkpoints, weighted toward recent losses. This is PFSP-style sampling, not a full game-theoretic league. Evaluation compares saved actors with the unchanged starting actor under the new geometry and rules.

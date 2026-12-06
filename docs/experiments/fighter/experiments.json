@@ -93,6 +93,33 @@
       "video": "06-mjlab-selector.mp4",
       "poster": "06-mjlab-selector.poster.jpg",
       "caption": "First 12 seconds of seed 2001, side 0. Red gloves use the 128-decision mjlab checkpoint; blue gloves use the cyclic opponent. Both bodies are physically simulated in the same world."
+    },
+    {
+      "stage": "mjlab gloved \u00b7 256 skill decisions",
+      "title": "Evaluate the second GPU checkpoint",
+      "note": "On three new paired seeds, the 256-decision selector won five and drew one against random actions, and won two, drew three and lost one against the cyclic attacker. No falls were recorded. It still overwhelmingly chose right punches. These six matches per opponent are a small diagnostic set, and use the earlier collision geometry.",
+      "evaluation": "evaluation-mjlab-256.json",
+      "policy": "fighter/output/mjlab_01/round_01.zip",
+      "plot_label": "256 decisions"
+    },
+    {
+      "stage": "Mode 15 CAD \u00b7 AGILE delayed motors \u00b7 mjlab",
+      "title": "Correct geometry and motor behavior",
+      "note": "Replaced opponent-contact capsules with compact shells from pinned Unitree mode 15 CAD. Added AGILE delayed targets and torque-speed limits at every physics step, retaining GigaBrain gains. All four skills passed clean and two 40 N disturbance trials. At 0.55 m the measured punch peaks were 111 N and 82 N, and the kick 557 N. Removing opponent collisions removed these forces. The kick displaced the opponent 18.3 cm versus 1.1 cm with collisions disabled. The corrected boxing profile counts head and body hits; it needs a separate training comparison.",
+      "video": "07-mode15-agile.mp4",
+      "poster": "07-mode15-agile.poster.jpg",
+      "caption": "Measured mjlab states. Each strike starts after one second of standing. The right panel shows CAD contact shells and glove colliders; released foot support and self-contact proxies remain part of the simulator. No hardware calibration is claimed."
+    },
+    {
+      "stage": "Mode 15 AGILE \u00b7 transferred starting policy",
+      "title": "Establish the corrected model baseline",
+      "note": "The transferred 256-decision actor drew three matches and lost three against random actions. Against the cyclic attacker it won two, drew one and lost three. It requested 42 right punches and 6 kicks against each opponent across six paired matches. There were no falls. Many punches were outside their corrected reach. The same seeds and both sides are used for subsequent checkpoints.",
+      "evaluation": "evaluation-agile-initial.json",
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "plot_label": "Transfer",
+      "video": "08-agile-initial.mp4",
+      "poster": "08-agile-initial.poster.jpg",
+      "caption": "First 12 seconds of seed 3001, side 0. Red uses the unchanged transferred actor; blue uses the cyclic opponent. Official CAD shells and AGILE motor dynamics are active."
     }
   ]
 }

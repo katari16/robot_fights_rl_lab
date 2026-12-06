@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Adapted motor equations/delay semantics from NVIDIA WBC-AGILE and Isaac Lab.
 # Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES.
+# Torque envelope: Copyright (c) 2022-2025, The Isaac Lab Project Developers,
+# BSD-3-Clause; see licenses/IsaacLab-BSD-3-Clause.txt.
 # Local NumPy implementation and mode-15 integration: robot_fights_rl_lab.
 """AGILE delayed DC motor model, evaluated at every physical substep.
 

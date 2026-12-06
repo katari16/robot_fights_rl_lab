@@ -28,3 +28,14 @@ Opponent body positions currently come from simulation. GigaBrain itself uses pr
 ## Boxing G1 assets
 
 HoloBoxing also provides a 29-joint mode-15 G1 URDF with separate glove collision meshes. See [the model note](boxing_g1.md) for the pinned source, inspected properties and integration requirements. The current boxing variant uses its glove geometry while preserving GigaBrain's body and actuator dynamics.
+
+
+## Revised training experiment
+
+The new `boxing_agile` profile uses official mode 15 CAD contact shells and an adaptation of WBC-AGILE's hardware-tested delayed DC motor model. [Geometry and actuator details](g1_physics.md) distinguish deployed upstream methods from our uncalibrated parameter combination.
+
+[PufferLib](https://puffer.ai/docs.html) is useful for the learner and collection infrastructure. The native C/CUDA path in version 5 does not directly wrap our Python/ONNX controller. We pin the official [version 3 branch](https://github.com/PufferAI/PufferLib/tree/3b5c6046bb8b46685d62d151720025507e3418c2) and use its actual PuffeRL learner with masked skill logits and independent mjlab workers. This does not inherit arcade benchmark throughput. On this machine the advantage kernel uses its CPU fallback because the CUDA compiler is absent; the neural learner runs on CUDA.
+
+Opponent sampling now favors opponents with a low recent win/draw score, using `(1 - score_ema)^2 + 0.05`. Every frozen specialist or snapshot retains nonzero probability. This is a small PFSP heuristic, not NFSP or PSRO. The next comparison uses the unchanged transferred actor and each saved update on the same corrected robot profile.
+
+[RoboStriker's August paper](https://arxiv.org/abs/2608.16195) and [code preview](https://github.com/yinkangning0124/RoboStriker-Preview) motivate a bounded latent controller with average-policy training once the skill interface is more capable. [X-Box, November 2026](https://arxiv.org/abs/2611.40488) motivates population counterstrategies and transfer checks across embodiments. Neither result establishes performance for our discrete stationary skills. HoloBoxing's measured-state planner initialization is the nearer next step: collect good physical sequences, shorten the skills, add approach and turning, then compare learned tactics against diverse opponents.

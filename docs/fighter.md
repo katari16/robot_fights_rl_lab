@@ -15,14 +15,15 @@ uv sync --project fighter --extra mjlab --locked
 uv sync --project simulation --locked
 uv run --project fighter --extra mjlab python -m fighter.download
 uv run --project fighter --extra mjlab python -m fighter.gloves
+uv run --project fighter --extra mjlab python -m fighter.cad
 uv run --project fighter --extra mjlab python -m fighter.demo
 ```
 
-The first viewer build needs Node packages and internet access. Later runs reuse the browser build. Open the printed local URL if the browser does not open automatically. Buttons request a complete motion; another request is accepted after recovery. Pause freezes simulation time. The default reset is 0.65 m contact practice. The 2.1 m setting is air practice: these stationary skills cannot reach an opponent there. **Run punch and kick test** starts a measured contact sequence. **Show collision geometry** displays the actual contact shapes. The panel reports forces from the running solver. Keyboard A/S/D/G and standard gamepad face buttons control robot 1. `--policy path/to/checkpoint.zip` lets a trained selector control robot 2; its robot variant must match the demo. This is continuous practice with a score that resets on request. No commands are sent to a robot.
+The first viewer build needs Node packages and internet access. Later runs reuse the browser build. Open the printed local URL if the browser does not open automatically. Buttons request a complete motion; another request is accepted after recovery. Pause freezes simulation time. The default `boxing_agile` profile uses official mode 15 CAD contact shells and WBC-AGILE delayed motors. See [geometry and actuators](g1_physics.md) for the exact adaptation. The default reset is 0.55 m contact practice. The 2.1 m setting is air practice: these stationary skills cannot reach an opponent there. **Run punch and kick test** starts a measured contact sequence. **Show collision geometry** displays the actual contact shapes. The panel reports forces from the running solver. Keyboard A/S/D/G and standard gamepad face buttons control robot 1. `--policy path/to/checkpoint.zip` lets a trained selector control robot 2; its robot variant must match the demo. This is continuous practice with a score that resets on request. No commands are sent to a robot.
 
-A CUDA GPU is required for mjlab. `--backend mujoco` explicitly selects the CPU reference backend. First GPU startup compiles Warp kernels and takes longer. GigaBrain inference and the upper PPO learner currently run on CPU; the two-robot contact simulation runs on the GPU. This is a single-arena integration, not yet a batched GPU training implementation. The browser only renders server states; it does not advance a second simulation.
+A CUDA GPU is required for mjlab. `--backend mujoco` explicitly selects the CPU reference backend. First GPU startup compiles Warp kernels and takes longer. GigaBrain inference runs on CPU and the contact simulation on GPU. The original SB3 trainer uses a CPU learner. The PufferLib path below uses a CUDA learner and multiple independent mjlab arena workers; it does not yet batch all arenas into one GPU physics call. The browser only renders server states; it does not advance a second simulation.
 
-A small experimental upper policy is included at `fighter/checkpoints/mjlab_128/round_00.zip`. Add `--policy fighter/checkpoints/mjlab_128/round_00.zip` to control robot 2 with it. Its 128 mjlab decision samples are a reference run, not a demonstrated improvement. A two-match diagnostic against the cyclic attacker produced two draws; the transferred starting selector drew once and lost once. The transferred starting policy is included beside it for comparisons.
+A small experimental upper policy is included at `fighter/checkpoints/mjlab_128/round_00.zip`. Add `--robot boxing --policy fighter/checkpoints/mjlab_128/round_00.zip` to control robot 2 with it. Its 128 mjlab decision samples are a reference run, not a demonstrated improvement. A two-match diagnostic against the cyclic attacker produced two draws; the transferred starting selector drew once and lost once. The transferred starting policy is included beside it for comparisons.
 
 GigaBrain's encoder and decoder are downloaded from the [released G1 checkpoint](https://huggingface.co/open-gigaai/GigaBrain-WBC-0.5/tree/main/checkpoints/unitree_g1_model/exported), pinned to revision `2aba857fc8bb0415aee2433d292c5b7cd8055cdd` and verified by SHA-256. Model weights stay outside Git. The editable sources are [GigaBrain](../external/giga-brain-wbc) and [Kimodo](../external/kimodo), with upstream revisions in each `UPSTREAM.json`.
 
@@ -36,10 +37,10 @@ uv run --project fighter/generation python -m fighter.generate \
 uv run --project fighter --extra mjlab python -m fighter.prepare
 uv run --project fighter --extra mjlab python -m fighter.qualify --robot boxing --promote
 uv run --project fighter --extra mjlab python -m fighter.qualify \
-  --robot boxing --backend mjlab --recheck-library \
+  --robot boxing_agile --backend mjlab --recheck-library \
   --output fighter/output/mjlab-qualification
 uv run --project fighter --extra mjlab python -m fighter.contact_check \
-  --backend mjlab --output fighter/output/contact-check
+  --robot boxing_agile --separation 0.55 --backend mjlab --output fighter/output/contact-check
 ```
 
 The default path uses Kimodo's released G1 diffusion model conditioned on sparse poses. Inverse kinematics places the striking limb at a target; Kimodo fills the intervening motion. A smooth residual correction restores the sparse poses after conversion to G1 hinge angles; the original sample, targets and projection setting are retained in provenance. The supplied descriptions are labels, not text prompts in this mode. G1 post-processing is disabled, following Kimodo's G1 path, so its optional motion-correction extension is unnecessary here.
@@ -48,11 +49,31 @@ The default path uses Kimodo's released G1 diffusion model conditioned on sparse
 
 Preparation converts the generated 30 Hz poses to 50 Hz, preserves quaternion interpolation and adds entry and recovery. Qualification checks joint ranges, speed, tracking error, balance, effective actuator effort and actual limb reach. Strikes must also score physical contact against a standing opponent while the attacker remains upright. Clean trials and two horizontal 40 N, 0.2 s push trials are recorded separately. These few disturbances do not establish general robustness.
 
-mjlab training additionally requires matching hashes in `fighter/skills/boxing-mjlab-qualification.json`. Its admission is separate from the CPU baseline. The contact check runs each strike with opponent collisions enabled and disabled, holding commands and starting state constant; it checks forces, penetration and actual opponent displacement.
+mjlab training additionally requires matching hashes in `fighter/skills/<robot-profile>-mjlab-qualification.json`. Its admission is separate from the CPU baseline. The contact check runs each strike with opponent collisions enabled and disabled, holding commands and starting state constant; it checks forces, penetration and actual opponent displacement.
 
 Only files listed in `fighter/skills/qualification.json` with matching hashes become available actions. Editing a reference requires qualification again. A visually plausible motion can still fail: the diary records ineffective steps and strikes that initially missed the scoring targets.
 
 The current library contains guard, left punch, right punch and right kick, plus hold. Left kick failed qualification. [The boxing model note](boxing_g1.md) explains the glove geometry and separate model validation.
+
+## Train with PufferLib
+
+The new experiment uses actual PuffeRL from pinned PufferLib 3, with four mjlab workers and a CUDA learner. Its Python API can host our existing controller. PufferLib 5's native environments need a different integration. CPU advantage calculation is used when the CUDA compiler is absent.
+
+```bash
+uv sync --project fighter --extra mjlab --extra puffer --locked
+uv run --project fighter --extra mjlab --extra puffer python -m fighter.puffer \
+  --output fighter/output/my_puffer_run \
+  --initial fighter/checkpoints/mjlab_128/round_00.zip \
+  --robot boxing_agile --envs 4 --updates 4 --batch-size 256 --horizon 16
+uv run --project fighter --extra mjlab --extra puffer python -m fighter.evaluate \
+  fighter/output/my_puffer_run/initial.zip fighter/output/my_puffer_run/round_03.zip \
+  --seeds 3001 3002 3003 --opponents random scripted \
+  --output fighter/output/my_puffer_run/evaluation.json
+```
+
+This command transfers the specified starting actor into the corrected physics profile, then trains it. It requires the profile's qualification report. Rewards are divided by 32 before upstream reward clipping, preserving terminal outcomes and accumulated contact points. The mask is appended to the actor observation. Frozen opponents update only between matches. Population weights favor opponents the worker loses to, while retaining older policies.
+
+Native learner weights and optimizer state are saved under `native/`. Continue with `--resume-run fighter/output/my_puffer_run --output fighter/output/continued_run` instead of `--initial`. This restores the actor, critic and Adam state; matches and worker sampling restart from the specified seed, so it is not bitwise replay. ZIP files are inference exports for the existing viewer and evaluator; they must not be resumed through the SB3 training command. The first exported actor is the unchanged starting point for the comparison. Each worker writes match logs separately; training returns are not held-out evaluation results.
 
 ## Train the selector
 
@@ -69,7 +90,7 @@ The initial task is close-range exchanges. The selector receives normalized robo
 
 Training mixes standing, random and historical opponents. Each round saves a frozen snapshot for future episodes. The upper policy learns from bounded contact points and the match outcome, with no reward for requesting a motion or increasing impact force. The low-level checkpoint stays frozen. This is a masked PPO baseline with an opponent population, not a reproduction of FightLadder's full league or RoboStriker's latent-space NFSP.
 
-Contact points require at least 10 N normal force from a hand during a punch, or a foot/shin during a kick, onto the opposing torso or pelvis. Each completed skill can earn at most one point. More force earns no extra reward. A sustained fall, ring exit or the 30-second match clock ends the game.
+Contact points require at least 10 N normal force from a hand during a punch, or a foot/shin during a kick, onto the opposing torso or pelvis. The corrected CAD profiles also count the head and torso armor; historical profiles retain their original rule. Each completed skill can earn at most one point. More force earns no extra reward. A sustained fall, ring exit or the 30-second match clock ends the game.
 
 Each run records its physics backend. Evaluation uses the saved backend unless `--backend` explicitly requests a transfer test. CPU and GPU solvers need not produce identical trajectories. The evaluation script pairs seeds and starting sides, includes a cyclic attacker, and compares saved policies directly. Keep the untrained model, failed experiments and evaluation settings. Development seeds used to choose a model are not final held-out evidence; use new seeds for the final comparison. `--resume`, `--anchors`, `--gae-lambda`, `--learning-rate` and `--rollout-steps` support recorded follow-up experiments. Training reward alone is insufficient evidence of improvement. The [research note](fighter_research.md) explains why these choices follow recent humanoid and game-engine work.
 

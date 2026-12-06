@@ -147,7 +147,9 @@ def fit(robot, player):
             continue
         name = joint.get("name")
         body = compiled.body(joint.find("child").get("link"))
-        if compiled.body(int(body.parentid[0])).name != joint.find("parent").get("link"):
+        if compiled.body(int(body.parentid[0])).name != joint.find("parent").get(
+            "link"
+        ):
             raise ValueError(f"Unitree/GigaBrain joint parent differs: {name}")
         xyz, rotation = origin(joint)
         if (
