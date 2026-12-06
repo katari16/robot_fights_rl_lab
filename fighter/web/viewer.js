@@ -1,6 +1,6 @@
 import {createEngine} from './engine/mjswan.js';
 const $=id=>document.getElementById(id);
-const cameras={arena:{lookat:[0,0,.65],distance:4.7,azimuth:100,elevation:-23,fovy:45},ringside:{lookat:[0,0,.7],distance:3.1,azimuth:95,elevation:-18,fovy:45},overhead:{lookat:[0,0,0],distance:6,azimuth:90,elevation:-85,fovy:45}};
+const cameras={arena:{lookat:[0,0,.65],distance:4.9,azimuth:100,elevation:-38,fovy:45},ringside:{lookat:[0,0,.7],distance:3.1,azimuth:95,elevation:-18,fovy:45},overhead:{lookat:[0,0,0],distance:6,azimuth:90,elevation:-85,fovy:45}};
 let engine,stopped=false,buttons=[],lastState;
 function requestSkill(skill){if(lastState?.ready[0]&&!lastState.paused)command({type:"skill",player:0,skill});}
 window.addEventListener("keydown",e=>{if(e.repeat||["INPUT","SELECT","TEXTAREA"].includes(e.target.tagName))return;const skill={a:"left_punch",s:"right_punch",d:"right_kick",g:"guard"}[e.key.toLowerCase()];if(skill){e.preventDefault();requestSkill(skill);}});

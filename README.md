@@ -1,16 +1,19 @@
 # Robot fights RL lab
 
-[![Learned G1 left punch, right punch and front kick in the RSL arena](docs/assets/g1-skills.gif)](docs/assets/g1-skills.mp4)
+[![Two gloved G1 robots in the RSL arena](docs/experiments/fighter/04-boxing.gif)](docs/experiments/fighter/04-boxing.mp4)
 
-[Watch the skills video](docs/assets/g1-skills.mp4) · [Training and results](docs/g1_skills.md) · [Technical guide](docs/README.md)
+[Watch the fight](docs/experiments/fighter/04-boxing.mp4) · [Experiment diary with videos](docs/experiments/fighter/index.html) · [Setup and training](docs/fighter.md)
 
-A development workspace for a humanoid fighting league using Unitree G1. The preview shows a learned motion tracker performing left and right punches and a front kick. These are recorded single-robot physics evaluations, displayed together in the rectangular RSL arena. Opponent interaction and contact training are the next stages.
+Two Unitree G1 robots share MuJoCo contact physics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays the live simulation, with keyboard and gamepad controls.
 
 ```bash
+uv sync --project fighter --locked
 uv sync --project simulation --locked
-uv run --project simulation python simulation/skills.py
+uv run --project fighter python -m fighter.download
+uv run --project fighter python -m fighter.gloves
+uv run --project fighter python -m fighter.demo
 ```
 
-The Python script opens the mjswan viewer with a skill selector, playback and camera controls. The recorded rollouts are included, so this preview needs no training GPU. [Train and evaluate the controller](docs/g1_skills.md) or inspect the [original kinematic arena demo](docs/simulation.md).
+This opens continuous practice in a rectangular RSL arena. The [fighter guide](docs/fighter.md) covers a trained opponent, motion generation, qualification, training and paired evaluation. The [HTML diary](docs/experiments/fighter/index.html) preserves unsuccessful experiments as well as improvements, with short explanations and an architecture diagram.
 
-League documentation is in [`docs/`](docs/README.md). Editable source projects are in [`external/`](docs/repositories.md). [Media sources](docs/assets/README.md).
+These are simulation candidates. Broad contact robustness, locomotion, perception and hardware commissioning remain separate work. [League technical guide](docs/README.md) · [Editable source projects](docs/repositories.md) · [Media attribution](docs/assets/README.md).

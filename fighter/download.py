@@ -35,9 +35,17 @@ def download():
     for name in ("LICENSE", "README.md"):
         url = f"https://huggingface.co/{REPO}/resolve/{REVISION}/{name}"
         (directory / name).write_bytes(urlopen(url, timeout=60).read())
-    (directory / "provenance.json").write_text(json.dumps({
-        "repository": REPO, "revision": REVISION, "sha256": FILES,
-    }, indent=2) + "\n")
+    (directory / "provenance.json").write_text(
+        json.dumps(
+            {
+                "repository": REPO,
+                "revision": REVISION,
+                "sha256": FILES,
+            },
+            indent=2,
+        )
+        + "\n"
+    )
 
 
 if __name__ == "__main__":

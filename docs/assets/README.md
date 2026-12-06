@@ -4,6 +4,14 @@
 
 Figures and demonstrations are attributed to their original creators. Their inclusion illustrates the technical discussion and does not imply affiliation or that the league has reproduced the results.
 
+## GigaBrain fighter diary
+
+Files in `docs/experiments/fighter/` are local MuJoCo renders of measured two-robot physical states, with scores and skill choices from the same simulation. They are not reference pose playback or hardware footage. The JSON manifest identifies each experiment and evaluation. The architecture SVG is authored in this repository.
+
+Kimodo's G1 diffusion model generates the references from sparse authored poses, followed by a disclosed pose correction and physical qualification. Text conditioning was not used for these recordings. Both low-level controllers use the released GigaBrain checkpoint. Their pinned source revisions, model revisions and licenses are documented in [the fighter guide](../fighter.md).
+
+The boxing variant uses HoloBoxing glove geometry fetched on demand; the source meshes are not redistributed here. [Model source and attribution](../boxing_g1.md). The RSL ring and mark retain the provenance below.
+
 ## Learned G1 skills
 
 `g1-skills.mp4`, `g1-skills.gif` and `g1-skills.jpg` are locally rendered recordings of our first mjlab tracking experiment. They show physics rollouts from checkpoint 1200 of `training/output/foundation-v1`, with two copies of each single-robot evaluation placed in the RSL arena. They are not footage of a two-robot interaction or physical hardware.

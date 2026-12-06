@@ -27,15 +27,17 @@ class World:
         self.reset()
 
     def reset(self, separation=2.1, yaw=0.0):
-        if not .5 <= separation <= 3:
+        if not 0.5 <= separation <= 3:
             raise ValueError("Separation must be between 0.5 and 3 m")
         mujoco.mj_resetData(self.model, self.data)
         for i, controller in enumerate(self.controllers):
-            self.data.qpos[36*i:36*i+36] = nominal()
-            self.data.qpos[36*i] = (-.5 if i == 0 else .5) * separation
-            self.data.qpos[36*i+3:36*i+7] = Rotation.from_euler("z", yaw + i*np.pi).as_quat()[[3, 0, 1, 2]]
+            self.data.qpos[36 * i : 36 * i + 36] = nominal()
+            self.data.qpos[36 * i] = (-0.5 if i == 0 else 0.5) * separation
+            self.data.qpos[36 * i + 3 : 36 * i + 7] = Rotation.from_euler(
+                "z", yaw + i * np.pi
+            ).as_quat()[[3, 0, 1, 2]]
             controller.reset()
-            controller.start("hold", self.data.qpos[36*i:36*i+36])
+            controller.start("hold", self.data.qpos[36 * i : 36 * i + 36])
         mujoco.mj_forward(self.model, self.data)
         self.score = np.zeros(2, dtype=int)
         self.scored = [False, False]
@@ -48,14 +50,18 @@ class World:
         return not self.controllers[i].busy and self.upright(i)
 
     def upright(self, i):
-        offset = 36*i
-        up = Rotation.from_quat(self.data.qpos[offset + np.array([4,5,6,3])]).apply([0,0,1])
-        return bool(self.data.qpos[offset+2] > .55 and up[2] > .7)
+        offset = 36 * i
+        up = Rotation.from_quat(self.data.qpos[offset + np.array([4, 5, 6, 3])]).apply(
+            [0, 0, 1]
+        )
+        return bool(self.data.qpos[offset + 2] > 0.55 and up[2] > 0.7)
 
     def command(self, i, skill):
         if not self.ready(i):
             return False
-        accepted = self.controllers[i].start(skill, self.data.qpos[36*i:36*i+36])
+        accepted = self.controllers[i].start(
+            skill, self.data.qpos[36 * i : 36 * i + 36]
+        )
         if accepted:
             self.scored[i] = False
         return accepted
@@ -64,7 +70,10 @@ class World:
         force = np.zeros(6)
         for index, contact in enumerate(self.data.contact):
             names = [self.geom_names[g] for g in contact.geom]
-            if not (any(n.startswith("g1_0/") for n in names) and any(n.startswith("g1_1/") for n in names)):
+            if not (
+                any(n.startswith("g1_0/") for n in names)
+                and any(n.startswith("g1_1/") for n in names)
+            ):
                 continue
             mujoco.mj_contactForce(self.model, self.data, index, force)
             normal_force = abs(float(force[0]))
@@ -72,23 +81,45 @@ class World:
             if normal_force < 10:
                 continue
             for i, controller in enumerate(self.controllers):
-                if self.scored[i] or not controller.busy or not any(k in controller.skill for k in ("punch", "kick")):
+                if (
+                    self.scored[i]
+                    or not controller.busy
+                    or not any(k in controller.skill for k in ("punch", "kick"))
+                ):
                     continue
                 side = controller.skill.split("_")[0]
                 # The referee treats the foot and shin as legal kick surfaces.
                 # In a close exchange the shin can meet the torso before the foot.
                 limbs = ("hand",) if "punch" in controller.skill else ("foot", "shin")
-                own = any(n.startswith(f"g1_{i}/{side}_{limb}") for n in names for limb in limbs)
-                target = any(n.startswith(f"g1_{1-i}/torso_collision") or n.startswith(f"g1_{1-i}/pelvis_collision") for n in names)
+                own = any(
+                    n.startswith(f"g1_{i}/{side}_{limb}")
+                    for n in names
+                    for limb in limbs
+                )
+                target = any(
+                    n.startswith(f"g1_{1 - i}/torso_collision")
+                    or n.startswith(f"g1_{1 - i}/pelvis_collision")
+                    for n in names
+                )
                 if own and target:
                     self.score[i] += 1
                     self.scored[i] = True
-                    self.events.append({"time": self.steps*.02, "player": i, "skill": controller.skill, "normal_force_n": normal_force,"geoms":names})
+                    self.events.append(
+                        {
+                            "time": self.steps * 0.02,
+                            "player": i,
+                            "skill": controller.skill,
+                            "normal_force_n": normal_force,
+                            "geoms": names,
+                        }
+                    )
 
     def step(self, push=None):
         for i, controller in enumerate(self.controllers):
-            self.data.ctrl[29*i:29*i+29] = controller.step(
-                self.data.qpos[36*i:36*i+36], self.data.qvel[35*i:35*i+35], self.data.qacc[35*i:35*i+35],
+            self.data.ctrl[29 * i : 29 * i + 29] = controller.step(
+                self.data.qpos[36 * i : 36 * i + 36],
+                self.data.qvel[35 * i : 35 * i + 35],
+                self.data.qacc[35 * i : 35 * i + 35],
             )
         self.data.xfrc_applied[:] = 0
         if push is not None:
@@ -97,7 +128,15 @@ class World:
         for _ in range(4):
             mujoco.mj_step(self.model, self.data)
             self._contacts()
-            self.peak_effort_ratio = max(self.peak_effort_ratio, float(np.max(np.abs(self.data.qfrc_actuator[self.controlled_dofs]) / self.effort_limits)))
+            self.peak_effort_ratio = max(
+                self.peak_effort_ratio,
+                float(
+                    np.max(
+                        np.abs(self.data.qfrc_actuator[self.controlled_dofs])
+                        / self.effort_limits
+                    )
+                ),
+            )
         self.steps += 1
         if not np.isfinite(self.data.qpos).all():
             raise FloatingPointError("Nonfinite simulation state")
