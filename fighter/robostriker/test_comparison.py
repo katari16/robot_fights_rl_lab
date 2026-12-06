@@ -4,10 +4,40 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
-from compare import compare
+import zipfile
+from compare import ROOT, compare
+from publish import archive_evaluations
 
 
 class ComparisonTest(unittest.TestCase):
+    def test_published_bouts_reproduce_comparison_without_checkpoints(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            run = root / "example-evaluation"
+            baseline = Path("fighter/output/example/baseline.pt")
+            for name, outcome in (("baseline", "draw"), ("candidate", "win")):
+                case = run / (("z-" if name == "baseline" else "a-") + name)
+                case.mkdir(parents=True)
+                report = {"checkpoint": str(ROOT / f"fighter/output/example/{name}.pt"),
+                          "candidate_side": 0, "censored": 0, "seed": 1,
+                          "opponent": "release", "result": {}}
+                bouts = [{"env": i, "outcome_A": outcome if i < 3 else "loss",
+                          "termination": [{"falldone": i == 3}, {"falldone": outcome == "win" and i < 3}]}
+                         for i in ([3, 0, 1, 2] if name == "baseline" else [0, 1, 2, 3])]
+                (case / "report.json").write_text(json.dumps(report))
+                (case / "first_bouts.json").write_text(json.dumps(bouts))
+            expected = compare(run, baseline)
+            archive = root / "records.zip"
+            archive_evaluations([run], archive)
+            original_bytes = archive.read_bytes()
+            archive_evaluations([run], archive)
+            self.assertEqual(original_bytes, archive.read_bytes())
+            with zipfile.ZipFile(archive) as source:
+                source.extractall(root / "extracted")
+            restored = compare(root / "extracted/example-evaluation", baseline)
+            self.assertEqual({r["checkpoint"]: r for r in expected["candidates"]},
+                             {r["checkpoint"]: r for r in restored["candidates"]})
+
     def test_repeated_opponents_retain_starting_condition_uncertainty(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

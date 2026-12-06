@@ -118,7 +118,7 @@ With `--batch`, `--num-envs` applies to each candidate/opponent/seed/side combin
 
 `compare.py <evaluation-directory> --baseline <checkpoint>` calculates bootstrap intervals for score and fall-rate differences. It resamples starting environments within seeds, keeping each environment's opponent and side comparisons together. The promotion gate requires a positive score-improvement interval and an upper fall-increase bound no greater than two percentage points. Development seeds select candidates; unused seeds must confirm a promotion.
 
-Use new directories for every run. Raw run directories stay local and ignored by Git. The diary publishes reports and recordings; explicitly selected experimental checkpoints are kept in `fighter/checkpoints/robostriker` with their status and hashes. Tests for terminal handling, contact attribution, reward-state isolation and frozen weights run with:
+Use new directories for every run. Raw run directories stay local and ignored by Git. The diary publishes reports, recordings and [the individual evaluation bouts](experiments/robostriker/evaluation-records.zip). Extract that archive and run `compare.py` on an extracted evaluation folder to recompute its confidence intervals; no simulator or checkpoint download is required. The [selection protocol](experiments/robostriker/evaluation-plan.json) was committed before the final development comparison. Explicitly selected experimental checkpoints are kept in `fighter/checkpoints/robostriker` with their status and hashes. Tests for terminal handling, contact attribution, reward-state isolation and frozen weights run with:
 
 ```bash
 fighter/robostriker/.venv/bin/python -m unittest discover \

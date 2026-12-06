@@ -6,6 +6,13 @@ import json
 from pathlib import Path
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def checkpoint_path(value):
+    path = Path(value)
+    return str((path if path.is_absolute() else ROOT / path).resolve())
+
 
 def confidence_interval(values, seed=19001, samples=10000):
     """Resample starting environments, retaining all opponents and sides."""
@@ -25,7 +32,7 @@ def compare(folder, baseline):
         report = json.loads(path.read_text())
         if report["censored"]:
             raise ValueError(f"Censored evaluation: {path}")
-        checkpoint = report["checkpoint"]
+        checkpoint = checkpoint_path(report["checkpoint"])
         results[checkpoint].append(report["result"])
         side = report["candidate_side"]
         for bout in json.loads(path.with_name("first_bouts.json").read_text()):
@@ -33,7 +40,7 @@ def compare(folder, baseline):
             score = 1-outcome if side else outcome
             fall = float(bout["termination"][side].get("falldone", False))
             data[checkpoint][(report["seed"], bout["env"], report["opponent"], side)] = (score, fall)
-    baseline = str(baseline.resolve())
+    baseline = checkpoint_path(baseline)
     if baseline not in data:
         raise ValueError("Baseline missing from comparison")
     output = []
@@ -44,7 +51,9 @@ def compare(folder, baseline):
         for key in values:
             clusters[key[:2]].append(np.array(values[key])-np.array(data[baseline][key]))
         seeds = defaultdict(list)
-        for (seed, _), cluster in clusters.items():
+        # Stable ordering keeps Monte Carlo draws identical after archiving or
+        # moving the reports onto a filesystem with a different traversal order.
+        for (seed, _), cluster in sorted(clusters.items()):
             seeds[seed].append(np.stack(cluster).mean(0))
         arrays = [np.stack(seeds[s]) for s in sorted(seeds)]
         score_interval = confidence_interval([a[:, 0] for a in arrays])

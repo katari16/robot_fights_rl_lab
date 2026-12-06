@@ -7,9 +7,32 @@ import json
 import os
 from pathlib import Path
 import tempfile
+import zipfile
 from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def archive_evaluations(folders, target):
+    """Publish the actual bout records needed to recompute confidence intervals."""
+    with zipfile.ZipFile(target, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        def write(name, value):
+            info = zipfile.ZipInfo(name, date_time=(2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_DEFLATED
+            archive.writestr(info, value)
+        write("README.txt", "Extract outside the repository. From the repository root, run:\n"
+              "fighter/robostriker/.venv/bin/python fighter/robostriker/compare.py "
+              "<extracted-evaluation-directory> --baseline fighter/output/robostriker/league-a/candidate_00000.pt\n"
+              "No simulator or checkpoint files are needed to recompute these intervals.\n"
+              "Bout sums are per physical side, ordered: engagement, orientation stability, "
+              "torque change, strike attempts, landed attempts, contact ticks.\n")
+        for folder in folders:
+            for case in sorted(folder.glob("*/report.json")):
+                report = json.loads(case.read_text())
+                report["checkpoint"] = str(Path(report["checkpoint"]).relative_to(ROOT))
+                prefix = folder.name + "/" + case.parent.name + "/"
+                write(prefix + "report.json", json.dumps(report, indent=2) + "\n")
+                write(prefix + "first_bouts.json", case.with_name("first_bouts.json").read_bytes())
 
 
 def save_svg(figure, path):
@@ -61,6 +84,8 @@ def main():
             comparisons.append(comparison)
     (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     (out / "comparisons.json").write_text(json.dumps(comparisons, indent=2) + "\n")
+    if args.evaluations:
+        archive_evaluations(args.evaluations, out / "evaluation-records.zip")
     development = defaultdict(list)
     for comparison in comparisons:
         if "development" not in Path(comparison["evaluation"]).name:
@@ -177,7 +202,7 @@ def main():
 body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:36px 22px}h1{font-size:32px}h2{font-size:23px;margin-top:0}section{background:white;border:1px solid #d5dfe5;border-radius:8px;margin:22px 0;padding:24px}video,img{width:100%;height:auto;display:block}.meta,small{font-size:14px;color:#526777}a{color:#166180}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #d5dfe5}.scroll{overflow:auto}p{max-width:90ch}</style></head><body><main>
 <p class="meta">Robot fights RL lab · RoboStriker reproduction</p><h1>Boxing policy experiments</h1>
 <p>The released G1 controller provides a moving, contact-capable baseline. Local training changes the strategy while retaining the original motor hierarchy and opponents. These experiments run in Isaac Lab; the earlier GigaBrain/mjlab work remains a separate experiment.</p>
-<p><a href="../../../fighter/checkpoints/robostriker/README.md">Run the recorded experimental checkpoint</a></p>
+<p><a href="https://github.com/katari16/robot_fights_rl_lab/tree/3e6ad07c7dae9663385f511df9837607a56a7fe7/fighter/checkpoints/robostriker">Run the recorded experimental checkpoint</a> · <a href="evaluation-plan.json">Candidate selection and final evaluation protocol</a></p>
 <section><h2>Architecture</h2><img src="architecture.svg" alt="Trainable strategy, frozen motion prior and decoder, contact physics, opponent pool and independent evaluation"></section>
 ''' + "".join(entries)
     if curves:
@@ -186,6 +211,8 @@ body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-seri
         page += '<section><h2>Performance during development</h2><img src="development.svg" alt="Candidate score differences from their matched baselines with 95 percent intervals"><p>Each point is a completed development comparison against its unchanged baseline. Bars are 95% bootstrap intervals. Repeated points at the same training step show repeated comparisons; these are not final test results. A continuation inherits the local steps of its starting checkpoint. The authors\' original pretraining is excluded.</p></section>'
     if rows:
         page += '<section><h2>Evaluation results</h2><img src="evaluation.svg" alt="Bout score and fall rate in the latest completed comparison"><p>The chart combines the opponents and sides in the latest protocol set. Counts for every comparison follow.</p><div class="scroll"><table><thead><tr><th>Candidate</th><th>Protocol set</th><th>Opponent</th><th>Bouts</th><th>Win / draw / loss</th><th>Score</th><th>Falls</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div><p>Score gives one point for a win and half for a draw. Every environment contributes only its first complete bout. Each protocol set identifies its seeds, sides and batch layout in <a href="results.json">the raw results</a>. Development comparisons select candidates; held-out comparisons test them independently.</p></section>'
+    if args.evaluations:
+        page += '<p><a href="evaluation-records.zip">Download the individual evaluation bouts</a> to recompute the comparisons without running the simulator.</p>'
     if comparisons:
         latest = comparisons[-1]
         intervals = []
