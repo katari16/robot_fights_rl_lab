@@ -1,0 +1,210 @@
+"""Continue the released strategy in physics against immutable opponents.
+
+This is a local PPO league experiment with a frozen controller and a behavior
+anchor. It is not the unpublished full LS-NFSP training implementation.
+"""
+
+import argparse
+import copy
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+from run import ROOT, SOURCE, RELEASE, RELEASE_SHA256
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--num-envs", type=int, default=1024)
+    parser.add_argument("--iterations", type=int, default=200)
+    parser.add_argument("--seed", type=int, default=8101)
+    parser.add_argument("--rollout-steps", type=int, default=24)
+    parser.add_argument("--learning-rate", type=float, default=3e-5)
+    parser.add_argument("--anchor-weight", type=float, default=0.02)
+    parser.add_argument("--filtered-reward", action="store_true", help="Use measured strike events in place of net-force reward matching")
+    parser.add_argument("--terminal-bonus", type=float, default=0.0, help="Unscaled win-minus-loss reward at the terminal physics state")
+    parser.add_argument("--save-every", type=int, default=50)
+    parser.add_argument("--start-role", choices=("ego", "opponent"), help="Defaults to opponent for release, ego for a local candidate")
+    parser.add_argument("--checkpoint", type=Path, default=RELEASE)
+    parser.add_argument("--output", type=Path, required=True)
+    from isaaclab.app import AppLauncher
+    AppLauncher.add_app_launcher_args(parser)
+    args = parser.parse_args()
+    args.headless = True
+    args.output = args.output.resolve()
+    args.checkpoint = args.checkpoint.resolve()
+    if args.output.exists() and any(args.output.iterdir()):
+        raise FileExistsError(f"Use a new run directory: {args.output}")
+    args.output.mkdir(parents=True, exist_ok=True)
+    if hashlib.sha256(RELEASE.read_bytes()).hexdigest() != RELEASE_SHA256:
+        raise ValueError("Released checkpoint changed")
+    os.chdir(SOURCE)
+    launcher = AppLauncher(args, fast_shutdown=True)
+    try:
+        import torch
+        from learning import advantages, ppo_update
+        from metrics import RolloutMetrics
+        from policies import load_role
+        from runtime import make_environment, make_runner
+
+        torch.set_num_threads(8)
+        env = make_environment(args.num_envs, args.seed, training=True, filtered_reward=args.filtered_reward)
+        base = env.unwrapped
+        from robot_audit import audit_robot
+        (args.output / "robot.json").write_text(json.dumps(audit_robot(base), indent=2) + "\n")
+        runner = make_runner(env, args.checkpoint)
+        original = torch.load(RELEASE, map_location=env.device, weights_only=True)
+        initial = torch.load(args.checkpoint, map_location=env.device, weights_only=True)
+        if args.start_role is None:
+            args.start_role = "ego" if "local_experiment" in initial else "opponent"
+        load_role(runner, initial, args.start_role, "ego")
+        policy = runner.alg.policy
+        policy.requires_grad_(False)
+        actor, critic, log_std = policy.taskpolicy_ego, policy.critic_ego, policy.std_ego
+        if policy.noise_std_type != "log":
+            raise ValueError("This learner expects the released log-standard-deviation policy")
+        actor.requires_grad_(True)
+        critic.requires_grad_(True)
+        log_std.requires_grad_(True)
+        anchor = copy.deepcopy(actor).requires_grad_(False)
+        optimizer = runner.alg.optimizer_ego
+        optimizer.load_state_dict(initial[f"optimizer_{args.start_role}_state_dict"])
+        for group in optimizer.param_groups:
+            group["lr"] = args.learning_rate
+        pool = []
+        for role in ("ego", "opponent"):
+            network = copy.deepcopy(actor).requires_grad_(False)
+            prefix = f"taskpolicy_{role}."
+            network.load_state_dict({k.removeprefix(prefix): v for k, v in original["model_state_dict"].items() if k.startswith(prefix)})
+            norm = copy.deepcopy(runner.taskpolicy_obs_normalizer_ego)
+            norm.load_state_dict(original[f"taskpolicy_obs_normalizer_{role}_state_dict"])
+            norm.eval()
+            pool.append((f"release_{role}", network, norm))
+        opponent_ids = torch.randint(len(pool), (args.num_envs,), device=env.device)
+        metrics = RolloutMetrics(base, args.output)
+        original_rewards = base._get_rewards
+        def measured_rewards():
+            result = original_rewards()
+            metrics.update(base)
+            if args.filtered_reward:
+                hits = metrics.latest["landed_attempts"]
+                difference = hits[:, 0] - hits[:, 1]
+                result["robot_A"] += difference
+                result["robot_B"] -= difference
+            if args.terminal_bonus:
+                a = base.extras["robot_A"]["dones"]["falldone"].float()
+                b = base.extras["robot_B"]["dones"]["falldone"].float()
+                result["robot_A"] += args.terminal_bonus * (b-a)
+                result["robot_B"] += args.terminal_bonus * (a-b)
+            return result
+        base._get_rewards = measured_rewards
+        _, extras = env.get_observations()
+        manifest = {k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()}
+        manifest.update(method="PPO with frozen motor hierarchy, original/past opponents and behavior anchor; no AMP or NFSP claim",
+                        checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(), release_sha256=RELEASE_SHA256,
+                        reward_correction="punch buffers isolated by robot and cleared at bout reset")
+        import importlib.metadata
+        manifest["versions"] = {p: importlib.metadata.version(p) for p in ("isaacsim", "isaaclab", "torch", "rsl-rl-lib")}
+        manifest["source_commit"] = "52f54137770ff632391dd091e973ceb098ba3f98"
+        manifest["code_sha256"] = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob("*.py")}
+        manifest["restart_semantics"] = "weights and Adam state continue; episodes, behavior anchor and opponent history start afresh"
+        (args.output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+
+        def inputs(extras, agent, role):
+            obs = extras["observations"][agent]
+            return (getattr(runner, f"taskpolicy_obs_normalizer_{role}")(obs["task_policy"]),
+                    getattr(runner, f"privileged_obs_normalizer_{role}")(obs["critic"]),
+                    runner.prior_obs_normalizer(obs["prior"].reshape(args.num_envs, -1)),
+                    runner.decoder_obs_normalizer(obs["decoder"]))
+
+        def save(iteration):
+            checkpoint = copy.deepcopy(initial)
+            checkpoint["model_state_dict"] = {k: v.detach().cpu().clone() for k, v in policy.state_dict().items()}
+            checkpoint["optimizer_ego_state_dict"] = optimizer.state_dict()
+            checkpoint["iter"] = int(initial["iter"]) + iteration
+            # Retain exact statistics for the moved role and untouched decoder.
+            for name in ("taskpolicy_obs_normalizer_ego", "taskpolicy_obs_normalizer_opponent", "privileged_obs_normalizer_ego", "privileged_obs_normalizer_opponent", "prior_obs_normalizer", "decoder_obs_normalizer"):
+                checkpoint[name + "_state_dict"] = getattr(runner, name).state_dict()
+            # The released average actor is not an average of this new run.
+            checkpoint.pop("avg_model_state_dict", None)
+            checkpoint.pop("avg_model_state_dict_opponent", None)
+            checkpoint["local_experiment"] = {"iteration": iteration, "manifest": manifest,
+                                              "pool": [p[0] for p in pool], "seed": args.seed}
+            target = args.output / f"candidate_{iteration:05d}.pt"
+            temporary = target.with_suffix(".tmp")
+            torch.save(checkpoint, temporary)
+            temporary.replace(target)
+            return target
+
+        save(0)
+        start = time.monotonic()
+        for iteration in range(1, args.iterations + 1):
+            rows = []
+            for _ in range(args.rollout_steps):
+                with torch.no_grad():
+                    obs, cobs, prior_obs, decoder_obs = inputs(extras, "robot_A", "ego")
+                    mean = actor(obs)
+                    dist = torch.distributions.Normal(mean, log_std.exp())
+                    latent = dist.sample()
+                    value = critic(cobs).squeeze(-1)
+                    logp = dist.log_prob(latent).sum(-1)
+                    prior, _ = policy.act_inference_prior(prior_obs)
+                    action = policy.decoder(torch.cat((decoder_obs, torch.nn.functional.normalize(latent + prior, dim=-1)), dim=-1))
+                    ob = extras["observations"]["robot_B"]
+                    z_opponent = torch.zeros_like(latent)
+                    for j, (_, network, norm) in enumerate(pool):
+                        mask = opponent_ids == j
+                        if mask.any():
+                            z_opponent[mask] = network(norm(ob["task_policy"][mask]))
+                    op_prior, _ = policy.act_inference_prior(runner.prior_obs_normalizer(ob["prior"].reshape(args.num_envs, -1)))
+                    op_action = policy.decoder(torch.cat((runner.decoder_obs_normalizer(ob["decoder"]), torch.nn.functional.normalize(z_opponent + op_prior, dim=-1)), dim=-1))
+                    _, rewards, done, next_extras = env.step({"robot_A": action, "robot_B": op_action})
+                    rows.append((obs, cobs, latent, logp, value, rewards["robot_A"].clone(), done.clone(), anchor(obs)))
+                    # Keep opponent identity for the whole bout; original actors
+                    # remain in the pool after every historical snapshot.
+                    opponent_ids[done] = torch.randint(len(pool), (int(done.sum()),), device=env.device)
+                    extras = next_extras
+            with torch.no_grad():
+                last_value = critic(inputs(extras, "robot_A", "ego")[1]).squeeze(-1)
+                columns = [torch.stack([row[i] for row in rows]) for i in range(8)]
+                adv, ret = advantages(columns[5], columns[4], columns[6], last_value)
+                flatten = lambda x: x.flatten(0, 1)
+                batch = tuple(flatten(x) for x in (columns[0], columns[1], columns[2], columns[3], columns[4], adv, ret, columns[7]))
+            stats = ppo_update(actor, critic, log_std, optimizer, batch, anchor_weight=args.anchor_weight)
+            record = {"iteration": iteration, "samples": iteration * args.num_envs * args.rollout_steps,
+                      "elapsed_s": time.monotonic() - start, "mean_reward": columns[5].mean().item(),
+                      "bouts": len(metrics.bouts), "pool_size": len(pool), "updates": len(stats),
+                      "loss": {k: sum(s[k] for s in stats) / len(stats) for k in stats[0]} if stats else {}}
+            with (args.output / "progress.jsonl").open("a") as f:
+                f.write(json.dumps(record) + "\n")
+            if iteration % 10 == 0:
+                print(json.dumps(record), flush=True)
+            if iteration % args.save_every == 0 or iteration == args.iterations:
+                target = save(iteration)
+                pool.append((target.name, copy.deepcopy(actor).requires_grad_(False), copy.deepcopy(runner.taskpolicy_obs_normalizer_ego)))
+                (args.output / f"metrics_{iteration:05d}.json").write_text(json.dumps(metrics.report(), indent=2) + "\n")
+        # Assert the frozen controller and original artifact survived training.
+        for prefix in ("decoder.", "prior."):
+            for key, value in initial["model_state_dict"].items():
+                if key.startswith(prefix) and not torch.equal(value, policy.state_dict()[key]):
+                    raise AssertionError(f"Frozen component changed: {key}")
+        if hashlib.sha256(RELEASE.read_bytes()).hexdigest() != RELEASE_SHA256:
+            raise AssertionError("Original checkpoint changed")
+        (args.output / "complete.json").write_text(json.dumps({"iterations": args.iterations, "samples": args.iterations * args.num_envs * args.rollout_steps, "elapsed_s": time.monotonic() - start, "frozen_controller_unchanged": True}, indent=2) + "\n")
+        print("Training complete; candidates require separate evaluation.", flush=True)
+        env.close()
+    except BaseException:
+        import traceback
+        traceback.print_exc()
+        sys.stdout.flush()
+        sys.stderr.flush()
+        os._exit(1)
+    finally:
+        launcher.app.close()
+
+
+if __name__ == "__main__":
+    main()

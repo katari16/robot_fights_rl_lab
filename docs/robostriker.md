@@ -54,6 +54,12 @@ Add `--policy average` to evaluate the released average actors. Each measurement
 
 This reproduction uses the preview's robot and implicit actuators in Isaac Lab. It is separate from the repository's mjlab, GigaBrain and mode 15 AGILE configuration. Transferring this controller into that stack requires another validation experiment.
 
+## Boxing robot geometry
+
+The robot is the authors' `assets/unitree_description/urdf/g1/main.urdf`, SHA256 `45b6c2203ce1ca0f78c16b3040d62515ebd57b48a217369de20cbee593b5d0fc`. It contains 29 revolute joints and 10 fixed joints. Its contact geometry is 28 cylinders and one sphere. The released importer converts the cylinders to capsules; the runtime audit confirms 28 active capsule colliders and one sphere per robot. Each wrist has a cylinder of radius 0.05 m and length 0.05 m before conversion. These are the paper authors' simplified colliders, distinct from the detailed visual meshes.
+
+`run.py --video --collision-view --num-envs 1` records copies of the imported collision shapes at the measured link poses. Those display copies have no collision or mass properties. `robot.json` records the source hash, imported collider paths and actual actuator parameters. The original articulation and contact geometry remain active.
+
 ## Local training
 
 ```bash
@@ -74,6 +80,7 @@ This learner does not reconstruct the missing AMP discriminator or NFSP reservoi
 ```bash
 OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
   fighter/robostriker/.venv/bin/python fighter/robostriker/evaluate.py \
+  --batch \
   --checkpoints fighter/output/robostriker/league-a/candidate_00000.pt \
                 fighter/output/robostriker/league-a/candidate_00200.pt \
   --seeds 7101 7102 7103 --num-envs 128 \
@@ -81,6 +88,8 @@ OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
 ```
 
 Both sides and both original opponents are evaluated by default. Only the first complete bout from each parallel environment contributes to the comparison. Counting every reset would overrepresent short bouts. The report includes wins, draws, losses, falls, engagement, orientation stability and the local landing measure. A censored bout invalidates a completed comparison. GPU contacts are not bitwise deterministic, even with repeated seeds.
+
+With `--batch`, `--num-envs` applies to each candidate/opponent/seed/side combination. All combinations share one simulation, with initial pose, friction, COM and default-angle perturbations matched within each seed. Observation noise and later pushes are sampled independently. The batch protocol is recorded separately from sequential evaluation.
 
 Use new directories for every run. Model files and raw outputs stay local and ignored by Git; the experiment diary publishes the smaller reports and recordings. Tests for terminal handling, contact attribution, reward-state isolation and frozen weights run with:
 

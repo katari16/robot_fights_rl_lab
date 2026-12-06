@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--seed", type=int, default=7101)
     parser.add_argument("--output", type=Path, default=ROOT / "fighter/output/robostriker/baseline")
     parser.add_argument("--video", action="store_true")
+    parser.add_argument("--collision-view", action="store_true", help="Render the imported collision shapes")
     parser.add_argument("--checkpoint", type=Path, default=RELEASE)
     parser.add_argument("--policy", choices=("best_response", "average"), default="best_response")
     parser.add_argument("--ego-role", choices=("ego", "opponent"), default="ego")
@@ -57,6 +58,9 @@ def main():
         from runtime import make_environment, make_runner
         env = make_environment(args.num_envs, args.seed, args.video)
         base = env.unwrapped
+        from robot_audit import audit_robot, show_collision_geometry
+        (args.output / "robot.json").write_text(json.dumps(audit_robot(base), indent=2) + "\n")
+        update_collision_view = show_collision_geometry(base) if args.collision_view else None
         runner = make_runner(env, args.checkpoint)
         from policies import load_role
         checkpoint = torch.load(args.checkpoint, weights_only=True, map_location=base.device)
@@ -109,6 +113,8 @@ def main():
                     if step % 5 == 0:
                         trace.append({"step": step, "roots": [base.scene[a].data.root_pos_w[0].tolist() for a in ("robot_A", "robot_B")]})
                     if writer is not None:
+                        if update_collision_view:
+                            update_collision_view()
                         import numpy as np
                         midpoint = sum(base.scene[a].data.root_pos_w[0] for a in ("robot_A", "robot_B")).cpu().numpy() / 2
                         midpoint[2] = 0.85
