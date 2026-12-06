@@ -88,5 +88,15 @@
     "stage": "Local learning \u00b7 league-e",
     "title": "Relax the strategy penalty",
     "text": "Repeat the continuation from the same checkpoint and training seed, reducing the behavior-anchor coefficient from 0.02 to 0.0002. Keep the 35% starting noise scale, zero entropy bonus, motion discriminator, task rewards and opponent mixture. The hypothesis is that the earlier penalty held the strategy too close to its starting outputs. Evaluate this branch before accepting that explanation."
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Compare the completed continuations",
+    "text": "The baseline scored 51.0%. The completed low-noise continuation scored 51.5%; the weaker-anchor branch scored 50.6% at update 50 and 50.7% at update 150. The starting C250 checkpoint scored 51.7%. None passed the acceptance gate. The precommitted selection rule chooses C250 for the unused-seed check, without promoting it."
+  },
+  {
+    "stage": "Local learning \u00b7 league-f",
+    "title": "Test explicit balance supervision",
+    "text": "Repeat the weaker-anchor continuation with a torso-upright reward weight of 0.5. Keep its starting checkpoint, seed, task rewards, motion discriminator, noise and optimizer settings. The hypothesis is that a direct balance signal can address persistent falls. This run starts before the first unused-seed comparison returns, and has a separate registered evaluation plan."
   }
 ]

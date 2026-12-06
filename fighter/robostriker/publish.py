@@ -131,7 +131,7 @@ def main():
                                 "source_checkpoint": str(source.relative_to(ROOT)),
                                 "source_checkpoint_sha256": manifest["checkpoint_sha256"],
                                 "frozen_controller_unchanged": status.get("frozen_controller_unchanged"),
-                                "configuration": {key: manifest.get(key) for key in ("num_envs", "iterations", "rollout_steps", "learning_rate", "anchor_weight", "amp_weight", "original_weight", "filtered_reward", "terminal_bonus", "initial_noise_scale", "entropy_coef")}})
+                                "configuration": {key: manifest.get(key) for key in ("num_envs", "iterations", "rollout_steps", "learning_rate", "anchor_weight", "amp_weight", "original_weight", "filtered_reward", "terminal_bonus", "balance_weight", "initial_noise_scale", "entropy_coef")}})
     (out / "training-status.json").write_text(json.dumps(training_status, indent=2) + "\n")
     if curves:
         os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "robostriker-matplotlib"))
