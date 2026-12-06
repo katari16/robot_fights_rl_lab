@@ -119,5 +119,16 @@
     "stage": "Development \u00b7 1,024 first bouts per candidate",
     "title": "Compare explicit balance supervision",
     "text": "The baseline scored 50.39%. The balance branch scored 51.17% at update 150 and 51.76% at update 400. The matched no-balance control scored 51.37%, and the starting checkpoint scored 51.61%. None passed the gate. The final balance checkpoint is selected by the registered rule for an independent diagnostic comparison, without promotion."
+  },
+  {
+    "stage": "Unused seeds \u00b7 3,072 first bouts per policy",
+    "title": "Retain the released policy",
+    "text": "The completed balance candidate scored 52.03%, compared with 50.60% for the original. Its score-difference interval was \u22120.46 to +3.34 percentage points; falls were 29.95% versus 29.69%. The candidate failed the registered gate. Across six completed runs and 145 million additional simulation steps, no candidate passed both development and independent evaluation. Keep the original as the baseline."
+  },
+  {
+    "stage": "Published checkpoint replay \u00b7 63.90 million inherited local steps \u00b7 seed 7101",
+    "title": "Replay the final experimental checkpoint",
+    "text": "Load the exact published league_f_400.pt file and face the same frozen opponent for 15 seconds. Both robots remain above the fall threshold, with three measured strikes by the candidate and two by the opponent. No bout finishes during the recording. The behavior is available to replay and continue training, but the independent comparison does not justify replacing the original baseline.",
+    "video": "06-final-experiment.mp4"
   }
 ]

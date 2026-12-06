@@ -602,5 +602,49 @@
       }
     ],
     "evaluation": "fighter/output/robostriker/development-comparison-balance"
+  },
+  {
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "confidence_method": "10000 bootstrap draws within each seed; each cluster retains an environment's opponent/side scenarios",
+    "gate": "at least 100 starting-condition clusters and 2 seeds; score improvement CI above zero and fall increase CI no higher than 2 percentage points; final promotion also requires unused evaluation seeds",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-f/candidate_00400.pt",
+        "bouts": 3072,
+        "score": 0.5203450520833334,
+        "fall_rate": 0.2994791666666667,
+        "starting_condition_clusters": 768,
+        "seeds": 3,
+        "score_difference": 0.014322916666666666,
+        "score_difference_95": [
+          -0.004557291666666667,
+          0.03336995442708327
+        ],
+        "fall_difference_95": [
+          -0.01953125,
+          0.024739583333333332
+        ],
+        "passes_statistical_gate": false
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 3072,
+        "score": 0.5060221354166666,
+        "fall_rate": 0.296875,
+        "starting_condition_clusters": 768,
+        "seeds": 3,
+        "score_difference": 0.0,
+        "score_difference_95": [
+          0.0,
+          0.0
+        ],
+        "fall_difference_95": [
+          0.0,
+          0.0
+        ],
+        "passes_statistical_gate": false
+      }
+    ],
+    "evaluation": "fighter/output/robostriker/held-out-comparison-f400"
   }
 ]

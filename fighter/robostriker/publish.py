@@ -202,7 +202,7 @@ def main():
 body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:36px 22px}h1{font-size:32px}h2{font-size:23px;margin-top:0}section{background:white;border:1px solid #d5dfe5;border-radius:8px;margin:22px 0;padding:24px}video,img{width:100%;height:auto;display:block}.meta,small{font-size:14px;color:#526777}a{color:#166180}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #d5dfe5}.scroll{overflow:auto}p{max-width:90ch}</style></head><body><main>
 <p class="meta">Robot fights RL lab · RoboStriker reproduction</p><h1>Boxing policy experiments</h1>
 <p>The released G1 controller provides a moving, contact-capable baseline. Local training changes the strategy while retaining the original motor hierarchy and opponents. These experiments run in Isaac Lab; the earlier GigaBrain/mjlab work remains a separate experiment.</p>
-<p><a href="https://github.com/katari16/robot_fights_rl_lab/tree/3e6ad07c7dae9663385f511df9837607a56a7fe7/fighter/checkpoints/robostriker">Run the recorded experimental checkpoint</a> · <a href="evaluation-plan.json">Candidate selection and final evaluation protocol</a></p>
+<p><a href="https://github.com/katari16/robot_fights_rl_lab/tree/34b0767b305e4d9d00e890954e3078695d39d53f/fighter/checkpoints/robostriker">Run the experimental checkpoints</a> · <a href="evaluation-plan.json">Initial evaluation protocol</a> · <a href="evaluation-plan-balance.json">Balance experiment protocol</a></p>
 '''
     decision_path = out / "decision.json"
     if decision_path.exists():

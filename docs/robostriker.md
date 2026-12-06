@@ -64,6 +64,8 @@ This reproduction uses the preview's robot and implicit actuators in Isaac Lab. 
 
 The robot is the authors' `assets/unitree_description/urdf/g1/main.urdf`, SHA256 `45b6c2203ce1ca0f78c16b3040d62515ebd57b48a217369de20cbee593b5d0fc`. It contains 29 revolute joints and 10 fixed joints. Its contact geometry is 28 cylinders and one sphere. The released importer converts the cylinders to capsules; the runtime audit confirms 28 active capsule colliders and one sphere per robot. Each wrist has a cylinder of radius 0.05 m and length 0.05 m before conversion. These are the paper authors' simplified colliders, distinct from the detailed visual meshes.
 
+Each wrist collider is offset 0.075 m along local X and rotated about local Y. The fixed rubber-hand links contain visual geometry but no separate colliders. Their contact therefore comes from the wrist shape, following the released model.
+
 `run.py --video --collision-view --num-envs 1` records copies of the imported collision shapes at the measured link poses. Those display copies have no collision or mass properties. `robot.json` records the source hash, imported collider paths and actual actuator parameters. The original articulation and contact geometry remain active.
 
 ## Local training

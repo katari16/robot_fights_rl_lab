@@ -1,12 +1,69 @@
 {
   "status": "original_retained",
-  "text": "The released controller remains the baseline. The first independent comparison found no reliable improvement from local training: 51.14% bout score for the selected candidate versus 51.06% for the original. The balance experiment is still being evaluated. Paper benchmark parity remains unverified.",
-  "comparison": "held-out-comparison-c250-verified",
-  "candidate": "league-c/candidate_00250.pt",
+  "text": "Six completed training experiments added 145 million simulation steps. No candidate passed both development and independent evaluation. In the last unused-seed comparison, the balance candidate scored 52.03% versus 50.60% for the original; the improvement interval was \u22120.46 to +3.34 percentage points and falls were essentially unchanged. The released policy remains the baseline. Paper benchmark parity is unverified.",
+  "comparison": "held-out-comparison-f400",
+  "candidate": "league-f/candidate_00400.pt",
   "candidate_bouts": 3072,
   "baseline_bouts": 3072,
-  "score_difference": 0.0008138020833333334,
-  "score_difference_95": [-0.017578125, 0.01904296875],
+  "score_difference": 0.014322916666666666,
+  "score_difference_95": [
+    -0.004557291666666667,
+    0.03336995442708327
+  ],
+  "fall_difference_95": [
+    -0.01953125,
+    0.024739583333333332
+  ],
+  "metrics": {
+    "league-f": {
+      "bouts": 3072,
+      "win": 1043,
+      "draw": 1111,
+      "loss": 918,
+      "win_rate": 0.3395182291666667,
+      "win_rate_wilson_95": [
+        0.322982065720501,
+        0.3564552629117667
+      ],
+      "score": 0.5203450520833334,
+      "engagement_rate": 0.4478973458133867,
+      "base_orientation_stability": 0.9734026381051798,
+      "estimated_torque_mean_abs_change_Nm": 2.787627814964541,
+      "attempts": 108571.0,
+      "landed_attempts": 9061.0,
+      "local_landing_rate": 0.08345690838253308,
+      "fall_rate": 0.2994791666666667
+    },
+    "league-a": {
+      "bouts": 3072,
+      "win": 946,
+      "draw": 1217,
+      "loss": 909,
+      "win_rate": 0.3079427083333333,
+      "win_rate_wilson_95": [
+        0.29186607979836093,
+        0.3244990802280851
+      ],
+      "score": 0.5060221354166666,
+      "engagement_rate": 0.45934997440858827,
+      "base_orientation_stability": 0.9733233549094699,
+      "estimated_torque_mean_abs_change_Nm": 2.779521051335377,
+      "attempts": 107255.0,
+      "landed_attempts": 9025.0,
+      "local_landing_rate": 0.0841452612931798,
+      "fall_rate": 0.296875
+    }
+  },
+  "completed_training_runs": 6,
+  "additional_environment_steps": 144998400,
+  "frozen_controller_unchanged_in_all_runs": true,
   "promoted_checkpoint": null,
-  "paper_parity": false
+  "paper_parity": false,
+  "benchmark_gaps": [
+    "Comparison opponent checkpoints and official benchmark driver absent from the preview",
+    "Different runtime version, termination rules and strike metric"
+  ],
+  "earlier_independent_comparison": "held-out-comparison-c250-verified",
+  "experimental_checkpoint": "fighter/checkpoints/robostriker/league_f_400.pt",
+  "experimental_checkpoint_sha256": "d35fd0b5e01a8d52edf1b9ac655f1fb6f8c0ff8f73d1f22b0574e429f35b5917"
 }
