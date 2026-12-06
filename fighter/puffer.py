@@ -49,6 +49,12 @@ def probabilities(scores):
     return weights / weights.sum()
 
 
+def write_json(path, value):
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(value, indent=2) + "\n")
+    temporary.replace(path)
+
+
 class FighterPufferEnv(pufferlib.PufferEnv):
     def __init__(
         self,
@@ -260,7 +266,13 @@ def export(policy, template, path, samples):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--initial", type=Path, required=True)
+    starting = parser.add_mutually_exclusive_group(required=True)
+    starting.add_argument("--initial", type=Path)
+    starting.add_argument(
+        "--resume-run",
+        type=Path,
+        help="Restore native weights and Adam state; start fresh matches",
+    )
     parser.add_argument("--anchors", nargs="*", type=Path, default=[])
     parser.add_argument("--envs", type=int, default=4)
     parser.add_argument("--updates", type=int, default=8)
@@ -290,9 +302,26 @@ def main():
     np.random.seed(args.seed)
     output = args.output.resolve()
     output.mkdir(parents=True)
-    initial = args.initial.resolve()
+    initial = (
+        args.resume_run / "initial.zip" if args.resume_run else args.initial
+    ).resolve()
     names = tuple(n for n in ORDER if n in library())
     parent = verify(initial, names)
+    native_state = None
+    native_model = None
+    if args.resume_run:
+        if (
+            parent.get("puffer_revision") != PUFFER_REVISION
+            or parent["robot_model"] != args.robot
+        ):
+            parser.error(
+                "Native continuation requires the same PufferLib revision and robot profile"
+            )
+        directory = args.resume_run.resolve() / "native/g1_fighter_fighter"
+        native_state = torch.load(
+            directory / "trainer_state.pt", map_location="cuda", weights_only=True
+        )
+        native_model = directory / native_state["model_name"]
     qualification = ROOT / f"fighter/skills/{args.robot}-mjlab-qualification.json"
     admitted = json.loads(qualification.read_text())["admitted"]
     for name, digest in parent["skills_sha256"].items():
@@ -337,16 +366,27 @@ def main():
     )
     source = MaskablePPO.load(initial, device="cpu")
     policy = SkillPolicy(copy.deepcopy(source.policy)).to("cuda")
-    with torch.no_grad():
-        policy.model.value_net.weight.mul_(REWARD_SCALE)
-        policy.model.value_net.bias.mul_(REWARD_SCALE)
+    if native_state is not None:
+        policy.load_state_dict(
+            torch.load(native_model, map_location="cuda", weights_only=True)
+        )
+    elif parent.get("trainer") != "PufferLib.PuffeRL":
+        with torch.no_grad():
+            policy.model.value_net.weight.mul_(REWARD_SCALE)
+            policy.model.value_net.bias.mul_(REWARD_SCALE)
     manifest = {
         "trainer": "PufferLib.PuffeRL",
         "puffer_revision": PUFFER_REVISION,
         "checkpoint_kind": "inference_export",
         "initial": str(initial),
+        "resume_run": str(args.resume_run.resolve()) if args.resume_run else None,
+        "native_parent_sha256": hashlib.sha256(native_model.read_bytes()).hexdigest()
+        if native_model
+        else None,
         "parent_samples": {
-            "count": source.num_timesteps,
+            "count": native_state["global_step"]
+            if native_state
+            else source.num_timesteps,
             "unit": parent.get("sample_unit", "5hz_ticks"),
         },
         "sample_unit": "skill_decisions",
@@ -374,9 +414,14 @@ def main():
         "training_started": time.time(),
         "snapshots": [],
     }
-    (output / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_json(output / "run.json", manifest)
     export(policy, initial, output / "initial.zip", 0)
     anchors = [str(p.resolve()) for p in [initial, *args.anchors]]
+    if args.resume_run:
+        anchors.extend(
+            json.loads((args.resume_run / "league.json").read_text())["checkpoints"]
+        )
+        anchors = list(dict.fromkeys(anchors))
     league = output / "league.json"
     league.write_text(json.dumps({"checkpoints": anchors}))
     vec = pufferlib.vector.make(
@@ -392,8 +437,13 @@ def main():
         batch_size=args.envs,
         seed=args.seed,
     )
-    learner = QuietPuffeRL(config, vec, policy, logger=JsonLogger(output))
+    learner = None
     try:
+        learner = QuietPuffeRL(config, vec, policy, logger=JsonLogger(output))
+        if native_state is not None:
+            learner.optimizer.load_state_dict(native_state["optimizer_state_dict"])
+            for group in learner.optimizer.param_groups:
+                group["lr"] = args.learning_rate
         for update in range(args.updates):
             learner.evaluate()
             learner.train()
@@ -402,19 +452,23 @@ def main():
             manifest["snapshots"].append(path.name)
             manifest["timesteps"] = learner.global_step
             manifest["elapsed_seconds"] = time.time() - manifest["training_started"]
-            (output / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")
+            write_json(output / "run.json", manifest)
             anchors.append(str(path))
             temporary = league.with_suffix(".tmp")
             temporary.write_text(json.dumps({"checkpoints": anchors}))
             temporary.replace(league)
     finally:
-        native_checkpoint = learner.close()
+        if learner is None:
+            vec.close()
+        else:
+            native_checkpoint = learner.close()
         for process in vec.processes:
             process.join(timeout=10)
-        learner.utilization.join(timeout=5)
+        if learner is not None:
+            learner.utilization.join(timeout=5)
     manifest["training_completed"] = time.time()
     manifest["native_checkpoint"] = native_checkpoint
-    (output / "run.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_json(output / "run.json", manifest)
     print(
         f"Completed {learner.global_step} skill decisions; saved {native_checkpoint}",
         flush=True,
