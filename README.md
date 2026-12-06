@@ -1,10 +1,12 @@
 # Robot fights RL lab
 
-[![Two gloved G1 robots in the RSL arena](docs/experiments/fighter/07-mode15-agile.gif)](docs/experiments/fighter/07-mode15-agile.mp4)
+[![RoboStriker G1 fighters in contact physics](docs/experiments/robostriker/00-release.gif)](docs/experiments/robostriker/00-release.mp4)
 
-[Watch the contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Experiment diary with videos](docs/experiments/fighter/index.html) · [Setup and training](docs/fighter.md) · [Geometry and actuators](docs/g1_physics.md)
+[Watch the released fighter](docs/experiments/robostriker/00-release.mp4) · [Boxing experiment diary](docs/experiments/robostriker/index.html) · [RoboStriker setup and training](docs/robostriker.md)
 
-Two Unitree G1 mode 15 robots share contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. The opening video shows measured punches and a kick beside their collision geometry. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays the live simulation, with keyboard and gamepad controls.
+The current experiment reproduces RoboStriker's released controller with the authors' boxing URDF and collision geometry in Isaac Lab. A local strategy learner trains against frozen original and historical opponents while retaining the motion prior and decoder. The diary records measured results and failed candidates. Matching the paper's numbers remains unverified because its comparison checkpoints and benchmark driver are absent from the preview.
+
+The earlier stack places two Unitree G1 mode 15 robots in shared contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays that simulation, with keyboard and gamepad controls. [Contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Earlier diary](docs/experiments/fighter/index.html) · [Geometry and actuators](docs/g1_physics.md).
 
 ```bash
 uv sync --project fighter --extra mjlab --locked

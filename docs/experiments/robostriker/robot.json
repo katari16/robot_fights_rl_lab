@@ -1,0 +1,354 @@
+{
+  "asset": "RoboStriker author release: assets/unitree_description/urdf/g1/main.urdf",
+  "urdf_sha256": "45b6c2203ce1ca0f78c16b3040d62515ebd57b48a217369de20cbee593b5d0fc",
+  "joint_types": {
+    "fixed": 10,
+    "revolute": 29
+  },
+  "urdf_collision_geometry": {
+    "sphere": 1,
+    "cylinder": 28
+  },
+  "replace_cylinders_with_capsules": true,
+  "self_collision": true,
+  "imported_colliders": [
+    {
+      "path": "/World/envs/env_0/robotA/pelvis/collisions/mesh_0/sphere",
+      "type": "Sphere",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_hip_roll_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_knee_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_1/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_2/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_3/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_4/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_5/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_ankle_roll_link/collisions/mesh_6/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_hip_roll_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_knee_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_1/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_2/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_3/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_4/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_5/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_ankle_roll_link/collisions/mesh_6/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/torso_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/torso_link/collisions/mesh_1/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/torso_link/collisions/mesh_2/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/torso_link/collisions/mesh_3/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_shoulder_yaw_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_elbow_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/left_wrist_yaw_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_shoulder_yaw_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_elbow_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    },
+    {
+      "path": "/World/envs/env_0/robotA/right_wrist_yaw_link/collisions/mesh_0/capsule",
+      "type": "Capsule",
+      "enabled": true
+    }
+  ],
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "actuators": {
+    "legs": "ImplicitActuator",
+    "feet": "ImplicitActuator",
+    "waist": "ImplicitActuator",
+    "waist_yaw": "ImplicitActuator",
+    "arms": "ImplicitActuator"
+  },
+  "joint_stiffness": [
+    40.179237365722656,
+    40.179237365722656,
+    40.179237365722656,
+    99.09842681884766,
+    99.09842681884766,
+    28.501245498657227,
+    40.179237365722656,
+    40.179237365722656,
+    28.501245498657227,
+    99.09842681884766,
+    99.09842681884766,
+    14.250622749328613,
+    14.250622749328613,
+    28.501245498657227,
+    28.501245498657227,
+    14.250622749328613,
+    14.250622749328613,
+    28.501245498657227,
+    28.501245498657227,
+    14.250622749328613,
+    14.250622749328613,
+    14.250622749328613,
+    14.250622749328613,
+    14.250622749328613,
+    14.250622749328613,
+    16.77832794189453,
+    16.77832794189453,
+    16.77832794189453,
+    16.77832794189453
+  ],
+  "joint_damping": [
+    2.557889699935913,
+    2.557889699935913,
+    2.557889699935913,
+    6.308801651000977,
+    6.308801651000977,
+    1.8144457340240479,
+    2.557889699935913,
+    2.557889699935913,
+    1.8144457340240479,
+    6.308801651000977,
+    6.308801651000977,
+    0.9072228670120239,
+    0.9072228670120239,
+    1.8144457340240479,
+    1.8144457340240479,
+    0.9072228670120239,
+    0.9072228670120239,
+    1.8144457340240479,
+    1.8144457340240479,
+    0.9072228670120239,
+    0.9072228670120239,
+    0.9072228670120239,
+    0.9072228670120239,
+    0.9072228670120239,
+    0.9072228670120239,
+    1.0681414604187012,
+    1.0681414604187012,
+    1.0681414604187012,
+    1.0681414604187012
+  ],
+  "joint_armature": [
+    0.010177520103752613,
+    0.010177520103752613,
+    0.010177520103752613,
+    0.025101924315094948,
+    0.025101924315094948,
+    0.007219450082629919,
+    0.010177520103752613,
+    0.010177520103752613,
+    0.007219450082629919,
+    0.025101924315094948,
+    0.025101924315094948,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.007219450082629919,
+    0.007219450082629919,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.007219450082629919,
+    0.007219450082629919,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.0036097250413149595,
+    0.0042500002309679985,
+    0.0042500002309679985,
+    0.0042500002309679985,
+    0.0042500002309679985
+  ],
+  "joint_effort_limits": [
+    88.0,
+    88.0,
+    88.0,
+    139.0,
+    139.0,
+    50.0,
+    88.0,
+    88.0,
+    50.0,
+    139.0,
+    139.0,
+    25.0,
+    25.0,
+    50.0,
+    50.0,
+    25.0,
+    25.0,
+    50.0,
+    50.0,
+    25.0,
+    25.0,
+    25.0,
+    25.0,
+    25.0,
+    25.0,
+    5.0,
+    5.0,
+    5.0,
+    5.0
+  ],
+  "joint_vel_limits": [
+    32.0,
+    32.0,
+    32.0,
+    20.0,
+    20.0,
+    37.0,
+    32.0,
+    32.0,
+    37.0,
+    20.0,
+    20.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    37.0,
+    22.0,
+    22.0,
+    22.0,
+    22.0
+  ]
+}

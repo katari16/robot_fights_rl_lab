@@ -1,0 +1,72 @@
+[
+  {
+    "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "sha256": "97e0653b62a51e2d16de061ff94b77a0de7bbd4d2daeda42c29db6326a2a6852",
+    "opponent": "ego",
+    "opponent_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+    "seed": 7101,
+    "candidate_side": 0,
+    "num_envs": 64,
+    "steps": 2500,
+    "elapsed_s": 325.2397284989711,
+    "protocol": "deterministic actors; release fall/timeout rules; one first bout per environment",
+    "paper_parity": false,
+    "censored": 0,
+    "result": {
+      "bouts": 64,
+      "win": 24,
+      "draw": 16,
+      "loss": 24,
+      "win_rate": 0.375,
+      "win_rate_wilson_95": [
+        0.2666580388810532,
+        0.4974984668617358
+      ],
+      "score": 0.5,
+      "engagement_rate": 0.48733709159241073,
+      "base_orientation_stability": 0.9747917886111869,
+      "estimated_torque_mean_abs_change_Nm": 2.7600174565282583,
+      "attempts": 3359.0,
+      "landed_attempts": 262.0,
+      "local_landing_rate": 0.07799940458469783,
+      "fall_rate": 0.375
+    },
+    "evaluation": "fighter/output/robostriker/development-initial",
+    "label": "league-a/candidate_00000"
+  },
+  {
+    "checkpoint": "fighter/output/robostriker/league-a/candidate_00050.pt",
+    "sha256": "44d2e7c196ee7012542077c24ba3ccab2a83e3f31eeb5592c7581ade8a5cfaab",
+    "opponent": "ego",
+    "opponent_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+    "seed": 7101,
+    "candidate_side": 0,
+    "num_envs": 64,
+    "steps": 2500,
+    "elapsed_s": 383.9343537930399,
+    "protocol": "deterministic actors; release fall/timeout rules; one first bout per environment",
+    "paper_parity": false,
+    "censored": 0,
+    "result": {
+      "bouts": 64,
+      "win": 24,
+      "draw": 12,
+      "loss": 28,
+      "win_rate": 0.375,
+      "win_rate_wilson_95": [
+        0.2666580388810532,
+        0.4974984668617358
+      ],
+      "score": 0.46875,
+      "engagement_rate": 0.48496323829276533,
+      "base_orientation_stability": 0.9745303337863725,
+      "estimated_torque_mean_abs_change_Nm": 2.756055380290947,
+      "attempts": 3435.0,
+      "landed_attempts": 302.0,
+      "local_landing_rate": 0.08791848617176128,
+      "fall_rate": 0.4375
+    },
+    "evaluation": "fighter/output/robostriker/development-a50",
+    "label": "league-a/candidate_00050"
+  }
+]

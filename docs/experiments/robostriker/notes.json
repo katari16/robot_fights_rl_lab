@@ -1,0 +1,29 @@
+[
+  {
+    "stage": "Released checkpoint \u00b7 no local training",
+    "title": "Reproduce the moving fighter",
+    "text": "Loaded the authors' checkpoint, robot assets and contact geometry. Both robots stay upright during this first prescribed 15-second recording of seed 7101. The camera follows their movement. The motion comes from articulated physics and policy inference, not pose playback.",
+    "video": "00-release.mp4"
+  },
+  {
+    "stage": "Author robot model",
+    "title": "Verify the collision geometry",
+    "text": "The released boxing URDF imports as 28 capsules and one sphere per robot, with self-collision active. This recording displays exact copies of those imported shapes at the measured link poses. It preserves the original articulation, contacts and actuators. The model hash and actual actuator parameters are recorded in robot.json.",
+    "video": "01-collision-geometry.mp4"
+  },
+  {
+    "stage": "Baseline comparison",
+    "title": "Check both released policy types",
+    "text": "Evaluated best-response and average-policy weights separately. Across 256 first bouts, the original best-response pair produced 85 wins, 88 draws and 83 losses for robot A. The average pair produced 111 wins, 35 draws and 110 losses, with more falls and lower engagement. Continue from a best-response actor; retain the averages as a diagnostic baseline. These two self-matchups do not establish a cross-play ranking."
+  },
+  {
+    "stage": "Local learning \u00b7 league-a",
+    "title": "Train a strategy copy",
+    "text": "Freeze the decoder, prior and normalization. Continue PPO against the original fighters and historical copies. Isolate punch-history buffers for each robot and clear them on reset. Evaluate saved candidates independently before deciding whether any update is better."
+  },
+  {
+    "stage": "Local learning \u00b7 league-b",
+    "title": "Reward identified contacts and bout outcomes",
+    "text": "The preview can associate unrelated forces on a fist and torso. This branch rewards a measured wrist-to-opponent-torso strike once per attempt, subtracts the opponent's strikes and adds a terminal win/loss bonus. It starts again from the released actor so the comparison does not hide a changed starting policy."
+  }
+]
