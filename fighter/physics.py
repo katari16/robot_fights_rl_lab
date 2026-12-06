@@ -1,5 +1,7 @@
 """Physical integration backends. Viewer poses are read-only copies of these states."""
 
+import os
+
 import mujoco
 
 
@@ -54,6 +56,14 @@ class MjlabPhysics:
         )
         self.sim = Simulation(1, cfg, model, device)
         self.model, self.data = model, self.sim.mj_data
+        self.readback_mode = os.environ.get("FIGHTER_MJLAB_READBACK", "packed")
+        if self.readback_mode not in ("packed", "full"):
+            raise ValueError("FIGHTER_MJLAB_READBACK must be packed or full")
+        self.readback = None
+        if self.readback_mode == "packed":
+            from fighter.readback import PackedReadback
+
+            self.readback = PackedReadback(self.sim.wp_data, device)
 
     def _write(self, field):
         target = getattr(self.sim.data, field)
@@ -78,16 +88,16 @@ class MjlabPhysics:
         # Includes contacts and reordered constraint forces from the GPU solver.
         # CPU mj_forward is deliberately not called: it would recompute forces
         # using a different solver instead of reporting the GPU's actual result.
-        self.mjwarp.get_data_into(self.data, self.model, self.sim.wp_data)
+        snapshot = self.readback.read() if self.readback else self.sim.wp_data
+        self.mjwarp.get_data_into(self.data, self.model, snapshot)
+        if int(snapshot.nacon.numpy()[0]) > self.sim.wp_data.naconmax:
+            raise RuntimeError("mjlab contact capacity exceeded")
+        if int(snapshot.nefc.numpy()[0]) > self.sim.wp_data.njmax:
+            raise RuntimeError("mjlab constraint capacity exceeded")
 
     def step(self):
         self.sim.step()
         self._read()
-        wp_data = self.sim.wp_data
-        if int(wp_data.nacon.numpy()[0]) > wp_data.naconmax:
-            raise RuntimeError("mjlab contact capacity exceeded")
-        if int(wp_data.nefc.numpy()[0]) > wp_data.njmax:
-            raise RuntimeError("mjlab constraint capacity exceeded")
 
 
 def make_physics(model, backend, device):

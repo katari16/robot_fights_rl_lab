@@ -1,0 +1,33 @@
+{
+  "backend": "mjlab",
+  "robot": "boxing",
+  "runs": [
+    {
+      "readback": "full",
+      "control_ticks": 400,
+      "seconds": 7.074696467956528,
+      "control_ticks_per_second": 56.53952813547871,
+      "simulated_seconds_per_second": 1.1307905627095742,
+      "peak_contact_force_n": 220.64906311035156,
+      "score": [
+        1,
+        0
+      ]
+    },
+    {
+      "readback": "packed",
+      "control_ticks": 400,
+      "seconds": 4.786954442970455,
+      "control_ticks_per_second": 83.56043592338587,
+      "simulated_seconds_per_second": 1.6712087184677176,
+      "peak_contact_force_n": 220.23707580566406,
+      "score": [
+        1,
+        0
+      ]
+    }
+  ],
+  "speedup": 1.4779118022202147,
+  "max_qpos_difference": 0.0031900182366371155,
+  "exact_trajectory_match": false
+}
