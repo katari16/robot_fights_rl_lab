@@ -56,6 +56,10 @@ def plot(manifest, output):
     fig.legend(handles, labels, ncol=3, loc="upper center", frameon=False)
     fig.subplots_adjust(top=0.8, bottom=0.22, wspace=0.15)
     fig.savefig(output, bbox_inches="tight", facecolor="white")
+    if output.suffix == ".svg":
+        output.write_text(
+            "\n".join(line.rstrip() for line in output.read_text().splitlines()) + "\n"
+        )
     plt.close(fig)
 
 
