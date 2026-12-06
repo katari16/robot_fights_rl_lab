@@ -72,5 +72,21 @@
     "stage": "Development \u00b7 1,024 first bouts per candidate",
     "title": "Increase the comparison size",
     "text": "The baseline scored 50.5%. League C update 250 scored 51.7%, with a score-difference interval of \u22121.8 to +4.2 percentage points. The completed 39.32 million-step run scored 50.6%. Neither passed the acceptance gate. The original controller remains the reference."
+  },
+  {
+    "stage": "Video comparison \u00b7 44.24 million inherited local steps \u00b7 seed 7101",
+    "title": "Record the continuation",
+    "text": "League D update 200 has inherited 24.58 million steps from its starting checkpoint and adds 19.66 million. Both robots remain above the fall threshold throughout this 15-second recording. The opponent lands four measured strikes and the candidate lands none. This remains an experimental policy; staying upright in one clip does not establish improved fighting performance.",
+    "video": "04-lower-noise.mp4"
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Check the change in exploration",
+    "text": "The baseline scored 51.0%. The continuation scored 48.0% at update 50 and 48.8% at update 100, with higher point estimates for falls. Its starting checkpoint scored 49.8% in the same comparison. None passed the acceptance gate."
+  },
+  {
+    "stage": "Local learning \u00b7 league-e",
+    "title": "Relax the strategy penalty",
+    "text": "Repeat the continuation from the same checkpoint and training seed, reducing the behavior-anchor coefficient from 0.02 to 0.0002. Keep the 35% starting noise scale, zero entropy bonus, motion discriminator, task rewards and opponent mixture. The hypothesis is that the earlier penalty held the strategy too close to its starting outputs. Evaluate this branch before accepting that explanation."
   }
 ]
