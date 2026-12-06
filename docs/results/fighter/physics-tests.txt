@@ -1,0 +1,70 @@
+test_busy_action_mask_and_hold_cannot_cancel (test_contract.BoxingContractTests.test_busy_action_mask_and_hold_cannot_cancel) ... ok
+test_each_tracker_owns_its_history (test_contract.BoxingContractTests.test_each_tracker_owns_its_history) ... ok
+test_gloves_preserve_dynamics_and_joint_order (test_contract.BoxingContractTests.test_gloves_preserve_dynamics_and_joint_order) ... ok
+test_gymnasium_contract (test_contract.BoxingContractTests.test_gymnasium_contract) ... ok
+test_hold_does_not_score (test_contract.BoxingContractTests.test_hold_does_not_score) ... ok
+test_match_clock_is_terminal (test_contract.BoxingContractTests.test_match_clock_is_terminal) ... ok
+test_mirrored_players_have_matching_initial_observations (test_contract.BoxingContractTests.test_mirrored_players_have_matching_initial_observations) ... ok
+test_real_contact_awards_at_most_one_point_per_strike (test_contract.BoxingContractTests.test_real_contact_awards_at_most_one_point_per_strike) ... ok
+test_reference_fps_is_not_silently_assumed (test_contract.BoxingContractTests.test_reference_fps_is_not_silently_assumed) ... ok
+test_request_preserves_state_and_recurrent_memory (test_contract.BoxingContractTests.test_request_preserves_state_and_recurrent_memory) ... ok
+test_terminal_result_uses_player_perspective (test_contract.BoxingContractTests.test_terminal_result_uses_player_perspective) ... ok
+test_upstream_observation_dimensions (test_contract.BoxingContractTests.test_upstream_observation_dimensions) ... ok
+test_busy_action_mask_and_hold_cannot_cancel (test_contract.ContractTests.test_busy_action_mask_and_hold_cannot_cancel) ... ok
+test_each_tracker_owns_its_history (test_contract.ContractTests.test_each_tracker_owns_its_history) ... ok
+test_gymnasium_contract (test_contract.ContractTests.test_gymnasium_contract) ... ok
+test_hold_does_not_score (test_contract.ContractTests.test_hold_does_not_score) ... ok
+test_match_clock_is_terminal (test_contract.ContractTests.test_match_clock_is_terminal) ... ok
+test_mirrored_players_have_matching_initial_observations (test_contract.ContractTests.test_mirrored_players_have_matching_initial_observations) ... ok
+test_real_contact_awards_at_most_one_point_per_strike (test_contract.ContractTests.test_real_contact_awards_at_most_one_point_per_strike) ... ok
+test_reference_fps_is_not_silently_assumed (test_contract.ContractTests.test_reference_fps_is_not_silently_assumed) ... ok
+test_request_preserves_state_and_recurrent_memory (test_contract.ContractTests.test_request_preserves_state_and_recurrent_memory) ... ok
+test_terminal_result_uses_player_perspective (test_contract.ContractTests.test_terminal_result_uses_player_perspective) ... ok
+test_upstream_observation_dimensions (test_contract.ContractTests.test_upstream_observation_dimensions) ... ok
+test_decision_rollout_preserves_physics_and_match_return (test_contract.DecisionEventTests.test_decision_rollout_preserves_physics_and_match_return) ... ok
+test_match_can_end_during_an_unfinished_skill (test_contract.DecisionEventTests.test_match_can_end_during_an_unfinished_skill) ... ok
+test_device_integrates_and_host_is_only_a_mirror (test_mjlab.MjlabTests.test_device_integrates_and_host_is_only_a_mirror) ... /home/hans/repos/robot_fights_rl_lab/fighter/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 17.676s
+
+OK
+Warp 1.12.0 initialized:
+   CUDA Toolkit 12.9, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "NVIDIA RTX PRO 6000 Blackwell Server Edition" (95 GiB, sm_120, mempool enabled)
+   Kernel cache:
+     /home/hans/.cache/warp/1.12.0
+Warp DeprecationWarning: The symbol `warp.context.runtime` will soon be removed from the public API. It can still be accessed from `warp._src.context.runtime` but might be changed or removed without notice.
+Module mujoco_warp._src.smooth 12773d5 load on device 'cuda:0' took 14.15 ms  (cached)
+Module mujoco_warp._src.collision_driver 4d8b905 load on device 'cuda:0' took 8.52 ms  (cached)
+Module _nxn_broadphase__locals__kernel_551438e6 551438e load on device 'cuda:0' took 8.51 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_cadd76e2 cadd76e load on device 'cuda:0' took 9.53 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_3ac06f76 3ac06f7 load on device 'cuda:0' took 10.26 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_44d4762a 44d4762 load on device 'cuda:0' took 9.66 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_d7cd06ec d7cd06e load on device 'cuda:0' took 9.39 ms  (cached)
+Module ccd_kernel_builder__locals__ccd_kernel_97e2001d 97e2001 load on device 'cuda:0' took 9.76 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_06dd5124 06dd512 load on device 'cuda:0' took 9.57 ms  (cached)
+Module mujoco_warp._src.constraint abf7b17 load on device 'cuda:0' took 10.24 ms  (cached)
+Module mujoco_warp._src.sensor a122b42 load on device 'cuda:0' took 10.12 ms  (cached)
+Module _actuator_velocity__locals__actuator_velocity_cdd30fec b7d3b45 load on device 'cuda:0' took 8.80 ms  (cached)
+Module mujoco_warp._src.passive f6d4bb4 load on device 'cuda:0' took 9.69 ms  (cached)
+Module mujoco_warp._src.forward 6f039ed load on device 'cuda:0' took 9.37 ms  (cached)
+Module mujoco_warp._src.support 343d1ae load on device 'cuda:0' took 8.46 ms  (cached)
+Module mujoco_warp._src.solver f11a68d load on device 'cuda:0' took 9.36 ms  (cached)
+Module solve_init_jaref__locals__kernel_086968fe 086968f load on device 'cuda:0' took 8.45 ms  (cached)
+Module mul_m_sparse__locals___mul_m_sparse_3795f265 3795f26 load on device 'cuda:0' took 9.02 ms  (cached)
+Module update_constraint_gauss_cost__locals__kernel_162d44db 162d44d load on device 'cuda:0' took 8.51 ms  (cached)
+Module update_gradient_JTDAJ_sparse_tiled__locals__kernel_4f0ad3f5 dda25af load on device 'cuda:0' took 30.66 ms  (cached)
+Module update_gradient_cholesky_blocked__locals__kernel_1002f225 770fd68 load on device 'cuda:0' took 123.20 ms  (cached)
+Module linesearch_jv_fused__locals__kernel_7102303f 7102303 load on device 'cuda:0' took 8.62 ms  (cached)
+Module linesearch_prepare_gauss__locals__kernel_90a0d64b 90a0d64 load on device 'cuda:0' took 9.11 ms  (cached)
+Module mujoco_warp._src.derivative ed5cf13 load on device 'cuda:0' took 8.66 ms  (cached)
+Module reset_data__locals__reset_xfrc_applied_f86f0829 f86f082 load on device 'cuda:0' took 8.41 ms  (cached)
+Module reset_data__locals__reset_qM_1511185b 1511185 load on device 'cuda:0' took 8.60 ms  (cached)
+Module reset_data__locals__reset_mocap_11135362 1113536 load on device 'cuda:0' took 8.43 ms  (cached)
+Module reset_data__locals__reset_contact_76c1c25e 76c1c25 load on device 'cuda:0' took 8.61 ms  (cached)
+Module reset_data__locals__reset_nworld_d108b6ac d108b6a load on device 'cuda:0' took 8.50 ms  (cached)

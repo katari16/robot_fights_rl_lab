@@ -1,6 +1,6 @@
 {
   "introduction": "Two G1 robots share contact physics. Kimodo supplies pose-conditioned motions, GigaBrain executes them, and a separate policy learns when to select a skill. These are simulation experiments; no hardware trial is claimed.",
-  "evaluation_note": "Development comparisons use seeds 1001\u20131003, both starting sides, and 30-second matches. Every video starts with the first recorded seed and side. Six matches per opponent are a small diagnostic sample. Original failures remain visible. Glove and ungloved results are separate experiments.",
+  "evaluation_note": "Development comparisons use seeds 1001\u20131003, both starting sides, and 30-second matches. Every video starts with the first recorded seed and side. Six matches per opponent are a small diagnostic sample. Original failures remain visible. Glove and ungloved results are separate experiments. Policy comparisons above used CPU MuJoCo. The later mjlab contact check has its own controlled protocol and is not a policy win-rate comparison.",
   "entries": [
     {
       "stage": "Skill qualification",
@@ -15,14 +15,16 @@
       "poster": "00-initial.poster.jpg",
       "caption": "First 12 seconds of seed 1001, robot 1 controlled by the initial selector; robot 2 uses the cyclic opponent.",
       "evaluation": "evaluation-initial.json",
-      "policy": "fighter/output/run_01/initial.zip"
+      "policy": "fighter/output/run_01/initial.zip",
+      "plot_label": "Initial"
     },
     {
       "stage": "Ungloved \u00b7 4,096 training steps",
       "title": "No measured improvement",
       "note": "Action probabilities changed, but deterministic choices and match outcomes stayed the same.",
       "evaluation": "evaluation-4096.json",
-      "policy": "fighter/output/run_01/round_00.zip"
+      "policy": "fighter/output/run_01/round_00.zip",
+      "plot_label": "4,096 ticks"
     },
     {
       "stage": "Ungloved \u00b7 8,192 training steps",
@@ -32,7 +34,8 @@
       "policy": "fighter/output/run_01/round_01.zip",
       "video": "02-regression.mp4",
       "poster": "02-regression.poster.jpg",
-      "caption": "First 12 seconds of the same seed 1001 and side, after 8,192 training steps."
+      "caption": "First 12 seconds of the same seed 1001 and side, after 8,192 training steps.",
+      "plot_label": "8,192 ticks"
     },
     {
       "stage": "Ungloved \u00b7 16,384 cumulative training steps",
@@ -42,7 +45,8 @@
       "policy": "fighter/output/run_02/round_00.zip",
       "video": "03-corrected.mp4",
       "poster": "03-corrected.poster.jpg",
-      "caption": "First 12 seconds of seed 1001, same starting side and opponent as the earlier entries."
+      "caption": "First 12 seconds of seed 1001, same starting side and opponent as the earlier entries.",
+      "plot_label": "16,384 ticks"
     },
     {
       "stage": "Gloved \u00b7 transfer before further training",
@@ -52,7 +56,24 @@
       "policy": "fighter/output/run_02/round_00.zip",
       "video": "04-boxing.mp4",
       "poster": "04-boxing.poster.jpg",
-      "caption": "First 12 seconds of seed 1001 with the glove model. Red gloves use the transferred selector; blue gloves use the cyclic opponent."
+      "caption": "First 12 seconds of seed 1001 with the glove model. Red gloves use the transferred selector; blue gloves use the cyclic opponent.",
+      "plot_label": "Transfer"
+    },
+    {
+      "stage": "Gloved \u00b7 4,096 additional fixed-rate steps",
+      "title": "Gloved fine-tuning regresses",
+      "note": "Fine-tuning again favored repeated right punches. Standing scores increased, while the cyclic-attacker result fell to zero wins, two draws and four losses. The next comparison keeps the starting checkpoint and optimizer settings fixed: decision-event training with the original opponents versus an active-opponent population with three fixed strike specialists.",
+      "evaluation": "evaluation-boxing-4096.json",
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "plot_label": "+4,096 ticks"
+    },
+    {
+      "stage": "mjlab GPU \u00b7 contact verification",
+      "title": "Verify physical response",
+      "note": "The live demo previously defaulted to 2.1 m air practice. It now starts at 0.65 m and uses mjlab GPU physics. With identical commands, a kick displaced the opponent 12.6 cm with collision enabled and 1.1 cm without. Punches produced 43.5 N and 29.2 N peaks; the kick peaked at 221 N. These measurements include a one-second standing period before each strike. No hardware calibration or tactical improvement is claimed.",
+      "video": "05-mjlab-contacts.mp4",
+      "poster": "05-mjlab-contacts.poster.jpg",
+      "caption": "Measured mjlab states and contact locations. Left: robot surfaces. Right: physical collision shapes. Each six-second segment resets to the same standing setup; no pose is imposed during a strike."
     }
   ]
 }

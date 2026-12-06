@@ -1,10 +1,10 @@
 # European Robot Fighting League
 
-[![Two gloved G1 robots in shared contact physics](experiments/fighter/04-boxing.gif)](experiments/fighter/04-boxing.mp4)
+[![Two gloved G1 robots in shared contact physics](experiments/fighter/05-mjlab-contacts.gif)](experiments/fighter/05-mjlab-contacts.mp4)
 
-[Watch the fight](experiments/fighter/04-boxing.mp4) · [Run the live demo](fighter.md) · [Experiment diary and videos](experiments/fighter/index.html)
+[Watch the contact test](experiments/fighter/05-mjlab-contacts.mp4) · [Run the live demo](fighter.md) · [Experiment diary and videos](experiments/fighter/index.html)
 
-*Two independent GigaBrain controllers execute Kimodo-derived skills in one MuJoCo world. A learned selector chooses moves; the opposing controller responds through shared contact physics. The diary separates generated references, qualified skills and measured policy evaluations.*
+*Measured punches and a kick in mjlab GPU physics, shown beside the collision shapes. Two independent GigaBrain controllers execute the motions. This contact test is separate from the learned selector evaluations retained in the diary.*
 
 This repository describes how we would build a humanoid fighting league around Unitree G1 robots, and gives developers a starting point for the control, training and deployment work.
 

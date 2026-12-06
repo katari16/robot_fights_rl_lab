@@ -42,3 +42,16 @@ At 16,384 cumulative fixed-rate training steps, the policy mixed punches and kic
 ## 8. Spend updates on actual choices
 
 Most fixed-rate samples contain a forced hold while a skill finishes. Added a decision-event collector that advances the opponent and physics normally, then returns when the agent can choose again. A paired test confirms identical physical states and undiscounted match returns. Its sample counts are not directly comparable to fixed-rate steps; physical control ticks are recorded separately.
+
+
+## 9. Verify contact in mjlab
+
+The live viewer started at 2.1 m, outside the reach of these stationary skills. Changed its default to 0.65 m, added a contact-test button, collision geometry and measured force readouts.
+
+Moved the live demo and new training path to mjlab's GPU Simulation. Earlier policy results remain labeled CPU MuJoCo. Identical-command trials with collisions enabled and disabled confirm the response: the GPU kick moved the opponent 12.6 cm with contacts and 1.1 cm without. Punch forces were 43.5 N and 29.2 N; their body displacement is small. The measured kick peaked at 221 N after one second of standing. These are simulator measurements, not calibrated hardware impacts.
+
+The new video shows the actual robot surfaces beside the collision shapes. It demonstrates the controller and physics; it is not evidence that the high-level fighter improved. [Contact report](results/fighter/mjlab-contacts.json).
+
+All four admitted skills passed the mjlab clean and two 40 N disturbance trials. The cold-start qualification also recorded a much larger kick transient (about 1.03 kN); the 221 N figure above applies only to the standing-start contact audit. Contact forces depend on initialization and solver details, and have not been calibrated to a real robot.
+
+Training resumed in mjlab from the earlier mixed punch/kick selector, with active opponents and decision-event samples. Its results will be evaluated separately; the backend change alone is not a learning improvement.

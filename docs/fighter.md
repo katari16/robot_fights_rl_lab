@@ -2,7 +2,7 @@
 
 [Main guide](README.md) · [Research](fighter_research.md) · [Experiment diary](fighter_diary.md)
 
-The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, physical evaluation filters them, and a separate PPO policy chooses between the admitted skills. Both robots occupy the same MuJoCo world. The browser displays their measured states while Python runs the physics and controllers.
+The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, physical evaluation filters them, and a separate PPO policy chooses between the admitted skills. The default demo and new training runs use **mjlab 1.2.0 with MuJoCo Warp 3.5.0 on CUDA**. Both robots occupy the same physical world. Earlier diary runs used CPU MuJoCo. The browser displays their measured states while Python runs the physics and controllers.
 
 ![G1 fighter architecture](assets/fighter-architecture.svg)
 
@@ -11,14 +11,16 @@ The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, phy
 From the repository root:
 
 ```bash
-uv sync --project fighter --locked
+uv sync --project fighter --extra mjlab --locked
 uv sync --project simulation --locked
-uv run --project fighter python -m fighter.download
-uv run --project fighter python -m fighter.gloves
-uv run --project fighter python -m fighter.demo
+uv run --project fighter --extra mjlab python -m fighter.download
+uv run --project fighter --extra mjlab python -m fighter.gloves
+uv run --project fighter --extra mjlab python -m fighter.demo
 ```
 
-The first viewer build needs Node packages and internet access. Later runs reuse the browser build. Open the printed local URL if the browser does not open automatically. Buttons request a complete motion; another request is accepted after recovery. Pause freezes simulation time. Reset chooses either air practice or 0.60 m contact distance. Keyboard A/S/D/G and standard gamepad face buttons control robot 1. `--policy path/to/checkpoint.zip` lets a trained selector control robot 2; its robot variant must match the demo. This is continuous practice with a score that resets on request. No commands are sent to a robot.
+The first viewer build needs Node packages and internet access. Later runs reuse the browser build. Open the printed local URL if the browser does not open automatically. Buttons request a complete motion; another request is accepted after recovery. Pause freezes simulation time. The default reset is 0.65 m contact practice. The 2.1 m setting is air practice: these stationary skills cannot reach an opponent there. **Run punch and kick test** starts a measured contact sequence. **Show collision geometry** displays the actual contact shapes. The panel reports forces from the running solver. Keyboard A/S/D/G and standard gamepad face buttons control robot 1. `--policy path/to/checkpoint.zip` lets a trained selector control robot 2; its robot variant must match the demo. This is continuous practice with a score that resets on request. No commands are sent to a robot.
+
+A CUDA GPU is required for mjlab. `--backend mujoco` explicitly selects the CPU reference backend. First GPU startup compiles Warp kernels and takes longer. GigaBrain inference and the upper PPO learner currently run on CPU; the two-robot contact simulation runs on the GPU. This is a single-arena integration, not yet a batched GPU training implementation. The browser only renders server states; it does not advance a second simulation.
 
 GigaBrain's encoder and decoder are downloaded from the [released G1 checkpoint](https://huggingface.co/open-gigaai/GigaBrain-WBC-0.5/tree/main/checkpoints/unitree_g1_model/exported), pinned to revision `2aba857fc8bb0415aee2433d292c5b7cd8055cdd` and verified by SHA-256. Model weights stay outside Git. The editable sources are [GigaBrain](../external/giga-brain-wbc) and [Kimodo](../external/kimodo), with upstream revisions in each `UPSTREAM.json`.
 
@@ -29,9 +31,13 @@ SKIP_MOTION_CORRECTION_IN_SETUP=1 uv sync --project fighter/generation --locked
 uv run --project fighter/generation python -m fighter.generate \
   --conditioning keyframes --samples 4 \
   --skills left_punch right_punch right_kick left_kick guard
-uv run --project fighter python -m fighter.prepare
-uv run --project fighter python -m fighter.qualify --robot boxing --promote
-uv run --project fighter python -m fighter.validate --robot boxing
+uv run --project fighter --extra mjlab python -m fighter.prepare
+uv run --project fighter --extra mjlab python -m fighter.qualify --robot boxing --promote
+uv run --project fighter --extra mjlab python -m fighter.qualify \
+  --robot boxing --backend mjlab --recheck-library \
+  --output fighter/output/mjlab-qualification
+uv run --project fighter --extra mjlab python -m fighter.contact_check \
+  --backend mjlab --output fighter/output/contact-check
 ```
 
 The default path uses Kimodo's released G1 diffusion model conditioned on sparse poses. Inverse kinematics places the striking limb at a target; Kimodo fills the intervening motion. A smooth residual correction restores the sparse poses after conversion to G1 hinge angles; the original sample, targets and projection setting are retained in provenance. The supplied descriptions are labels, not text prompts in this mode. G1 post-processing is disabled, following Kimodo's G1 path, so its optional motion-correction extension is unnecessary here.
@@ -40,6 +46,8 @@ The default path uses Kimodo's released G1 diffusion model conditioned on sparse
 
 Preparation converts the generated 30 Hz poses to 50 Hz, preserves quaternion interpolation and adds entry and recovery. Qualification checks joint ranges, speed, tracking error, balance, effective actuator effort and actual limb reach. Strikes must also score physical contact against a standing opponent while the attacker remains upright. Clean trials and two horizontal 40 N, 0.2 s push trials are recorded separately. These few disturbances do not establish general robustness.
 
+mjlab training additionally requires matching hashes in `fighter/skills/boxing-mjlab-qualification.json`. Its admission is separate from the CPU baseline. The contact check runs each strike with opponent collisions enabled and disabled, holding commands and starting state constant; it checks forces, penetration and actual opponent displacement.
+
 Only files listed in `fighter/skills/qualification.json` with matching hashes become available actions. Editing a reference requires qualification again. A visually plausible motion can still fail: the diary records ineffective steps and strikes that initially missed the scoring targets.
 
 The current library contains guard, left punch, right punch and right kick, plus hold. Left kick failed qualification. [The boxing model note](boxing_g1.md) explains the glove geometry and separate model validation.
@@ -47,9 +55,9 @@ The current library contains guard, left punch, right punch and right kick, plus
 ## Train the selector
 
 ```bash
-uv run --project fighter python -m fighter.train \
-  --output fighter/output/my_run --robot boxing --rounds 3 --steps-per-round 4096
-uv run --project fighter python -m fighter.evaluate \
+uv run --project fighter --extra mjlab python -m fighter.train \
+  --output fighter/output/my_run --robot boxing --backend mjlab --rounds 3 --steps-per-round 4096
+uv run --project fighter --extra mjlab python -m fighter.evaluate \
   fighter/output/my_run/initial.zip fighter/output/my_run/round_02.zip \
   --output fighter/output/my_run/evaluation.json \
   --record fighter/output/my_run/rollouts
@@ -61,14 +69,14 @@ Training mixes standing, random and historical opponents. Each round saves a fro
 
 Contact points require at least 10 N normal force from a hand during a punch, or a foot/shin during a kick, onto the opposing torso or pelvis. Each completed skill can earn at most one point. More force earns no extra reward. A sustained fall, ring exit or the 30-second match clock ends the game.
 
-The evaluation script pairs seeds and starting sides, includes a cyclic attacker, and compares saved policies directly. Keep the untrained model, failed experiments and evaluation settings. Development seeds used to choose a model are not final held-out evidence; use new seeds for the final comparison. `--resume`, `--anchors`, `--gae-lambda`, `--learning-rate` and `--rollout-steps` support recorded follow-up experiments. Training reward alone is insufficient evidence of improvement. The [research note](fighter_research.md) explains why these choices follow recent humanoid and game-engine work.
+Each run records its physics backend. Evaluation uses the saved backend unless `--backend` explicitly requests a transfer test. CPU and GPU solvers need not produce identical trajectories. The evaluation script pairs seeds and starting sides, includes a cyclic attacker, and compares saved policies directly. Keep the untrained model, failed experiments and evaluation settings. Development seeds used to choose a model are not final held-out evidence; use new seeds for the final comparison. `--resume`, `--anchors`, `--gae-lambda`, `--learning-rate` and `--rollout-steps` support recorded follow-up experiments. Training reward alone is insufficient evidence of improvement. The [research note](fighter_research.md) explains why these choices follow recent humanoid and game-engine work.
 
 ## Continue an experiment
 
 Use a new output directory so the previous run stays intact. For decision-event training:
 
 ```bash
-uv run --project fighter python -m fighter.train \
+uv run --project fighter --extra mjlab python -m fighter.train \
   --robot boxing --decision-events --resume path/to/checkpoint.zip \
   --anchors path/to/checkpoint.zip --output fighter/output/continuation \
   --rounds 6 --steps-per-round 256 --rollout-steps 128 \
@@ -80,7 +88,7 @@ This collector advances through a committed move internally. The opponent still 
 To rebuild the short HTML diary from its JSON entries:
 
 ```bash
-uv run --project fighter python -m fighter.report \
+uv run --project fighter --extra mjlab python -m fighter.report \
   docs/experiments/fighter/experiments.json \
   --output docs/experiments/fighter/index.html
 ```
@@ -88,6 +96,8 @@ uv run --project fighter python -m fighter.report \
 ## What remains before hardware
 
 The simulator uses GigaBrain's released benchmark G1 dynamics and actuator configuration, including its mode-15 variant. Effective joint effort uses both actuator and joint-level limits. Speed screening uses the pinned mode-15 boxing URDF limits. These do not identify the motor variant, torque-speed envelope, thermal limits or padding of a particular physical G1.
+
+Robot-to-robot contacts currently inherit the checkpoint model's normal-only contact setting; floor friction uses its explicit pairs. This is a useful collision baseline, with simplified body shapes, not a calibrated model of glove padding and tangential contact.
 
 The current skills are simulation candidates. Broad contact randomization, stepping, turning, perception, latency tests and hardware commissioning remain separate work. The fighter currently receives opponent positions from simulation. The published GigaBrain recovery capability is a useful starting point, but it does not prove that our arena integration will recover from every fall. Match termination and recovery practice also serve different purposes.
 

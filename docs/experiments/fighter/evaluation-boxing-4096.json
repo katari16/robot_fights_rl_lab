@@ -1,0 +1,634 @@
+{
+  "robot_model": "boxing",
+  "source_robot_models": [
+    "boxing"
+  ],
+  "seeds": [
+    1001,
+    1002,
+    1003
+  ],
+  "seconds": 30.0,
+  "actions": [
+    "hold",
+    "guard",
+    "left_punch",
+    "right_punch",
+    "right_kick"
+  ],
+  "matches": [
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1001,
+      "side": 0,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        8,
+        0
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 26.61811674872856
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1001,
+      "side": 1,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        8
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 26.618191642636056
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1002,
+      "side": 0,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        8,
+        0
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 29.776947796637177
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1002,
+      "side": 1,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        8
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 29.763572731537504
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1003,
+      "side": 0,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        8,
+        0
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 30.61121114505571
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "hold",
+      "seed": 1003,
+      "side": 1,
+      "return": 13.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        8
+      ],
+      "outcome": 1,
+      "opponent": "hold",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 30.62145649806006
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1001,
+      "side": 0,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        1
+      ],
+      "outcome": -1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 255.6102495536071
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1001,
+      "side": 1,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        0
+      ],
+      "outcome": -1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 253.30469311911466
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1002,
+      "side": 0,
+      "return": 8.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        7,
+        4
+      ],
+      "outcome": 1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 11,
+      "peak_contact_force_n": 308.80866648841925
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1002,
+      "side": 1,
+      "return": 9.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        3,
+        7
+      ],
+      "outcome": 1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 10,
+      "peak_contact_force_n": 308.8121622186407
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1003,
+      "side": 0,
+      "return": 0.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        1
+      ],
+      "outcome": 0,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 2,
+      "peak_contact_force_n": 313.8061312327996
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "random",
+      "seed": 1003,
+      "side": 1,
+      "return": 0.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        1
+      ],
+      "outcome": 0,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 2,
+      "peak_contact_force_n": 304.226634816723
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1001,
+      "side": 0,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        1
+      ],
+      "outcome": -1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 191.75271347279443
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1001,
+      "side": 1,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        0
+      ],
+      "outcome": -1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 217.8042550487959
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1002,
+      "side": 0,
+      "return": 0.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        4,
+        4
+      ],
+      "outcome": 0,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 8,
+      "peak_contact_force_n": 234.70587623249415
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1002,
+      "side": 1,
+      "return": 0.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        6,
+        6
+      ],
+      "outcome": 0,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 12,
+      "peak_contact_force_n": 207.12586409868987
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1003,
+      "side": 0,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        1
+      ],
+      "outcome": -1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 458.77659878513305
+    },
+    {
+      "policy": "fighter/output/boxing_01/round_00.zip",
+      "rival": "scripted",
+      "seed": 1003,
+      "side": 1,
+      "return": -6.0,
+      "choices": {
+        "hold": 0,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 8,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        0
+      ],
+      "outcome": -1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 452.97615599134866
+    }
+  ],
+  "summary": {
+    "fighter/output/boxing_01/round_00.zip": {
+      "hold": {
+        "wins": 6,
+        "draws": 0,
+        "losses": 0,
+        "mean_return": 13.0,
+        "mean_points_for": 8.0,
+        "mean_points_against": 0.0,
+        "own_falls": 0,
+        "opponent_falls": 0,
+        "choices": {
+          "hold": 0,
+          "guard": 0,
+          "left_punch": 0,
+          "right_punch": 48,
+          "right_kick": 0
+        }
+      },
+      "random": {
+        "wins": 2,
+        "draws": 2,
+        "losses": 2,
+        "mean_return": 0.8333333333333334,
+        "mean_points_for": 2.6666666666666665,
+        "mean_points_against": 1.8333333333333333,
+        "own_falls": 0,
+        "opponent_falls": 0,
+        "choices": {
+          "hold": 0,
+          "guard": 0,
+          "left_punch": 0,
+          "right_punch": 48,
+          "right_kick": 0
+        }
+      },
+      "scripted": {
+        "wins": 0,
+        "draws": 2,
+        "losses": 4,
+        "mean_return": -4.0,
+        "mean_points_for": 1.6666666666666667,
+        "mean_points_against": 2.3333333333333335,
+        "own_falls": 0,
+        "opponent_falls": 0,
+        "choices": {
+          "hold": 0,
+          "guard": 0,
+          "left_punch": 0,
+          "right_punch": 48,
+          "right_kick": 0
+        }
+      }
+    }
+  }
+}
