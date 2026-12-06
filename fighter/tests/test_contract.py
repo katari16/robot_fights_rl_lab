@@ -8,7 +8,7 @@ import numpy as np
 from stable_baselines3.common.env_checker import check_env
 from fighter.controller import Policy
 from fighter.env import SkillFightEnv
-from fighter.model import library, nominal
+from fighter.model import library, nominal, build_spec
 from fighter.world import World
 
 
@@ -81,11 +81,11 @@ class ContractTests(unittest.TestCase):
             self.assertEqual(reward,expected)
             self.assertEqual(info["outcome"],expected//5)
 
-    def test_timeout_is_truncation(self):
+    def test_match_clock_is_terminal(self):
         env=SkillFightEnv(world=self.world,opponent="hold",episode_seconds=.2)
         env.reset(seed=4)
         _,reward,terminated,truncated,_=env.step(0)
-        self.assertFalse(terminated);self.assertTrue(truncated);self.assertEqual(reward,0)
+        self.assertTrue(terminated);self.assertFalse(truncated);self.assertEqual(reward,0)
 
     def test_reference_fps_is_not_silently_assumed(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -94,6 +94,24 @@ class ContractTests(unittest.TestCase):
 
     def test_gymnasium_contract(self):
         check_env(SkillFightEnv(world=self.world,episode_seconds=.4))
+
+
+class BoxingContractTests(ContractTests):
+    @classmethod
+    def setUpClass(cls):
+        cls.world=World(policy=Policy(),robot_model="boxing")
+
+    def test_gloves_preserve_dynamics_and_joint_order(self):
+        base=build_spec("benchmark").compile()
+        boxing=self.world.model
+        self.assertEqual((base.nq,base.nv,base.nu),(boxing.nq,boxing.nv,boxing.nu))
+        self.assertEqual([base.joint(i).name for i in range(base.njnt)],[boxing.joint(i).name for i in range(boxing.njnt)])
+        for field in ["body_mass","body_inertia","body_ipos","body_iquat","body_pos","body_quat","jnt_axis","jnt_pos","jnt_range","actuator_gainprm","actuator_biasprm","actuator_forcerange"]:
+            np.testing.assert_array_equal(getattr(base,field),getattr(boxing,field),err_msg=field)
+        for i in range(2):
+            for side in ["left","right"]:
+                geom=boxing.geom(f"g1_{i}/{side}_hand_collision")
+                self.assertEqual(int(boxing.mesh_facenum[int(geom.dataid[0])]),156)
 
 
 if __name__=="__main__":unittest.main()

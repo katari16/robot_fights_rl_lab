@@ -97,15 +97,19 @@ class SkillFightEnv(gym.Env):
         fallen=self.fallen_ticks>=75
         outside=np.array([abs(self.world.data.qpos[36*i])>2.2 or abs(self.world.data.qpos[36*i+1])>1.5 for i in range(2)])
         lost=fallen|outside
-        terminated=bool(lost.any())
-        truncated=self.decisions>=self.episode_steps and not terminated
+        match_over=bool(lost.any())
+        clock_expired=self.decisions>=self.episode_steps
+        # The clock is part of this finite-horizon game. Its outcome is terminal,
+        # not a time-limit truncation eligible for value bootstrapping.
+        terminated=match_over or clock_expired
+        truncated=False
         delta=self.world.score-before
         reward=float(delta[own]-delta[other])
         # Bounded physical scoring; no reward for requested motions or proximity.
         outcome=0
-        if terminated:
+        if match_over:
             outcome=int(lost[other])-int(lost[own])
-        elif truncated:
+        elif clock_expired:
             outcome=int(np.sign(self.world.score[own]-self.world.score[other]))
         if terminated or truncated:reward+=5*outcome
         info={"score":self.world.score.tolist(),"outcome":outcome,"side":own,"opponent":self.opponent_kind,"falls":fallen.tolist(),"ring_out":outside.tolist(),"contacts":len(self.world.events),"peak_contact_force_n":self.world.peak_contact_force}
