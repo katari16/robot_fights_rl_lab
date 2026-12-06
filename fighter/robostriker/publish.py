@@ -4,10 +4,16 @@ import argparse
 from collections import defaultdict
 import html
 import json
+import os
 from pathlib import Path
-import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def save_svg(figure, path):
+    figure.savefig(path, metadata={"Date": None})
+    path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
 
 
 def main():
@@ -19,6 +25,7 @@ def main():
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     results = []
+    comparisons = []
     for folder in args.evaluations:
         reports = json.loads((folder / "results.json").read_text())
         for report in reports:
@@ -27,15 +34,26 @@ def main():
             report["evaluation"] = str(folder.resolve().relative_to(ROOT))
             report["label"] = path.parent.name + "/" + path.stem
         results.extend(reports)
+        comparison_path = folder / "comparison.json"
+        if comparison_path.exists():
+            comparison = json.loads(comparison_path.read_text())
+            comparison["evaluation"] = str(folder.resolve().relative_to(ROOT))
+            comparison["baseline"] = str(Path(comparison["baseline"]).relative_to(ROOT))
+            for candidate in comparison["candidates"]:
+                candidate["checkpoint"] = str(Path(candidate["checkpoint"]).relative_to(ROOT))
+            comparisons.append(comparison)
     (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
+    (out / "comparisons.json").write_text(json.dumps(comparisons, indent=2) + "\n")
     curves = []
     for folder in args.training:
         records = [json.loads(line) for line in (folder / "progress.jsonl").read_text().splitlines()]
         (out / (folder.name + ".json")).write_text(json.dumps(records, indent=2) + "\n")
         curves.append((folder.name, records))
     if curves:
+        os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "robostriker-matplotlib"))
         import matplotlib
         matplotlib.use("Agg")
+        matplotlib.rcParams["svg.hashsalt"] = "robostriker"
         import matplotlib.pyplot as plt
         fig, axes = plt.subplots(1, 2, figsize=(11, 3.2), layout="constrained")
         for name, records in curves:
@@ -48,7 +66,7 @@ def main():
             ax.legend()
         axes[0].set_ylabel("Mean per-step training reward")
         axes[1].set_ylabel("Completed training bouts")
-        fig.savefig(out / "training.svg")
+        save_svg(fig, out / "training.svg")
         plt.close(fig)
     grouped = defaultdict(list)
     for r in results:
@@ -61,6 +79,32 @@ def main():
         score = (counts[0]+counts[1]/2)/n
         falls = sum(r["result"]["fall_rate"]*r["result"]["bouts"] for r in reports)/n
         rows.append(f"<tr><td>{html.escape(label)}</td><td>{html.escape(Path(evaluation).name)}</td><td>release {opponent}</td><td>{n}</td><td>{counts[0]} / {counts[1]} / {counts[2]}</td><td>{score:.1%}</td><td>{falls:.1%}</td></tr>")
+    if results:
+        import matplotlib
+        matplotlib.use("Agg")
+        matplotlib.rcParams["svg.hashsalt"] = "robostriker"
+        import matplotlib.pyplot as plt
+        latest = results[-1]["evaluation"]
+        candidates = defaultdict(list)
+        for result in results:
+            if result["evaluation"] == latest and not result["censored"]:
+                candidates[result["label"]].append(result["result"])
+        labels, scores, falls = [], [], []
+        for label, records in candidates.items():
+            n = sum(r["bouts"] for r in records)
+            labels.append(label.replace("/candidate_", " / "))
+            scores.append(sum(r["score"]*r["bouts"] for r in records)/n)
+            falls.append(sum(r["fall_rate"]*r["bouts"] for r in records)/n)
+        fig, axes = plt.subplots(1, 2, figsize=(11, 3.8), layout="constrained")
+        for ax, values, title in zip(axes, (scores, falls), ("Bout score (win + half draw)", "Bout fall rate")):
+            ax.bar(labels, values, color="#287d8e")
+            ax.set_ylim(0, 1)
+            ax.set_title(title)
+            ax.tick_params(axis="x", labelrotation=25)
+            for i, value in enumerate(values):
+                ax.text(i, value+.025, f"{value:.1%}", ha="center", fontsize=9)
+        save_svg(fig, out / "evaluation.svg")
+        plt.close(fig)
     notes_path = out / "notes.json"
     notes = json.loads(notes_path.read_text()) if notes_path.exists() else []
     entries = []
@@ -79,7 +123,18 @@ body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-seri
     if curves:
         page += '<section><h2>Training progress</h2><img src="training.svg" alt="Training reward and completed bouts versus environment steps"><p>Reward functions differ between runs. Training reward is diagnostic; it does not establish improved fighting performance.</p></section>'
     if rows:
-        page += '<section><h2>Evaluation results</h2><div class="scroll"><table><thead><tr><th>Candidate</th><th>Protocol set</th><th>Opponent</th><th>Bouts</th><th>Win / draw / loss</th><th>Score</th><th>Falls</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div><p>Score gives one point for a win and half for a draw. Every environment contributes only its first complete bout. Each protocol set identifies its seeds, sides and batch layout in <a href="results.json">the raw results</a>. Development comparisons select candidates; held-out comparisons test them independently.</p></section>'
+        page += '<section><h2>Evaluation results</h2><img src="evaluation.svg" alt="Bout score and fall rate in the latest completed comparison"><p>The chart combines the opponents and sides in the latest protocol set. Counts for every comparison follow.</p><div class="scroll"><table><thead><tr><th>Candidate</th><th>Protocol set</th><th>Opponent</th><th>Bouts</th><th>Win / draw / loss</th><th>Score</th><th>Falls</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div><p>Score gives one point for a win and half for a draw. Every environment contributes only its first complete bout. Each protocol set identifies its seeds, sides and batch layout in <a href="results.json">the raw results</a>. Development comparisons select candidates; held-out comparisons test them independently.</p></section>'
+    if comparisons:
+        latest = comparisons[-1]
+        intervals = []
+        for candidate in latest["candidates"]:
+            if candidate["checkpoint"] == latest["baseline"]:
+                continue
+            path = Path(candidate["checkpoint"])
+            score = candidate["score_difference_95"]
+            fall = candidate["fall_difference_95"]
+            intervals.append(f'<tr><td>{html.escape(path.parent.name + "/" + path.stem)}</td><td>{100*score[0]:+.1f} to {100*score[1]:+.1f}</td><td>{100*fall[0]:+.1f} to {100*fall[1]:+.1f}</td><td>{"Pass" if candidate["passes_statistical_gate"] else "Fail"}</td></tr>')
+        page += '<section><h2>Uncertainty in the latest comparison</h2><p>95% bootstrap intervals for differences from the unchanged baseline, in percentage points. Starting-condition clusters retain all opponents and sides. A statistical pass on development seeds still needs confirmation on unused seeds.</p><div class="scroll"><table><thead><tr><th>Candidate</th><th>Score difference</th><th>Fall-rate difference</th><th>Statistical gate</th></tr></thead><tbody>' + ''.join(intervals) + '</tbody></table></div><p><a href="comparisons.json">All comparison intervals and selection rules</a></p></section>'
     page += '<section><h2>Comparison with the paper</h2><p>The authors report 76.24% wins, 68.5% offensive landing and 82.4% engagement against their Naive Self-Play opponent. That opponent checkpoint and the official benchmark driver are absent from the preview. Our pelvis-height termination and explicit strike segmentation also differ from the paper. These local results do not establish paper parity.</p><p><a href="https://arxiv.org/html/2608.16195v1">Paper</a> · <a href="https://github.com/yinkangning0124/RoboStriker-Preview">Released code and checkpoint</a> · <a href="../../robostriker.md">Setup, model audit and commands</a> · <a href="../fighter/index.html">Earlier fighter experiments</a></p></section></main></body></html>'
     (out / "index.html").write_text(page)
 

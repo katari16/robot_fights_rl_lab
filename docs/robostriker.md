@@ -35,6 +35,10 @@ flowchart LR
     E --> S
     E --> M[Contacts, falls and paired evaluation]
     M --> C[Keep or reject candidate]
+    R[86 released boxing clips] --> AMP[Reconstructed motion discriminator]
+    E --> AMP
+    AMP --> PPO[PPO task and motion rewards]
+    PPO --> A
 ```
 
 ## Commands
@@ -79,7 +83,22 @@ By default, the learner omits AMP. `--amp-weight 0.02` reconstructs a new discri
 
 `--original-weight 0.75` keeps the two original opponents at a combined 75% sampling probability as historical opponents accumulate. `--balance-weight` optionally enables the preview's torso-upright reward; its default remains unchanged. The local learner does not implement NFSP's supervised average strategy or strategy reservoir.
 
+The larger motion-supervised experiment uses:
+
+```bash
+OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
+  fighter/robostriker/.venv/bin/python fighter/robostriker/train.py \
+  --num-envs 4096 --iterations 400 --save-every 50 \
+  --amp-weight 0.02 --original-weight 0.75 \
+  --filtered-reward --terminal-bonus 5 \
+  --output fighter/output/robostriker/league-c
+```
+
+This schedules 39,321,600 environment steps. Completion and candidate quality are separate checks; the [experiment diary](experiments/robostriker/index.html) records the observed results.
+
 `--checkpoint` starts a new training branch with the saved weights and optimizer; episodes, opponent history and the behavior anchor restart. AMP weights and optimizer continue when present, while negative replay restarts. Local candidates default to their trained ego actor. The original checkpoint defaults to its opponent actor. Nothing overwrites the original artifact.
+
+`--initial-noise-scale` scales the starting latent standard deviation without changing the deterministic strategy. `--entropy-coef 0` removes the incentive to increase exploration variance during fine-tuning. Defaults preserve the earlier experiments. Progress records include latent standard deviation and the starting actor's output magnitude to help diagnose exploration changes.
 
 ## Paired evaluation
 
@@ -112,3 +131,7 @@ fighter/robostriker/.venv/bin/python -m unittest discover \
 2. Freeze the original checkpoint, decoder and prior. Train a copy against the release and immutable historical opponents.
 3. Keep development seeds separate from final evaluation seeds. Compare both arena sides, record draws and falls, and preserve regressions.
 4. Promote a candidate only after paired evaluation shows improvement without worse physical stability. Paper parity remains unverified until the missing benchmark components can be reproduced.
+
+## Population training reference
+
+[X-Box](https://arxiv.org/abs/2611.40488), published on 30 November 2026, extends the hierarchy with policy-space response oracles. It evaluates a population's matchups and uses the resulting payoff matrix to choose training opponents. This offers a later alternative to the local fixed opponent mixture. Its [project page](https://sites.google.com/view/x-box-humanoid) describes the method but does not link a released checkpoint. The current experiments continue to use the verified RoboStriker release.

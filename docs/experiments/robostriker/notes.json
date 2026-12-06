@@ -25,5 +25,31 @@
     "stage": "Local learning \u00b7 league-b",
     "title": "Reward identified contacts and bout outcomes",
     "text": "The preview can associate unrelated forces on a fist and torso. This branch rewards a measured wrist-to-opponent-torso strike once per attempt, subtracts the opponent's strikes and adds a terminal win/loss bonus. It starts again from the released actor so the comparison does not hide a changed starting policy."
+  },
+  {
+    "stage": "Development \u00b7 128 first bouts per candidate",
+    "title": "Reject the early updates",
+    "text": "The initial strategy scored 56.6% across both sides and both released opponents. After 1.23 million steps the score was 44.1%; after 2.46 million it was 53.9%. Fall rates increased from 21.9% to 35.9% and 30.5%. These small development results do not support promoting either update. The original remains the reference."
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Repeat the comparison with more starts",
+    "text": "The baseline scored 53.0%. The completed first run scored 51.0%; the first two contact-reward candidates both scored 49.9%. No candidate passed the score-and-fall confidence gate. Keep the original policy and test the missing motion-style constraint."
+  },
+  {
+    "stage": "Local learning \u00b7 league-c",
+    "title": "Reconstruct motion-style supervision",
+    "text": "Train a new discriminator from 86 released boxing clips. Align root angular velocity to the body frame and keep temporal pairs inside each clip and bout. Retain the original opponents at 75% of the population and increase the physics batch to 4,096 environments. This reconstructs part of the missing training state; it is not an exact resume of the paper training run."
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Check motion supervision",
+    "text": "After 4.92 million steps, league C scored 53.8% against the two released opponents, compared with 50.7% for the unchanged baseline in this batch. Falls decreased from 30.1% to 27.0%. The score difference interval was \u22121.3 to +7.6 percentage points, so this is a promising candidate, not an established improvement. The completed contact-only run scored 45.6% and was rejected."
+  },
+  {
+    "stage": "Video comparison \u00b7 seed 7101",
+    "title": "Record the unchanged starting policy",
+    "text": "The original opponent-role actor, used as the starting point for local training, faces the original ego-role actor. This prescribed 15-second rollout includes one loss and an automatic bout reset. It is retained as recorded; single videos do not establish win rates.",
+    "video": "02-baseline-comparison.mp4"
   }
 ]
