@@ -51,5 +51,11 @@
     "title": "Record the unchanged starting policy",
     "text": "The original opponent-role actor, used as the starting point for local training, faces the original ego-role actor. This prescribed 15-second rollout includes one loss and an automatic bout reset. It is retained as recorded; single videos do not establish win rates.",
     "video": "02-baseline-comparison.mp4"
+  },
+  {
+    "stage": "Video comparison \u00b7 4.92 million steps \u00b7 seed 7101",
+    "title": "Record the motion-supervised candidate",
+    "text": "League C at update 50 faces the same frozen opponent in the same prescribed recording setup. This rollout includes one win and a bout reset. It is an illustration of the behavior, not evidence by itself that the candidate is stronger; the larger paired comparison above remains inconclusive.",
+    "video": "03-motion-supervised.mp4"
   }
 ]
