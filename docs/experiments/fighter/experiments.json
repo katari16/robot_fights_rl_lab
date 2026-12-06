@@ -1,6 +1,6 @@
 {
   "introduction": "Two G1 robots share contact physics. Kimodo supplies pose-conditioned motions, GigaBrain executes them, and a separate policy learns when to select a skill. These are simulation experiments; no hardware trial is claimed.",
-  "evaluation_note": "Development comparisons use seeds 1001\u20131003, both starting sides, and 30-second matches. Every video starts with the first recorded seed and side. Six matches per opponent are a small diagnostic sample. Original failures remain visible. Glove and ungloved results are separate experiments. Policy comparisons above used CPU MuJoCo. The later mjlab contact check has its own controlled protocol and is not a policy win-rate comparison.",
+  "evaluation_note": "Earlier CPU comparisons use seeds 1001\u20131003, both starting sides and 30-second matches: six matches per opponent. The first mjlab comparison uses seed 2001 and both sides: only two matches per opponent. These are diagnostic samples, not a generalization claim. Robot variants and CPU/GPU solver experiments are separate. The contact-check video uses its own standing-start protocol; selector videos show the first recorded seed and side.",
   "entries": [
     {
       "stage": "Skill qualification",
@@ -74,6 +74,25 @@
       "video": "05-mjlab-contacts.mp4",
       "poster": "05-mjlab-contacts.poster.jpg",
       "caption": "Measured mjlab states and contact locations. Left: robot surfaces. Right: physical collision shapes. Each six-second segment resets to the same standing setup; no pose is imposed during a strike."
+    },
+    {
+      "stage": "mjlab gloved \u00b7 transferred starting policy",
+      "title": "Establish the GPU comparison",
+      "note": "The existing CPU-trained selector is transferred unchanged to the gloved mjlab world. On seed 2001 and both starting sides it draws one match and loses one against the cyclic attacker. This establishes a backend-specific reference.",
+      "evaluation": "evaluation-mjlab-128.json",
+      "policy": "fighter/output/mjlab_01/initial.zip",
+      "plot_label": "Transfer"
+    },
+    {
+      "stage": "mjlab gloved \u00b7 128 skill decisions",
+      "title": "First GPU training round",
+      "note": "Train against active random and historical opponents, including fixed strike specialists. After 128 decision samples (24,400 controller ticks), the selector draws both cyclic-attacker matches and both direct matches against its starting policy. It still strongly favors right punches. Two matches per opponent cannot establish a stronger fighter. The small checkpoint and starting policy are included for reproducibility.",
+      "evaluation": "evaluation-mjlab-128.json",
+      "policy": "fighter/output/mjlab_01/round_00.zip",
+      "plot_label": "128 decisions",
+      "video": "06-mjlab-selector.mp4",
+      "poster": "06-mjlab-selector.poster.jpg",
+      "caption": "First 12 seconds of seed 2001, side 0. Red gloves use the 128-decision mjlab checkpoint; blue gloves use the cyclic opponent. Both bodies are physically simulated in the same world."
     }
   ]
 }

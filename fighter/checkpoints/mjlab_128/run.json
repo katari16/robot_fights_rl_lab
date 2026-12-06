@@ -1,0 +1,97 @@
+{
+  "parent_samples": {
+    "count": 16384,
+    "unit": "5hz_ticks"
+  },
+  "sample_unit": "skill_decisions",
+  "qualification_sha256": "8cd07f16aa418a33a7ece3f9aa1c5515f69f3f0bf327f947184a97a69832c398",
+  "source_sha256": {
+    "env.py": "cb417539e1bc716fefc4015dbfb9282d0a5e44b43706e10f0c1792efd4ac4d60",
+    "model.py": "2b827d24a7d650cc33d6c331101303ff250892c9cc9f25da2039aa78facc2ca5",
+    "download.py": "1622a3cd5cd9dbda22e3dcee278dc032fd1e658a23b92ff2f8896cec92a4b063",
+    "generate.py": "f8ea5f1f10d6a53653b440a52d2199fe95f7725fec263af66352433be73530c1",
+    "train.py": "ba4d92bec9ae29dbd5fe791f6884e22f8c4b4c07ffcd78496b2107a0b7396a1f",
+    "keyframes.py": "223d00addae08d59f32affe51a31f4896addd834f7f2ff4939dcd1e1705ca908",
+    "physics.py": "bc96c822707615be7dfbbb3293bef4622f943c3935a2bcad8961913cae405cf0",
+    "prepare.py": "1b099d91714f45451f380c85fdf734c8af80b83705a4cea2e9a64e40c1d8d036",
+    "demo.py": "c1048661e81517e59ecbcb886033fe6a32f5e0e75f3e222960da7bcfa7eb9043",
+    "controller.py": "8187e682389d2d0def9560e2fcabde6a04be33e4e3379c672803edda37a32b77",
+    "checkpoint.py": "e7cc473c208e6804b3bad908c98dc575f69d66af3b2f5e6ea5b917e1729c542f",
+    "render_contacts.py": "86ee63b294755544bcef97f98052e40baa89e9048f48991052351aac4a904689",
+    "qualify.py": "a18b84a49dab3844f79ad220340ab5e98035bde89dc4fc2d60eb8c442b508905",
+    "render.py": "56b44f7b4e0dea5fa74595535cb8494413405f22f93aedb8985a2336c066f527",
+    "world.py": "a066a8e29d524064976b42e2f94012d23cdc58195e98c95dc6133d3bc539327e",
+    "validate.py": "7864f3b8acdbff0fd2314f1e1c7f54b711c26625d800284331e251df0415639d",
+    "__init__.py": "a890a7164178e05f565c2c26e5436529a85e228c746f10630635c6422d92055c",
+    "build_viewer.py": "3c6b7e331258f2bfbf1e5e593ea04d35a48b37571a4cd736df0bcdabc2f083c1",
+    "plot.py": "32c9ed3a45337394811c2d4ee848dac9c5ef5400ff39ea005029162d377d2cf2",
+    "contact_check.py": "565d710f7460b7719610709e6fe90b953f34132c66b100da811d3d963689dbcd",
+    "evaluate.py": "340bb65cd2c847dd236fa020a04379de70f23cbbfcac0d7e85ef3331ee90107b",
+    "report.py": "a9a0321b537fe08638d27e1cee5ea1e4e8e8f361d052b666025c243e60061d4f",
+    "gloves.py": "6320407a055063bc987a9418d2954323ee36f6c2bd72b7e1a8cd0ae41ae9ef5f"
+  },
+  "robot_model": "boxing",
+  "physics_backend": "mjlab",
+  "physics_device": "cuda:0",
+  "config": {
+    "n_steps": 128,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 1.0,
+    "gae_lambda": 0.95,
+    "learning_rate": 0.0003,
+    "ent_coef": 0.02
+  },
+  "resume": "fighter/output/run_02/round_00.zip",
+  "anchors": [
+    "fighter/output/run_01/initial.zip",
+    "fighter/output/run_02/round_00.zip"
+  ],
+  "match_clock": "terminal",
+  "seed": 42,
+  "actions": [
+    "hold",
+    "guard",
+    "left_punch",
+    "right_punch",
+    "right_kick"
+  ],
+  "rounds": 2,
+  "steps_per_round": 128,
+  "decision_dt": 0.2,
+  "initial_separation_m": [
+    0.55,
+    0.75
+  ],
+  "episode_seconds": 30.0,
+  "controller": "frozen GigaBrain-WBC-0.5",
+  "opponent_mixture": {
+    "hold": 0.0,
+    "random": 0.5,
+    "population": 0.5
+  },
+  "fixed_skill_opponents": [
+    "left_punch",
+    "right_punch",
+    "right_kick"
+  ],
+  "snapshots": [
+    "round_00.zip"
+  ],
+  "training_started": 1796581820.6084628,
+  "skills_sha256": {
+    "guard": "1a18889cafdffe6a80cb1b25b0479a0367d39490f92ceb440e8e9b1c54ec8403",
+    "left_punch": "bfa98c6b94cf7dc65a7cbca36e5550e3ede23b276aa1ed37279955ade061f927",
+    "right_punch": "54fc6567dc7524e2d60a3960fe16830b1e51f40eb437aa9e303ab6573debd3c9",
+    "right_kick": "248b62ce9081b2b450d6ec82cb2c4d8bf101677a91fb2578a4df806dfb603d1c"
+  },
+  "timesteps": 128,
+  "new_timesteps": 128,
+  "physical_control_ticks": 24400,
+  "elapsed_seconds": 416.4585133390501,
+  "export_note": "Checkpoint after 128 skill decisions in mjlab, warm-started from the earlier CPU selector. Experimental reference; not selected as a stronger fighter.",
+  "exported_checkpoints": {
+    "initial.zip": "c922568b12fcf0afe654e3965c86341a07848473602a0387ad448e981e7b652e",
+    "round_00.zip": "8d34dfbb5ad4ccd8dfff9f69a04b9b827f3c9e1a7b23a0ae665bb622ed97c999"
+  }
+}

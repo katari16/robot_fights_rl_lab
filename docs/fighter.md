@@ -22,6 +22,8 @@ The first viewer build needs Node packages and internet access. Later runs reuse
 
 A CUDA GPU is required for mjlab. `--backend mujoco` explicitly selects the CPU reference backend. First GPU startup compiles Warp kernels and takes longer. GigaBrain inference and the upper PPO learner currently run on CPU; the two-robot contact simulation runs on the GPU. This is a single-arena integration, not yet a batched GPU training implementation. The browser only renders server states; it does not advance a second simulation.
 
+A small experimental upper policy is included at `fighter/checkpoints/mjlab_128/round_00.zip`. Add `--policy fighter/checkpoints/mjlab_128/round_00.zip` to control robot 2 with it. Its 128 mjlab decision samples are a reference run, not a demonstrated improvement. A two-match diagnostic against the cyclic attacker produced two draws; the transferred starting selector drew once and lost once. The transferred starting policy is included beside it for comparisons.
+
 GigaBrain's encoder and decoder are downloaded from the [released G1 checkpoint](https://huggingface.co/open-gigaai/GigaBrain-WBC-0.5/tree/main/checkpoints/unitree_g1_model/exported), pinned to revision `2aba857fc8bb0415aee2433d292c5b7cd8055cdd` and verified by SHA-256. Model weights stay outside Git. The editable sources are [GigaBrain](../external/giga-brain-wbc) and [Kimodo](../external/kimodo), with upstream revisions in each `UPSTREAM.json`.
 
 ## Generate and qualify a skill

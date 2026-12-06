@@ -55,3 +55,10 @@ The new video shows the actual robot surfaces beside the collision shapes. It de
 All four admitted skills passed the mjlab clean and two 40 N disturbance trials. The cold-start qualification also recorded a much larger kick transient (about 1.03 kN); the 221 N figure above applies only to the standing-start contact audit. Contact forces depend on initialization and solver details, and have not been calibrated to a real robot.
 
 Training resumed in mjlab from the earlier mixed punch/kick selector, with active opponents and decision-event samples. Its results will be evaluated separately; the backend change alone is not a learning improvement.
+
+
+## 10. Check the first mjlab training round
+
+After 128 skill-decision samples, both matches against the cyclic attacker were draws. The transferred starting policy drew once and lost once. Direct matches between the two selectors were also draws. This one-seed, two-side check is diagnostic; it does not establish a stronger fighter. Right punches still dominate the new policy.
+
+The [experimental checkpoints](../fighter/checkpoints/mjlab_128/README.md), complete comparison and recorded physics video are included. The second scheduled training round continues from the same run; it is not included in these evaluation claims.
