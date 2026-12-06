@@ -72,10 +72,26 @@ On seeds 2001–2003 and both sides, the old-geometry checkpoint won five and dr
 
 Pinned Unitree's mode 15 URDF and CAD. The old body-contact capsules did not describe the surfaces meeting the opponent. Replaced them with conservative convex shells, checked all articulated joint frames, and preserved the controller's inertias and foot support contacts. Added WBC-AGILE's delayed DC motor equations with mode 15 limits and GigaBrain gains. [Exact sources and adaptation](g1_physics.md).
 
-Guard, both punches and the right kick passed clean and 40 N disturbance trials. The punches now miss at 0.65 m. At 0.55 m, the right punch reaches the actual head shell, so the new boxing profile explicitly counts head and body targets. Historical scores retain their old rules.
+Guard, both punches and the right kick passed clean and 40 N disturbance trials. All 16 consecutive skill transitions stayed upright in mjlab. The punches now miss at 0.65 m. At 0.55 m, the right punch reaches the actual head shell, so the new boxing profile explicitly counts head and body targets. Historical scores retain their old rules.
 
 With corrected shells and one second of settling, the kick displaced the opponent 18.3 cm with contact and 1.1 cm without; its peak force was 557 N. Punch peaks were 111 N and 82 N. Maximum penetration in that kick trial was 13.4 mm. These are uncalibrated solver measurements, not hardware impact predictions. [Contact report](results/fighter/mode15-agile-contacts.json).
 
 ## 13. Change collection and opponents
 
 Integrated the actual PufferLib 3 PuffeRL learner, retaining physical mjlab workers and frozen GigaBrain controllers. Skill-decision samples avoid learning repeatedly from forced holds. Opponents include random actions, three fixed strike specialists and immutable past checkpoints, weighted toward recent losses. This is PFSP-style sampling, not a full game-theoretic league. Evaluation compares saved actors with the unchanged starting actor under the new geometry and rules.
+
+
+## 14. Evaluate the completed PuffeRL run
+
+Four updates collected 1,024 new skill decisions and completed 118 training matches in about 24 minutes. On six paired evaluation matches per opponent, the most-likely policy finished 2 wins / 3 draws / 1 loss against the cyclic attacker and 0 / 2 / 4 against random actions. The transferred baseline was 2 / 1 / 3 and 0 / 3 / 3 respectively. All remained upright. It still chose 42 right punches and 6 kicks per opponent. These mixed results do not establish a stronger fighter.
+
+The [portable run](../fighter/checkpoints/agile_1024/README.md) includes the starting actor, four snapshots, original opponent anchors, native weights and Adam state. A continuation check restored identical starting weights, advanced Adam from step 16 to 17, completed eight new decisions and exited normally. The original process saved every checkpoint and its completion record before exiting 143. The cause of the final signal was not established; the current implementation uses graceful worker shutdown and passed the continuation check.
+
+
+## 15. Check sampling separately
+
+On seeds 4001–4003 and both sides, sampling the starting actor produced 4 wins / 1 draw / 1 loss against the cyclic attacker. The final actor produced 3 / 0 / 3. Random-opponent outcomes changed from 2 / 3 / 1 to 3 / 1 / 2, while mean return decreased against both opponents. All matches remained upright. More left punches and kicks did not establish better tactics.
+
+Keep the transferred baseline as the reference, with both recordings and the regression preserved. The next curriculum needs qualified approach and recovery transitions: the current stationary library cannot deliberately close a gap. These small development samples and uncalibrated simulation do not establish real-robot fighting performance.
+
+The extra starting-actor evaluation also saved all eight matches and its combined report before exit 143. The merged report verifies all three seeds, both sides and complete 30-second matches; it retains this process-status caveat.

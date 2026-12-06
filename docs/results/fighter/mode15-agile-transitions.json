@@ -1,0 +1,259 @@
+{
+  "robot_model": "boxing_agile",
+  "physics_backend": "mjlab",
+  "transitions": [
+    {
+      "from": "guard",
+      "to": "guard",
+      "upright_both": true
+    },
+    {
+      "from": "guard",
+      "to": "left_punch",
+      "upright_both": true
+    },
+    {
+      "from": "guard",
+      "to": "right_kick",
+      "upright_both": true
+    },
+    {
+      "from": "guard",
+      "to": "right_punch",
+      "upright_both": true
+    },
+    {
+      "from": "left_punch",
+      "to": "guard",
+      "upright_both": true
+    },
+    {
+      "from": "left_punch",
+      "to": "left_punch",
+      "upright_both": true
+    },
+    {
+      "from": "left_punch",
+      "to": "right_kick",
+      "upright_both": true
+    },
+    {
+      "from": "left_punch",
+      "to": "right_punch",
+      "upright_both": true
+    },
+    {
+      "from": "right_kick",
+      "to": "guard",
+      "upright_both": true
+    },
+    {
+      "from": "right_kick",
+      "to": "left_punch",
+      "upright_both": true
+    },
+    {
+      "from": "right_kick",
+      "to": "right_kick",
+      "upright_both": true
+    },
+    {
+      "from": "right_kick",
+      "to": "right_punch",
+      "upright_both": true
+    },
+    {
+      "from": "right_punch",
+      "to": "guard",
+      "upright_both": true
+    },
+    {
+      "from": "right_punch",
+      "to": "left_punch",
+      "upright_both": true
+    },
+    {
+      "from": "right_punch",
+      "to": "right_kick",
+      "upright_both": true
+    },
+    {
+      "from": "right_punch",
+      "to": "right_punch",
+      "upright_both": true
+    }
+  ],
+  "contacts": [
+    {
+      "skill": "left_punch",
+      "separation_m": 0.55,
+      "score": [
+        1,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [
+        {
+          "time": 1.2499990463256836,
+          "player": 0,
+          "skill": "left_punch",
+          "normal_force_n": 90.89755249023438,
+          "geoms": [
+            "g1_0/left_hand_collision",
+            "g1_1/torso_collision_cad"
+          ]
+        }
+      ],
+      "peak_contact_force_n": 90.89755249023438
+    },
+    {
+      "skill": "left_punch",
+      "separation_m": 0.65,
+      "score": [
+        0,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [],
+      "peak_contact_force_n": 0.0
+    },
+    {
+      "skill": "left_punch",
+      "separation_m": 0.75,
+      "score": [
+        0,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [],
+      "peak_contact_force_n": 0.0
+    },
+    {
+      "skill": "right_kick",
+      "separation_m": 0.55,
+      "score": [
+        1,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [
+        {
+          "time": 2.029999017715454,
+          "player": 0,
+          "skill": "right_kick",
+          "normal_force_n": 232.81129455566406,
+          "geoms": [
+            "g1_0/right_shin_collision_cad",
+            "g1_1/pelvis_collision_cad"
+          ]
+        }
+      ],
+      "peak_contact_force_n": 335.95111083984375
+    },
+    {
+      "skill": "right_kick",
+      "separation_m": 0.65,
+      "score": [
+        1,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [
+        {
+          "time": 2.340006113052368,
+          "player": 0,
+          "skill": "right_kick",
+          "normal_force_n": 275.7169189453125,
+          "geoms": [
+            "g1_0/right_shin_collision_cad",
+            "g1_1/pelvis_collision_cad"
+          ]
+        }
+      ],
+      "peak_contact_force_n": 275.7169189453125
+    },
+    {
+      "skill": "right_kick",
+      "separation_m": 0.75,
+      "score": [
+        0,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [],
+      "peak_contact_force_n": 566.8712158203125
+    },
+    {
+      "skill": "right_punch",
+      "separation_m": 0.55,
+      "score": [
+        1,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [
+        {
+          "time": 1.434998869895935,
+          "player": 0,
+          "skill": "right_punch",
+          "normal_force_n": 74.76982879638672,
+          "geoms": [
+            "g1_0/right_hand_collision",
+            "g1_1/head_link_collision_cad"
+          ]
+        }
+      ],
+      "peak_contact_force_n": 74.76982879638672
+    },
+    {
+      "skill": "right_punch",
+      "separation_m": 0.65,
+      "score": [
+        0,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [],
+      "peak_contact_force_n": 0.0
+    },
+    {
+      "skill": "right_punch",
+      "separation_m": 0.75,
+      "score": [
+        0,
+        0
+      ],
+      "upright": [
+        true,
+        true
+      ],
+      "events": [],
+      "peak_contact_force_n": 0.0
+    }
+  ],
+  "hardware_validated": false
+}

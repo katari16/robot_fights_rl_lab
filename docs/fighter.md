@@ -23,7 +23,9 @@ The first viewer build needs Node packages and internet access. Later runs reuse
 
 A CUDA GPU is required for mjlab. `--backend mujoco` explicitly selects the CPU reference backend. First GPU startup compiles Warp kernels and takes longer. GigaBrain inference runs on CPU and the contact simulation on GPU. The original SB3 trainer uses a CPU learner. The PufferLib path below uses a CUDA learner and multiple independent mjlab arena workers; it does not yet batch all arenas into one GPU physics call. The browser only renders server states; it does not advance a second simulation.
 
-A small experimental upper policy is included at `fighter/checkpoints/mjlab_128/round_00.zip`. Add `--robot boxing --policy fighter/checkpoints/mjlab_128/round_00.zip` to control robot 2 with it. Its 128 mjlab decision samples are a reference run, not a demonstrated improvement. A two-match diagnostic against the cyclic attacker produced two draws; the transferred starting selector drew once and lost once. The transferred starting policy is included beside it for comparisons.
+The default profile has a [portable 1,024-decision PuffeRL bundle](../fighter/checkpoints/agile_1024/README.md), including the starting actor, native optimizer state and frozen opponents. Use `--policy fighter/checkpoints/agile_1024/round_03.zip` with the default demo. See the diary for its measured results.
+
+An older experimental upper policy is included at `fighter/checkpoints/mjlab_128/round_00.zip`. Add `--robot boxing --policy fighter/checkpoints/mjlab_128/round_00.zip` to control robot 2 with it. Its 128 mjlab decision samples are a reference run, not a demonstrated improvement. A two-match diagnostic against the cyclic attacker produced two draws; the transferred starting selector drew once and lost once. The transferred starting policy is included beside it for comparisons.
 
 GigaBrain's encoder and decoder are downloaded from the [released G1 checkpoint](https://huggingface.co/open-gigaai/GigaBrain-WBC-0.5/tree/main/checkpoints/unitree_g1_model/exported), pinned to revision `2aba857fc8bb0415aee2433d292c5b7cd8055cdd` and verified by SHA-256. Model weights stay outside Git. The editable sources are [GigaBrain](../external/giga-brain-wbc) and [Kimodo](../external/kimodo), with upstream revisions in each `UPSTREAM.json`.
 
@@ -118,9 +120,9 @@ uv run --project fighter --extra mjlab python -m fighter.report \
 
 ## What remains before hardware
 
-The simulator uses GigaBrain's released benchmark G1 dynamics and actuator configuration, including its mode-15 variant. Effective joint effort uses both actuator and joint-level limits. Speed screening uses the pinned mode-15 boxing URDF limits. These do not identify the motor variant, torque-speed envelope, thermal limits or padding of a particular physical G1.
+The simulator retains GigaBrain's mode 15 mass properties, gains and armature. The default profile adds AGILE delayed DC motor dynamics with effort and speed limits checked against Unitree's mode 15 URDF. These parameters still need comparison with measured latency, continuous-duty limits and motor behavior on our physical G1s.
 
-Robot-to-robot contacts currently inherit the checkpoint model's normal-only contact setting; floor friction uses its explicit pairs. This is a useful collision baseline, with simplified body shapes, not a calibrated model of glove padding and tangential contact.
+The default CAD profiles use tangential friction for robot-to-robot contact. Foot-ground support and explicit self-contact pairs retain the controller's original proxies. The historical `boxing` profile retains normal-only opponent contact. None of these profiles is calibrated to glove padding or measured impact forces.
 
 The current skills are simulation candidates. Broad contact randomization, stepping, turning, perception, latency tests and hardware commissioning remain separate work. The fighter currently receives opponent positions from simulation. The published GigaBrain recovery capability is a useful starting point, but it does not prove that our arena integration will recover from every fall. Match termination and recovery practice also serve different purposes.
 

@@ -31,6 +31,8 @@ GigaBrain's explicit self-contact proxies and foot-ground support contacts remai
 
 The original implicit position actuator is disabled in this profile, so PD is applied once. Delay affects targets, not measured joint feedback. The first target fills the reset buffer, avoiding an artificial zero-pose command. Unit tests cover delay timing, reset, braking and torque limits. Joint limits do not establish impact safety, motor temperature or continuous-duty capability.
 
+All four skills passed the clean and two 40 N disturbance trials. All [16 consecutive skill transitions](results/fighter/mode15-agile-transitions.json) stayed upright in mjlab. These are limited simulation checks, not hardware validation.
+
 ## Reproduce
 
 ```bash

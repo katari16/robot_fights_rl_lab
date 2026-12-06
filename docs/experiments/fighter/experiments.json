@@ -1,6 +1,6 @@
 {
   "introduction": "Two G1 robots share contact physics. Kimodo supplies pose-conditioned motions, GigaBrain executes them, and a separate policy learns when to select a skill. These are simulation experiments; no hardware trial is claimed.",
-  "evaluation_note": "Earlier CPU comparisons use seeds 1001\u20131003, both starting sides and 30-second matches: six matches per opponent. The first mjlab comparison uses seed 2001 and both sides: only two matches per opponent. These are diagnostic samples, not a generalization claim. Robot variants and CPU/GPU solver experiments are separate. The contact-check video uses its own standing-start protocol; selector videos show the first recorded seed and side.",
+  "evaluation_note": "Earlier CPU comparisons use seeds 1001–1003, both starting sides and 30-second matches: six matches per opponent. The first mjlab comparison uses seed 2001 and both sides: only two matches per opponent. These are diagnostic samples, not a generalization claim. Robot variants and CPU/GPU solver experiments are separate. The contact-check video uses its own standing-start protocol; selector videos show the first recorded seed and side. Mode 15 AGILE most-likely comparisons use seeds 3001–3003, both starting sides and 30-second matches. Their geometry and head/body scoring differ from the historical experiments. Sampled Mode 15 comparisons use seeds 4001–4003 and both sides, also six matches per opponent. These small development sets do not establish generalization; GPU contact trajectories are not bitwise deterministic.",
   "entries": [
     {
       "stage": "Skill qualification",
@@ -8,7 +8,7 @@
       "note": "Early motions stayed upright but missed. Corrected the striking targets and retested balance, disturbances, contact and transitions. Admitted guard, left punch, right punch and right kick. Left kick was rejected."
     },
     {
-      "stage": "Ungloved \u00b7 0 training steps",
+      "stage": "Ungloved · 0 training steps",
       "title": "Initial selector",
       "note": "A nearly uniform initial policy happens to choose right kicks when evaluated deterministically. Its standing-opponent wins establish a baseline, not learned tactics.",
       "video": "00-initial.mp4",
@@ -19,7 +19,7 @@
       "plot_label": "Initial"
     },
     {
-      "stage": "Ungloved \u00b7 4,096 training steps",
+      "stage": "Ungloved · 4,096 training steps",
       "title": "No measured improvement",
       "note": "Action probabilities changed, but deterministic choices and match outcomes stayed the same.",
       "evaluation": "evaluation-4096.json",
@@ -27,7 +27,7 @@
       "plot_label": "4,096 ticks"
     },
     {
-      "stage": "Ungloved \u00b7 8,192 training steps",
+      "stage": "Ungloved · 8,192 training steps",
       "title": "Right punch overuse",
       "note": "The policy selected right punches throughout the benchmark. It scored more against a standing opponent but lost every cyclic-attacker match. We retained the regression and revised reward credit and finite-match terminal handling.",
       "evaluation": "evaluation-8192.json",
@@ -38,7 +38,7 @@
       "plot_label": "8,192 ticks"
     },
     {
-      "stage": "Ungloved \u00b7 16,384 cumulative training steps",
+      "stage": "Ungloved · 16,384 cumulative training steps",
       "title": "Recover from the regression",
       "note": "Corrected finite-match terminal handling, extended reward credit and retained historical opponents. The selector now mixes right punches and kicks. Against the cyclic attacker it improved from six losses to two wins and four draws on the same small development set. This comparison changes several training settings, so it does not isolate a single cause.",
       "evaluation": "evaluation-16384.json",
@@ -49,7 +49,7 @@
       "plot_label": "16,384 ticks"
     },
     {
-      "stage": "Gloved \u00b7 transfer before further training",
+      "stage": "Gloved · transfer before further training",
       "title": "Measure the geometry change",
       "note": "The same corrected selector now wears the URDF gloves. It won three, drew one and lost two against the cyclic attacker. This is a separate model comparison, not a learning gain. All four skills and all 16 transitions passed the gloved qualification.",
       "evaluation": "evaluation-boxing-transfer.json",
@@ -60,7 +60,7 @@
       "plot_label": "Transfer"
     },
     {
-      "stage": "Gloved \u00b7 4,096 additional fixed-rate steps",
+      "stage": "Gloved · 4,096 additional fixed-rate steps",
       "title": "Gloved fine-tuning regresses",
       "note": "Fine-tuning again favored repeated right punches. Standing scores increased, while the cyclic-attacker result fell to zero wins, two draws and four losses. The next comparison keeps the starting checkpoint and optimizer settings fixed: decision-event training with the original opponents versus an active-opponent population with three fixed strike specialists.",
       "evaluation": "evaluation-boxing-4096.json",
@@ -68,7 +68,7 @@
       "plot_label": "+4,096 ticks"
     },
     {
-      "stage": "mjlab GPU \u00b7 contact verification",
+      "stage": "mjlab GPU · contact verification",
       "title": "Verify physical response",
       "note": "The live demo previously defaulted to 2.1 m air practice. It now starts at 0.65 m and uses mjlab GPU physics. With identical commands, a kick displaced the opponent 12.6 cm with collision enabled and 1.1 cm without. Punches produced 43.5 N and 29.2 N peaks; the kick peaked at 221 N. These measurements include a one-second standing period before each strike. No hardware calibration or tactical improvement is claimed.",
       "video": "05-mjlab-contacts.mp4",
@@ -76,7 +76,7 @@
       "caption": "Measured mjlab states and contact locations. Left: robot surfaces. Right: physical collision shapes. Each six-second segment resets to the same standing setup; no pose is imposed during a strike."
     },
     {
-      "stage": "mjlab gloved \u00b7 transferred starting policy",
+      "stage": "mjlab gloved · transferred starting policy",
       "title": "Establish the GPU comparison",
       "note": "The existing CPU-trained selector is transferred unchanged to the gloved mjlab world. On seed 2001 and both starting sides it draws one match and loses one against the cyclic attacker. This establishes a backend-specific reference.",
       "evaluation": "evaluation-mjlab-128.json",
@@ -84,7 +84,7 @@
       "plot_label": "Transfer"
     },
     {
-      "stage": "mjlab gloved \u00b7 128 skill decisions",
+      "stage": "mjlab gloved · 128 skill decisions",
       "title": "First GPU training round",
       "note": "Train against active random and historical opponents, including fixed strike specialists. After 128 decision samples (24,400 controller ticks), the selector draws both cyclic-attacker matches and both direct matches against its starting policy. It still strongly favors right punches. Two matches per opponent cannot establish a stronger fighter. The small checkpoint and starting policy are included for reproducibility.",
       "evaluation": "evaluation-mjlab-128.json",
@@ -95,7 +95,7 @@
       "caption": "First 12 seconds of seed 2001, side 0. Red gloves use the 128-decision mjlab checkpoint; blue gloves use the cyclic opponent. Both bodies are physically simulated in the same world."
     },
     {
-      "stage": "mjlab gloved \u00b7 256 skill decisions",
+      "stage": "mjlab gloved · 256 skill decisions",
       "title": "Evaluate the second GPU checkpoint",
       "note": "On three new paired seeds, the 256-decision selector won five and drew one against random actions, and won two, drew three and lost one against the cyclic attacker. No falls were recorded. It still overwhelmingly chose right punches. These six matches per opponent are a small diagnostic set, and use the earlier collision geometry.",
       "evaluation": "evaluation-mjlab-256.json",
@@ -103,7 +103,7 @@
       "plot_label": "256 decisions"
     },
     {
-      "stage": "Mode 15 CAD \u00b7 AGILE delayed motors \u00b7 mjlab",
+      "stage": "Mode 15 CAD · AGILE delayed motors · mjlab",
       "title": "Correct geometry and motor behavior",
       "note": "Replaced opponent-contact capsules with compact shells from pinned Unitree mode 15 CAD. Added AGILE delayed targets and torque-speed limits at every physics step, retaining GigaBrain gains. All four skills passed clean and two 40 N disturbance trials. At 0.55 m the measured punch peaks were 111 N and 82 N, and the kick 557 N. Removing opponent collisions removed these forces. The kick displaced the opponent 18.3 cm versus 1.1 cm with collisions disabled. The corrected boxing profile counts head and body hits; it needs a separate training comparison.",
       "video": "07-mode15-agile.mp4",
@@ -111,7 +111,7 @@
       "caption": "Measured mjlab states. Each strike starts after one second of standing. The right panel shows CAD contact shells and glove colliders; released foot support and self-contact proxies remain part of the simulator. No hardware calibration is claimed."
     },
     {
-      "stage": "Mode 15 AGILE \u00b7 transferred starting policy",
+      "stage": "Mode 15 AGILE · transferred starting policy",
       "title": "Establish the corrected model baseline",
       "note": "The transferred 256-decision actor drew three matches and lost three against random actions. Against the cyclic attacker it won two, drew one and lost three. It requested 42 right punches and 6 kicks against each opponent across six paired matches. There were no falls. Many punches were outside their corrected reach. The same seeds and both sides are used for subsequent checkpoints.",
       "evaluation": "evaluation-agile-initial.json",
@@ -120,6 +120,47 @@
       "video": "08-agile-initial.mp4",
       "poster": "08-agile-initial.poster.jpg",
       "caption": "First 12 seconds of seed 3001, side 0. Red uses the unchanged transferred actor; blue uses the cyclic opponent. Official CAD shells and AGILE motor dynamics are active."
+    },
+    {
+      "stage": "Mode 15 AGILE · 256 PuffeRL skill decisions",
+      "title": "Check the first PuffeRL update",
+      "note": "The first update still chooses 42 right punches and 6 kicks against each opponent. Random-opponent outcomes remain zero wins, three draws and three losses. Against the cyclic attacker it wins one, draws four and loses one. The small point totals and unchanged action mix do not establish tactical improvement; contact-sensitive GPU trajectories also vary slightly between runs.",
+      "evaluation": "evaluation-agile-256.json",
+      "policy": "fighter/output/agile-puffer-01/round_00.zip",
+      "plot_label": "256 decisions"
+    },
+    {
+      "stage": "Mode 15 AGILE · 1,024 PuffeRL skill decisions",
+      "title": "Compare the completed training run",
+      "note": "Four updates collected 1,024 skill decisions across 118 completed training matches. On the paired evaluation seeds the final actor won two, drew three and lost one against the cyclic attacker, versus two, one and three initially. Against random actions it drew two and lost four, versus three draws and three losses initially. It still chose 42 right punches and 6 kicks against each opponent. These mixed results and unchanged most-likely choices do not establish tactical improvement. All matches remained upright.",
+      "evaluation": "evaluation-agile-1024.json",
+      "policy": "fighter/output/agile-puffer-01/round_03.zip",
+      "plot_label": "1,024 decisions",
+      "video": "09-agile-1024.mp4",
+      "poster": "09-agile-1024.poster.jpg",
+      "caption": "First 12 seconds of seed 3001, side 0, after 1,024 new decisions. Red uses the most likely skill; blue uses the cyclic opponent. Same protocol as the transferred baseline."
+    },
+    {
+      "stage": "Mode 15 AGILE sampled · transferred starting policy",
+      "title": "Measure the sampled strategy",
+      "note": "Sampling uses the policy distribution rather than its single most likely skill. On seeds 4001–4003 and both sides, the starting actor won four, drew one and lost one against the cyclic attacker. Against random actions it finished two wins, three draws and one loss. It already mixed left and right punches, kicks, guard and hold. This is a separate comparison from the most-likely results.",
+      "evaluation": "evaluation-agile-initial-sampled.json",
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "plot_label": "Transfer",
+      "video": "08-agile-initial-sampled.mp4",
+      "poster": "08-agile-initial-sampled.poster.jpg",
+      "caption": "First 12 seconds of seed 4001, side 0, sampled starting actor against the cyclic opponent. This is the first prescribed recording, not a selected win."
+    },
+    {
+      "stage": "Mode 15 AGILE sampled · 1,024 PuffeRL skill decisions",
+      "title": "Retain the mixed outcome",
+      "note": "The final actor chose more left punches, kicks and holds. Against the cyclic attacker it finished three wins and three losses, compared with four wins, one draw and one loss initially. Against random actions it won three, drew one and lost two. Mean return decreased against both opponents; there were no falls. A broader action mix is not evidence of better tactics. Keep the transferred baseline as the reference. The current stationary skills cannot deliberately close distance, so approach and recovery transitions need qualification before expanding the tactical curriculum.",
+      "evaluation": "evaluation-agile-1024-sampled.json",
+      "policy": "fighter/output/agile-puffer-01/round_03.zip",
+      "plot_label": "1,024 decisions",
+      "video": "10-agile-1024-sampled.mp4",
+      "poster": "10-agile-1024-sampled.poster.jpg",
+      "caption": "First 12 seconds of the same seed 4001, side 0. Red samples the trained distribution; blue uses the cyclic opponent. This records a physical rollout, not kinematic playback."
     }
   ]
 }
