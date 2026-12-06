@@ -67,5 +67,10 @@
     "stage": "Local learning \u00b7 league-d",
     "title": "Reduce exploration during continuation",
     "text": "Continue from league C update 250 with starting latent standard deviation scaled to 35% and entropy encouragement disabled. Keep the same contact rewards, motion discriminator, frozen motor hierarchy and original-opponent sampling weight. Bouts and the historical opponent pool restart; the saved actor, critic, Adam and motion discriminator continue."
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Increase the comparison size",
+    "text": "The baseline scored 50.5%. League C update 250 scored 51.7%, with a score-difference interval of \u22121.8 to +4.2 percentage points. The completed 39.32 million-step run scored 50.6%. Neither passed the acceptance gate. The original controller remains the reference."
   }
 ]

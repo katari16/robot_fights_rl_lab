@@ -7,6 +7,7 @@ import json
 import os
 from pathlib import Path
 import tempfile
+from functools import lru_cache
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -14,6 +15,22 @@ ROOT = Path(__file__).resolve().parents[2]
 def save_svg(figure, path):
     figure.savefig(path, metadata={"Date": None})
     path.write_text("\n".join(line.rstrip() for line in path.read_text().splitlines()) + "\n")
+
+
+@lru_cache(None)
+def lineage_steps(checkpoint):
+    """Count only training inherited by this checkpoint, excluding later work."""
+    path = Path(checkpoint)
+    manifest_path = path.parent / "manifest.json"
+    if not path.stem.startswith("candidate_") or not manifest_path.exists():
+        sidecar = path.with_suffix(".json")
+        if sidecar.exists():
+            metadata = json.loads(sidecar.read_text())
+            return metadata.get("training_lineage_steps", metadata.get("training_steps", 0))
+        return 0
+    manifest = json.loads(manifest_path.read_text())
+    local = int(path.stem.removeprefix("candidate_")) * manifest["num_envs"] * manifest["rollout_steps"]
+    return local + lineage_steps(manifest["checkpoint"])
 
 
 def main():
@@ -44,6 +61,36 @@ def main():
             comparisons.append(comparison)
     (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     (out / "comparisons.json").write_text(json.dumps(comparisons, indent=2) + "\n")
+    development = defaultdict(list)
+    for comparison in comparisons:
+        if "development" not in Path(comparison["evaluation"]).name:
+            continue
+        for candidate in comparison["candidates"]:
+            if candidate["checkpoint"] != comparison["baseline"]:
+                path = ROOT / candidate["checkpoint"]
+                development[path.parent.name].append((lineage_steps(str(path))/1e6,
+                                                      candidate["score_difference"],
+                                                      candidate["score_difference_95"]))
+    if development:
+        os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "robostriker-matplotlib"))
+        import matplotlib
+        matplotlib.use("Agg")
+        matplotlib.rcParams["svg.hashsalt"] = "robostriker"
+        import matplotlib.pyplot as plt
+        fig, ax = plt.subplots(figsize=(11, 3.8), layout="constrained")
+        for name, points in sorted(development.items()):
+            x, y, intervals = zip(*points)
+            ax.errorbar(x, [100*v for v in y],
+                        yerr=([100*(v-ci[0]) for v, ci in zip(y, intervals)],
+                              [100*(ci[1]-v) for v, ci in zip(y, intervals)]),
+                        fmt="o", capsize=3, alpha=.75, label=name)
+        ax.axhline(0, color="#526777", linewidth=1)
+        ax.set_xlabel("Local training steps inherited by candidate (millions)")
+        ax.set_ylabel("Score difference from baseline (percentage points)")
+        ax.grid(alpha=.2)
+        ax.legend()
+        save_svg(fig, out / "development.svg")
+        plt.close(fig)
     curves = []
     training_status = []
     for folder in args.training:
@@ -135,6 +182,8 @@ body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-seri
 ''' + "".join(entries)
     if curves:
         page += '<section><h2>Training progress</h2><img src="training.svg" alt="Training reward and completed bouts versus environment steps"><p>Reward functions differ between runs. Training reward is diagnostic; it does not establish improved fighting performance. <a href="training-status.json">Run configuration, completion and frozen-controller checks</a>.</p></section>'
+    if development:
+        page += '<section><h2>Performance during development</h2><img src="development.svg" alt="Candidate score differences from their matched baselines with 95 percent intervals"><p>Each point is a completed development comparison against its unchanged baseline. Bars are 95% bootstrap intervals. Repeated points at the same training step show repeated comparisons; these are not final test results. A continuation inherits the local steps of its starting checkpoint. The authors\' original pretraining is excluded.</p></section>'
     if rows:
         page += '<section><h2>Evaluation results</h2><img src="evaluation.svg" alt="Bout score and fall rate in the latest completed comparison"><p>The chart combines the opponents and sides in the latest protocol set. Counts for every comparison follow.</p><div class="scroll"><table><thead><tr><th>Candidate</th><th>Protocol set</th><th>Opponent</th><th>Bouts</th><th>Win / draw / loss</th><th>Score</th><th>Falls</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div><p>Score gives one point for a win and half for a draw. Every environment contributes only its first complete bout. Each protocol set identifies its seeds, sides and batch layout in <a href="results.json">the raw results</a>. Development comparisons select candidates; held-out comparisons test them independently.</p></section>'
     if comparisons:

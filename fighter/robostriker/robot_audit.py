@@ -9,7 +9,7 @@ URDF_SHA256 = "45b6c2203ce1ca0f78c16b3040d62515ebd57b48a217369de20cbee593b5d0fc"
 
 
 def audit_robot(env):
-    from pxr import Usd, UsdPhysics
+    from pxr import Usd, UsdPhysics, PhysxSchema
     path = Path(env.cfg.scene.robot_A.spawn.asset_path)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
     if digest != URDF_SHA256:
@@ -17,15 +17,24 @@ def audit_robot(env):
     if Path(env.cfg.scene.robot_B.spawn.asset_path).resolve() != path.resolve():
         raise ValueError("The two fighters must use the same released URDF")
     xml = ET.parse(path).getroot()
-    colliders = []
-    root = env.sim.stage.GetPrimAtPath("/World/envs/env_0/robotA")
-    for prim in Usd.PrimRange(root, Usd.TraverseInstanceProxies()):
-        if prim.HasAPI(UsdPhysics.CollisionAPI):
-            collision = UsdPhysics.CollisionAPI(prim)
-            colliders.append({"path": str(prim.GetPath()), "type": prim.GetTypeName(),
-                              "enabled": collision.GetCollisionEnabledAttr().Get()})
-    if not colliders:
-        raise ValueError("No imported robot colliders found")
+    imported, articulation = {}, {}
+    for agent, name in (("robot_A", "robotA"), ("robot_B", "robotB")):
+        imported[agent], articulation[agent] = [], []
+        root = env.sim.stage.GetPrimAtPath(f"/World/envs/env_0/{name}")
+        for prim in Usd.PrimRange(root, Usd.TraverseInstanceProxies()):
+            if prim.HasAPI(UsdPhysics.CollisionAPI):
+                collision = UsdPhysics.CollisionAPI(prim)
+                imported[agent].append({"path": str(prim.GetPath()), "type": prim.GetTypeName(),
+                                        "enabled": collision.GetCollisionEnabledAttr().Get()})
+            if prim.HasAPI(PhysxSchema.PhysxArticulationAPI):
+                articulation[agent].append({"path": str(prim.GetPath()), "self_collision":
+                                            PhysxSchema.PhysxArticulationAPI(prim).GetEnabledSelfCollisionsAttr().Get()})
+        if Counter(c["type"] for c in imported[agent]) != Counter({"Capsule": 28, "Sphere": 1}):
+            raise ValueError(f"Unexpected imported collision geometry for {agent}")
+        if not all(c["enabled"] for c in imported[agent]):
+            raise ValueError(f"Disabled robot collider in {agent}")
+        if len(articulation[agent]) != 1 or not articulation[agent][0]["self_collision"]:
+            raise ValueError(f"Expected one articulation with self-collision enabled for {agent}")
     robot = env.scene["robot_A"]
     result = {"asset": "RoboStriker author release: assets/unitree_description/urdf/g1/main.urdf",
               "urdf_sha256": digest,
@@ -33,7 +42,8 @@ def audit_robot(env):
               "urdf_collision_geometry": dict(Counter(c.find("geometry")[0].tag for c in xml.findall("./link/collision"))),
               "replace_cylinders_with_capsules": env.cfg.scene.robot_A.spawn.replace_cylinders_with_capsules,
               "self_collision": env.cfg.scene.robot_A.spawn.articulation_props.enabled_self_collisions,
-              "imported_colliders": colliders,
+              "imported_colliders": imported["robot_A"],
+              "imported_colliders_by_agent": imported, "articulations": articulation,
               "joint_names": robot.joint_names,
               "actuators": {k: type(v).__name__ for k, v in robot.actuators.items()}}
     for name in ("joint_stiffness", "joint_damping", "joint_armature", "joint_effort_limits", "joint_vel_limits"):
