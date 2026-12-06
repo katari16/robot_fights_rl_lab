@@ -31,7 +31,11 @@ def main():
     parser.add_argument("--learning-rate", type=float, default=3e-4)
     parser.add_argument("--gae-lambda", type=float, default=0.95)
     parser.add_argument("--entropy", type=float, default=0.015)
-    parser.add_argument("--robot", choices=["benchmark", "boxing"], default="boxing")
+    parser.add_argument(
+        "--robot",
+        choices=["benchmark", "boxing", "boxing_cad", "boxing_agile"],
+        default="boxing",
+    )
     parser.add_argument(
         "--decision-events",
         action="store_true",
@@ -100,6 +104,10 @@ def main():
     parent_samples = None
     if args.resume:
         previous = verify(args.resume, raw.names)
+        if previous.get("checkpoint_kind") == "inference_export":
+            parser.error(
+                "PuffeRL exports contain inference weights only; resume the native PuffeRL checkpoint instead"
+            )
         policy = MaskablePPO.load(
             args.resume, env=env, device="cpu", seed=args.seed, **config
         )
