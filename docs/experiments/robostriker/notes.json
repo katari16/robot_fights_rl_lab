@@ -57,5 +57,15 @@
     "title": "Record the motion-supervised candidate",
     "text": "League C at update 50 faces the same frozen opponent in the same prescribed recording setup. This rollout includes one win and a bout reset. It is an illustration of the behavior, not evidence by itself that the candidate is stronger; the larger paired comparison above remains inconclusive.",
     "video": "03-motion-supervised.mp4"
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Repeat the early signal",
+    "text": "A new comparison did not confirm the early candidate: update 50 scored 49.1% versus a 49.0% baseline. Update 150 also scored 49.0%. Update 250 scored 52.3%, with falls at 27.7% versus 30.3%. Its improvement interval still includes zero. Continue from update 250 as a development choice, while keeping the original as the reference."
+  },
+  {
+    "stage": "Local learning \u00b7 league-d",
+    "title": "Reduce exploration during continuation",
+    "text": "Continue from league C update 250 with starting latent standard deviation scaled to 35% and entropy encouragement disabled. Keep the same contact rewards, motion discriminator, frozen motor hierarchy and original-opponent sampling weight. Bouts and the historical opponent pool restart; the saved actor, critic, Adam and motion discriminator continue."
   }
 ]

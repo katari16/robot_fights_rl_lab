@@ -45,10 +45,22 @@ def main():
     (out / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     (out / "comparisons.json").write_text(json.dumps(comparisons, indent=2) + "\n")
     curves = []
+    training_status = []
     for folder in args.training:
         records = [json.loads(line) for line in (folder / "progress.jsonl").read_text().splitlines()]
         (out / (folder.name + ".json")).write_text(json.dumps(records, indent=2) + "\n")
         curves.append((folder.name, records))
+        manifest = json.loads((folder / "manifest.json").read_text())
+        completion = folder / "complete.json"
+        status = json.loads(completion.read_text()) if completion.exists() else {}
+        source = Path(manifest["checkpoint"])
+        training_status.append({"run": folder.name, "completed": completion.exists(),
+                                "samples": records[-1]["samples"] if records else 0,
+                                "source_checkpoint": str(source.relative_to(ROOT)),
+                                "source_checkpoint_sha256": manifest["checkpoint_sha256"],
+                                "frozen_controller_unchanged": status.get("frozen_controller_unchanged"),
+                                "configuration": {key: manifest.get(key) for key in ("num_envs", "iterations", "rollout_steps", "learning_rate", "anchor_weight", "amp_weight", "original_weight", "filtered_reward", "terminal_bonus", "initial_noise_scale", "entropy_coef")}})
+    (out / "training-status.json").write_text(json.dumps(training_status, indent=2) + "\n")
     if curves:
         os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "robostriker-matplotlib"))
         import matplotlib
@@ -122,7 +134,7 @@ body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-seri
 <section><h2>Architecture</h2><img src="architecture.svg" alt="Trainable strategy, frozen motion prior and decoder, contact physics, opponent pool and independent evaluation"></section>
 ''' + "".join(entries)
     if curves:
-        page += '<section><h2>Training progress</h2><img src="training.svg" alt="Training reward and completed bouts versus environment steps"><p>Reward functions differ between runs. Training reward is diagnostic; it does not establish improved fighting performance.</p></section>'
+        page += '<section><h2>Training progress</h2><img src="training.svg" alt="Training reward and completed bouts versus environment steps"><p>Reward functions differ between runs. Training reward is diagnostic; it does not establish improved fighting performance. <a href="training-status.json">Run configuration, completion and frozen-controller checks</a>.</p></section>'
     if rows:
         page += '<section><h2>Evaluation results</h2><img src="evaluation.svg" alt="Bout score and fall rate in the latest completed comparison"><p>The chart combines the opponents and sides in the latest protocol set. Counts for every comparison follow.</p><div class="scroll"><table><thead><tr><th>Candidate</th><th>Protocol set</th><th>Opponent</th><th>Bouts</th><th>Win / draw / loss</th><th>Score</th><th>Falls</th></tr></thead><tbody>' + "".join(rows) + '</tbody></table></div><p>Score gives one point for a win and half for a draw. Every environment contributes only its first complete bout. Each protocol set identifies its seeds, sides and batch layout in <a href="results.json">the raw results</a>. Development comparisons select candidates; held-out comparisons test them independently.</p></section>'
     if comparisons:

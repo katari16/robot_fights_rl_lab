@@ -132,5 +132,85 @@
       }
     ],
     "evaluation": "fighter/output/robostriker/development-comparison-c50"
+  },
+  {
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "confidence_method": "10000 bootstrap draws within each seed; each cluster retains an environment's opponent/side scenarios",
+    "gate": "at least 100 starting-condition clusters and 2 seeds; score improvement CI above zero and fall increase CI no higher than 2 percentage points; final promotion also requires unused evaluation seeds",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+        "bouts": 512,
+        "score": 0.5234375,
+        "fall_rate": 0.27734375,
+        "starting_condition_clusters": 128,
+        "seeds": 2,
+        "score_difference": 0.033203125,
+        "score_difference_95": [
+          -0.010766601562499978,
+          0.078125
+        ],
+        "fall_difference_95": [
+          -0.076171875,
+          0.0234375
+        ],
+        "passes_statistical_gate": false
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-c/candidate_00050.pt",
+        "bouts": 512,
+        "score": 0.4912109375,
+        "fall_rate": 0.330078125,
+        "starting_condition_clusters": 128,
+        "seeds": 2,
+        "score_difference": 0.0009765625,
+        "score_difference_95": [
+          -0.04296875,
+          0.046875
+        ],
+        "fall_difference_95": [
+          -0.02734375,
+          0.08203125
+        ],
+        "passes_statistical_gate": false
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-c/candidate_00150.pt",
+        "bouts": 512,
+        "score": 0.490234375,
+        "fall_rate": 0.3359375,
+        "starting_condition_clusters": 128,
+        "seeds": 2,
+        "score_difference": 0.0,
+        "score_difference_95": [
+          -0.0478515625,
+          0.048828125
+        ],
+        "fall_difference_95": [
+          -0.0234375,
+          0.091796875
+        ],
+        "passes_statistical_gate": false
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 512,
+        "score": 0.490234375,
+        "fall_rate": 0.302734375,
+        "starting_condition_clusters": 128,
+        "seeds": 2,
+        "score_difference": 0.0,
+        "score_difference_95": [
+          0.0,
+          0.0
+        ],
+        "fall_difference_95": [
+          0.0,
+          0.0
+        ],
+        "passes_statistical_gate": false
+      }
+    ],
+    "evaluation": "fighter/output/robostriker/development-comparison-c-mid"
   }
 ]
