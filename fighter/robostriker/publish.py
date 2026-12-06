@@ -86,7 +86,7 @@ def main():
                         fmt="o", capsize=3, alpha=.75, label=name)
         ax.axhline(0, color="#526777", linewidth=1)
         ax.set_xlabel("Local training steps inherited by candidate (millions)")
-        ax.set_ylabel("Score difference from baseline (percentage points)")
+        ax.set_ylabel("Score difference (percentage points)")
         ax.grid(alpha=.2)
         ax.legend()
         save_svg(fig, out / "development.svg")

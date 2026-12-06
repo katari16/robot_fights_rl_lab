@@ -38,7 +38,7 @@
   },
   {
     "stage": "Local learning \u00b7 league-c",
-    "title": "Reconstruct motion-style supervision",
+    "title": "Reconstruct motion supervision",
     "text": "Train a new discriminator from 86 released boxing clips. Align root angular velocity to the body frame and keep temporal pairs inside each clip and bout. Retain the original opponents at 75% of the population and increase the physics batch to 4,096 environments. This reconstructs part of the missing training state; it is not an exact resume of the paper training run."
   },
   {
@@ -54,7 +54,7 @@
   },
   {
     "stage": "Video comparison \u00b7 4.92 million steps \u00b7 seed 7101",
-    "title": "Record the motion-supervised candidate",
+    "title": "Record the candidate with motion supervision",
     "text": "League C at update 50 faces the same frozen opponent in the same prescribed recording setup. This rollout includes one win and a bout reset. It is an illustration of the behavior, not evidence by itself that the candidate is stronger; the larger paired comparison above remains inconclusive.",
     "video": "03-motion-supervised.mp4"
   },
