@@ -14,8 +14,9 @@ from evaluation.simulation.environment import BenchmarkEnvironment, environment_
 from simulation.arena import make_spec
 
 
-@lru_cache(maxsize=1)
-def build_spec():
+@lru_cache(maxsize=2)
+def build_spec(robot_model="benchmark"):
+    if robot_model not in ("benchmark","boxing"):raise ValueError("Unknown robot model")
     spec = make_spec(include_robots=False)
     floor = spec.geom("mat")
     floor.name = "floor"
@@ -26,6 +27,9 @@ def build_spec():
     for i in range(2):
         robot = mujoco.MjSpec.from_file(str(DEFAULT_MODEL))
         robot.assets = {str(p.resolve()): p.read_bytes() for p in (DEFAULT_MODEL.parent.parent / "meshes").glob("*") if p.is_file()}
+        for light in list(robot.lights):
+            robot.delete(light)
+        robot.material("silver").rgba = ([.52,.68,.65,1] if i==0 else [.64,.57,.72,1])
         for key in list(robot.keys):
             robot.delete(key)
         floor_pairs = []
@@ -34,6 +38,9 @@ def build_spec():
                 floor_pairs.append((pair.geomname1 if pair.geomname2 == "floor" else pair.geomname2, pair.condim, np.array(pair.friction), np.array(pair.solref)))
                 robot.delete(pair)
         robot.delete(robot.geom("floor"))
+        if robot_model=="boxing":
+            from fighter.gloves import fit
+            fit(robot,i)
         for geom in robot.geoms:
             if "collision" in geom.name:
                 # Keep upstream explicit self/floor contacts; add opponent and ring contacts.
@@ -78,9 +85,8 @@ def nominal():
 
 def speed_limits():
     from evaluation.run import EXPECTED_DOF_NAMES
-    urdf = ET.parse(DEFAULT_MODEL.parent.parent / "g1.urdf")
-    limits = {j.get("name"): float(j.find("limit").get("velocity")) for j in urdf.findall("joint") if j.find("limit") is not None}
-    return np.array([limits[n] for n in EXPECTED_DOF_NAMES])
+    limits=json.loads((Path(__file__).parent/"mode15_limits.json").read_text())["joints"]
+    return np.array([limits[n]["velocity"] for n in EXPECTED_DOF_NAMES])
 
 
 def library(directory=None):

@@ -77,7 +77,7 @@ def trial(world, skill, seed=0, push_n=0., save=None):
     passed = bool(np.all(upright) and all(semantic) and speed_ratio<=1 and max(tilt)<.35 and np.mean(errors)<.4 and np.mean(saturation)<.05)
     result = {"seed":seed,"push_n":push_n,"push_duration_s":.2,"completed_both":bool(np.all(upright)),"semantic_pass_both":all(semantic),"simulation_pass":passed,"joint_rmse_rad":float(np.mean(errors)),"peak_joint_speed_rad_s":float(np.max(speed)),"peak_speed_ratio":speed_ratio,"effort_saturation_fraction":float(np.mean(saturation)),"peak_effective_effort_ratio":world.peak_effort_ratio,"final_tilt_rad":tilt.tolist(),"minimum_root_height_m":float(poses[:,[2,38]].min()),"maximum_limb_height_m":limbs[:,:,:,2].max(axis=(0,1)).tolist(),"hardware_validated":False}
     if save:
-        np.savez_compressed(save,qpos=poses,fps=[50],simulation_pass=passed)
+        np.savez_compressed(save,qpos=poses,fps=[50],simulation_pass=passed,robot_model=world.robot_model)
     return result
 
 
@@ -87,11 +87,12 @@ def main():
     parser.add_argument("--output",type=Path,default=ROOT/"output/qualification")
     parser.add_argument("--promote",action="store_true",help="Copy only candidates passing clean and force trials into the skill library")
     parser.add_argument("--skills",nargs="+",help="Evaluate only these candidate names")
+    parser.add_argument("--robot",choices=["benchmark","boxing"],default="benchmark")
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=True)
     clips=library(args.candidates)
-    world=World(clips,Policy())
-    report={"controller":"GigaBrain-WBC-0.5", "skills":{},"contact_trials":{},"promoted":{}}
+    world=World(clips,Policy(),robot_model=args.robot)
+    report={"robot_model":args.robot,"controller":"GigaBrain-WBC-0.5", "skills":{},"contact_trials":{},"promoted":{}}
     for skill in clips:
         if skill=="hold" or (args.skills and skill not in args.skills):continue
         results=[]

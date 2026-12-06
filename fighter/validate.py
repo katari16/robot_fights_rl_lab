@@ -7,12 +7,12 @@ import numpy as np
 from fighter.world import World
 
 
-def validate(output, transitions=True):
+def validate(output, transitions=True, robot_model="benchmark"):
     output.mkdir(parents=True,exist_ok=True)
-    world=World()
+    world=World(robot_model=robot_model)
     names=[n for n in world.clips if n!="hold"]
     if not names:raise ValueError("Qualify skills first")
-    report={"transitions":[],"contacts":[],"hardware_validated":False}
+    report={"robot_model":robot_model,"transitions":[],"contacts":[],"hardware_validated":False}
     if transitions:
         for first in names:
             for second in names:
@@ -40,7 +40,7 @@ def validate(output, transitions=True):
             row={"skill":skill,"separation_m":separation,"score":world.score.tolist(),"upright":upright.tolist(),"events":world.events,"peak_contact_force_n":world.peak_contact_force}
             report["contacts"].append(row)
             assert world.score[0]<=1 and world.score[1]==0,"Scoring is not bounded per strike"
-            np.savez_compressed(output/f"{skill}-{separation:.2f}m.npz",qpos=poses,fps=[50])
+            np.savez_compressed(output/f"{skill}-{separation:.2f}m.npz",qpos=poses,fps=[50],robot_model=world.robot_model)
             print(json.dumps(row),flush=True)
     (output/"interaction.json").write_text(json.dumps(report,indent=2)+"\n")
     return report
@@ -50,4 +50,5 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output",type=Path,default=Path(__file__).parent/"output/interaction")
     parser.add_argument("--skip-transitions",action="store_true")
-    args=parser.parse_args();validate(args.output,not args.skip_transitions)
+    parser.add_argument("--robot",choices=["benchmark","boxing"],default="benchmark")
+    args=parser.parse_args();validate(args.output,not args.skip_transitions,args.robot)

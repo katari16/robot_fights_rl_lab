@@ -9,8 +9,9 @@ from fighter.model import build_spec, library, nominal
 
 
 class World:
-    def __init__(self, clips=None, policy=None):
-        self.spec = build_spec().copy()
+    def __init__(self, clips=None, policy=None, robot_model="benchmark"):
+        self.robot_model = robot_model
+        self.spec = build_spec(robot_model).copy()
         self.model = self.spec.compile()
         self.data = mujoco.MjData(self.model)
         self.clips = clips or library()
