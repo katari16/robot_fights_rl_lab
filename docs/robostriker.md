@@ -1,6 +1,6 @@
 # RoboStriker reproduction
 
-The next experiment starts from the released G1 boxing agent. Its original checkpoint stays fixed as an opponent. Candidate training, development evaluation and final evaluation use separate records. The existing GigaBrain and mjlab experiment remains available.
+This experiment starts from the released G1 boxing agent. Its original checkpoint stays fixed as an opponent. Candidate training, development evaluation and final evaluation use separate records. The existing GigaBrain and mjlab experiment remains available.
 
 ## Targets
 
@@ -55,6 +55,8 @@ OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
 ```
 
 Add `--video --num-envs 1` for a recorded physics rollout. The renderer shows the simulated state; it does not play reference poses.
+
+`--team-colors` colors robot A teal and robot B purple for visual identification. It changes material bindings, preserving the original articulation and collisions.
 
 Add `--policy average` to evaluate the released average actors. Each measurement records the selected actor type. The original task uses a pelvis-height fall rule and a contact timeout. The paper instead ends bouts on non-foot ground contact. The local strike detector uses filtered wrist-to-torso forces and an explicit velocity-based attempt definition; its landing rate is not the paper's verified metric implementation.
 
