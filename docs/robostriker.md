@@ -56,8 +56,6 @@ OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
 
 Add `--video --num-envs 1` for a recorded physics rollout. The renderer shows the simulated state; it does not play reference poses.
 
-`--team-colors` colors robot A teal and robot B purple for visual identification. It changes material bindings, preserving the original articulation and collisions.
-
 Add `--policy average` to evaluate the released average actors. Each measurement records the selected actor type. The original task uses a pelvis-height fall rule and a contact timeout. The paper instead ends bouts on non-foot ground contact. The local strike detector uses filtered wrist-to-torso forces and an explicit velocity-based attempt definition; its landing rate is not the paper's verified metric implementation.
 
 This reproduction uses the preview's robot and implicit actuators in Isaac Lab. It is separate from the repository's mjlab, GigaBrain and mode 15 AGILE configuration. Transferring this controller into that stack requires another validation experiment.

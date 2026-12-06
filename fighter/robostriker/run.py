@@ -27,7 +27,6 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "fighter/output/robostriker/baseline")
     parser.add_argument("--video", action="store_true")
     parser.add_argument("--collision-view", action="store_true", help="Render the imported collision shapes")
-    parser.add_argument("--team-colors", action="store_true", help="Render robot A in teal and robot B in purple")
     parser.add_argument("--checkpoint", type=Path, default=RELEASE)
     parser.add_argument("--policy", choices=("best_response", "average"), default="best_response")
     parser.add_argument("--ego-role", choices=("ego", "opponent"), default="ego")
@@ -62,9 +61,6 @@ def main():
         from robot_audit import audit_robot, show_collision_geometry
         (args.output / "robot.json").write_text(json.dumps(audit_robot(base), indent=2) + "\n")
         update_collision_view = show_collision_geometry(base) if args.collision_view else None
-        if args.team_colors and not args.collision_view:
-            from robot_audit import color_fighters
-            color_fighters(base)
         runner = make_runner(env, args.checkpoint)
         from policies import load_role
         checkpoint = torch.load(args.checkpoint, weights_only=True, map_location=base.device)
@@ -78,7 +74,7 @@ def main():
             "checkpoint_sha256": digest, "policy": args.policy, "source_commit": "52f54137770ff632391dd091e973ceb098ba3f98",
             "seed": args.seed, "num_envs": args.num_envs, "steps_requested": args.steps,
             "ego_role": args.ego_role, "opponent_role": args.opponent_role, "swap_sides": args.swap_sides,
-            "team_colors": args.team_colors, "collision_view": args.collision_view,
+            "collision_view": args.collision_view,
             "opponent_policy": args.opponent_policy or args.policy,
             "opponent_checkpoint_sha256": hashlib.sha256(Path(opponent_checkpoint_path).read_bytes()).hexdigest(),
             "physics_dt": base.physics_dt, "control_dt": base.step_dt,

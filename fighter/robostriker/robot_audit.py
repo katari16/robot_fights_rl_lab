@@ -93,19 +93,3 @@ def show_collision_geometry(env):
             transform.Set(matrix)
     update()
     return update
-
-
-def color_fighters(env):
-    """Apply team materials at the robot roots without changing instancing."""
-    from pxr import Sdf, UsdShade
-    stage = env.sim.stage
-    for name, color in (("robotA", (0.10, 0.62, 0.55)), ("robotB", (0.55, 0.30, 0.80))):
-        path = f"/World/TeamMaterials/{name}"
-        material = UsdShade.Material.Define(stage, path)
-        shader = UsdShade.Shader.Define(stage, path + "/Surface")
-        shader.CreateIdAttr("UsdPreviewSurface")
-        shader.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(color)
-        shader.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(0.65)
-        material.CreateSurfaceOutput().ConnectToSource(shader.ConnectableAPI(), "surface")
-        root = stage.GetPrimAtPath(f"/World/envs/env_0/{name}")
-        UsdShade.MaterialBindingAPI.Apply(root).Bind(material, bindingStrength=UsdShade.Tokens.strongerThanDescendants)
