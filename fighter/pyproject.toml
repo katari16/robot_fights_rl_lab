@@ -1,0 +1,13 @@
+[project]
+name = "robot-fights-gigabrain"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "giga-brain-wbc[evaluation,download]", "mujoco==3.5.0",
+  "gymnasium>=1.2,<2", "stable-baselines3>=2.7,<3",
+  "sb3-contrib>=2.7,<3",
+  "pillow>=11", "resvg-py>=0.2", "imageio[ffmpeg]>=2.37",
+]
+
+[tool.uv.sources]
+giga-brain-wbc = { path = "../external/giga-brain-wbc", editable = true }
