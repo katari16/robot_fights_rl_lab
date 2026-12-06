@@ -203,8 +203,12 @@ body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-seri
 <p class="meta">Robot fights RL lab · RoboStriker reproduction</p><h1>Boxing policy experiments</h1>
 <p>The released G1 controller provides a moving, contact-capable baseline. Local training changes the strategy while retaining the original motor hierarchy and opponents. These experiments run in Isaac Lab; the earlier GigaBrain/mjlab work remains a separate experiment.</p>
 <p><a href="https://github.com/katari16/robot_fights_rl_lab/tree/3e6ad07c7dae9663385f511df9837607a56a7fe7/fighter/checkpoints/robostriker">Run the recorded experimental checkpoint</a> · <a href="evaluation-plan.json">Candidate selection and final evaluation protocol</a></p>
-<section><h2>Architecture</h2><img src="architecture.svg" alt="Trainable strategy, frozen motion prior and decoder, contact physics, opponent pool and independent evaluation"></section>
-''' + "".join(entries)
+'''
+    decision_path = out / "decision.json"
+    if decision_path.exists():
+        decision = json.loads(decision_path.read_text())
+        page += '<section><h2>Current result</h2><p>' + html.escape(decision["text"]) + '</p><p><a href="decision.json">Decision record</a></p></section>'
+    page += '<section><h2>Architecture</h2><img src="architecture.svg" alt="Trainable strategy, frozen motion prior and decoder, contact physics, opponent pool and independent evaluation"></section>' + "".join(entries)
     if curves:
         page += '<section><h2>Training progress</h2><img src="training.svg" alt="Training reward and completed bouts versus environment steps"><p>Reward functions differ between runs. Training reward is diagnostic; it does not establish improved fighting performance. <a href="training-status.json">Run configuration, completion and frozen-controller checks</a>.</p></section>'
     if development:
