@@ -118,6 +118,7 @@ def main():
 body{margin:0;background:#f4f6f7;color:#172c3c;font:17px/1.6 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:36px 22px}h1{font-size:32px}h2{font-size:23px;margin-top:0}section{background:white;border:1px solid #d5dfe5;border-radius:8px;margin:22px 0;padding:24px}video,img{width:100%;height:auto;display:block}.meta,small{font-size:14px;color:#526777}a{color:#166180}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #d5dfe5}.scroll{overflow:auto}p{max-width:90ch}</style></head><body><main>
 <p class="meta">Robot fights RL lab · RoboStriker reproduction</p><h1>Boxing policy experiments</h1>
 <p>The released G1 controller provides a moving, contact-capable baseline. Local training changes the strategy while retaining the original motor hierarchy and opponents. These experiments run in Isaac Lab; the earlier GigaBrain/mjlab work remains a separate experiment.</p>
+<p><a href="../../../fighter/checkpoints/robostriker/README.md">Run the recorded experimental checkpoint</a></p>
 <section><h2>Architecture</h2><img src="architecture.svg" alt="Trainable strategy, frozen motion prior and decoder, contact physics, opponent pool and independent evaluation"></section>
 ''' + "".join(entries)
     if curves:

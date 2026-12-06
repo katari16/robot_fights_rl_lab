@@ -2,7 +2,7 @@
 
 [![RoboStriker G1 fighters in contact physics](docs/experiments/robostriker/00-release.gif)](docs/experiments/robostriker/00-release.mp4)
 
-[Watch the released fighter](docs/experiments/robostriker/00-release.mp4) · [Boxing experiment diary](docs/experiments/robostriker/index.html) · [RoboStriker setup and training](docs/robostriker.md)
+[Watch the released fighter](docs/experiments/robostriker/00-release.mp4) · [Boxing experiment diary](docs/experiments/robostriker/index.html) · [RoboStriker setup and training](docs/robostriker.md) · [Recorded candidate checkpoint](fighter/checkpoints/robostriker/README.md)
 
 The current experiment reproduces RoboStriker's released controller with the authors' boxing URDF and collision geometry in Isaac Lab. A local strategy learner trains against frozen original and historical opponents while retaining the motion prior and decoder. The diary records measured results and failed candidates. Matching the paper's numbers remains unverified because its comparison checkpoints and benchmark driver are absent from the preview.
 
