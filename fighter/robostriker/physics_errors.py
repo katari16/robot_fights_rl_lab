@@ -1,23 +1,31 @@
 """Turn native PhysX errors into failed runs instead of plausible scores."""
 
+from pathlib import Path
+
 
 class PhysicsErrorGuard:
-    def __init__(self):
-        import carb.logging
+    def __init__(self, path=None):
+        if path is None:
+            import carb.settings
+            import carb.tokens
+            # Kit documents this setting as the current native log file.
+            name = carb.settings.get_settings().get("/log/file")
+            if not name:
+                raise RuntimeError("Cannot locate the native physics log")
+            path = carb.tokens.get_tokens_interface().resolve(name)
+        self.stream = Path(path).open(errors="replace")
         self.errors = []
-        self.logging = carb.logging.acquire_logging()
-        self.handle = self.logging.add_logger(self.on_log)
-
-    def on_log(self, *fields):
-        # Native log callbacks may run on another thread. Only retain evidence
-        # here; raising or calling back into the logger would be unsafe.
-        for field in fields:
-            if isinstance(field, str) and "PhysX error:" in field:
-                self.errors.append(field)
+        self.tail = ""
 
     def check(self):
+        text = self.tail + self.stream.read()
+        for line in text.splitlines():
+            if "PhysX error:" in line:
+                self.errors.append(line)
+        # A writer may stop partway through a line between two checks.
+        self.tail = text[-1024:] if not text.endswith("\n") else ""
         if self.errors:
             raise RuntimeError("Invalid physics run: " + self.errors[0])
 
     def close(self):
-        self.logging.remove_logger(self.handle)
+        self.stream.close()
