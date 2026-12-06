@@ -36,6 +36,30 @@ def build(world, output):
     module = importlib.util.module_from_spec(module_spec)
     module_spec.loader.exec_module(module)
     module.to_zip_deflated(world.spec, str(output / "scene.mjz"))
+    collision_view = world.spec.copy()
+    for body in collision_view.bodies:
+        if not body.name.startswith(("g1_0/", "g1_1/")):
+            continue
+        for geom in list(body.geoms):
+            if "collision" in geom.name:
+                geom.group = 2
+                geom.rgba = (
+                    [0.15, 0.8, 0.65, 1]
+                    if body.name.startswith("g1_0/")
+                    else [0.5, 0.4, 1, 1]
+                )
+            else:
+                collision_view.delete(geom)
+    used_meshes = {g.meshname for g in collision_view.geoms if g.meshname}
+    for mesh in list(collision_view.meshes):
+        if mesh.name not in used_meshes:
+            collision_view.delete(mesh)
+    used_files = {m.file for m in collision_view.meshes}
+    used_files.update(t.file for t in collision_view.textures if t.file)
+    collision_view.assets = {
+        k: v for k, v in collision_view.assets.items() if k in used_files
+    }
+    module.to_zip_deflated(collision_view, str(output / "collisions.mjz"))
     for path in (ROOT / "fighter/web").iterdir():
         shutil.copyfile(path, output / path.name)
 
@@ -44,6 +68,8 @@ class LiveSimulation:
     def __init__(self, world, policy_path=None):
         self.world = world
         self.selector = None
+        self.demo_skills = []
+        self.next_demo_step = 0
         self.policy_name = None
         if policy_path:
             import torch
@@ -71,6 +97,18 @@ class LiveSimulation:
             with self.lock:
                 if not self.paused and self.error is None:
                     try:
+                        if (
+                            self.demo_skills
+                            and self.world.steps >= self.next_demo_step
+                            and self.world.ready(0)
+                        ):
+                            skill = self.demo_skills.pop(0)
+                            self.world.command(0, skill)
+                            self.next_demo_step = (
+                                self.world.steps
+                                + len(self.world.clips[skill]["joint_pos"])
+                                + 25
+                            )
                         if self.selector is not None and self.world.steps % 10 == 0:
                             self.observer.decisions = self.world.steps // 10
                             action, _ = self.selector.predict(
@@ -83,14 +121,39 @@ class LiveSimulation:
                     except Exception as exc:
                         self.error = str(exc)
                         self.paused = True
-            self.stop.wait(max(0, 0.02 - (time.monotonic() - start)))
+            # Yield even when GPU readback misses the real-time deadline, so HTTP
+            # state and pause/reset requests cannot starve behind the physics lock.
+            self.stop.wait(max(0.001, 0.02 - (time.monotonic() - start)))
 
     def state(self):
         with self.lock:
             return dict(
                 qpos=self.world.data.qpos.tolist(),
+                backend=self.world.backend,
+                contacts=self.world.contacts,
+                last_contact=self.world.last_contact,
+                peak_contact_force_n=self.world.peak_contact_force,
+                contact_impulse_ns=self.world.contact_impulse_ns,
+                separation_m=float(
+                    abs(self.world.data.qpos[36] - self.world.data.qpos[0])
+                ),
+                contact_demo_active=bool(self.demo_skills)
+                or self.world.steps < self.next_demo_step,
                 time=self.world.steps * 0.02,
-                skills=list(self.world.clips),
+                skills=[
+                    n
+                    for n in (
+                        "hold",
+                        "guard",
+                        "left_punch",
+                        "right_punch",
+                        "left_kick",
+                        "right_kick",
+                        "step_forward",
+                        "step_back",
+                    )
+                    if n in self.world.clips
+                ],
                 active=[c.skill for c in self.world.controllers],
                 ready=[self.world.ready(i) for i in range(2)],
                 score=self.world.score.tolist(),
@@ -109,11 +172,20 @@ class LiveSimulation:
                 if player not in (0, 1) or skill not in self.world.clips:
                     raise ValueError("Invalid player or skill")
                 accepted = self.world.command(player, skill)
+            elif kind == "contact_demo":
+                self.world.reset(0.65)
+                self.demo_skills = ["left_punch", "right_punch", "right_kick"]
+                self.next_demo_step = 50
+                self.error = None
+                self.paused = False
+                accepted = True
             elif kind == "pause":
                 self.paused = not self.paused
                 accepted = True
             elif kind == "reset":
-                separation = float(message.get("separation", 2.1))
+                separation = float(message.get("separation", 0.65))
+                self.demo_skills = []
+                self.next_demo_step = 0
                 self.world.reset(separation)
                 self.error = None
                 accepted = True
@@ -194,8 +266,12 @@ if __name__ == "__main__":
         "--policy", type=Path, help="Control robot 2 with a saved skill selector"
     )
     parser.add_argument("--robot", choices=["benchmark", "boxing"], default="boxing")
+    parser.add_argument("--backend", choices=["mjlab", "mujoco"], default="mjlab")
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument("--separation", type=float, default=0.65)
     args = parser.parse_args()
-    world = World(robot_model=args.robot)
+    world = World(robot_model=args.robot, backend=args.backend, device=args.device)
+    world.reset(args.separation)
     build(world, args.output)
     if not args.build_only:
         serve(world, args.output, args.port, not args.no_browser, args.policy)
