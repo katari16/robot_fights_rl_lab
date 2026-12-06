@@ -95,7 +95,7 @@ def trial(world, skill, seed=0, push_n=0.0, save=None):
     )
     tilt = np.arccos(np.clip(rotations.apply([[0, 0, 1], [0, 0, 1]])[:, 2], -1, 1))
     limbs = np.asarray(limbs)
-    family = skill.rsplit("_", 1)[0]
+    family = skill
     semantic = []
     for i in range(2):
         if "punch" in family:
@@ -172,12 +172,30 @@ def main():
         "--skills", nargs="+", help="Evaluate only these candidate names"
     )
     parser.add_argument("--robot", choices=["benchmark", "boxing"], default="benchmark")
+    parser.add_argument("--backend", choices=("mjlab", "mujoco"), default="mujoco")
+    parser.add_argument("--device", default="cuda:0")
+    parser.add_argument(
+        "--recheck-library",
+        action="store_true",
+        help="Requalify the admitted files without replacing them",
+    )
     args = parser.parse_args()
+    if args.promote and (args.recheck_library or args.backend != "mujoco"):
+        parser.error(
+            "Promote candidates on the baseline first, then use --recheck-library for mjlab"
+        )
     args.output.mkdir(parents=True, exist_ok=True)
-    clips = library(args.candidates)
-    world = World(clips, Policy(), robot_model=args.robot)
+    clips = library() if args.recheck_library else library(args.candidates)
+    world = World(
+        clips,
+        Policy(),
+        robot_model=args.robot,
+        backend=args.backend,
+        device=args.device,
+    )
     report = {
         "robot_model": args.robot,
+        "physics_backend": args.backend,
         "controller": "GigaBrain-WBC-0.5",
         "skills": {},
         "contact_trials": {},
@@ -210,7 +228,7 @@ def main():
         contact = report["contact_trials"].get(skill)
         if contact and not any(r["scored"] and r["attacker_upright"] for r in contact):
             continue
-        family = skill.rsplit("_", 1)[0]
+        family = skill if args.recheck_library else skill.rsplit("_", 1)[0]
         old = report["promoted"].get(family)
 
         def rank(candidate):
@@ -225,6 +243,18 @@ def main():
         if old is None or rank(skill) < rank(old):
             report["promoted"][family] = skill
     (args.output / "qualification.json").write_text(json.dumps(report, indent=2) + "\n")
+    if args.recheck_library:
+        report["admitted"] = {
+            name: {
+                "candidate": name,
+                "sha256": hashlib.sha256(
+                    (ROOT / "skills" / f"{name}.npz").read_bytes()
+                ).hexdigest(),
+            }
+            for name in report["promoted"]
+        }
+        path = ROOT / "skills" / f"{args.robot}-{args.backend}-qualification.json"
+        path.write_text(json.dumps(report, indent=2) + "\n")
     if args.promote:
         destination = ROOT / "skills"
         destination.mkdir(exist_ok=True)

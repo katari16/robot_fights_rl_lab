@@ -9,11 +9,30 @@ from fighter.model import build_spec, library, nominal
 
 
 class World:
-    def __init__(self, clips=None, policy=None, robot_model="benchmark"):
+    def __init__(
+        self,
+        clips=None,
+        policy=None,
+        robot_model="benchmark",
+        *,
+        backend="mujoco",
+        device="cuda:0",
+        robot_contacts=True,
+    ):
         self.robot_model = robot_model
         self.spec = build_spec(robot_model).copy()
         self.model = self.spec.compile()
-        self.data = mujoco.MjData(self.model)
+        self.backend = backend
+        self.robot_contacts = robot_contacts
+        if not robot_contacts:
+            # Diagnostic ablation only: retain floor, ring and explicit self pairs.
+            for i in range(self.model.ngeom):
+                if self.model.geom_contype[i] in (2, 4):
+                    self.model.geom_conaffinity[i] = 8
+        from fighter.physics import make_physics
+
+        self.physics = make_physics(self.model, backend, device)
+        self.data = self.physics.data
         self.clips = clips or library()
         shared = policy or Policy()
         self.controllers = [Controller(shared, self.clips) for _ in range(2)]
@@ -38,13 +57,16 @@ class World:
             ).as_quat()[[3, 0, 1, 2]]
             controller.reset()
             controller.start("hold", self.data.qpos[36 * i : 36 * i + 36])
-        mujoco.mj_forward(self.model, self.data)
+        self.physics.reset_from_host()
         self.score = np.zeros(2, dtype=int)
         self.scored = [False, False]
         self.events = []
         self.steps = 0
         self.peak_contact_force = 0.0
         self.peak_effort_ratio = 0.0
+        self.contacts = []
+        self.last_contact = None
+        self.contact_impulse_ns = 0.0
 
     def ready(self, i):
         return not self.controllers[i].busy and self.upright(i)
@@ -77,6 +99,18 @@ class World:
                 continue
             mujoco.mj_contactForce(self.model, self.data, index, force)
             normal_force = abs(float(force[0]))
+            if normal_force > 0.1:
+                sample = {
+                    "time": float(self.data.time),
+                    "normal_force_n": normal_force,
+                    "penetration_m": max(0.0, -float(contact.dist)),
+                    "position": contact.pos.tolist(),
+                    "normal": contact.frame[:3].tolist(),
+                    "geoms": names,
+                }
+                self.contacts.append(sample)
+                self.last_contact = sample
+                self.contact_impulse_ns += normal_force * self.model.opt.timestep
             self.peak_contact_force = max(self.peak_contact_force, normal_force)
             if normal_force < 10:
                 continue
@@ -106,7 +140,7 @@ class World:
                     self.scored[i] = True
                     self.events.append(
                         {
-                            "time": self.steps * 0.02,
+                            "time": float(self.data.time),
                             "player": i,
                             "skill": controller.skill,
                             "normal_force_n": normal_force,
@@ -125,8 +159,10 @@ class World:
         if push is not None:
             for i, vector in enumerate(push):
                 self.data.xfrc_applied[self.torso[i], :3] = vector
+        self.contacts = []
+        self.physics.set_control()
         for _ in range(4):
-            mujoco.mj_step(self.model, self.data)
+            self.physics.step()
             self._contacts()
             self.peak_effort_ratio = max(
                 self.peak_effort_ratio,

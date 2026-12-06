@@ -13,7 +13,7 @@ os.environ.setdefault("MPLCONFIGDIR", "/tmp/robot-fights-mpl")
 import torch
 from sb3_contrib import MaskablePPO
 from stable_baselines3.common.monitor import Monitor
-from fighter.env import SkillFightEnv, SkillDecisionEnv
+from fighter.env import SkillFightEnv, SkillDecisionEnv, FixedSkillOpponent
 from fighter.world import World
 from fighter.checkpoint import verify
 
@@ -38,13 +38,26 @@ def main():
         help="Collect only decisions at which another skill can begin",
     )
     parser.add_argument("--gamma", type=float)
+    parser.add_argument(
+        "--active-opponents",
+        action="store_true",
+        help="Replace standing practice with active random opponents",
+    )
+    parser.add_argument(
+        "--fixed-skill-opponents",
+        action="store_true",
+        help="Include frozen left-punch, right-punch and right-kick opponents",
+    )
+    parser.add_argument("--backend", choices=("mjlab", "mujoco"), default="mjlab")
+    parser.add_argument("--device", default="cuda:0")
     args = parser.parse_args()
     if args.rounds < 1 or args.steps_per_round < 1:
         parser.error("Training counts must be positive")
     if args.output.exists():
         parser.error("Use a new output directory")
     raw = (SkillDecisionEnv if args.decision_events else SkillFightEnv)(
-        world=World(robot_model=args.robot)
+        world=World(robot_model=args.robot, backend=args.backend, device=args.device),
+        opponent_weights=(0.0, 0.5, 0.5) if args.active_opponents else (0.2, 0.3, 0.5),
     )
     if not {"left_punch", "right_punch", "right_kick"}.issubset(raw.names):
         parser.error("Qualify the punch and kick skills before training the fighter")
@@ -52,9 +65,13 @@ def main():
         Path(__file__).parent
         / "skills"
         / (
-            "boxing-qualification.json"
-            if args.robot == "boxing"
-            else "qualification.json"
+            f"{args.robot}-mjlab-qualification.json"
+            if args.backend == "mjlab"
+            else (
+                "boxing-qualification.json"
+                if args.robot == "boxing"
+                else "qualification.json"
+            )
         )
     )
     qualified = json.loads(qualification.read_text())
@@ -104,9 +121,18 @@ def main():
         unit = "skill_decisions" if args.decision_events else "5hz_ticks"
         if unit != parent_samples["unit"]:
             policy.num_timesteps = 0
+        # Do not mix the parent run's episode statistics or sample units.
+        policy.ep_info_buffer = None
+        policy.ep_success_buffer = None
     for anchor in args.anchors:
         verify(anchor, raw.names)
         raw.pool.append(MaskablePPO.load(anchor, device="cpu"))
+    fixed_skills = (
+        ["left_punch", "right_punch", "right_kick"]
+        if args.fixed_skill_opponents
+        else []
+    )
+    raw.pool.extend(FixedSkillOpponent(raw.names, n) for n in fixed_skills)
     policy.save(args.output / "initial.zip")
     manifest = {
         "parent_samples": parent_samples,
@@ -117,6 +143,8 @@ def main():
             for p in Path(__file__).parent.glob("*.py")
         },
         "robot_model": args.robot,
+        "physics_backend": args.backend,
+        "physics_device": args.device,
         "config": config,
         "resume": str(args.resume) if args.resume else None,
         "anchors": [str(p) for p in args.anchors],
@@ -129,7 +157,10 @@ def main():
         "initial_separation_m": raw.separation,
         "episode_seconds": raw.episode_steps * 0.2,
         "controller": "frozen GigaBrain-WBC-0.5",
-        "opponent_mixture": {"hold": 0.2, "random": 0.3, "historical": 0.5},
+        "opponent_mixture": dict(
+            zip(["hold", "random", "population"], raw.opponent_weights.tolist())
+        ),
+        "fixed_skill_opponents": fixed_skills,
         "snapshots": [],
         "training_started": time.time(),
         "skills_sha256": {

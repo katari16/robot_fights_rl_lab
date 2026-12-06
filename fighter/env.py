@@ -29,6 +29,7 @@ class SkillFightEnv(gym.Env):
         episode_seconds=30.0,
         opponent="mixed",
         separation=(0.55, 0.75),
+        opponent_weights=(0.2, 0.3, 0.5),
     ):
         super().__init__()
         self.world = world or World()
@@ -48,6 +49,13 @@ class SkillFightEnv(gym.Env):
             raise ValueError("Invalid episode length or opponent")
         self.separation = separation
         self.opponent_mode = opponent
+        self.opponent_weights = np.asarray(opponent_weights, dtype=float)
+        if (
+            self.opponent_weights.shape != (3,)
+            or np.any(self.opponent_weights < 0)
+            or not np.isclose(self.opponent_weights.sum(), 1)
+        ):
+            raise ValueError("Opponent weights must be three nonnegative probabilities")
         self.pool = []
         self.opponent_policy = None
         self.agent_side = 0
@@ -122,7 +130,7 @@ class SkillFightEnv(gym.Env):
         self.opponent_policy = None
         if self.opponent_mode == "mixed":
             kind = self.np_random.choice(
-                ["hold", "random", "snapshot"], p=[0.2, 0.3, 0.5]
+                ["hold", "random", "snapshot"], p=self.opponent_weights
             )
         else:
             kind = self.opponent_mode
@@ -151,7 +159,7 @@ class SkillFightEnv(gym.Env):
                 self.opponent_policy.predict(
                     self.observe(other),
                     action_masks=self.masks_for(other),
-                    deterministic=False,
+                    deterministic=getattr(self, "snapshot_deterministic", False),
                 )[0]
             )
         elif self.opponent_kind == "hold":
@@ -244,3 +252,14 @@ class SkillDecisionEnv(SkillFightEnv):
             elapsed += self.low_ticks
         info["elapsed_control_ticks"] = elapsed
         return obs, reward, terminated, truncated, info
+
+
+class FixedSkillOpponent:
+    """A frozen training opponent that repeats one legal strike."""
+
+    def __init__(self, names, skill):
+        self.action = names.index(skill)
+        self.skill = skill
+
+    def predict(self, observation, *, action_masks, deterministic=False):
+        return (self.action if action_masks[self.action] else 0), None
