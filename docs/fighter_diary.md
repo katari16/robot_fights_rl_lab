@@ -61,4 +61,4 @@ Training resumed in mjlab from the earlier mixed punch/kick selector, with activ
 
 After 128 skill-decision samples, both matches against the cyclic attacker were draws. The transferred starting policy drew once and lost once. Direct matches between the two selectors were also draws. This one-seed, two-side check is diagnostic; it does not establish a stronger fighter. Right punches still dominate the new policy.
 
-The [experimental checkpoints](../fighter/checkpoints/mjlab_128/README.md), complete comparison and recorded physics video are included. The second scheduled training round continues from the same run; it is not included in these evaluation claims.
+The [experimental checkpoints](../fighter/checkpoints/mjlab_128/README.md), complete comparison and recorded physics video are included. The second scheduled round saved a checkpoint at 256 skill decisions. It has not yet been evaluated and is not included in these performance claims. [Completed run metadata](results/fighter/mjlab-256-run.json).
