@@ -42,6 +42,7 @@ def audit_robot(env):
               "urdf_collision_geometry": dict(Counter(c.find("geometry")[0].tag for c in xml.findall("./link/collision"))),
               "replace_cylinders_with_capsules": env.cfg.scene.robot_A.spawn.replace_cylinders_with_capsules,
               "self_collision": env.cfg.scene.robot_A.spawn.articulation_props.enabled_self_collisions,
+              "gpu_max_rigid_patch_count": env.cfg.sim.physx.gpu_max_rigid_patch_count,
               "imported_colliders": imported["robot_A"],
               "imported_colliders_by_agent": imported, "articulations": articulation,
               "joint_names": robot.joint_names,

@@ -98,5 +98,10 @@
     "stage": "Local learning \u00b7 league-f",
     "title": "Test explicit balance supervision",
     "text": "Repeat the weaker-anchor continuation with a torso-upright reward weight of 0.5. Keep its starting checkpoint, seed, task rewards, motion discriminator, noise and optimizer settings. The hypothesis is that a direct balance signal can address persistent falls. This run starts before the first unused-seed comparison returns, and has a separate registered evaluation plan."
+  },
+  {
+    "stage": "Evaluation infrastructure",
+    "title": "Reject an invalid physics batch",
+    "text": "The 6,144-environment unused-seed comparison exceeded the default PhysX patch buffer at startup. Stop it without inspecting performance, increase allocation capacity, and restart the same registered comparison in a new directory. A native error callback now rejects PhysX errors automatically. The robot, solver and contact parameters are unchanged."
   }
 ]

@@ -4,6 +4,7 @@
 def make_environment(num_envs, seed, video=False, training=False, filtered_reward=False, balance_weight=None):
     import isaaclab.sim as sim_utils
     from environment import CompatibleCombatEnv
+    from physics_errors import PhysicsErrorGuard
     from whole_body_tracking.tasks.combat.config.g1_vs_g1.g1_vs_g1_env_cfg import G1vsG1EnvCfg_SMPLREW
     from rsl_rl.env import RslVecMAEnvWrapper
 
@@ -11,6 +12,10 @@ def make_environment(num_envs, seed, video=False, training=False, filtered_rewar
     cfg.seed = seed
     cfg.scene.num_envs = num_envs
     cfg.sim.device = "cuda:0"
+    # The default 163,840 patches overflows while spawning 6,144 boxing
+    # environments. Reserve headroom per robot pair; this changes capacity,
+    # not geometry, solver settings or contact forces.
+    cfg.sim.physx.gpu_max_rigid_patch_count = max(cfg.sim.physx.gpu_max_rigid_patch_count, 64 * num_envs)
     if training:
         from reward_state import isolated_punch_reward
         for reward_cfg in cfg.rewards.values():
@@ -30,7 +35,10 @@ def make_environment(num_envs, seed, video=False, training=False, filtered_rewar
     cfg.viewer.resolution = (1280, 720)
     for name in ("contact_sensor_robot_A", "contact_sensor_robot_B", "contact_sensor_robot_A_torso", "contact_sensor_robot_B_torso"):
         getattr(cfg.scene, name).debug_vis = False
+    guard = PhysicsErrorGuard()
     base = CompatibleCombatEnv(cfg, render_mode="rgb_array" if video else None)
+    guard.check()
+    base.physics_error_guard = guard
     return RslVecMAEnvWrapper(base)
 
 

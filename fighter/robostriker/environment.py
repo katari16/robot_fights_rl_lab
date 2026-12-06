@@ -10,6 +10,18 @@ def termination_flags(manager):
 
 
 class CompatibleCombatEnv(HumanoidCombatEnv):
+    def step(self, actions):
+        result = super().step(actions)
+        self.physics_error_guard.check()
+        return result
+
+    def close(self):
+        guard = getattr(self, "physics_error_guard", None)
+        if guard is not None:
+            guard.close()
+            del self.physics_error_guard
+        super().close()
+
     def _reset_idx(self, env_ids):
         super()._reset_idx(env_ids)
         from reward_state import reset_punch_state
