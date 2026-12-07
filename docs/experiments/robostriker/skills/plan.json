@@ -116,5 +116,30 @@
       "acceptance gate"
     ],
     "restart": "Actor, critic and Adam continue; episodes, RNG and historical opponents restart."
+  },
+  "constant_control_amendment_before_independent_evaluation": {
+    "reason": "All three specialist runs completed. Include their final checkpoints when selecting the strongest standalone control, without changing the frozen selector bank.",
+    "selection_evaluation": "development-skills-final",
+    "seeds": [
+      7101,
+      7102
+    ],
+    "bouts_per_policy": 1024,
+    "candidates": [
+      "original role B",
+      "shared C250 parent",
+      "reflected original role B",
+      "left objective 300",
+      "right objective 100",
+      "right objective 300",
+      "defence objective 100",
+      "defence objective 300"
+    ],
+    "rule": "Highest score with fall point estimate <= original +2pp; deterministic tie-break lower falls then checkpoint path.",
+    "independent_seeds_unchanged": [
+      15101,
+      15102,
+      15103
+    ]
   }
 }

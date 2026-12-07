@@ -38,7 +38,7 @@ def main():
         curves.append((folder.name, records))
         (out/(folder.name+'.json')).write_text(json.dumps(relative(records),indent=2)+'\n')
     (out/'training.json').write_text(json.dumps(relative(training),indent=2)+'\n')
-    summaries, comparisons, strikes = [], [], []
+    summaries, comparisons, strikes, controls, selections = [], [], [], [], []
     for folder in args.evaluations:
         reports = json.loads((folder/'results.json').read_text())
         groups = defaultdict(list)
@@ -62,11 +62,17 @@ def main():
             summaries.append(row)
         if (folder/'comparison.json').exists():
             comparisons.append(dict(evaluation=folder.name, **json.loads((folder/'comparison.json').read_text())))
+        if (folder/'comparison-control.json').exists():
+            controls.append(dict(evaluation=folder.name, **json.loads((folder/'comparison-control.json').read_text())))
+        if (folder/'selection.json').exists():
+            selections.append(dict(evaluation=folder.name, **json.loads((folder/'selection.json').read_text())))
         if (folder/'strikes.json').exists():
             strikes.append(dict(evaluation=folder.name, **json.loads((folder/'strikes.json').read_text())))
     (out/'results.json').write_text(json.dumps(relative(summaries),indent=2)+'\n')
     (out/'comparisons.json').write_text(json.dumps(relative(comparisons),indent=2)+'\n')
     (out/'strikes.json').write_text(json.dumps(relative(strikes),indent=2)+'\n')
+    (out/'constant-comparisons.json').write_text(json.dumps(relative(controls),indent=2)+'\n')
+    (out/'selections.json').write_text(json.dumps(relative(selections),indent=2)+'\n')
     if args.evaluations:
         archive_evaluations(args.evaluations, out/'evaluation-records.zip')
     import matplotlib
@@ -106,6 +112,26 @@ def main():
             ax.grid(alpha=.2)
         save_svg(fig,out/'contacts.svg');plt.close(fig)
         strike_figure='<img src="contacts.svg" alt="Paired contact-rate differences with 95 percent intervals"><p class="muted">Latest comparison: '+html.escape(comparison['evaluation'])+'. Reflection changes which hand lands; contact rates alone do not establish stronger fighting.</p>'
+    score_figure = ''
+    if comparisons:
+        latest = comparisons[-1]
+        candidates = [x for x in latest['candidates'] if x['checkpoint'] != latest['baseline']]
+        fig, axes = plt.subplots(1,2,figsize=(11,max(3,len(candidates)*.5)),layout='constrained')
+        labels=[Path(x['checkpoint']).parent.name+'/'+Path(x['checkpoint']).stem.removeprefix('candidate_') for x in candidates]
+        base=next(x for x in latest['candidates'] if x['checkpoint']==latest['baseline'])
+        for ax, metric in zip(axes,('score','fall')):
+            for i,candidate in enumerate(candidates):
+                lo,hi=candidate[metric+'_difference_95']
+                mean=candidate['score_difference'] if metric=='score' else candidate['fall_rate']-base['fall_rate']
+                ax.plot([100*lo,100*hi],[i,i],color='#357b9c')
+                ax.plot(100*mean,i,'o',color='#173e54')
+            ax.axvline(0,color='#536b7d',linewidth=1)
+            if metric=='fall': ax.axvline(2,color='#ba6130',linestyle='--',linewidth=1)
+            ax.set_yticks(range(len(labels)),labels)
+            ax.set_xlabel(('Score' if metric=='score' else 'Fall rate')+' difference (percentage points)')
+            ax.grid(alpha=.2)
+        save_svg(fig,out/'evaluation.svg');plt.close(fig)
+        score_figure='<img src="evaluation.svg" alt="Match score and fall differences with paired 95 percent intervals"><p class="muted">'+html.escape(latest['evaluation'])+'. Higher score and lower falls are better. The dashed line marks the allowed two-percentage-point fall increase.</p>'
     esc=html.escape
     lead = ''
     if (out/'decision.json').exists():
@@ -134,9 +160,9 @@ def main():
 {lead}
 <img src="architecture.svg" alt="A trainable selector chooses among frozen reactive skills; the frozen prior and decoder command both robots in physics">
 {cards}<h2>Training</h2><ul>{status}</ul><img src="training.svg" alt="Training reward and completed bouts over additional simulation steps"><p class="muted">Training rewards use different objectives and are not directly comparable. Match score is win plus half a draw, under the preview's fall and timeout rules.</p>
-<h2>Evaluation</h2>{strike_figure}<div class="table"><table><thead><tr><th>Comparison / policy</th><th>Bouts</th><th>Score</th><th>Falls</th><th>Landing</th><th>Left hits</th><th>Right hits</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>Evaluation</h2>{score_figure}{strike_figure}<div class="table"><table><thead><tr><th>Comparison / policy</th><th>Bouts</th><th>Score</th><th>Falls</th><th>Landing</th><th>Left hits</th><th>Right hits</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>Hands count completed attempts with measured wrist-to-torso contact. More force earns no extra reward. Per-hand rates and all uncertainty intervals are in the data files. Named training objectives do not establish reliable commands or hardware readiness.</p>
-<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="strikes.json">Contact-rate intervals</a>{archive_link}</p></main></html>'''
+<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="constant-comparisons.json">Constant-skill control</a> · <a href="selections.json">Checkpoint selection</a> · <a href="strikes.json">Contact-rate intervals</a>{archive_link}</p></main></html>'''
     (out/'index.html').write_text(page)
 
 
