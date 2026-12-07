@@ -33,11 +33,12 @@ def main():
         manifest = json.loads((folder/'manifest.json').read_text())
         records = [json.loads(x) for x in (folder/'progress.jsonl').read_text().splitlines(keepends=True) if x.endswith('\n')]
         complete = json.loads((folder/'complete.json').read_text()) if (folder/'complete.json').exists() else None
-        training.append(dict(run=folder.name, configuration=manifest, completion=complete, latest=records[-1] if records else {}))
+        stopped = json.loads((folder/'stopped.json').read_text()) if (folder/'stopped.json').exists() else None
+        training.append(dict(run=folder.name, configuration=manifest, completion=complete, continuation=stopped, latest=records[-1] if records else {}))
         curves.append((folder.name, records))
         (out/(folder.name+'.json')).write_text(json.dumps(relative(records),indent=2)+'\n')
     (out/'training.json').write_text(json.dumps(relative(training),indent=2)+'\n')
-    summaries, comparisons = [], []
+    summaries, comparisons, strikes = [], [], []
     for folder in args.evaluations:
         reports = json.loads((folder/'results.json').read_text())
         groups = defaultdict(list)
@@ -61,8 +62,11 @@ def main():
             summaries.append(row)
         if (folder/'comparison.json').exists():
             comparisons.append(dict(evaluation=folder.name, **json.loads((folder/'comparison.json').read_text())))
+        if (folder/'strikes.json').exists():
+            strikes.append(dict(evaluation=folder.name, **json.loads((folder/'strikes.json').read_text())))
     (out/'results.json').write_text(json.dumps(relative(summaries),indent=2)+'\n')
     (out/'comparisons.json').write_text(json.dumps(relative(comparisons),indent=2)+'\n')
+    (out/'strikes.json').write_text(json.dumps(relative(strikes),indent=2)+'\n')
     if args.evaluations:
         archive_evaluations(args.evaluations, out/'evaluation-records.zip')
     import matplotlib
@@ -84,7 +88,30 @@ def main():
     axes[1].set_ylabel('Completed training bouts')
     save_svg(fig,out/'training.svg')
     plt.close(fig)
+    strike_figure = ''
+    if strikes:
+        comparison = strikes[-1]
+        candidates = [x for x in comparison['candidates'] if x['checkpoint'] != comparison['baseline']]
+        fig, axes = plt.subplots(1,2,figsize=(11,max(3,len(candidates)*.5)),layout='constrained')
+        labels=[Path(x['checkpoint']).parent.name+'/'+Path(x['checkpoint']).stem.removeprefix('candidate_') for x in candidates]
+        for ax,hand in zip(axes,('left','right')):
+            for i,candidate in enumerate(candidates):
+                value=candidate['hands'][hand]
+                lo,hi=value['difference_95'];mean=value['difference']
+                ax.plot([lo,hi],[i,i],color='#357b9c')
+                ax.plot(mean,i,'o',color='#173e54')
+            ax.axvline(0,color='#536b7d',linewidth=1)
+            ax.set_yticks(range(len(labels)),labels)
+            ax.set_xlabel(f'{hand.capitalize()} contacts per second: difference from release')
+            ax.grid(alpha=.2)
+        save_svg(fig,out/'contacts.svg');plt.close(fig)
+        strike_figure='<img src="contacts.svg" alt="Paired contact-rate differences with 95 percent intervals"><p class="muted">Latest comparison: '+html.escape(comparison['evaluation'])+'. Reflection changes which hand lands; contact rates alone do not establish stronger fighting.</p>'
     esc=html.escape
+    lead = ''
+    if (out/'decision.json').exists():
+        decision=json.loads((out/'decision.json').read_text())
+        link=f'<p><a href="{esc(decision["checkpoint_url"])}">Trained selector checkpoint</a></p>' if decision.get('checkpoint_url') else ''
+        lead=f'<article><h2>Result</h2><p>{esc(decision["text"])}</p>{link}</article>'
     notes = json.loads((out/'notes.json').read_text()) if (out/'notes.json').exists() else []
     cards=''
     for note in notes:
@@ -98,16 +125,17 @@ def main():
     for r in summaries:
         label=Path(r['checkpoint']).parent.name+'/'+Path(r['checkpoint']).stem
         rows+=f'<tr><td>{esc(r["evaluation"])}<br>{esc(label)}</td><td>{r["bouts"]:,}</td><td>{r["score"]:.1%}</td><td>{r["fall_rate"]:.1%}</td><td>{r["landing_rate"]:.1%}</td><td>{r["hands"]["left"]["landed"]:.0f}</td><td>{r["hands"]["right"]["landed"]:.0f}</td></tr>'
-    status=''.join(f'<li>{esc(r["run"])}: '+('complete' if r['completion'] else 'running')+f'; {r["latest"].get("control_steps",r["latest"].get("samples",0)):,} control steps</li>' for r in training)
+    status=''.join(f'<li>{esc(r["run"])}: '+('complete' if r['completion'] else 'continued in '+r['continuation']['next_run'] if r['continuation'] else 'running')+f'; {r["latest"].get("control_steps",r["latest"].get("samples",0)):,} control steps</li>' for r in training)
     page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G1 skill selection</title>
 <style>body{{margin:0;background:#f4f6f7;color:#172734;font:17px/1.6 system-ui}}main{{max-width:1050px;margin:auto;padding:28px}}h1{{font-size:32px}}h2{{font-size:23px}}article{{margin:28px 0;padding:24px;background:white;border:1px solid #d5dfe5;border-radius:10px}}a{{color:#176b99}}video,img{{width:100%;height:auto;border-radius:7px}}.muted{{color:#536b7d;font-size:14px}}.table{{overflow:auto}}table{{border-collapse:collapse;font-size:14px;min-width:800px}}th,td{{padding:12px;border-bottom:1px solid #ccc;text-align:left}}@media(max-width:500px){{main{{padding:14px}}article{{padding:16px}}}}</style>
 <main><a href="../index.html">RoboStriker baseline and earlier experiments</a><h1>G1 skill selection</h1>
 <p>Learn punch and defence behaviours in contact physics, freeze them, then train a separate fighter to choose among them. This is experimental simulation work on the released boxing G1 model.</p>
+{lead}
 <img src="architecture.svg" alt="A trainable selector chooses among frozen reactive skills; the frozen prior and decoder command both robots in physics">
 {cards}<h2>Training</h2><ul>{status}</ul><img src="training.svg" alt="Training reward and completed bouts over additional simulation steps"><p class="muted">Training rewards use different objectives and are not directly comparable. Match score is win plus half a draw, under the preview's fall and timeout rules.</p>
-<h2>Evaluation</h2><div class="table"><table><thead><tr><th>Comparison / policy</th><th>Bouts</th><th>Score</th><th>Falls</th><th>Landing</th><th>Left hits</th><th>Right hits</th></tr></thead><tbody>{rows}</tbody></table></div>
+<h2>Evaluation</h2>{strike_figure}<div class="table"><table><thead><tr><th>Comparison / policy</th><th>Bouts</th><th>Score</th><th>Falls</th><th>Landing</th><th>Left hits</th><th>Right hits</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>Hands count completed attempts with measured wrist-to-torso contact. More force earns no extra reward. Per-hand rates and all uncertainty intervals are in the data files. Named training objectives do not establish reliable commands or hardware readiness.</p>
-<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="evaluation-records.zip">Individual bouts</a></p></main></html>'''
+<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="strikes.json">Contact-rate intervals</a> · <a href="evaluation-records.zip">Individual bouts</a></p></main></html>'''
     (out/'index.html').write_text(page)
 
 

@@ -34,5 +34,22 @@
     "stage": "Physics diagnostic \u00b7 64 environments \u00b7 10 seconds each",
     "title": "Establish a left-contact option",
     "text": "The reflected released controller produced 92 left contacts and one right contact. The opposing released actor produced four left and 88 right contacts. These are aggregate diagnostic rollouts, not a complete paired tournament. Use the reflected actor as the left option and preserve the original left-objective run as a control."
+  },
+  {
+    "stage": "Fixed skill replay \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Inspect the left contact behaviour",
+    "text": "Lock the frozen left option from the same bank used for strategy training. It lands one measured left-hand strike; the opponent lands one strike. The controlled robot falls once and the bout resets. Keep the complete clip: a distinct left punch still needs better timing and balance.",
+    "video": "01-left-contact.mp4"
+  },
+  {
+    "stage": "Fixed skill replay \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Inspect the right contact behaviour",
+    "text": "Lock the trained right option from the same frozen bank. The controlled robot wins one bout when its opponent falls, but records no qualifying torso strikes; its opponent records two. Winning this clip is not evidence of more accurate punches. The paired evaluation measures contacts separately.",
+    "video": "02-right-contact.mp4"
+  },
+  {
+    "stage": "Training schedule",
+    "title": "Increase parallel simulation",
+    "text": "Continue the selector from update 25 with 8,192 environments, retaining its actor, critic, Adam state and frozen skill bank. Use 32 further updates for about 50.1 million saved control steps across the two stages. This reduces physics-call overhead; the decision period, objective and independent evaluation seeds stay unchanged."
   }
 ]
