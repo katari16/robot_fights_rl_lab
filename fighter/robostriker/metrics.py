@@ -25,6 +25,8 @@ class RolloutMetrics:
         self.age = torch.zeros_like(self.active, dtype=torch.long)
         self.previous_torque = None
         self.total_sums = torch.zeros((2, 6), device=self.device)
+        self.hand_totals = torch.zeros((2, 2, 2), device=self.device)
+        self.hand_sums = torch.zeros((self.n, 2, 2, 2), device=self.device)
         self.total_steps = 0
         self.bouts = []
         self.max_force = 0.0
@@ -67,10 +69,15 @@ class RolloutMetrics:
         begins = (~self.active) & (speed > 0.75) & (distance[:, :, None] <= 1.2)
         self.active |= begins
         self.age[self.active] += 1
-        self.hit |= self.active & (forces > 10)
+        first_contacts = self.active & ~self.hit & (forces > 10)
+        self.hit |= first_contacts
         ends = self.active & ((speed < 0) | (self.age >= 40) | env.reset_buf[:, None, None])
+        hand_hits = ends & self.hit
         attempts = ends.sum(-1).float()
-        hits = (ends & self.hit).sum(-1).float()
+        hits = hand_hits.sum(-1).float()
+        hand_values = torch.stack((ends, hand_hits), dim=-1).float()
+        self.hand_totals += hand_values.sum(0)
+        self.hand_sums += hand_values
         self.active[ends] = False
         self.age[ends] = 0
         self.hit[ends] = False
@@ -84,18 +91,23 @@ class RolloutMetrics:
         for i in range(2):
             self.minimum_height[i] = min(self.minimum_height[i], positions[:, i, 2].min().item())
         self.latest = {"positions": positions, "torque": torque, "forces": forces, "engagement": engagement,
-                       "completed_attempts": attempts, "landed_attempts": hits}
+                       "completed_attempts": attempts, "landed_attempts": hits,
+                       "first_contacts_by_hand": first_contacts.float(),
+                       "completed_by_hand": ends.float(), "landed_by_hand": hand_hits.float(),
+                       "upright": upright}
         done = env.reset_buf.nonzero().flatten()
         if done.numel():
             sums = self.sums[done].cpu().tolist()
             lengths = self.steps[done].cpu().tolist()
+            hand_sums = self.hand_sums[done].cpu().tolist()
             flags = [{k: v[done].cpu().tolist() for k, v in env.extras[a]["dones"].items()} for a in self.agents]
             records = []
             for j, index in enumerate(done.cpu().tolist()):
                 reasons = [{k: bool(v[j]) for k, v in side.items()} for side in flags]
                 falls = [side.get("falldone", False) for side in reasons]
                 record = {"env": index, "steps": lengths[j], "seconds": lengths[j] * env.step_dt, "termination": reasons,
-                          "outcome_A": "draw" if falls[0] == falls[1] else ("loss" if falls[0] else "win"), "sums": sums[j]}
+                          "outcome_A": "draw" if falls[0] == falls[1] else ("loss" if falls[0] else "win"), "sums": sums[j],
+                          "hand_sums": hand_sums[j]}
                 records.append(record)
             with (self.output / "bouts.jsonl").open("a") as f:
                 for record in records:
@@ -103,12 +115,14 @@ class RolloutMetrics:
             self.bouts.extend(records)
             self.steps[done] = 0
             self.sums[done] = 0
+            self.hand_sums[done] = 0
             self.active[done] = False
             self.hit[done] = False
             self.age[done] = 0
 
     def report(self):
         sums = self.total_sums.cpu().tolist()
+        hands = self.hand_totals.cpu().tolist()
         return {
             "rule_set": "release: pelvis below 0.3m; 50s timeout; 5s continuous-contact timeout",
             "strike_definition": "local: wrist closing speed >0.75m/s within 1.2m; ends on retraction or 40 ticks; filtered torso force >10N",
@@ -123,6 +137,8 @@ class RolloutMetrics:
                 "landing_rate": s[4] / s[3] if s[3] else None,
                 "contact_time_fraction": s[5] / max(1, self.total_steps),
                 "minimum_pelvis_height_m": self.minimum_height[i],
+                "hands": {name: {"attempts": int(h[0]), "landed": int(h[1])}
+                          for name, h in zip(("left", "right"), hands[i])},
             } for i, s in enumerate(sums)],
             "peak_filtered_torso_force_N": self.max_force,
         }

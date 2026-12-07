@@ -1,0 +1,62 @@
+{
+  "status": "registered before specialist comparison and selector training",
+  "purpose": "Train left/right contact specialists, freeze them, then learn a discrete fighting strategy above them",
+  "physics": "Unchanged RoboStriker boxing G1 asset, implicit actuators, self-collision and native bout rules",
+  "specialists": {
+    "parent": "league-c/candidate_00250.pt",
+    "iterations": 300,
+    "environments": 4096,
+    "steps_per_rollout": 24,
+    "seeds": [
+      12001,
+      12002,
+      12003
+    ],
+    "target_hands": [
+      "left",
+      "right",
+      "defence: penalize received contact"
+    ],
+    "saves": [
+      100,
+      200,
+      300
+    ],
+    "comparison_seeds": [
+      7101,
+      7102
+    ],
+    "comparison": "Original role B, shared C250 parent, each final specialist; both released opponents and physical sides",
+    "report": "Per-hand landed attempts per simulated second, landing accuracy, bout score, fall rate and engagement. A named objective is not proof of a reliable commanded punch."
+  },
+  "selector": {
+    "actions": [
+      "baseline",
+      "left_contact",
+      "right_contact",
+      "defence"
+    ],
+    "choice_period_seconds": 0.2,
+    "reactive_skill_hz": 50,
+    "frozen": [
+      "all skill actors",
+      "observation normalizers",
+      "motor prior",
+      "motor decoder"
+    ],
+    "learner": "Categorical PPO with previous-skill observation and privileged value function",
+    "training_opponents": "75% released roles A/B, 25% historical selectors after the first snapshot; identity fixed within each bout",
+    "development_seeds": [
+      7201,
+      7202
+    ],
+    "independent_seeds": [
+      15101,
+      15102,
+      15103
+    ],
+    "selection": "Highest development bout score among saved selectors with fall rate no more than 2 percentage points above original; if none qualifies, evaluate the final selector diagnostically",
+    "promotion": "Both development and independent evaluation must pass the existing paired bootstrap gate: score improvement lower 95% bound above zero; fall increase upper 95% bound at most 2 percentage points. Report contacts and constant-skill controls separately.",
+    "paper_parity": false
+  }
+}

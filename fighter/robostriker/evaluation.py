@@ -23,7 +23,14 @@ def summarize(records, candidate_side=0):
     z = 1.96
     center = (p + z*z/(2*n))/(1+z*z/n) if n else 0
     half = z*math.sqrt(p*(1-p)/n+z*z/(4*n*n))/(1+z*z/n) if n else 0
-    return {"bouts": n, **counts, "win_rate": p if n else None,
+    hand_results = {}
+    if records and all("hand_sums" in r for r in records):
+        for i, hand in enumerate(("left", "right")):
+            attempted, landed = [sum(r["hand_sums"][candidate_side][i][j] for r in records) for j in (0, 1)]
+            hand_results[hand] = {"attempts": attempted, "landed": landed,
+                                  "landing_rate": landed/attempted if attempted else None,
+                                  "landed_per_second": landed/(steps*.02) if steps else None}
+    return {"bouts": n, **counts, "win_rate": p if n else None, "hands": hand_results,
             "win_rate_wilson_95": [center-half, center+half] if n else None,
             "score": (counts["win"] + 0.5*counts["draw"])/n if n else None,
             "engagement_rate": sums[0]/steps if steps else None,

@@ -32,6 +32,7 @@ def main():
     parser.add_argument("--original-weight", type=float, help="Fixed sampling probability for the two original opponents combined")
     parser.add_argument("--amp-weight", type=float, default=0.0, help="Effective motion-style weight; 0.02 matches preview 0.2 * 0.1 scaling")
     parser.add_argument("--save-every", type=int, default=50)
+    parser.add_argument("--specialist", choices=("left", "right", "defence"), help="Train a named option using bounded, hand-attributed contact events")
     parser.add_argument("--start-role", choices=("ego", "opponent"), help="Defaults to opponent for release, ego for a local candidate")
     parser.add_argument("--checkpoint", type=Path, default=RELEASE)
     parser.add_argument("--output", type=Path, required=True)
@@ -83,6 +84,9 @@ def main():
         log_std.requires_grad_(True)
         anchor = copy.deepcopy(actor).requires_grad_(False)
         optimizer = runner.alg.optimizer_ego
+        optimized = {id(p) for group in optimizer.param_groups for p in group["params"]}
+        if not all(id(p) in optimized for p in [*actor.parameters(), *critic.parameters(), log_std]):
+            raise RuntimeError("Optimizer is detached from the active actor, critic or noise parameters")
         optimizer.load_state_dict(initial[f"optimizer_{args.start_role}_state_dict"])
         for group in optimizer.param_groups:
             group["lr"] = args.learning_rate
@@ -123,6 +127,17 @@ def main():
                 b = base.extras["robot_B"]["dones"]["falldone"].float()
                 result["robot_A"] += args.terminal_bonus * (b-a)
                 result["robot_B"] += args.terminal_bonus * (a-b)
+            if args.specialist:
+                # Credit the first measured contact immediately, once per
+                # attempt. Extra force and sustained pushing earn no more.
+                events = metrics.latest["first_contacts_by_hand"]
+                if args.specialist == "defence":
+                    result["robot_A"] -= 3 * events[:, 1].sum(-1)
+                else:
+                    hand = ("left", "right").index(args.specialist)
+                    result["robot_A"] += 3 * events[:, 0, hand]
+                    misses = metrics.latest["completed_by_hand"] - metrics.latest["landed_by_hand"]
+                    result["robot_A"] -= .1 * misses[:, 0, hand]
             if style is not None:
                 result["robot_A"] = 0.8 * result["robot_A"] + args.amp_weight * style.reward_before_reset()
             return result
@@ -132,6 +147,8 @@ def main():
         manifest.update(method="PPO with frozen motor hierarchy, original/past opponents and behavior anchor; no AMP or NFSP claim",
                         checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(), release_sha256=RELEASE_SHA256,
                         reward_correction="punch buffers isolated by robot and cleared at bout reset")
+        if args.specialist:
+            manifest["specialist_objective"] = "Additional +3 first contact for selected hand (defence: -3 received); -0.1 selected-hand missed attempt. No force bonus. Other native/filter/terminal/style terms retained."
         import importlib.metadata
         manifest["versions"] = {p: importlib.metadata.version(p) for p in ("isaacsim", "isaaclab", "torch", "rsl-rl-lib")}
         manifest["source_commit"] = "52f54137770ff632391dd091e973ceb098ba3f98"
