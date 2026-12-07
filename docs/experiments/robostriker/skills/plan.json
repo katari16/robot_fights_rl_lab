@@ -45,7 +45,7 @@
       "motor decoder"
     ],
     "learner": "Categorical PPO with previous-skill observation and privileged value function",
-    "training_opponents": "75% released roles A/B, 25% historical selectors after the first snapshot; identity fixed within each bout",
+    "training_opponents": "75% released roles A/B, 25% the two most recent frozen selectors after the first snapshot; older opponents finish their active bouts before retiring",
     "development_seeds": [
       7201,
       7202
@@ -70,5 +70,22 @@
       125,
       150
     ]
+  },
+  "amendment_before_selector_training": {
+    "reason": "At left update 100, measured training contacts remained overwhelmingly right-handed. A complete controller reflection yielded 92 left and 1 right contact in a 64-environment, 500-tick physics diagnostic.",
+    "left_option": "Frozen reflected released role B, with complete observation and target reflection, not the failed left-objective continuation.",
+    "original_left_run": "Continue and report as a control; do not silently relabel it as a working left-punch skill.",
+    "frozen_bank": [
+      "league-a/candidate_00000.pt",
+      "mirrored-baseline/candidate_00000.pt",
+      "skill-right-b/candidate_00100.pt",
+      "skill-defence-a/candidate_00100.pt"
+    ],
+    "independent_seeds_unchanged": [
+      15101,
+      15102,
+      15103
+    ],
+    "snapshot_rule": "Freeze update 100 for right and defence so upper training can proceed while specialist continuations finish. Later specialist updates are comparison controls and cannot change the active bank."
   }
 }

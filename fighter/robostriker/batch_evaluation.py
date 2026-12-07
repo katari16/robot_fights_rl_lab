@@ -75,18 +75,28 @@ def run_batch(args):
     base._get_rewards = measured_rewards
     start = time.monotonic()
     controller = runner.alg.policy
+    from symmetry import Reflection, skill_action
+    reflections = [Reflection.from_env(base, agent) for agent in ("robot_A", "robot_B")]
     with torch.inference_mode():
         for step in range(args.steps):
             actions = {}
             for side, agent in enumerate(("robot_A", "robot_B")):
                 obs = extras["observations"][agent]
-                latent = torch.empty((n, 32), device=env.device)
+                latent = torch.zeros((n, 32), device=env.device)
+                overrides = []
                 for key, ids in assignments[side].items():
                     network, normalizer = banks[key]
-                    latent[ids] = network(normalizer(obs["task_policy"][ids]))
+                    reflected = getattr(network, "mirrored", False) or any(getattr(x, "mirrored", False) for x in getattr(network, "experts", []))
+                    if reflected:
+                        overrides.append((ids, skill_action(runner, network, normalizer,
+                                          {k: v[ids] for k, v in obs.items()}, reflections[side], ids)))
+                    else:
+                        latent[ids] = network(normalizer(obs["task_policy"][ids]))
                 prior, _ = controller.act_inference_prior(runner.prior_obs_normalizer(obs["prior"].reshape(n, -1)))
                 actions[agent] = controller.decoder(torch.cat((runner.decoder_obs_normalizer(obs["decoder"]),
                                                                torch.nn.functional.normalize(latent+prior, dim=-1)), dim=-1))
+                for ids, action in overrides:
+                    actions[agent][ids] = action
             if not all(torch.isfinite(a).all() for a in actions.values()):
                 raise FloatingPointError("Nonfinite batch-evaluation action")
             _, _, done, extras = env.step(actions)

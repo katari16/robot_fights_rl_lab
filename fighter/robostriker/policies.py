@@ -34,6 +34,7 @@ def load_role(runner, checkpoint, source_role, target_role, kind="best_response"
     else:
         prefix = f"taskpolicy_{source_role}."
         actor.load_state_dict({k.removeprefix(prefix): v for k, v in state.items() if k.startswith(prefix)})
+    actor.mirrored = checkpoint.get("mirrored", False) and source_role == "ego"
     if "option_policy" in checkpoint:
         if source_role != "ego" or kind != "best_response":
             raise ValueError("An option checkpoint contains only its trained ego selector")

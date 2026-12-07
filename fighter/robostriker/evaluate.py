@@ -75,7 +75,8 @@ def main():
                             metrics.update(base)
                             return result
                         base._get_rewards = measured_rewards
-                        policy = runner.get_inference_policy(device=env.device)
+                        from symmetry import inference_policy
+                        policy = inference_policy(runner, base)
                         start = time.monotonic()
                         with torch.no_grad():
                             for _ in range(args.steps):

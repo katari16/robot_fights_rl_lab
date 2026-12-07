@@ -74,7 +74,8 @@ def main():
             if not hasattr(actor, "names") or args.fixed_skill not in actor.names:
                 raise ValueError("--fixed-skill must name a skill embedded in the option checkpoint")
             actor.forced_choice = actor.names.index(args.fixed_skill)
-        policy = runner.get_inference_policy(device=base.device)
+        from symmetry import inference_policy
+        policy = inference_policy(runner, base)
         obs, extras = env.get_observations()
         report = {
             "checkpoint_sha256": digest, "policy": args.policy, "source_commit": "52f54137770ff632391dd091e973ceb098ba3f98",

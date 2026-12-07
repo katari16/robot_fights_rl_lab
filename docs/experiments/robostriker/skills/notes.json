@@ -24,5 +24,15 @@
     "stage": "Checkpoint verification",
     "title": "Resume the complete hierarchy",
     "text": "The checkpoint embeds all frozen skill actors. A separate physics continuation restored identical selector weights, advanced Adam from step 8 to 12 and kept the embedded skills unchanged. Replay can also lock one skill for inspection."
+  },
+  {
+    "stage": "Left-hand initialization",
+    "title": "Address the dominant right hand",
+    "text": "At update 100, the left-objective run had 766 left contacts and 31,892 right contacts in its accumulated training rollouts. The sparse left-hand signal has not yet produced a distinct skill. Test a complete sagittal reflection of the feedback controller, including observations, joint axes, offsets and targets. URDF forward-kinematics and involution tests pass; physics evaluation is still required."
+  },
+  {
+    "stage": "Physics diagnostic \u00b7 64 environments \u00b7 10 seconds each",
+    "title": "Establish a left-contact option",
+    "text": "The reflected released controller produced 92 left contacts and one right contact. The opposing released actor produced four left and 88 right contacts. These are aggregate diagnostic rollouts, not a complete paired tournament. Use the reflected actor as the left option and preserve the original left-objective run as a control."
   }
 ]

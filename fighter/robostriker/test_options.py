@@ -3,7 +3,7 @@
 import copy
 import unittest
 import torch
-from options import OptionActor, selector_network, accumulate_macro, update_selector
+from options import OptionActor, selector_network, accumulate_macro, update_selector, league_probabilities
 from test_metrics import fixture
 from metrics import RolloutMetrics
 from pathlib import Path
@@ -13,6 +13,10 @@ from policies import load_role
 
 
 class OptionsTest(unittest.TestCase):
+    def test_retired_opponents_stop_receiving_new_bouts(self):
+        self.assertEqual(league_probabilities(2,'cpu').tolist(),[.5,.5])
+        self.assertEqual(league_probabilities(5,'cpu').tolist(),[.375,.375,0.,.125,.125])
+
     def test_role_loading_preserves_optimizer_parameter_identity(self):
         policy = torch.nn.Module()
         for name in ('prior', 'decoder', 'taskpolicy_ego', 'taskpolicy_opponent', 'critic_ego', 'critic_opponent'):

@@ -33,9 +33,10 @@ def reference_features(data):
 
 
 class MotionStyle:
-    def __init__(self, env, motion_dir, state=None):
+    def __init__(self, env, motion_dir, state=None, reflection=None):
         from rsl_rl.modules.amp_discriminator import AMPDiscriminator
         self.env = env
+        self.reflection = reflection
         frames = []
         self.sources = {}
         for path in sorted(Path(motion_dir).glob("*.npz")):
@@ -76,6 +77,10 @@ class MotionStyle:
 
     def current(self):
         robot = self.env.scene["robot_A"]
+        if self.reflection is not None:
+            r = self.reflection
+            return torch.cat((robot.data.root_ang_vel_b*r.axial, robot.data.joint_pos[:,r.joints]*r.sign,
+                              robot.data.joint_vel[:,r.joints]*r.sign), dim=-1).detach().clone()
         return torch.cat((robot.data.root_ang_vel_b, robot.data.joint_pos, robot.data.joint_vel), dim=-1).detach().clone()
 
     @torch.no_grad()

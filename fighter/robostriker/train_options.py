@@ -53,10 +53,11 @@ def main():
         from learning import advantages, opponent_probabilities
         from metrics import RolloutMetrics
         from options import (OptionActor, selector_network, choose_latent, with_previous,
-                             update_selector, accumulate_macro)
+                             update_selector, accumulate_macro, league_probabilities)
         from policies import load_role, reset_options
         from runtime import make_environment, make_runner
         from robot_audit import audit_robot
+        from symmetry import Reflection, bank_action, skill_action
 
         torch.set_num_threads(8)
         env = make_environment(args.num_envs, args.seed, training=True, filtered_reward=True)
@@ -73,9 +74,10 @@ def main():
             args.names = saved['option_policy']['names']
             bank_hashes = saved['option_policy']['source_hashes']
             checkpoints = []
-            for state in saved['option_policy']['expert_states']:
+            for state, mirrored in zip(saved['option_policy']['expert_states'], saved['option_policy'].get('expert_mirrors', [False]*len(args.names))):
                 checkpoint = copy.deepcopy(saved)
                 checkpoint.pop('option_policy')
+                checkpoint['mirrored'] = mirrored
                 for key, value in state.items():
                     checkpoint['model_state_dict']['taskpolicy_ego.'+key] = value
                 checkpoints.append(checkpoint)
@@ -110,10 +112,11 @@ def main():
             pool.append((f'release_{role}', copy.deepcopy(controller.taskpolicy_opponent).requires_grad_(False),
                          copy.deepcopy(runner.taskpolicy_obs_normalizer_opponent)))
         def sample_opponents(count):
-            weights = opponent_probabilities(len(pool), .75, env.device)
+            weights = league_probabilities(len(pool), env.device)
             return torch.multinomial(weights, count, replacement=True) if count else torch.empty(0, dtype=torch.long, device=env.device)
         opponents = sample_opponents(n)
         previous = torch.zeros(n, device=env.device, dtype=torch.long)
+        reflections = {agent:Reflection.from_env(base,agent) for agent in ('robot_A','robot_B')}
         metrics = RolloutMetrics(base, args.output)
         native_rewards = base._get_rewards
         def reward():
@@ -141,6 +144,7 @@ def main():
         (args.output/'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n')
         def specification():
             return dict(names=args.names, period=args.period, source_hashes=bank_hashes,
+                        expert_mirrors=[getattr(x,'mirrored',False) for x in experts],
                         expert_states=[{k:v.cpu().clone() for k,v in x.state_dict().items()} for x in experts],
                         selector_state={k:v.cpu().clone() for k,v in selector.state_dict().items()})
         def save(iteration):
@@ -183,17 +187,27 @@ def main():
                     ended = torch.zeros(n, device=env.device, dtype=torch.bool)
                     for tick in range(args.period):
                         ob = extras['observations']['robot_A']
-                        latent = choose_latent(experts, runner.taskpolicy_obs_normalizer_ego(ob['task_policy']), choices)
-                        own_action = decode(ob, latent)
+                        own_action = bank_action(runner,experts,choices,runner.taskpolicy_obs_normalizer_ego,ob,reflections['robot_A'])
                         other = extras['observations']['robot_B']
-                        op_latent = torch.zeros_like(latent)
+                        op_latent = torch.zeros((n,32),device=env.device)
+                        overrides = []
                         for j, (_, network, norm) in enumerate(pool):
                             # Run full batches so option memory stays attached
                             # to environments even as opponents get resampled.
-                            values = network(norm(other['task_policy']))
                             mask = opponents == j
-                            op_latent[mask] = values[mask]
-                        _, rewards, done, extras = env.step({'robot_A': own_action, 'robot_B': decode(other, op_latent)})
+                            if not mask.any():
+                                continue
+                            reflected = getattr(network,'mirrored',False) or any(getattr(x,'mirrored',False) for x in getattr(network,'experts',[]))
+                            if reflected:
+                                values = skill_action(runner,network,norm,other,reflections['robot_B'])
+                                overrides.append((mask,values))
+                            else:
+                                values = network(norm(other['task_policy']))
+                                op_latent[mask] = values[mask]
+                        op_action = decode(other,op_latent)
+                        for mask,values in overrides:
+                            op_action[mask] = values[mask]
+                        _, rewards, done, extras = env.step({'robot_A': own_action, 'robot_B': op_action})
                         total, ended = accumulate_macro(total, rewards['robot_A'], ended, done, gamma**tick)
                         choices[done] = 0
                         opponents[done] = sample_opponents(int(done.sum()))

@@ -59,6 +59,7 @@ def main():
         from metrics import RolloutMetrics
         from policies import load_role
         from runtime import make_environment, make_runner
+        from symmetry import Reflection, skill_action
 
         torch.set_num_threads(8)
         env = make_environment(args.num_envs, args.seed, training=True, filtered_reward=args.filtered_reward,
@@ -72,6 +73,8 @@ def main():
         if args.start_role is None:
             args.start_role = "ego" if "local_experiment" in initial else "opponent"
         load_role(runner, initial, args.start_role, "ego")
+        reflection = Reflection.from_env(base, "robot_A") if initial.get("mirrored", False) else None
+        opponent_reflection = Reflection.from_env(base, "robot_B")
         policy = runner.alg.policy
         policy.requires_grad_(False)
         actor, critic, log_std = policy.taskpolicy_ego, policy.critic_ego, policy.std_ego
@@ -93,6 +96,7 @@ def main():
         pool = []
         for role in ("ego", "opponent"):
             network = copy.deepcopy(actor).requires_grad_(False)
+            network.mirrored = False
             prefix = f"taskpolicy_{role}."
             network.load_state_dict({k.removeprefix(prefix): v for k, v in original["model_state_dict"].items() if k.startswith(prefix)})
             norm = copy.deepcopy(runner.taskpolicy_obs_normalizer_ego)
@@ -110,7 +114,7 @@ def main():
         if args.amp_weight:
             from style import MotionStyle
             style = MotionStyle(base, SOURCE / "source/whole_body_tracking/whole_body_tracking/motions/boxing_20251226",
-                                initial.get("local_amp_state_dict"))
+                                initial.get("local_amp_state_dict"), reflection=reflection)
             print(f"Local AMP enabled: {len(style.sources)} clips, {len(style.demo)} pairs, effective weight {args.amp_weight}", flush=True)
         metrics = RolloutMetrics(base, args.output)
         original_rewards = base._get_rewards
@@ -147,6 +151,7 @@ def main():
         manifest.update(method="PPO with frozen motor hierarchy, original/past opponents and behavior anchor; no AMP or NFSP claim",
                         checkpoint_sha256=hashlib.sha256(args.checkpoint.read_bytes()).hexdigest(), release_sha256=RELEASE_SHA256,
                         reward_correction="punch buffers isolated by robot and cleared at bout reset")
+        manifest["mirrored"] = reflection is not None
         if args.specialist:
             manifest["specialist_objective"] = "Additional +3 first contact for selected hand (defence: -3 received); -0.1 selected-hand missed attempt. No force bonus. Other native/filter/terminal/style terms retained."
         import importlib.metadata
@@ -163,6 +168,8 @@ def main():
 
         def inputs(extras, agent, role):
             obs = extras["observations"][agent]
+            if reflection is not None and agent == "robot_A":
+                obs = reflection.observation(obs)
             return (getattr(runner, f"taskpolicy_obs_normalizer_{role}")(obs["task_policy"]),
                     getattr(runner, f"privileged_obs_normalizer_{role}")(obs["critic"]),
                     runner.prior_obs_normalizer(obs["prior"].reshape(args.num_envs, -1)),
@@ -205,14 +212,24 @@ def main():
                     logp = dist.log_prob(latent).sum(-1)
                     prior, _ = policy.act_inference_prior(prior_obs)
                     action = policy.decoder(torch.cat((decoder_obs, torch.nn.functional.normalize(latent + prior, dim=-1)), dim=-1))
+                    if reflection is not None:
+                        action = reflection.action(action)
                     ob = extras["observations"]["robot_B"]
                     z_opponent = torch.zeros_like(latent)
+                    overrides = []
                     for j, (_, network, norm) in enumerate(pool):
                         mask = opponent_ids == j
                         if mask.any():
-                            z_opponent[mask] = network(norm(ob["task_policy"][mask]))
+                            if getattr(network, "mirrored", False):
+                                ids = mask.nonzero().flatten()
+                                overrides.append((mask, skill_action(runner, network, norm,
+                                                   {k: v[mask] for k, v in ob.items()}, opponent_reflection, ids)))
+                            else:
+                                z_opponent[mask] = network(norm(ob["task_policy"][mask]))
                     op_prior, _ = policy.act_inference_prior(runner.prior_obs_normalizer(ob["prior"].reshape(args.num_envs, -1)))
                     op_action = policy.decoder(torch.cat((runner.decoder_obs_normalizer(ob["decoder"]), torch.nn.functional.normalize(z_opponent + op_prior, dim=-1)), dim=-1))
+                    for mask, value in overrides:
+                        op_action[mask] = value
                     _, rewards, done, next_extras = env.step({"robot_A": action, "robot_B": op_action})
                     if style is not None:
                         style.after_step(done)

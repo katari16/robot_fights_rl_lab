@@ -17,6 +17,17 @@ def selector_network(width, count):
     return model
 
 
+def league_probabilities(count, device):
+    if count < 2:
+        raise ValueError("Both original opponents must remain available")
+    weights = torch.zeros(count, device=device)
+    weights[:2] = .5 if count == 2 else .375
+    recent = min(count-2, 2)
+    if recent:
+        weights[-recent:] = .25/recent
+    return weights
+
+
 def with_previous(obs, previous, count):
     return torch.cat((obs, torch.nn.functional.one_hot(previous, count).to(obs.dtype)), -1)
 
@@ -35,9 +46,11 @@ class OptionActor(nn.Module):
         self.names = specification["names"]
         self.period = specification["period"]
         self.experts = nn.ModuleList()
-        for state in specification["expert_states"]:
+        mirrors = specification.get("expert_mirrors", [False]*len(self.names))
+        for state, mirrored in zip(specification["expert_states"], mirrors):
             expert = copy.deepcopy(template)
             expert.load_state_dict(state)
+            expert.mirrored = mirrored
             self.experts.append(expert)
         self.selector = selector_network(192, len(self.names))
         self.selector.load_state_dict(specification["selector_state"])
@@ -47,7 +60,7 @@ class OptionActor(nn.Module):
         self.counts = None
         self.forced_choice = None
 
-    def forward(self, observation):
+    def select(self, observation):
         if self.choices is None or len(self.choices) != len(observation):
             self.choices = torch.zeros(len(observation), device=observation.device, dtype=torch.long)
             self.counts = torch.zeros(len(self.names), device=observation.device, dtype=torch.long)
@@ -59,6 +72,12 @@ class OptionActor(nn.Module):
                 self.choices.fill_(self.forced_choice)
             self.counts += torch.bincount(self.choices, minlength=len(self.names))
         self.tick += 1
+        return self.choices
+
+    def forward(self, observation):
+        if any(getattr(x, "mirrored", False) for x in self.experts):
+            raise RuntimeError("Reflected skills require the complete symmetry.skill_action controller path")
+        self.select(observation)
         return choose_latent(self.experts, observation, self.choices)
 
     def reset_options(self, done):
