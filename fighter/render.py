@@ -69,7 +69,11 @@ def render(paths, output, width=1280, height=720, max_seconds=None):
                 draw.text(
                     (32, 24), "GigaBrain G1  /  " + label, font=font, fill="#e4edf2"
                 )
-                detail = "Kimodo pose-conditioned skills / measured physics rollout"
+                detail = (
+                    str(raw["detail"])
+                    if "detail" in raw
+                    else "Kimodo pose-conditioned skills / measured physics rollout"
+                )
                 if "score" in raw:
                     a, b = raw["score"][index]
                     detail = f"Robot 1 {a} : {b} Robot 2  /  {frame / 30:.1f} s  /  Shared contact physics"

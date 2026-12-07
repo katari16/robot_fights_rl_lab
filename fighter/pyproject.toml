@@ -15,6 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+video = ["yt-dlp>=2026.1.1"]
 mjlab = [
     "mjlab==1.2.0",
     "mujoco-warp==3.5.0",

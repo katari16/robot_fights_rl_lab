@@ -16,6 +16,7 @@ ORDER = (
     "right_kick",
     "step_forward",
     "step_back",
+    "guard_livestream",
 )
 
 
@@ -30,10 +31,22 @@ class SkillFightEnv(gym.Env):
         opponent="mixed",
         separation=(0.55, 0.75),
         opponent_weights=(0.2, 0.3, 0.5),
+        skills=None,
     ):
         super().__init__()
         self.world = world or World()
-        self.names = tuple(n for n in ORDER if n in self.world.clips)
+        self.names = (
+            tuple(skills)
+            if skills is not None
+            else tuple(n for n in ORDER if n in self.world.clips)
+        )
+        if (
+            not self.names
+            or self.names[0] != "hold"
+            or len(set(self.names)) != len(self.names)
+            or any(n not in self.world.clips for n in self.names)
+        ):
+            raise ValueError("Invalid ordered skill set")
         self.action_space = spaces.Discrete(len(self.names))
         self.observation_space = spaces.Box(
             -10.0, 10.0, shape=(103 + len(self.names),), dtype=np.float32

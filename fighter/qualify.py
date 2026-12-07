@@ -118,10 +118,10 @@ def trial(world, skill, seed=0, push_n=0.0, save=None):
                     > 0.08
                 )
             )
-        elif family == "guard":
+        elif family.startswith("guard"):
             semantic.append(bool((limbs[:, i, :2, 2].min(axis=1) > 0.9).any()))
         else:
-            semantic.append(True)
+            semantic.append(False)
     speed_ratio = float(np.max(np.asarray(speed) / speed_limits()))
     passed = bool(
         np.all(upright)
