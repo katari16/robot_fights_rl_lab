@@ -177,6 +177,8 @@ class World:
                 self.data.xfrc_applied[self.torso[i], :3] = vector
         self.contacts = []
         targets = self.data.ctrl.copy()
+        self.last_targets = targets.copy()
+        self.substep_torque = []
         if self.motors is None:
             self.physics.set_control()
         for _ in range(4):
@@ -186,6 +188,9 @@ class World:
                 )
                 self.physics.set_control()
             self.physics.step()
+            self.substep_torque.append(
+                self.data.qfrc_actuator[self.controlled_dofs].copy()
+            )
             self._contacts()
             self.peak_effort_ratio = max(
                 self.peak_effort_ratio,

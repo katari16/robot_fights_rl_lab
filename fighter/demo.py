@@ -11,6 +11,7 @@ import subprocess
 import threading
 import time
 import webbrowser
+import uuid
 
 import numpy as np
 
@@ -42,6 +43,12 @@ def build(world, output):
     # interpenetrating robots at the origin. This archive is a renderer input;
     # the authoritative world continues in the Python physics backend.
     view_spec = world.spec.copy()
+    # setPose runs mj_forward in WASM. The browser only needs transforms;
+    # Python supplies all actual contacts, forces and integration.
+    import mujoco
+
+    view_spec.option.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_CONTACT)
+    view_spec.option.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_CONSTRAINT)
     for i in range(2):
         root = view_spec.body(f"g1_{i}/pelvis")
         root.pos = world.data.qpos[36 * i : 36 * i + 3]
@@ -89,31 +96,88 @@ def build(world, output):
 
 
 class LiveSimulation:
-    def __init__(self, world, policy_path=None):
+    def __init__(self, world, policy_path=None, capture_dir=None, episode_seconds=30):
+        from fighter.env import SkillFightEnv
+
         self.world = world
+        self.observer = SkillFightEnv(world=world, episode_seconds=episode_seconds)
+        self.capture_dir = capture_dir or ROOT / "fighter/output/captures"
+        self.episode_steps = round(episode_seconds * 50)
+        self.recorder = None
+        self.last_recording = None
+        self.last_recording_reason = None
+        # Browser rendering can stall on software WebGL. This is a simulation
+        # collection deadline, not a physical robot emergency stop.
+        self.input_timeout_s = 3.0
+        self.heartbeat = time.monotonic()
+        self.fallen_ticks = 0
+        self.policy_path = policy_path
+        self.session_id = uuid.uuid4().hex
         self.selector = None
         self.demo_skills = []
         self.next_demo_step = 0
         self.policy_name = None
+        self.policy_observer = None
         if policy_path:
             import torch
             from fighter.checkpoint import load, verify
             from fighter.env import SkillFightEnv
 
             torch.set_num_threads(2)
-            self.observer = SkillFightEnv(world=world)
-            run = verify(policy_path, self.observer.names)
+            actions = json.loads((Path(policy_path).parent / "run.json").read_text())[
+                "actions"
+            ]
+            self.policy_observer = SkillFightEnv(
+                world=world, episode_seconds=episode_seconds, skills=actions
+            )
+            run = verify(policy_path, self.policy_observer.names)
             if run.get("robot_model", "benchmark") != world.robot_model:
                 raise ValueError(
                     "Policy robot variant differs; choose --robot or train for this model"
                 )
-            self.selector = load(policy_path, self.observer.names)
+            self.selector = load(policy_path, self.policy_observer.names)
             self.policy_name = Path(policy_path).name
         self.lock = threading.Lock()
         self.paused = False
         self.error = None
         self.stop = threading.Event()
         self.thread = threading.Thread(target=self.run, daemon=True)
+
+    def end_recording(self, reason):
+        if self.recorder is not None:
+            self.last_recording = str(self.recorder.close(reason))
+            self.last_recording_reason = reason
+            self.recorder = None
+            self.paused = True
+
+    def advance(self):
+        if self.recorder and time.monotonic() - self.heartbeat > self.input_timeout_s:
+            self.end_recording("input_timeout")
+            return
+        if self.selector is not None and self.world.steps % 10 == 0:
+            self.policy_observer.decisions = self.world.steps // 10
+            action, _ = self.selector.predict(
+                self.policy_observer.observe(1),
+                action_masks=self.policy_observer.masks_for(1),
+                deterministic=True,
+            )
+            skill = self.policy_observer.names[int(action)]
+            if self.recorder:
+                self.recorder.command(1, skill, "policy", {})
+            else:
+                self.world.command(1, skill)
+        self.world.step()
+        if self.recorder:
+            self.recorder.tick()
+            self.fallen_ticks = (
+                self.fallen_ticks + 1
+                if not all(self.world.upright(i) for i in range(2))
+                else 0
+            )
+            if self.fallen_ticks >= 10:
+                self.end_recording("fall")
+            elif self.world.steps >= self.episode_steps:
+                self.end_recording("time_limit")
 
     def run(self):
         while not self.stop.is_set():
@@ -133,16 +197,9 @@ class LiveSimulation:
                                 + len(self.world.clips[skill]["joint_pos"])
                                 + 25
                             )
-                        if self.selector is not None and self.world.steps % 10 == 0:
-                            self.observer.decisions = self.world.steps // 10
-                            action, _ = self.selector.predict(
-                                self.observer.observe(1),
-                                action_masks=self.observer.masks_for(1),
-                                deterministic=True,
-                            )
-                            self.world.command(1, self.observer.names[int(action)])
-                        self.world.step()
+                        self.advance()
                     except Exception as exc:
+                        self.end_recording("simulation_error")
                         self.error = str(exc)
                         self.paused = True
             # Yield even when GPU readback misses the real-time deadline, so HTTP
@@ -164,39 +221,91 @@ class LiveSimulation:
                 contact_demo_active=bool(self.demo_skills)
                 or self.world.steps < self.next_demo_step,
                 time=self.world.steps * 0.02,
-                skills=[
-                    n
-                    for n in (
-                        "hold",
-                        "guard",
-                        "left_punch",
-                        "right_punch",
-                        "left_kick",
-                        "right_kick",
-                        "step_forward",
-                        "step_back",
-                    )
-                    if n in self.world.clips
-                ],
+                skills=list(self.observer.names),
                 active=[c.skill for c in self.world.controllers],
                 ready=[self.world.ready(i) for i in range(2)],
                 score=self.world.score.tolist(),
                 paused=self.paused,
                 error=self.error,
                 policy=[None, self.policy_name],
+                recording=str(self.recorder.path) if self.recorder else None,
+                recording_source=self.recorder.source if self.recorder else None,
+                last_recording=self.last_recording,
+                last_recording_reason=self.last_recording_reason,
+                input_timeout_s=self.input_timeout_s,
             )
 
     def command(self, message):
         with self.lock:
             kind = message.get("type")
-            if kind == "skill":
+            if kind == "heartbeat":
+                if self.recorder:
+                    self.recorder.event(
+                        "input",
+                        connected=message.get("connected", True),
+                        input=message.get("input", {}),
+                    )
+                if message.get("connected") is False:
+                    self.end_recording("input_disconnected")
+                self.heartbeat = time.monotonic()
+                return {"accepted": True}
+            if kind == "record_start":
+                from fighter.capture import Recorder
+
+                if self.recorder:
+                    raise ValueError("An episode is already recording")
+                source = message.get("source")
+                if source not in ("human_gamepad", "human_keyboard", "scripted_test"):
+                    raise ValueError("Choose a recording input")
+                seed = int(message.get("seed", 0))
+                if seed < 0:
+                    raise ValueError("Seed must be nonnegative")
+                self.world.reset(
+                    float(message.get("separation", 0.65)), actuator_seed=seed
+                )
+                self.demo_skills = []
+                self.next_demo_step = self.fallen_ticks = 0
+                self.recorder = Recorder(
+                    self.capture_dir,
+                    self.world,
+                    self.observer,
+                    source,
+                    {
+                        "kind": "policy" if self.selector else "hold",
+                        "path": str(self.policy_path) if self.policy_path else None,
+                    },
+                    seed,
+                    self.session_id,
+                )
+                self.heartbeat = time.monotonic()
+                self.error, self.paused = None, False
+                accepted = True
+            elif kind == "record_stop":
+                self.end_recording("operator_stop")
+                accepted = True
+            elif kind == "skill":
                 player, skill = message.get("player"), message.get("skill")
                 if player == 1 and self.selector is not None:
                     raise ValueError("Robot 2 is controlled by the policy")
                 if player not in (0, 1) or skill not in self.world.clips:
                     raise ValueError("Invalid player or skill")
-                accepted = self.world.command(player, skill)
+                if self.paused:
+                    return {"accepted": False}
+                if self.recorder:
+                    if player != 0:
+                        raise ValueError("Recorded episodes control robot 1 only")
+                    source = message.get("source", "human_keyboard")
+                    if source != self.recorder.source:
+                        raise ValueError(
+                            "Input differs from this episode's selected source"
+                        )
+                    accepted = self.recorder.command(
+                        player, skill, source, message.get("input", {})
+                    )
+                else:
+                    accepted = self.world.command(player, skill)
             elif kind == "contact_demo":
+                self.end_recording("demo_requested")
                 self.world.reset(
                     0.55
                     if self.world.robot_model in ("boxing_cad", "boxing_agile")
@@ -208,9 +317,13 @@ class LiveSimulation:
                 self.paused = False
                 accepted = True
             elif kind == "pause":
+                if self.recorder:
+                    self.end_recording("operator_pause")
+                    return {"accepted": True}
                 self.paused = not self.paused
                 accepted = True
             elif kind == "reset":
+                self.end_recording("operator_reset")
                 separation = float(
                     message.get(
                         "separation",
@@ -229,8 +342,16 @@ class LiveSimulation:
             return {"accepted": accepted}
 
 
-def serve(world, output, port, browser=True, policy_path=None):
-    live = LiveSimulation(world, policy_path)
+def serve(
+    world,
+    output,
+    port,
+    browser=True,
+    policy_path=None,
+    capture_dir=None,
+    episode_seconds=30,
+):
+    live = LiveSimulation(world, policy_path, capture_dir, episode_seconds)
 
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self, *_):
@@ -288,6 +409,7 @@ def serve(world, output, port, browser=True, policy_path=None):
     finally:
         live.stop.set()
         live.thread.join()
+        live.end_recording("server_shutdown")
         server.server_close()
 
 
@@ -308,8 +430,26 @@ if __name__ == "__main__":
     parser.add_argument("--backend", choices=["mjlab", "mujoco"], default="mjlab")
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--separation", type=float)
+    parser.add_argument(
+        "--livestream-guard",
+        action="store_true",
+        help="Add the separately qualified partial video retarget",
+    )
+    parser.add_argument(
+        "--capture-dir", type=Path, default=ROOT / "fighter/output/captures"
+    )
+    parser.add_argument("--episode-seconds", type=float, default=30)
     args = parser.parse_args()
-    world = World(robot_model=args.robot, backend=args.backend, device=args.device)
+    if not 1 <= args.episode_seconds <= 300:
+        parser.error("Episode duration must be 1..300 seconds")
+    clips = None
+    if args.livestream_guard:
+        from fighter.video_skill import with_livestream_guard
+
+        clips = with_livestream_guard(args.robot, args.backend)
+    world = World(
+        clips=clips, robot_model=args.robot, backend=args.backend, device=args.device
+    )
     world.reset(
         args.separation
         if args.separation is not None
@@ -317,4 +457,12 @@ if __name__ == "__main__":
     )
     build(world, args.output)
     if not args.build_only:
-        serve(world, args.output, args.port, not args.no_browser, args.policy)
+        serve(
+            world,
+            args.output,
+            args.port,
+            not args.no_browser,
+            args.policy,
+            args.capture_dir,
+            args.episode_seconds,
+        )
