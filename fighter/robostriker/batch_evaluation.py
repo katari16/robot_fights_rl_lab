@@ -10,7 +10,7 @@ import torch
 
 from evaluation import first_bouts, summarize
 from metrics import RolloutMetrics
-from policies import load_role
+from policies import load_role, reset_options
 from robot_audit import audit_robot
 from run import RELEASE, RELEASE_SHA256
 from runtime import make_environment, make_runner
@@ -30,6 +30,8 @@ def run_batch(args):
     assignments = [{}, {}]
     for i, (path, opponent, seed, side) in enumerate(cases):
         for physical_side, key in ((side, (path, "ego")), (1-side, (RELEASE, opponent))):
+            # Stateful option selectors need separate memories on each side.
+            key = (*key, physical_side)
             if key not in banks:
                 load_role(runner, checkpoints[key[0]], key[1], "ego")
                 banks[key] = (copy.deepcopy(runner.alg.policy.taskpolicy_ego).requires_grad_(False),
@@ -87,7 +89,10 @@ def run_batch(args):
                                                                torch.nn.functional.normalize(latent+prior, dim=-1)), dim=-1))
             if not all(torch.isfinite(a).all() for a in actions.values()):
                 raise FloatingPointError("Nonfinite batch-evaluation action")
-            _, _, _, extras = env.step(actions)
+            _, _, done, extras = env.step(actions)
+            for side in assignments:
+                for key, ids in side.items():
+                    reset_options(banks[key][0], done[ids])
             if (step+1) % 250 == 0:
                 print(json.dumps({"step": step+1, "matchups": len(cases), "environments": n,
                                   "elapsed_s": time.monotonic()-start}), flush=True)

@@ -62,7 +62,7 @@ def main():
         (args.output / "robot.json").write_text(json.dumps(audit_robot(base), indent=2) + "\n")
         update_collision_view = show_collision_geometry(base) if args.collision_view else None
         runner = make_runner(env, args.checkpoint)
-        from policies import load_role
+        from policies import load_role, reset_options
         checkpoint = torch.load(args.checkpoint, weights_only=True, map_location=base.device)
         opponent_checkpoint_path = args.opponent_checkpoint or args.checkpoint
         opponent_checkpoint = torch.load(opponent_checkpoint_path, weights_only=True, map_location=base.device)
@@ -108,6 +108,8 @@ def main():
                     if not all(torch.isfinite(a).all() for a in actions.values()):
                         raise FloatingPointError("Policy produced nonfinite actions")
                     obs, rewards, dones, extras = env.step(actions)
+                    for role in ("ego", "opponent"):
+                        reset_options(getattr(runner.alg.policy, f"taskpolicy_{role}"), dones)
                     resets += int(dones.sum())
                     for i, agent in enumerate(("robot_A", "robot_B")):
                         total_rewards[i] += rewards[agent]
@@ -129,6 +131,9 @@ def main():
             if writer:
                 writer.close()
         report.update(completed_steps=args.steps, resets=resets, elapsed_s=time.monotonic() - start, mean_returns=total_rewards.mean(dim=1).tolist(), metrics=metrics.report())
+        report["skill_choices"] = {role: dict(zip(actor.names, actor.counts.tolist()))
+                                  for role in ("ego", "opponent")
+                                  if hasattr(actor := getattr(runner.alg.policy, f"taskpolicy_{role}"), "counts")}
         (args.output / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         (args.output / "trace.json").write_text(json.dumps(trace) + "\n")
         print(json.dumps(report), flush=True)

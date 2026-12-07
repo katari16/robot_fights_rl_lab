@@ -47,7 +47,7 @@ def main():
             return
         from evaluation import first_bouts, summarize
         from metrics import RolloutMetrics
-        from policies import load_role
+        from policies import load_role, reset_options
         from runtime import make_environment, make_runner
         torch.set_num_threads(8)
         env = make_environment(args.num_envs, args.seeds[0])
@@ -82,7 +82,9 @@ def main():
                                 actions = policy(extras)
                                 if not all(torch.isfinite(a).all() for a in actions.values()):
                                     raise FloatingPointError("Nonfinite evaluation actions")
-                                _, _, _, extras = env.step(actions)
+                                _, _, done, extras = env.step(actions)
+                                for role in ("ego", "opponent"):
+                                    reset_options(getattr(runner.alg.policy, f"taskpolicy_{role}"), done)
                         records = first_bouts(metrics.bouts)
                         report = {"checkpoint": str(path), "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
                                   "opponent": opponent, "opponent_sha256": RELEASE_SHA256,
