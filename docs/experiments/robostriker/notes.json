@@ -1,0 +1,134 @@
+[
+  {
+    "stage": "Released checkpoint \u00b7 no local training",
+    "title": "Reproduce the moving fighter",
+    "text": "Loaded the authors' checkpoint, robot assets and contact geometry. Both robots stay upright during this first prescribed 15-second recording of seed 7101. The camera follows their movement. The motion comes from articulated physics and policy inference, not pose playback.",
+    "video": "00-release.mp4"
+  },
+  {
+    "stage": "Author robot model",
+    "title": "Verify the collision geometry",
+    "text": "The released boxing URDF imports as 28 capsules and one sphere per robot, with self-collision active. This recording displays exact copies of those imported shapes at the measured link poses. It preserves the original articulation, contacts and actuators. The model hash and actual actuator parameters are recorded in robot.json.",
+    "video": "01-collision-geometry.mp4"
+  },
+  {
+    "stage": "Baseline comparison",
+    "title": "Check both released policy types",
+    "text": "Evaluated best-response and average-policy weights separately. Across 256 first bouts, the original best-response pair produced 85 wins, 88 draws and 83 losses for robot A. The average pair produced 111 wins, 35 draws and 110 losses, with more falls and lower engagement. Continue from a best-response actor; retain the averages as a diagnostic baseline. These two self-matchups do not establish a cross-play ranking."
+  },
+  {
+    "stage": "Local learning \u00b7 league-a",
+    "title": "Train a strategy copy",
+    "text": "Freeze the decoder, prior and normalization. Continue PPO against the original fighters and historical copies. Isolate punch-history buffers for each robot and clear them on reset. Evaluate saved candidates independently before deciding whether any update is better."
+  },
+  {
+    "stage": "Local learning \u00b7 league-b",
+    "title": "Reward identified contacts and bout outcomes",
+    "text": "The preview can associate unrelated forces on a fist and torso. This branch rewards a measured wrist-to-opponent-torso strike once per attempt, subtracts the opponent's strikes and adds a terminal win/loss bonus. It starts again from the released actor so the comparison does not hide a changed starting policy."
+  },
+  {
+    "stage": "Development \u00b7 128 first bouts per candidate",
+    "title": "Reject the early updates",
+    "text": "The initial strategy scored 56.6% across both sides and both released opponents. After 1.23 million steps the score was 44.1%; after 2.46 million it was 53.9%. Fall rates increased from 21.9% to 35.9% and 30.5%. These small development results do not support promoting either update. The original remains the reference."
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Repeat the comparison with more starts",
+    "text": "The baseline scored 53.0%. The completed first run scored 51.0%; the first two contact-reward candidates both scored 49.9%. No candidate passed the score-and-fall confidence gate. Keep the original policy and test the missing motion-style constraint."
+  },
+  {
+    "stage": "Local learning \u00b7 league-c",
+    "title": "Reconstruct motion supervision",
+    "text": "Train a new discriminator from 86 released boxing clips. Align root angular velocity to the body frame and keep temporal pairs inside each clip and bout. Retain the original opponents at 75% of the population and increase the physics batch to 4,096 environments. This reconstructs part of the missing training state; it is not an exact resume of the paper training run."
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Check motion supervision",
+    "text": "After 4.92 million steps, league C scored 53.8% against the two released opponents, compared with 50.7% for the unchanged baseline in this batch. Falls decreased from 30.1% to 27.0%. The score difference interval was \u22121.3 to +7.6 percentage points, so this is a promising candidate, not an established improvement. The completed contact-only run scored 45.6% and was rejected."
+  },
+  {
+    "stage": "Video comparison \u00b7 seed 7101",
+    "title": "Record the unchanged starting policy",
+    "text": "The original opponent-role actor, used as the starting point for local training, faces the original ego-role actor. This prescribed 15-second rollout includes one loss and an automatic bout reset. It is retained as recorded; single videos do not establish win rates.",
+    "video": "02-baseline-comparison.mp4"
+  },
+  {
+    "stage": "Video comparison \u00b7 4.92 million steps \u00b7 seed 7101",
+    "title": "Record the candidate with motion supervision",
+    "text": "League C at update 50 faces the same frozen opponent in the same prescribed recording setup. This rollout includes one win and a bout reset. It is an illustration of the behavior, not evidence by itself that the candidate is stronger; the larger paired comparison above remains inconclusive.",
+    "video": "03-motion-supervised.mp4"
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per candidate",
+    "title": "Repeat the early signal",
+    "text": "A new comparison did not confirm the early candidate: update 50 scored 49.1% versus a 49.0% baseline. Update 150 also scored 49.0%. Update 250 scored 52.3%, with falls at 27.7% versus 30.3%. Its improvement interval still includes zero. Continue from update 250 as a development choice, while keeping the original as the reference."
+  },
+  {
+    "stage": "Local learning \u00b7 league-d",
+    "title": "Reduce exploration during continuation",
+    "text": "Continue from league C update 250 with starting latent standard deviation scaled to 35% and entropy encouragement disabled. Keep the same contact rewards, motion discriminator, frozen motor hierarchy and original-opponent sampling weight. Bouts and the historical opponent pool restart; the saved actor, critic, Adam and motion discriminator continue."
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Increase the comparison size",
+    "text": "The baseline scored 50.5%. League C update 250 scored 51.7%, with a score-difference interval of \u22121.8 to +4.2 percentage points. The completed 39.32 million-step run scored 50.6%. Neither passed the acceptance gate. The original controller remains the reference."
+  },
+  {
+    "stage": "Video comparison \u00b7 44.24 million inherited local steps \u00b7 seed 7101",
+    "title": "Record the continuation",
+    "text": "League D update 200 has inherited 24.58 million steps from its starting checkpoint and adds 19.66 million. Both robots remain above the fall threshold throughout this 15-second recording. The opponent lands four measured strikes and the candidate lands none. This remains an experimental policy; staying upright in one clip does not establish improved fighting performance.",
+    "video": "04-lower-noise.mp4"
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Check the change in exploration",
+    "text": "The baseline scored 51.0%. The continuation scored 48.0% at update 50 and 48.8% at update 100, with higher point estimates for falls. Its starting checkpoint scored 49.8% in the same comparison. None passed the acceptance gate."
+  },
+  {
+    "stage": "Local learning \u00b7 league-e",
+    "title": "Relax the strategy penalty",
+    "text": "Repeat the continuation from the same checkpoint and training seed, reducing the behavior-anchor coefficient from 0.02 to 0.0002. Keep the 35% starting noise scale, zero entropy bonus, motion discriminator, task rewards and opponent mixture. The hypothesis is that the earlier penalty held the strategy too close to its starting outputs. Evaluate this branch before accepting that explanation."
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Compare the completed continuations",
+    "text": "The baseline scored 51.0%. The completed low-noise continuation scored 51.5%; the weaker-anchor branch scored 50.6% at update 50 and 50.7% at update 150. The starting C250 checkpoint scored 51.7%. None passed the acceptance gate. The precommitted selection rule chooses C250 for the unused-seed check, without promoting it."
+  },
+  {
+    "stage": "Local learning \u00b7 league-f",
+    "title": "Test explicit balance supervision",
+    "text": "Repeat the weaker-anchor continuation with a torso-upright reward weight of 0.5. Keep its starting checkpoint, seed, task rewards, motion discriminator, noise and optimizer settings. The hypothesis is that a direct balance signal can address persistent falls. This run starts before the first unused-seed comparison returns, and has a separate registered evaluation plan."
+  },
+  {
+    "stage": "Evaluation infrastructure",
+    "title": "Reject an invalid physics batch",
+    "text": "The 6,144-environment unused-seed comparison exceeded the default PhysX patch buffer at startup. Stop it without inspecting performance, increase allocation capacity, and restart the same registered comparison in a new directory. An incremental native log check now rejects PhysX errors automatically; a callback-based attempt was stopped during scene construction before scoring. The robot, solver and contact parameters are unchanged."
+  },
+  {
+    "stage": "Video comparison \u00b7 39.32 million inherited local steps \u00b7 seed 7101",
+    "title": "Record the balance candidate",
+    "text": "League F update 150 faces the same frozen opponent in the same 15-second setup. The candidate stays above the fall threshold and wins one bout when the opponent falls, followed by a reset. It lands zero measured torso strikes; the opponent lands three. This illustrates why bout outcomes, physical stability and striking behavior need separate checks.",
+    "video": "05-balance.mp4"
+  },
+  {
+    "stage": "Unused seeds \u00b7 3,072 first bouts per policy",
+    "title": "Reject the unconfirmed development gain",
+    "text": "The selected C250 candidate scored 51.14%, compared with 51.06% for the original. Its score-difference interval was \u22121.76 to +1.90 percentage points. Falls were 30.08% versus 29.23%. This independent comparison does not support promotion. Preserve the original baseline. The balance experiment was specified before these results and uses different unused seeds if selected."
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per candidate",
+    "title": "Compare explicit balance supervision",
+    "text": "The baseline scored 50.39%. The balance branch scored 51.17% at update 150 and 51.76% at update 400. The matched no-balance control scored 51.37%, and the starting checkpoint scored 51.61%. None passed the gate. The final balance checkpoint is selected by the registered rule for an independent diagnostic comparison, without promotion."
+  },
+  {
+    "stage": "Unused seeds \u00b7 3,072 first bouts per policy",
+    "title": "Retain the released policy",
+    "text": "The completed balance candidate scored 52.03%, compared with 50.60% for the original. Its score-difference interval was \u22120.46 to +3.34 percentage points; falls were 29.95% versus 29.69%. The candidate failed the registered gate. Across six completed runs and 145 million additional simulation steps, no candidate passed both development and independent evaluation. Keep the original as the baseline."
+  },
+  {
+    "stage": "Published checkpoint replay \u00b7 63.90 million inherited local steps \u00b7 seed 7101",
+    "title": "Replay the final experimental checkpoint",
+    "text": "Load the exact published league_f_400.pt file and face the same frozen opponent for 15 seconds. Both robots remain above the fall threshold, with three measured strikes by the candidate and two by the opponent. No bout finishes during the recording. The behavior is available to replay and continue training, but the independent comparison does not justify replacing the original baseline.",
+    "video": "06-final-experiment.mp4"
+  }
+]

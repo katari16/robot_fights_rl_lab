@@ -1,10 +1,10 @@
 # European Robot Fighting League
 
-[![Learned G1 left punch, right punch and front kick in the rectangular RSL arena](assets/g1-skills.gif)](assets/g1-skills.mp4)
+[![Two gloved G1 robots in shared contact physics](experiments/fighter/05-mjlab-contacts.gif)](experiments/fighter/05-mjlab-contacts.mp4)
 
-[Watch the skills video](assets/g1-skills.mp4) · [Run the Python and mjswan demo](g1_skills.md) · [Arena construction](simulation.md)
+[Watch the contact test](experiments/fighter/05-mjlab-contacts.mp4) · [Run the live demo](fighter.md) · [Experiment diary and videos](experiments/fighter/index.html)
 
-*The local demo shows recorded physics rollouts of a learned G1 tracker: a left punch, a right punch and a front kick, each with entry and recovery. Two copies of the single-robot evaluations are displayed together. The controller has not yet been trained against an opponent.*
+*Measured punches and a kick in mjlab GPU physics, shown beside the collision shapes. Two independent GigaBrain controllers execute the motions. This contact test is separate from the learned selector evaluations retained in the diary.*
 
 This repository describes how we would build a humanoid fighting league around Unitree G1 robots, and gives developers a starting point for the control, training and deployment work.
 
@@ -14,7 +14,7 @@ The experience we want is straightforward: a pilot uses a gamepad to move, guard
 
 Getting there requires more than a library of convincing motions. We need a controller that can execute them, training that includes their physical consequences, and an interface that only requests actions the robot can currently perform. This guide follows that progression, starting with one working G1 and ending with two robots sharing an arena.
 
-It is a proposed development approach with links to existing work. The research results belong to their authors; this repository does not yet contain a trained fighting controller. SuperMimic and the additional media were reviewed on 23 October 2026.
+The repository now includes a trained close-range skill selector and a live gloved G1 demo. Stepping, turning, perception and hardware qualification remain future work. Research results are attributed to their authors; the [diary](fighter_diary.md) records what was measured locally.
 
 ## What a match asks of the robot
 
@@ -30,7 +30,7 @@ That exchange connects almost every technical decision below. Motion data descri
 
 ## Establish the first G1 baseline
 
-Start with the actual robot configuration and its supported development interface. NVIDIA's released SONIC controllers target a 29 degree of freedom G1 configuration. Joint layout, actuator settings and observation configuration must match the chosen checkpoint. Treat the model, encoder, decoder, preprocessing and control gains as one versioned package. [SONIC implementation and deployment](https://github.com/NVlabs/GR00T-WholeBodyControl)
+The current baseline is [GigaBrain-WBC-0.5](https://github.com/open-gigaai/giga-brain-wbc), using its released Unitree G1 encoder and decoder. Match the robot model, joint layout, observations, recurrent history and actuator settings to the checkpoint. The [local implementation](fighter.md) runs two independent trackers in one physical world; its [experiment diary](fighter_diary.md) records the qualification and training results.
 
 The first useful result is a robot that repeatedly stands, walks, turns and executes a small set of reference motions. Reproduce those behaviors in simulation, then on one robot in a controlled test area. Record both successful and failed attempts, along with sensor inputs, policy outputs and commanded joint targets. This gives later changes a baseline to improve upon and a way to explain regressions.
 
@@ -44,7 +44,7 @@ Teleoperation is useful at this stage. It lets us explore the controller, collec
 
 ## Choose between adapting and training from scratch
 
-There are two development paths. A working SONIC checkpoint gives us a nominal controller to adapt. Training a tracker from scratch gives us ownership of its data, observations and optimization, which can be valuable when the required behavior differs substantially from the released baseline. Both paths eventually need the same contact and deployment evaluation.
+There are two development paths. The released GigaBrain checkpoint gives us a nominal controller to evaluate and adapt. Training a tracker from scratch gives us ownership of its data, observations and optimization, which can be valuable when the required behavior differs substantially from the released baseline. Both paths eventually need the same contact and deployment evaluation.
 
 [SuperMimic](https://supermimic.github.io/) makes the second path particularly relevant. It learns a dynamics model from simulator transitions and improves the tracking policy through that model. The model and policy develop together; policy gradients pass through the learned model, not the physics simulator. [Paper, Section 3](https://arxiv.org/abs/2610.28480)
 
@@ -56,7 +56,7 @@ The authors report exceeding the released SONIC checkpoint's normalized return a
 
 For the league, the opportunity is to make controller experiments affordable enough to repeat. We could compare motion sets, observation choices and contact curricula instead of committing every available GPU hour to one large run. Those experiments still need measured costs and independent evaluation; the paper's runtime is not a quote for a fighting policy.
 
-We would keep the reproduced SONIC baseline while developing a smaller scratch-training experiment. First establish that our data and environment can train a few useful motions. Then investigate a learned dynamics model as a way to expand coverage. The [training from scratch guide](from_scratch.md) separates the available starting points from the integration work required.
+We keep the GigaBrain baseline while developing a smaller scratch-training experiment. First establish that our data and environment can train a few useful motions. Then investigate a learned dynamics model as a way to expand coverage. The [training from scratch guide](from_scratch.md) separates the available starting points from the integration work required.
 
 [ProtoMotions](../external/ProtoMotions) provides another starting point for motion imitation and generative humanoid policies, including G1 examples. It can support an independent tracker experiment or comparisons across simulators. Use its own installation and motion preparation workflow, then evaluate the resulting controller on the same contact tasks; its inclusion here does not connect its training loop to SONIC or mjlab automatically.
 
@@ -96,7 +96,7 @@ Separate fall prevention, controlled descent and getting up. A policy trained on
 
 *Method overview from Cheng et al., GigaBrain WBC 0.5. Its treatment of feasible commands and recovery informs this design. [Project and paper](https://shepherd1226.github.io/gigabrain-wbc-0.5/).*
 
-GigaBrain is a separate controller architecture, not a SONIC LoRA recipe. Its recovery percentage is a simulation result, with hardware demonstrations providing separate evidence. The design lesson for this league is to condition execution on the robot's current capabilities and train the transitions back to useful states.
+GigaBrain now supplies the local controller. Its published recovery results motivate that choice, but our integration still needs its own fall and contact tests. New fighter experiments use this checkpoint; the SONIC diagram and LoRA examples remain background references.
 
 ## Specialize the controller with LoRA
 
@@ -135,7 +135,7 @@ A skill needs entry conditions, an execution goal, interruption points and a sta
 | Shoulder button | Guard or cancel where the active skill permits it |
 | Dedicated stop | Independent operator stop |
 
-These are proposed league commands, not SONIC defaults. Teleoperation remains useful for demonstrations and data collection. The gamepad becomes the competition interface once skills and transitions work, reducing the need to transmit a continuous human pose. Both interfaces still require latency measurement, stale-command rejection and a tested response to connection loss.
+These are league commands implemented above the whole-body controller. Teleoperation remains useful for demonstrations and data collection. The gamepad becomes the competition interface once skills and transitions work, reducing the need to transmit a continuous human pose. Both interfaces still require latency measurement, stale-command rejection and a tested response to connection loss.
 
 ## Train in a calibrated simulation
 
@@ -177,7 +177,8 @@ The first developer release should therefore contain a reproducible baseline and
 
 | Work | Start here | First useful result |
 | --- | --- | --- |
-| Reproduce a controller | [SONIC implementation](https://github.com/NVlabs/GR00T-WholeBodyControl) | One configured G1 with repeatable baseline trials |
+| Reproduce a controller | [GigaBrain skills and training](fighter.md) | Two G1 trackers with measured physical trials |
+| Train a fighting agent | [Recent research](fighter_research.md) and [experiment diary](fighter_diary.md) | A skill selector evaluated against fixed and historical opponents |
 | Train a tracker from scratch | [Scratch training and SuperMimic](from_scratch.md) | A small motion set with measured tracking and failure rates |
 | Prepare a new skill | [Motion preparation](motions.md) | A validated reference including entry and recovery |
 | Adapt for contact | [LoRA and training](training.md) | Better contact performance without baseline regression |

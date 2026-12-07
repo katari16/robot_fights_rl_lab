@@ -1,16 +1,28 @@
 # Robot fights RL lab
 
-[![Learned G1 left punch, right punch and front kick in the RSL arena](docs/assets/g1-skills.gif)](docs/assets/g1-skills.mp4)
+[![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)
 
-[Watch the skills video](docs/assets/g1-skills.mp4) · [Training and results](docs/g1_skills.md) · [Technical guide](docs/README.md)
+[Watch the trained selector](docs/experiments/robostriker/skills/04-selector-final.mp4) · [Experiment diary](docs/experiments/robostriker/skills/index.html) · [Replay and resume the checkpoint](fighter/checkpoints/robostriker/README.md) · [Training guide](docs/robostriker_skills.md)
 
-A development workspace for a humanoid fighting league using Unitree G1. The preview shows a learned motion tracker performing left and right punches and a front kick. These are recorded single-robot physics evaluations, displayed together in the rectangular RSL arena. Opponent interaction and contact training are the next stages.
+A categorical RL policy chooses among four frozen reactive skills: baseline, reflected left contact, trained right contact and defence. It chooses at 5 Hz while the selected motor controller reacts at 50 Hz. Training completed 5.01 million decisions, representing 50.14 million control steps, using RoboStriker's released boxing G1 model and actuators in Isaac Lab. Three specialist runs separately completed 88.47 million steps.
+
+On 3,072 independent bouts per policy, the selector scores 51.48%, compared with 50.15% for the released controller and 50.42% for the selected constant skill. The selector-minus-release interval is −0.47 to +3.13 percentage points; falls are 29.04% versus 28.35%. These results do not establish an improvement. The checkpoint remains experimental and the release remains the reference. The diary includes the full replays, architecture, failed attempts, uncertainty intervals and individual bout records.
+
+The [earlier boxing diary](docs/experiments/robostriker/index.html) preserves six continuation experiments with 145 million additional steps and the released baseline video. Paper benchmark parity remains unverified because its comparison checkpoints and benchmark driver are absent from the preview. [Baseline setup](docs/robostriker.md).
+
+The earlier stack places two Unitree G1 mode 15 robots in shared contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays that simulation, with keyboard and gamepad controls. [Contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Earlier diary](docs/experiments/fighter/index.html) · [Geometry and actuators](docs/g1_physics.md).
+
+[Livestream retarget and controller collection](docs/collection.md) adds an optional high guard, a gamepad episode recorder and a verified transition exporter. [Watch the new physics checks](docs/experiments/fighter/collection/index.html). The source is REK’s original livestream, with manual landmarks and explicit reconstruction limits.
 
 ```bash
+uv sync --project fighter --extra mjlab --locked
 uv sync --project simulation --locked
-uv run --project simulation python simulation/skills.py
+uv run --project fighter --extra mjlab python -m fighter.download
+uv run --project fighter --extra mjlab python -m fighter.gloves
+uv run --project fighter --extra mjlab python -m fighter.cad
+uv run --project fighter --extra mjlab python -m fighter.demo
 ```
 
-The Python script opens the mjswan viewer with a skill selector, playback and camera controls. The recorded rollouts are included, so this preview needs no training GPU. [Train and evaluate the controller](docs/g1_skills.md) or inspect the [original kinematic arena demo](docs/simulation.md).
+This opens continuous practice in a rectangular RSL arena. The [fighter guide](docs/fighter.md) covers a trained opponent, motion generation, qualification, training and paired evaluation. The [HTML diary](docs/experiments/fighter/index.html) preserves unsuccessful experiments as well as improvements, with short explanations and an architecture diagram.
 
-League documentation is in [`docs/`](docs/README.md). Editable source projects are in [`external/`](docs/repositories.md). [Media sources](docs/assets/README.md).
+These are simulation candidates. Broad contact robustness, locomotion, perception and hardware commissioning remain separate work. [League technical guide](docs/README.md) · [Editable source projects](docs/repositories.md) · [Media attribution](docs/assets/README.md).

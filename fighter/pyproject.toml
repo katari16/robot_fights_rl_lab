@@ -1,0 +1,28 @@
+[project]
+name = "robot-fights-gigabrain"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "giga-brain-wbc[evaluation,download]",
+  "mujoco==3.5.0",
+  "gymnasium>=1.2,<2",
+  "stable-baselines3>=2.7,<3",
+  "sb3-contrib>=2.7,<3",
+  "pillow>=11",
+  "resvg-py>=0.2",
+  "imageio[ffmpeg]>=2.37",
+  "matplotlib>=3.9,<4",
+]
+
+[project.optional-dependencies]
+video = ["yt-dlp>=2026.1.1"]
+mjlab = [
+    "mjlab==1.2.0",
+    "mujoco-warp==3.5.0",
+    "warp-lang==1.12.0",
+]
+puffer = ["pufferlib"]
+
+[tool.uv.sources]
+giga-brain-wbc = { path = "../external/giga-brain-wbc", editable = true }
+pufferlib = { git = "https://github.com/PufferAI/PufferLib.git", rev = "3b5c6046bb8b46685d62d151720025507e3418c2" }

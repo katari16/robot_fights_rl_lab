@@ -1,0 +1,97 @@
+[
+  {
+    "stage": "Starting point",
+    "title": "Keep the verified fighter",
+    "text": "Earlier continuation runs did not establish a statistically accepted improvement. Keep the released actor as the control, and test a different hierarchy: learned contact specialists followed by a separate skill selector. The existing video shows the released physics baseline.",
+    "video": "../00-release.mp4"
+  },
+  {
+    "stage": "Specialist training",
+    "title": "Separate the punching objectives",
+    "text": "Train left-contact, right-contact and defence objectives from the same C250 parent. Give bounded credit for measured hand-to-torso contacts, with balance and terminal penalties retained. The labels describe the objectives; qualification must measure whether the behaviours are distinct and useful."
+  },
+  {
+    "stage": "Implementation check",
+    "title": "Preserve optimizer connections",
+    "text": "The first right-hand attempt exposed an actor-loader change that detached the optimizer from the active actor. Stop and exclude that run, preserve Parameter identities, add a regression test and restart. The left-hand run was already using the original loader and continued updating normally."
+  },
+  {
+    "stage": "Upper policy",
+    "title": "Learn when to use a skill",
+    "text": "A categorical PPO policy chooses every 0.2 seconds. Each frozen skill still reacts to current state at 50 Hz. The initial physics smoke test completed with all skill actors and the motor controller unchanged. Full training and separate evaluation follow."
+  },
+  {
+    "stage": "Checkpoint verification",
+    "title": "Resume the complete hierarchy",
+    "text": "The checkpoint embeds all frozen skill actors. A separate physics continuation restored identical selector weights, advanced Adam from step 8 to 12 and kept the embedded skills unchanged. Replay can also lock one skill for inspection."
+  },
+  {
+    "stage": "Left-hand initialization",
+    "title": "Address the dominant right hand",
+    "text": "At update 100, the left-objective run had 766 left contacts and 31,892 right contacts in its accumulated training rollouts. The sparse left-hand signal has not yet produced a distinct skill. Test a complete sagittal reflection of the feedback controller, including observations, joint axes, offsets and targets. URDF forward-kinematics and involution tests pass; physics evaluation is still required."
+  },
+  {
+    "stage": "Physics diagnostic \u00b7 64 environments \u00b7 10 seconds each",
+    "title": "Establish a left-contact option",
+    "text": "The reflected released controller produced 92 left contacts and one right contact. The opposing released actor produced four left and 88 right contacts. These are aggregate diagnostic rollouts, not a complete paired tournament. Use the reflected actor as the left option and preserve the original left-objective run as a control."
+  },
+  {
+    "stage": "Fixed skill replay \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Inspect the left contact behaviour",
+    "text": "Lock the frozen left option from the same bank used for strategy training. It lands one measured left-hand strike; the opponent lands one strike. The controlled robot falls once and the bout resets. Keep the complete clip: a distinct left punch still needs better timing and balance.",
+    "video": "01-left-contact.mp4"
+  },
+  {
+    "stage": "Fixed skill replay \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Inspect the right contact behaviour",
+    "text": "Lock the trained right option from the same frozen bank. The controlled robot wins one bout when its opponent falls, but records no qualifying torso strikes; its opponent records two. Winning this clip is not evidence of more accurate punches. The paired evaluation measures contacts separately.",
+    "video": "02-right-contact.mp4"
+  },
+  {
+    "stage": "Training schedule",
+    "title": "Increase parallel simulation",
+    "text": "Continue the selector from update 25 with 8,192 environments, retaining its actor, critic, Adam state and frozen skill bank. Use 32 further updates for about 50.1 million saved control steps across the two stages. This reduces physics-call overhead; the decision period, objective and independent evaluation seeds stay unchanged."
+  },
+  {
+    "stage": "Development \u00b7 512 first bouts per policy",
+    "title": "Compare the frozen skills",
+    "text": "The baseline scores 51.0%. The right-contact specialist scores 54.3%, with a difference interval of -0.8 to +7.4 percentage points, so the improvement is unconfirmed. Reflection raises left contacts from 0.004 to 0.131 per second but also raises falls from 28.7% to 34.8%. The defence objective scores 47.9%. No standalone candidate passes the gate; the selector must be evaluated separately."
+  },
+  {
+    "stage": "Selector after 8.19 million control steps \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Inspect the first learned selection",
+    "text": "The selector chooses defence 49 times, right contact 16 times and baseline 10 times. It lands one measured right-hand strike but falls once. It never selects the reflected left option in this clip. Keep this early checkpoint visible while training continues; selecting skills is not yet evidence of improved match performance.",
+    "video": "03-selector-a25.mp4"
+  },
+  {
+    "stage": "Development \u00b7 1,024 first bouts per policy",
+    "title": "Compare completed specialists",
+    "text": "All three specialist runs completed 29.49 million control steps each. In the larger comparison, the release scores 52.1%, right contact at update 100 scores 52.7%, and its final update 300 scores 51.9%. No candidate passes the score-and-fall gate. Keep right contact at update 100 as the strongest eligible constant control; extra specialist updates did not establish a gain."
+  },
+  {
+    "stage": "Upper training complete \u00b7 50,135,040 control steps",
+    "title": "Finish the learned selector",
+    "text": "The two stages completed 5,013,504 skill decisions, representing 50,135,040 control steps. The resumed actor, critic and Adam state match the saved first stage. Every embedded skill actor, prior, decoder and observation normalizer remains unchanged. Evaluate the five saved selectors before selecting the published checkpoint."
+  },
+  {
+    "stage": "Selector development \u00b7 1,024 first bouts per policy",
+    "title": "Select the final checkpoint",
+    "text": "The final selector scores 52.59% versus 52.54% for the release. Its score difference interval is -3.17 to +3.37 percentage points. Falls rise from 26.66% to 28.61%. It is the highest-scoring selector within the registered point-estimate fall limit, but does not pass the statistical gate. Test this checkpoint on unused seeds and retain its experimental status."
+  },
+  {
+    "stage": "Independent evaluation \u00b7 three unused seeds \u00b7 3,072 first bouts per policy",
+    "title": "Measure the selected fighter",
+    "text": "The selector completed 50.14 million control steps. On 3,072 independent first bouts it scores 51.48%, compared with 50.15% for the release. The score-difference interval is -0.47 to +3.13 percentage points. Falls are 29.04% versus 28.35%. It does not pass both registered release comparisons and remains experimental. The selected constant skill scores 50.42%; the selector-minus-constant interval is -0.78 to +2.91 percentage points."
+  },
+  {
+    "stage": "Published checkpoint replay \u00b7 seed 7101 \u00b7 15 seconds",
+    "title": "Replay the trained hierarchy",
+    "text": "This replays the exact published checkpoint in physics, using the same seed and released opponent as the earlier clips. The controlled robot records 0 left and 1 right contacts; its opponent records 2 contacts. Neither robot falls within this clip; the bout is still running at the end. Skill choices: baseline 18, left_contact 1, right_contact 6, defence 50. This short replay illustrates behaviour; the independent comparison measures performance.",
+    "video": "04-selector-final.mp4"
+  },
+  {
+    "stage": "Interpretation",
+    "title": "Improve the skills before expanding the strategy",
+    "text": "The independent selector records 0.159 right contacts per second versus 0.164 for the release, with no established contact-rate gain. Left contacts remain rare. Together with the reflected skill's higher fall rate, this suggests the next useful experiment is a more stable, distinctly left-handed skill and measured transitions between skills. More selector steps alone have not yet demonstrated stronger fighting."
+  }
+]

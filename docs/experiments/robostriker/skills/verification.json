@@ -1,0 +1,36 @@
+{
+  "actor_critic_adam_resumed": true,
+  "selector_weights_changed": true,
+  "all_four_skill_actors_unchanged": true,
+  "prior_decoder_and_normalizers_unchanged": true,
+  "mirror_flags": [
+    false,
+    true,
+    false,
+    false
+  ],
+  "adam_steps": {
+    "stage_a": [
+      800
+    ],
+    "stage_b_initial": [
+      800
+    ],
+    "stage_b_final": [
+      4896
+    ]
+  },
+  "source_skill_hashes": [
+    "97e0653b62a51e2d16de061ff94b77a0de7bbd4d2daeda42c29db6326a2a6852",
+    "239d6e0ec0fb1c76b1c315ad549f853573723b63542d625b65c1a2a3d1eef8b5",
+    "2dda4a10381cd6a4c45efd36a89d1da22857021af420a5d775ad8e29f6dd192b",
+    "c57adaebb903ba9d4db1fcda30107be554350473988b16a348a157b70efc3070"
+  ],
+  "total_strategy_control_steps": 50135040,
+  "total_strategy_decisions": 5013504,
+  "source_checkpoints": {
+    "options-a/candidate_00025.pt": "5362e69ddbeba29cd546abbe4e12d596f60bd955b78f7ff3ffccc81371273fb1",
+    "options-b/candidate_00000.pt": "74da3c934fa6f1ec932ff159e3086914cc40bc253845e71957fd39d8c47b2feb",
+    "options-b/candidate_00032.pt": "fd6949b1acbb912ec6c1d0ce0e190128dbfe71c41c4d804fbc96cf236a0c2a7d"
+  }
+}

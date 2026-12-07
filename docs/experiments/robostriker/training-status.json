@@ -1,0 +1,134 @@
+[
+  {
+    "run": "league-a",
+    "completed": true,
+    "samples": 4915200,
+    "source_checkpoint": "external/RoboStriker-Preview/logs/rsl_marl/g1_flat_rsl_rl_ppo_stage3/combat/model_3000.pt",
+    "source_checkpoint_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 1024,
+      "iterations": 200,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.02,
+      "amp_weight": null,
+      "original_weight": null,
+      "filtered_reward": null,
+      "terminal_bonus": null,
+      "balance_weight": null,
+      "initial_noise_scale": null,
+      "entropy_coef": null
+    }
+  },
+  {
+    "run": "league-b",
+    "completed": true,
+    "samples": 7372800,
+    "source_checkpoint": "external/RoboStriker-Preview/logs/rsl_marl/g1_flat_rsl_rl_ppo_stage3/combat/model_3000.pt",
+    "source_checkpoint_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 1024,
+      "iterations": 300,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.02,
+      "amp_weight": null,
+      "original_weight": null,
+      "filtered_reward": true,
+      "terminal_bonus": 5.0,
+      "balance_weight": null,
+      "initial_noise_scale": null,
+      "entropy_coef": null
+    }
+  },
+  {
+    "run": "league-c",
+    "completed": true,
+    "samples": 39321600,
+    "source_checkpoint": "external/RoboStriker-Preview/logs/rsl_marl/g1_flat_rsl_rl_ppo_stage3/combat/model_3000.pt",
+    "source_checkpoint_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 4096,
+      "iterations": 400,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.02,
+      "amp_weight": 0.02,
+      "original_weight": 0.75,
+      "filtered_reward": true,
+      "terminal_bonus": 5.0,
+      "balance_weight": null,
+      "initial_noise_scale": null,
+      "entropy_coef": null
+    }
+  },
+  {
+    "run": "league-d",
+    "completed": true,
+    "samples": 39321600,
+    "source_checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+    "source_checkpoint_sha256": "63c7951d57e2445ff47408f1639e8d4a61e2c58d7e5084ec0816c8a13563b9b3",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 4096,
+      "iterations": 400,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.02,
+      "amp_weight": 0.02,
+      "original_weight": 0.75,
+      "filtered_reward": true,
+      "terminal_bonus": 5.0,
+      "balance_weight": null,
+      "initial_noise_scale": 0.35,
+      "entropy_coef": 0.0
+    }
+  },
+  {
+    "run": "league-e",
+    "completed": true,
+    "samples": 14745600,
+    "source_checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+    "source_checkpoint_sha256": "63c7951d57e2445ff47408f1639e8d4a61e2c58d7e5084ec0816c8a13563b9b3",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 4096,
+      "iterations": 150,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.0002,
+      "amp_weight": 0.02,
+      "original_weight": 0.75,
+      "filtered_reward": true,
+      "terminal_bonus": 5.0,
+      "balance_weight": null,
+      "initial_noise_scale": 0.35,
+      "entropy_coef": 0.0
+    }
+  },
+  {
+    "run": "league-f",
+    "completed": true,
+    "samples": 39321600,
+    "source_checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+    "source_checkpoint_sha256": "63c7951d57e2445ff47408f1639e8d4a61e2c58d7e5084ec0816c8a13563b9b3",
+    "frozen_controller_unchanged": true,
+    "configuration": {
+      "num_envs": 4096,
+      "iterations": 400,
+      "rollout_steps": 24,
+      "learning_rate": 3e-05,
+      "anchor_weight": 0.0002,
+      "amp_weight": 0.02,
+      "original_weight": 0.75,
+      "filtered_reward": true,
+      "terminal_bonus": 5.0,
+      "balance_weight": 0.5,
+      "initial_noise_scale": 0.35,
+      "entropy_coef": 0.0
+    }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "status": "experimental; not promoted",
+  "checkpoint": "league_c_50.pt",
+  "sha256": "0af2d7f239f1acb2d974ab08f4ee3c33912e496339587cf8b8d6ff3869f6c25f",
+  "training_steps": 4915200,
+  "source_run": "league-c",
+  "training_update": 50,
+  "source_commit": "52f54137770ff632391dd091e973ceb098ba3f98",
+  "release_checkpoint_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+  "comparison": {
+    "checkpoint": "fighter/checkpoints/robostriker/league_c_50.pt",
+    "bouts": 512,
+    "score": 0.5380859375,
+    "fall_rate": 0.26953125,
+    "starting_condition_clusters": 128,
+    "seeds": 2,
+    "score_difference": 0.03125,
+    "score_difference_95": [
+      -0.0126953125,
+      0.0751953125
+    ],
+    "fall_difference_95": [
+      -0.08203125,
+      0.017578125
+    ],
+    "passes_statistical_gate": false
+  },
+  "notes": "Full local checkpoint, including strategy Adam state and reconstructed AMP discriminator. See docs/robostriker.md for restart semantics. Not hardware qualified."
+}

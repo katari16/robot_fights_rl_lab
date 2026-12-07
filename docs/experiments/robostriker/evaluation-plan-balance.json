@@ -1,0 +1,16 @@
+{
+  "status_at_registration": "League F launched before the C250 held-out evaluation produced results.",
+  "hypothesis": "Dense torso-upright reward can reduce falls while retaining strike and outcome incentives.",
+  "training": "Repeat league E from C250, with the same seed and all existing settings, enabling balance_weight=0.5. Extend to 400 updates.",
+  "development_candidates": ["league-f/candidate_00150.pt", "league-f/candidate_00400.pt"],
+  "controls": ["league-a/candidate_00000.pt", "league-c/candidate_00250.pt", "league-e/candidate_00150.pt"],
+  "development_seeds": [7101, 7102],
+  "development_environments_per_case": 128,
+  "selection": "Choose the highest-scoring F checkpoint whose fall-rate point estimate is at most 2 percentage points above the original baseline. Keep the original if neither qualifies.",
+  "held_out_seeds_if_selected": [10101, 10102, 10103],
+  "held_out_environments_per_case": 256,
+  "opponents": ["release_ego", "release_opponent"],
+  "candidate_sides": [0, 1],
+  "promotion": "Require the existing statistical gate on development and unused seeds. Also inspect engagement and landing rates for passive avoidance. The original remains the baseline unless these checks pass.",
+  "paper_parity": false
+}

@@ -1,0 +1,267 @@
+# @package _global_
+defaults:
+- tracking
+- _self_
+manager_env:
+  commands:
+    motion:
+      recovery_only_without_motion_terrain: true
+      recovery_reset_sampler:
+        enabled: true
+        synthetic_probability: 0.3
+        axes:
+        - x
+        - y
+        curriculum_step_boundaries:
+        - 72000
+        - 144000
+        - 216000
+        - 288000
+        tilt_ranges_deg:
+        - - 15.0
+          - 35.0
+        - - 35.0
+          - 60.0
+        - - 60.0
+          - 80.0
+        - - 80.0
+          - 90.0
+        - - 90.0
+          - 90.0
+        collision_proxy_asset: giga_brain_wbc/assets/g1/recovery_collision_proxy.npz
+        collision_proxy_urdf: giga_brain_wbc/assets/g1/g1.urdf
+        ground_clearance_range_m:
+        - 0.005
+        - 0.015
+        fall_axis_ang_vel_range_rad_s:
+        - 0.0
+        - 0.5
+        local_z_twist:
+          enabled: true
+          probability: 0.8
+          max_angle_deg: 45.0
+          scale_with_fall_sine: true
+      recovery_gate:
+        enabled: true
+        synthetic_only: false
+        height_inner_m: 0.1
+        height_outer_m: 0.3
+        tilt_inner_deg: 15.0
+        tilt_outer_deg: 45.0
+  rewards:
+    tracking_anchor_pos:
+      params:
+        recovery_gate: true
+    tracking_anchor_ori:
+      params:
+        recovery_gate: true
+    tracking_relative_body_pos:
+      params:
+        recovery_gate: true
+    tracking_relative_body_ori:
+      params:
+        recovery_gate: true
+    tracking_body_linvel:
+      params:
+        recovery_gate: true
+    tracking_body_angvel:
+      params:
+        recovery_gate: true
+    undesired_contacts:
+      params:
+        sensor_cfg:
+          body_names:
+          - pelvis
+          - torso_link
+          - left_hip_roll_link
+          - right_hip_roll_link
+    tracking_vr_5point_local:
+      params:
+        recovery_gate: true
+    tracking_local_vr_2wrists_ori:
+      params:
+        recovery_gate: true
+    tracking_local_vr_feet:
+      params:
+        recovery_gate: true
+    tracking_anchor_pos_wide_z:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_anchor_pos_cauchy_axes
+      weight: 1.0
+      params:
+        command_name: motion
+        scale: 0.75
+        axes:
+        - 2
+        recovery_episode_scope: all
+    tracking_anchor_ori_wide:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_anchor_ori_cauchy
+      weight: 1.0
+      params:
+        command_name: motion
+        scale: 1.0
+        recovery_episode_scope: all
+    joint_velocity_excess_v4:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:JointVelocityTwoTier
+      weight: -1.0
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          joint_names:
+          - .*
+        huber_delta: 0.25
+        hard_cost: 2.0
+        transition_fraction: 0.0
+        soft_thresholds:
+          left_hip_pitch_joint: 4.5895
+          right_hip_pitch_joint: 4.5895
+          waist_yaw_joint: 3.7366
+          left_hip_roll_joint: 3.662
+          right_hip_roll_joint: 3.662
+          waist_roll_joint: 3.6129
+          left_hip_yaw_joint: 4.2942
+          right_hip_yaw_joint: 4.2942
+          waist_pitch_joint: 2.3584
+          left_knee_joint: 9.2431
+          right_knee_joint: 9.2431
+          left_shoulder_pitch_joint: 6.0
+          right_shoulder_pitch_joint: 6.0
+          left_ankle_pitch_joint: 6.3897
+          right_ankle_pitch_joint: 6.3897
+          left_shoulder_roll_joint: 6.0
+          right_shoulder_roll_joint: 6.0
+          left_ankle_roll_joint: 3.6542
+          right_ankle_roll_joint: 3.6542
+          left_shoulder_yaw_joint: 6.0
+          right_shoulder_yaw_joint: 6.0
+          left_elbow_joint: 6.0
+          right_elbow_joint: 6.0
+          left_wrist_roll_joint: 6.0
+          right_wrist_roll_joint: 6.0
+          left_wrist_pitch_joint: 6.0
+          right_wrist_pitch_joint: 6.0
+          left_wrist_yaw_joint: 6.0
+          right_wrist_yaw_joint: 6.0
+        hard_thresholds:
+          left_hip_pitch_joint: 14.9519
+          right_hip_pitch_joint: 14.9519
+          waist_yaw_joint: 9.9695
+          left_hip_roll_joint: 11.6161
+          right_hip_roll_joint: 11.6161
+          waist_roll_joint: 11.7698
+          left_hip_yaw_joint: 15.0
+          right_hip_yaw_joint: 15.0
+          waist_pitch_joint: 11.1901
+          left_knee_joint: 15.0458
+          right_knee_joint: 15.0458
+          left_shoulder_pitch_joint: 15.0
+          right_shoulder_pitch_joint: 15.0
+          left_ankle_pitch_joint: 11.5749
+          right_ankle_pitch_joint: 11.5749
+          left_shoulder_roll_joint: 12.4317
+          right_shoulder_roll_joint: 12.4317
+          left_ankle_roll_joint: 5.726
+          right_ankle_roll_joint: 5.726
+          left_shoulder_yaw_joint: 15.0
+          right_shoulder_yaw_joint: 15.0
+          left_elbow_joint: 14.2877
+          right_elbow_joint: 14.2877
+          left_wrist_roll_joint: 15.0
+          right_wrist_roll_joint: 15.0
+          left_wrist_pitch_joint: 15.0
+          right_wrist_pitch_joint: 15.0
+          left_wrist_yaw_joint: 15.0
+          right_wrist_yaw_joint: 15.0
+        synthetic_only: true
+        command_name: motion
+    contact_peak_force_excess:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:ContactPeakForceTwoTier
+      weight: -2.0
+      params:
+        sensor_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: contact_forces
+          body_names:
+          - pelvis
+          - left_hip_roll_link
+          - right_hip_roll_link
+          - left_knee_link
+          - right_knee_link
+          - left_ankle_roll_link
+          - right_ankle_roll_link
+          - torso_link
+          - left_shoulder_yaw_link
+          - right_shoulder_yaw_link
+          - left_elbow_link
+          - right_elbow_link
+          - left_wrist_yaw_link
+          - right_wrist_yaw_link
+        huber_delta: 0.25
+        hard_cost: 2.0
+        transition_fraction: 0.0
+        ignore_first_control_step: true
+        soft_thresholds:
+          pelvis: 450.0
+          left_hip_roll_link: 450.0
+          right_hip_roll_link: 450.0
+          left_knee_link: 600.0
+          right_knee_link: 600.0
+          left_ankle_roll_link: 900.0
+          right_ankle_roll_link: 900.0
+          torso_link: 450.0
+          left_shoulder_yaw_link: 450.0
+          right_shoulder_yaw_link: 450.0
+          left_elbow_link: 600.0
+          right_elbow_link: 600.0
+          left_wrist_yaw_link: 600.0
+          right_wrist_yaw_link: 600.0
+        hard_thresholds:
+          pelvis: 900.0
+          left_hip_roll_link: 900.0
+          right_hip_roll_link: 900.0
+          left_knee_link: 1200.0
+          right_knee_link: 1200.0
+          left_ankle_roll_link: 1800.0
+          right_ankle_roll_link: 1800.0
+          torso_link: 900.0
+          left_shoulder_yaw_link: 900.0
+          right_shoulder_yaw_link: 900.0
+          left_elbow_link: 1200.0
+          right_elbow_link: 1200.0
+          left_wrist_yaw_link: 1200.0
+          right_wrist_yaw_link: 1200.0
+        synthetic_only: true
+        command_name: motion
+  terminations:
+    nonfinite_robot_state:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:nonfinite_robot_state
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+    catastrophic_below_ground:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:catastrophic_below_ground
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          body_names: .*
+        minimum_body_height: -0.25
+    root_out_of_bounds:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:root_out_of_bounds
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+        max_distance: 3.0
+        command_name: motion
+  config:
+    contact_force_history_length: 4
+exp_var: recovery

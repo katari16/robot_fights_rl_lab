@@ -1,0 +1,135 @@
+{
+  "candidate": "guard_livestream",
+  "source": "https://x.com/i/broadcasts/1BRJjgmNPlvxw",
+  "clip_requested_range_s": [
+    3220,
+    3260
+  ],
+  "clip_sha256": "bae9db2963122c1f49ca55d7fabd43ddc087cffb0b27be72ff49f86d635397e5",
+  "image_size": [
+    1920,
+    1080
+  ],
+  "subject": "Black robot with red head, REK1 round 4. Anatomical sides, not image sides.",
+  "annotation_method": "Manually estimated robot joint centers in decoded full-resolution frames; approximately 20-40 px uncertainty. Occluded far shoulder estimated from torso.",
+  "limits": [
+    "Partial upper-body guard adjustment, not a punch or full-body reconstruction.",
+    "Weak-perspective camera and depth prior are ambiguous; torso anchors include manual uncertainty.",
+    "Feet, base, wrist orientation, nominal entry and recovery are authored. Source locomotion is not reconstructed.",
+    "Requested HLS range is approximate; annotation times refer to this hashed local clip.",
+    "No automatic human pose model or learned video-to-motion system was run."
+  ],
+  "frames": [
+    {
+      "time_s": 19.0,
+      "points": {
+        "right_shoulder_pitch_link": [
+          350,
+          250
+        ],
+        "left_shoulder_pitch_link": [
+          520,
+          245
+        ],
+        "right_hip_pitch_link": [
+          310,
+          585
+        ],
+        "left_hip_pitch_link": [
+          465,
+          545
+        ],
+        "right_elbow_link": [
+          400,
+          390
+        ],
+        "right_wrist_yaw_link": [
+          555,
+          285
+        ],
+        "left_elbow_link": [
+          650,
+          350
+        ],
+        "left_wrist_yaw_link": [
+          750,
+          240
+        ]
+      }
+    },
+    {
+      "time_s": 19.6,
+      "points": {
+        "right_shoulder_pitch_link": [
+          330,
+          285
+        ],
+        "left_shoulder_pitch_link": [
+          505,
+          270
+        ],
+        "right_hip_pitch_link": [
+          300,
+          625
+        ],
+        "left_hip_pitch_link": [
+          455,
+          555
+        ],
+        "right_elbow_link": [
+          390,
+          430
+        ],
+        "right_wrist_yaw_link": [
+          535,
+          245
+        ],
+        "left_elbow_link": [
+          635,
+          370
+        ],
+        "left_wrist_yaw_link": [
+          745,
+          275
+        ]
+      }
+    },
+    {
+      "time_s": 20.2,
+      "points": {
+        "right_shoulder_pitch_link": [
+          455,
+          325
+        ],
+        "left_shoulder_pitch_link": [
+          610,
+          305
+        ],
+        "right_hip_pitch_link": [
+          405,
+          650
+        ],
+        "left_hip_pitch_link": [
+          520,
+          570
+        ],
+        "right_elbow_link": [
+          515,
+          485
+        ],
+        "right_wrist_yaw_link": [
+          660,
+          320
+        ],
+        "left_elbow_link": [
+          720,
+          380
+        ],
+        "left_wrist_yaw_link": [
+          860,
+          295
+        ]
+      }
+    }
+  ]
+}

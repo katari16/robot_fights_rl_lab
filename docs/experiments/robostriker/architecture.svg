@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 445" role="img" aria-labelledby="title desc">
+<title id="title">RoboStriker training and evaluation</title>
+<desc id="desc">The strategy and frozen motion prior produce a normalized latent command. A frozen decoder controls two boxing robots in physics. Original and historical opponents provide competition. A reconstructed motion discriminator and measured task rewards train the strategy. Independent evaluation accepts or rejects candidates.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526777"/></marker></defs>
+<rect width="1120" height="445" rx="8" fill="#f4f6f7"/>
+<g fill="#fff" stroke="#8da6b6" stroke-width="1.5">
+<rect x="30" y="40" width="180" height="65" rx="5"/><rect x="30" y="135" width="180" height="65" rx="5"/>
+<rect x="260" y="80" width="170" height="65" rx="5"/><rect x="475" y="80" width="170" height="65" rx="5"/>
+<rect x="700" y="80" width="380" height="65" rx="5"/><rect x="700" y="230" width="380" height="65" rx="5"/>
+<rect x="30" y="260" width="180" height="65" rx="5"/><rect x="260" y="260" width="220" height="65" rx="5"/>
+<rect x="260" y="365" width="220" height="55" rx="5"/><rect x="700" y="355" width="380" height="65" rx="5"/>
+</g>
+<g font-family="system-ui,sans-serif" font-size="17" fill="#172c3c" text-anchor="middle">
+<text x="120" y="67">Strategy actor</text><text x="120" y="91" font-size="14">Trainable</text>
+<text x="120" y="162">Motion prior</text><text x="120" y="186" font-size="14">Frozen</text>
+<text x="345" y="107">32D latent</text><text x="345" y="131" font-size="14">Combine and normalize</text>
+<text x="560" y="107">Motion decoder</text><text x="560" y="131" font-size="14">Frozen · 29 targets</text>
+<text x="890" y="107">Two boxing G1s in contact physics</text><text x="890" y="131" font-size="14">200 Hz physics · 50 Hz control</text>
+<text x="890" y="257">Original and past opponents</text><text x="890" y="281" font-size="14">Immutable during each bout</text>
+<text x="120" y="287">86 boxing clips</text><text x="120" y="311" font-size="14">Author motion data</text>
+<text x="370" y="287">Motion discriminator</text><text x="370" y="311" font-size="14">Reconstructed in league C</text>
+<text x="370" y="388">PPO updates</text><text x="370" y="409" font-size="14">Task and motion rewards</text>
+<text x="890" y="382">Independent candidate evaluation</text><text x="890" y="406" font-size="14">Both sides · frozen opponents · unused seeds</text>
+</g>
+<g fill="none" stroke="#526777" stroke-width="2" marker-end="url(#arrow)">
+<path d="M210 72H235V102H260"/><path d="M210 167H235V125H260"/><path d="M430 112H475"/><path d="M645 112H700"/>
+<path d="M890 230V145"/><path d="M740 145V210H530V292H480"/>
+<path d="M210 292H260"/><path d="M370 325V365"/><path d="M260 392H230V20H120V40"/>
+<path d="M1080 112H1100V387H1080"/>
+</g>
+<text x="540" y="204" font-family="system-ui,sans-serif" font-size="13" fill="#526777">Motion transitions</text>
+</svg>

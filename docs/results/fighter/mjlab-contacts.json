@@ -1,0 +1,145 @@
+{
+  "backend": "mjlab",
+  "device": "cuda:0",
+  "robot_model": "boxing",
+  "separation_m": 0.65,
+  "settle_seconds": 1,
+  "source_sha256": {
+    "physics.py": "bc96c822707615be7dfbbb3293bef4622f943c3935a2bcad8961913cae405cf0",
+    "model.py": "2b827d24a7d650cc33d6c331101303ff250892c9cc9f25da2039aa78facc2ca5",
+    "world.py": "a066a8e29d524064976b42e2f94012d23cdc58195e98c95dc6133d3bc539327e"
+  },
+  "trials": [
+    {
+      "skill": "left_punch",
+      "robot_contacts": true,
+      "backend": "mjlab",
+      "peak_force_n": 43.45623779296875,
+      "normal_impulse_ns": 1.3568287229537963,
+      "max_penetration_m": 0.005072735249996185,
+      "opponent_peak_displacement_m": 0.013629289495638951,
+      "score": [
+        1,
+        0
+      ],
+      "upright_both": true,
+      "events": [
+        {
+          "time": 2.3200056552886963,
+          "player": 0,
+          "skill": "left_punch",
+          "normal_force_n": 43.45623779296875,
+          "geoms": [
+            "g1_1/torso_collision",
+            "g1_0/left_hand_collision"
+          ]
+        }
+      ],
+      "opponent_displacement_difference_m": 0.007403296795730778,
+      "response_pass": true
+    },
+    {
+      "skill": "left_punch",
+      "robot_contacts": false,
+      "backend": "mjlab",
+      "peak_force_n": 0.0,
+      "normal_impulse_ns": 0.0,
+      "max_penetration_m": 0,
+      "opponent_peak_displacement_m": 0.010537840946316277,
+      "score": [
+        0,
+        0
+      ],
+      "upright_both": true,
+      "events": []
+    },
+    {
+      "skill": "right_punch",
+      "robot_contacts": true,
+      "backend": "mjlab",
+      "peak_force_n": 29.238296508789062,
+      "normal_impulse_ns": 1.0191435170173646,
+      "max_penetration_m": 0.0037239566445350647,
+      "opponent_peak_displacement_m": 0.011981953979882637,
+      "score": [
+        1,
+        0
+      ],
+      "upright_both": true,
+      "events": [
+        {
+          "time": 2.560011148452759,
+          "player": 0,
+          "skill": "right_punch",
+          "normal_force_n": 29.238296508789062,
+          "geoms": [
+            "g1_1/torso_collision",
+            "g1_0/right_hand_collision"
+          ]
+        }
+      ],
+      "opponent_displacement_difference_m": 0.004918374056823797,
+      "response_pass": true
+    },
+    {
+      "skill": "right_punch",
+      "robot_contacts": false,
+      "backend": "mjlab",
+      "peak_force_n": 0.0,
+      "normal_impulse_ns": 0.0,
+      "max_penetration_m": 0,
+      "opponent_peak_displacement_m": 0.01053390500026351,
+      "score": [
+        0,
+        0
+      ],
+      "upright_both": true,
+      "events": []
+    },
+    {
+      "skill": "right_kick",
+      "robot_contacts": true,
+      "backend": "mjlab",
+      "peak_force_n": 221.0098876953125,
+      "normal_impulse_ns": 14.8428682205081,
+      "max_penetration_m": 0.002932250499725342,
+      "opponent_peak_displacement_m": 0.12580891476559805,
+      "score": [
+        1,
+        0
+      ],
+      "upright_both": true,
+      "events": [
+        {
+          "time": 3.340029001235962,
+          "player": 0,
+          "skill": "right_kick",
+          "normal_force_n": 194.365966796875,
+          "geoms": [
+            "g1_1/pelvis_collision",
+            "g1_0/right_shin_collision"
+          ]
+        }
+      ],
+      "opponent_displacement_difference_m": 0.11777178010837973,
+      "response_pass": true
+    },
+    {
+      "skill": "right_kick",
+      "robot_contacts": false,
+      "backend": "mjlab",
+      "peak_force_n": 0.0,
+      "normal_impulse_ns": 0.0,
+      "max_penetration_m": 0,
+      "opponent_peak_displacement_m": 0.010533188064724272,
+      "score": [
+        0,
+        0
+      ],
+      "upright_both": true,
+      "events": []
+    }
+  ],
+  "hardware_validated": false,
+  "passed": true
+}

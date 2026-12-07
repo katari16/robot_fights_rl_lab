@@ -1,0 +1,79 @@
+id: com.maker.giga_wbc
+version: 1.0.0
+enable: true
+requires:
+  - id: com.maker.basic_actions
+    version: ">=1,<2"
+runtime_requirements:
+  python:
+    - import: numpy
+    - import: zmq
+    - import: mujoco
+    - import: mink
+    - import: qpsolvers
+    - import: daqp
+    - import: rich
+    - import: scipy
+  ros:
+    - package: rclpy
+    - package: communication
+    - package: std_msgs
+  system: []
+
+events:
+  activate:
+    slot: btn_10
+    value: 9
+  reset_alignment:
+    slot: btn_9
+    value: 1
+
+states:
+  giga_wbc_teleop:
+    manifest:
+      label: GIGA_WBC Teleoperation
+      priority: 840
+      group: Advanced
+      icon: sports_esports
+      confirm: true
+      confirm_message: >-
+        Review the safety instructions before use. Enter from an idle stance
+        and verify that the surrounding area is clear. Current IP: ${maker.system.ip}
+    params:
+      # Enter GIGA_WBC on the policy standing reference, then calibrate PICO
+      # and switch to live POSE explicitly.
+      require_live_reference: false
+      yaw_bias_rad: 0.0
+      live_reference_timeout_s: 0.5
+      live_reference_stable_seconds: 0.6
+      idle_frame_start: 0
+      source_blend_seconds: 0.8
+      head_control_enabled: true
+      head_pitch_limit_rad: 0.5
+      head_yaw_limit_rad: 1.0
+      head_pitch_speed_rad_s: 1.5
+      head_yaw_speed_rad_s: 2.0
+      head_deadband_rad: 0.015
+
+routes:
+  - from: com.maker.basic_actions/normal
+    event: activate
+    to: giga_wbc_teleop
+    transition: soft_switch
+  - from: giga_wbc_teleop
+    event: com.maker.basic_actions/normal
+    to: com.maker.basic_actions/normal
+    transition: soft_switch
+  - from: giga_wbc_teleop
+    event: com.maker.basic_actions/zero_torque
+    to: com.maker.basic_actions/zero_torque
+  - from: giga_wbc_teleop
+    event: com.maker.basic_actions/pd_brake
+    to: com.maker.basic_actions/pd_brake
+actions:
+  - from: giga_wbc_teleop
+    event: reset_alignment
+    action: reset_alignment
+    manifest:
+      label: Reset Heading Alignment
+      ui: refresh

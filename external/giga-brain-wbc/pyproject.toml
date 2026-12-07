@@ -1,0 +1,176 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "giga-brain-wbc"
+version = "0.5.0"
+description = "Behavior world model for robust humanoid whole-body tracking."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11,<3.13"
+authors = [{ name = "GigaAI" }]
+keywords = ["humanoid", "whole-body-control", "reinforcement-learning", "motion-tracking"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy==1.26.4",
+    "scipy==1.15.3",
+    "joblib",
+    "tqdm",
+    "easydict",
+    "loguru",
+    "pyyaml",
+]
+
+[project.urls]
+Homepage = "https://github.com/open-gigaai/giga-brain-wbc"
+Repository = "https://github.com/open-gigaai/giga-brain-wbc"
+Issues = "https://github.com/open-gigaai/giga-brain-wbc/issues"
+
+[project.optional-dependencies]
+# Isaac Lab and Isaac Sim are installed separately using NVIDIA's instructions.
+training = [
+    "torch>=2.4.0",
+    "hydra-core==1.3.2",
+    "wandb",
+    "trl==0.28.0",
+    # TRL imports datasets/Arrow; newer Arrow wheels require NumPy 2.
+    "pyarrow==24.0.0",
+    "transformers==4.57.6",
+    "accelerate==1.13.0",
+    "tensorboard",
+    "open3d",
+    "lxml",
+    "vector-quantize-pytorch==1.29.0",
+    "tensordict==0.12.3",
+    "onnx",
+    "onnxscript",
+    "filelock",
+    "rich",
+    "termcolor",
+]
+evaluation = [
+    "mujoco",
+    "onnxruntime",
+    "imageio[ffmpeg]",
+    "opencv-python",
+]
+download = [
+    "huggingface_hub>=0.24",
+]
+# Backwards-compatible alias for environments created before the extra was
+# renamed; it installs the release download helper, not publishing tools.
+release = [
+    "huggingface_hub>=0.24",
+]
+sim = [
+    "mujoco",
+    "tyro",
+    "pin>=2.7,<3",
+    "pyzmq",
+    "msgpack",
+    "msgpack-numpy",
+    "opencv-python",
+    "glfw",
+    "pygame",
+]
+# Minimal PICO manager environment: ZMQ input, MuJoCo/Mink retargeting, and
+# the XRoboToolkit Python bindings. The bindings are installed separately from
+# the vendored XRoboToolkit Pybind checkout.
+pico = [
+    "torch>=2.4.0",
+    "pyzmq",
+    "msgpack",
+    "mujoco",
+    "mink",
+    "rich",
+]
+teleop = [
+    "torch>=2.4.0",
+    "pyzmq",
+    "msgpack",
+    "mujoco",
+    "mink",
+    "rich",
+    "loop-rate-limiters",
+    "opencv-python",
+    "imageio[ffmpeg]",
+]
+dev = [
+    "build",
+    "pre-commit",
+    "ruff",
+]
+
+[tool.setuptools.packages.find]
+namespaces = true
+include = [
+    "giga_brain_wbc*", "evaluation", "evaluation.data_io*",
+    "evaluation.simulation*", "evaluation.metrics*",
+    "deploy.unitree_g1", "deploy.unitree_g1.runtime*",
+    "deploy.teleop", "deploy.teleop.*",
+]
+
+[tool.setuptools.package-data]
+giga_brain_wbc = [
+    "**/LICENSE",
+    "**/*.json",
+    "**/*.npz",
+    "**/*.pkl",
+    "**/*.STL",
+    "**/*.txt",
+    "**/*.urdf",
+    "**/*.xml",
+    "**/*.yaml",
+]
+"deploy.unitree_g1" = ["config/*.yaml", "config/*.json", "assets/**/*.xml", "assets/**/*.urdf", "assets/**/*.STL", "assets/**/LICENSE"]
+"deploy.teleop.gmr" = ["LICENSE", "general_motion_retargeting/ik_configs/*.json"]
+
+[tool.black]
+line-length = 150
+skip-string-normalization = true
+
+[tool.isort]
+line_length = 120
+multi_line_output = 3
+include_trailing_comma = true
+force_grid_wrap = 0
+use_parentheses = true
+ensure_newline_before_comments = true
+extra_standard_library = ["pkg_resources", "setuptools", "logging", "os", "warnings", "abc"]
+known_first_party = ["giga_brain_wbc", "evaluation"]
+known_third_party = [
+    "addict", "cv2", "matplotlib", "numpy", "onnx", "onnxruntime",
+    "packaging", "pytorch_sphinx_theme", "scipy", "sphinx",
+    "tensorrt", "torch", "torchvision", "yaml", "yapf",
+]
+no_lines_before = ["STDLIB", "LOCALFOLDER"]
+default_section = "THIRDPARTY"
+
+[tool.codespell]
+quiet-level = 3
+ignore-words-list = "patten,confectionary,ans,deques"
+skip = "deploy/unitree_g1/third_party/*"
+
+[tool.ruff]
+line-length = 150
+target-version = "py311"
+exclude = ["deploy", "build", "dist", "target", "third_party"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E203", "E402", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"**/__init__.py" = ["F401", "F403"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["giga_brain_wbc", "evaluation"]

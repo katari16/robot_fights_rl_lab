@@ -1,0 +1,69 @@
+id: com.maker.basic_actions
+version: 1.0.0
+enable: true
+requires: []
+runtime_requirements:
+  python: []
+  ros:
+    - package: rclpy
+    - package: geometry_msgs
+  system: []
+
+events:
+  normal:
+    slot: btn_1
+    value: 1
+  zero_torque:
+    slot: btn_2
+    value: 1
+  pd_brake:
+    slot: btn_3
+    value: 1
+speed_profiles:
+  normal:
+    vx_scale: 1.0
+    vx_min: -1.0
+    vx_max: 1.0
+    vy_scale: 0.5
+    yaw_scale: 1.5
+
+states:
+  normal:
+    manifest:
+      label: Walk
+      priority: 1000
+      group: Base
+      icon: directions_walk
+    speed_profile: normal
+  zero_torque:
+    manifest:
+      label: Zero Torque
+      priority: 990
+      group: Base
+      icon: do_not_disturb_on
+  pd_brake:
+    manifest:
+      label: Initial Pose
+      priority: 980
+      group: Base
+      icon: settings_backup_restore
+routes:
+  - from: pd_brake
+    event: normal
+    to: normal
+    transition: soft_switch
+
+  - from: normal
+    event: zero_torque
+    to: zero_torque
+  - from: pd_brake
+    event: zero_torque
+    to: zero_torque
+  - from: normal
+    event: pd_brake
+    to: pd_brake
+    transition: first_frame_switch
+  - from: zero_torque
+    event: pd_brake
+    to: pd_brake
+    transition: first_frame_switch

@@ -1,0 +1,114 @@
+{
+  "candidate": "guard_livestream",
+  "source": "https://x.com/i/broadcasts/1BRJjgmNPlvxw",
+  "annotation_sha256": "c886fb9c92d329bdab7e618ffa55d17719df92ac32e55cc23353522cff3e5268",
+  "clip_sha256": "bae9db2963122c1f49ca55d7fabd43ddc087cffb0b27be72ff49f86d635397e5",
+  "candidate_sha256": "2e965ef6b0b67cc319f9b9e4386dce5e12ff5c5d583837a74704bad815f75325",
+  "duration_scale": 1.0,
+  "reference_speed_ratio": 0.07716290167916502,
+  "method": "Manual 2D landmarks; weak-perspective torso fit; bounded arm IK",
+  "limits": [
+    "Partial upper-body guard adjustment, not a punch or full-body reconstruction.",
+    "Weak-perspective camera and depth prior are ambiguous; torso anchors include manual uncertainty.",
+    "Feet, base, wrist orientation, nominal entry and recovery are authored. Source locomotion is not reconstructed.",
+    "Requested HLS range is approximate; annotation times refer to this hashed local clip.",
+    "No automatic human pose model or learned video-to-motion system was run."
+  ],
+  "admitted": false,
+  "hardware_validated": false,
+  "fits": [
+    {
+      "time_s": 19.0,
+      "camera": [
+        0.4039459230032891,
+        0.5964766294454559,
+        0.1193622247130779,
+        1014.4766618339097,
+        323.3791884271702,
+        1108.6728565166345
+      ],
+      "camera_rmse_px": 12.354674755984947,
+      "arm_rmse_px": 0.0650156654841443,
+      "predicted_pixels": {
+        "right_elbow_link": [
+          400.0317709679922,
+          390.08361980440134
+        ],
+        "right_wrist_yaw_link": [
+          554.945773503147,
+          284.98874646995864
+        ],
+        "left_elbow_link": [
+          650.0577664955038,
+          350.1313202435391
+        ],
+        "left_wrist_yaw_link": [
+          749.9645950446318,
+          239.96980086356245
+        ]
+      }
+    },
+    {
+      "time_s": 19.6,
+      "camera": [
+        0.4733632814482605,
+        0.6761875391406683,
+        0.0938669189226185,
+        1060.9723484298015,
+        327.79471155403905,
+        1127.5563094997694
+      ],
+      "camera_rmse_px": 15.528363141247914,
+      "arm_rmse_px": 8.559743834015594,
+      "predicted_pixels": {
+        "right_elbow_link": [
+          400.5657736987695,
+          416.5264780157738
+        ],
+        "right_wrist_yaw_link": [
+          524.4469237217318,
+          258.4764411426585
+        ],
+        "left_elbow_link": [
+          635.0099359565081,
+          370.01797731859267
+        ],
+        "left_wrist_yaw_link": [
+          744.9972074966813,
+          274.9942548339843
+        ]
+      }
+    },
+    {
+      "time_s": 20.2,
+      "camera": [
+        0.7186180876844693,
+        0.6509715981252644,
+        0.18196430847525105,
+        993.8064602970245,
+        370.96020736831304,
+        1117.5700008452927
+      ],
+      "camera_rmse_px": 14.537416249880467,
+      "arm_rmse_px": 7.889353055192584,
+      "predicted_pixels": {
+        "right_elbow_link": [
+          525.4221541942226,
+          473.14467502201273
+        ],
+        "right_wrist_yaw_link": [
+          649.5909666191071,
+          331.8496549088193
+        ],
+        "left_elbow_link": [
+          720.0450957223386,
+          380.0127946153649
+        ],
+        "left_wrist_yaw_link": [
+          859.9754650800805,
+          295.0028253627331
+        ]
+      }
+    }
+  ]
+}
