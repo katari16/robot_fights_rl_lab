@@ -6,6 +6,8 @@ The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, phy
 
 ![G1 fighter architecture](assets/fighter-architecture.svg)
 
+For operator episodes and the optional livestream guard, see [controller data collection](collection.md).
+
 ## Run the live demo
 
 From the repository root:

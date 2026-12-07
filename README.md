@@ -12,6 +12,8 @@ The [earlier boxing diary](docs/experiments/robostriker/index.html) preserves si
 
 The earlier stack places two Unitree G1 mode 15 robots in shared contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays that simulation, with keyboard and gamepad controls. [Contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Earlier diary](docs/experiments/fighter/index.html) · [Geometry and actuators](docs/g1_physics.md).
 
+[Livestream retarget and controller collection](docs/collection.md) adds an optional high guard, a gamepad episode recorder and a verified transition exporter. [Watch the new physics checks](docs/experiments/fighter/collection/index.html). The source is REK’s original livestream, with manual landmarks and explicit reconstruction limits.
+
 ```bash
 uv sync --project fighter --extra mjlab --locked
 uv sync --project simulation --locked
