@@ -1,0 +1,61 @@
+[
+  {
+    "evaluation": "development-options-a",
+    "selected": {
+      "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+      "bouts": 1024,
+      "score": 0.52587890625,
+      "fall_rate": 0.2861328125,
+      "starting_condition_clusters": 256,
+      "seeds": 2,
+      "score_difference": 0.00048828125,
+      "score_difference_95": [
+        -0.03173828125,
+        0.03369140625
+      ],
+      "fall_difference_95": [
+        -0.01953125,
+        0.056640625
+      ],
+      "passes_statistical_gate": false
+    },
+    "best_constant": {
+      "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+      "bouts": 1024,
+      "score": 0.52734375,
+      "fall_rate": 0.27734375,
+      "starting_condition_clusters": 256,
+      "seeds": 2,
+      "score_difference": 0.005859375,
+      "score_difference_95": [
+        -0.0263671875,
+        0.03760986328124982
+      ],
+      "fall_difference_95": [
+        -0.044921875,
+        0.0322265625
+      ],
+      "passes_statistical_gate": false
+    },
+    "baseline": {
+      "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+      "bouts": 1024,
+      "score": 0.525390625,
+      "fall_rate": 0.2666015625,
+      "starting_condition_clusters": 256,
+      "seeds": 2,
+      "score_difference": 0.0,
+      "score_difference_95": [
+        0.0,
+        0.0
+      ],
+      "fall_difference_95": [
+        0.0,
+        0.0
+      ],
+      "passes_statistical_gate": false
+    },
+    "constant_selection_evaluation": "development-skills-final",
+    "protocol": "Highest development selector score with fall point estimate <= baseline +2pp; if none, final checkpoint is diagnostic. Best eligible constant skill is an additional independent control."
+  }
+]

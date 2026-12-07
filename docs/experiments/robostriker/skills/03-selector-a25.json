@@ -1,0 +1,124 @@
+{
+  "checkpoint_sha256": "5362e69ddbeba29cd546abbe4e12d596f60bd955b78f7ff3ffccc81371273fb1",
+  "policy": "best_response",
+  "source_commit": "52f54137770ff632391dd091e973ceb098ba3f98",
+  "seed": 7101,
+  "num_envs": 1,
+  "steps_requested": 750,
+  "ego_role": "ego",
+  "opponent_role": "ego",
+  "swap_sides": false,
+  "fixed_skill": null,
+  "collision_view": false,
+  "opponent_policy": "best_response",
+  "opponent_checkpoint_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+  "physics_dt": 0.005,
+  "control_dt": 0.02,
+  "comparison": "local candidate rollout; not paper benchmark parity",
+  "versions": {
+    "isaacsim": "5.1.0.0",
+    "isaaclab": "0.54.2",
+    "torch": "2.7.0+cu128",
+    "rsl-rl-lib": "2.3.3"
+  },
+  "joint_names": [
+    "left_hip_pitch_joint",
+    "right_hip_pitch_joint",
+    "waist_yaw_joint",
+    "left_hip_roll_joint",
+    "right_hip_roll_joint",
+    "waist_roll_joint",
+    "left_hip_yaw_joint",
+    "right_hip_yaw_joint",
+    "waist_pitch_joint",
+    "left_knee_joint",
+    "right_knee_joint",
+    "left_shoulder_pitch_joint",
+    "right_shoulder_pitch_joint",
+    "left_ankle_pitch_joint",
+    "right_ankle_pitch_joint",
+    "left_shoulder_roll_joint",
+    "right_shoulder_roll_joint",
+    "left_ankle_roll_joint",
+    "right_ankle_roll_joint",
+    "left_shoulder_yaw_joint",
+    "right_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "right_elbow_joint",
+    "left_wrist_roll_joint",
+    "right_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "right_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "completed_steps": 750,
+  "resets": 1,
+  "elapsed_s": 90.93577481620014,
+  "mean_returns": [
+    16.051555633544922,
+    15.66334056854248
+  ],
+  "metrics": {
+    "rule_set": "release: pelvis below 0.3m; 50s timeout; 5s continuous-contact timeout",
+    "strike_definition": "local: wrist closing speed >0.75m/s within 1.2m; ends on retraction or 40 ticks; filtered torso force >10N",
+    "paper_parity": false,
+    "completed_bouts": 1,
+    "outcomes_A": {
+      "win": 0,
+      "draw": 0,
+      "loss": 1
+    },
+    "agents": [
+      {
+        "engagement_rate": 0.15466666666666667,
+        "base_orientation_stability": 0.9351885579427084,
+        "estimated_torque_mean_abs_change_Nm": 3.0667786458333333,
+        "attempts": 10,
+        "landed_attempts": 1,
+        "landing_rate": 0.1,
+        "contact_time_fraction": 0.008,
+        "minimum_pelvis_height_m": 0.29906609654426575,
+        "hands": {
+          "left": {
+            "attempts": 5,
+            "landed": 0
+          },
+          "right": {
+            "attempts": 5,
+            "landed": 1
+          }
+        }
+      },
+      {
+        "engagement_rate": 0.12933333333333333,
+        "base_orientation_stability": 0.9839694010416666,
+        "estimated_torque_mean_abs_change_Nm": 2.24573046875,
+        "attempts": 13,
+        "landed_attempts": 0,
+        "landing_rate": 0.0,
+        "contact_time_fraction": 0.0,
+        "minimum_pelvis_height_m": 0.5739827752113342,
+        "hands": {
+          "left": {
+            "attempts": 7,
+            "landed": 0
+          },
+          "right": {
+            "attempts": 6,
+            "landed": 0
+          }
+        }
+      }
+    ],
+    "peak_filtered_torso_force_N": 90.26750946044922
+  },
+  "skill_choices": {
+    "ego": {
+      "baseline": 10,
+      "left_contact": 0,
+      "right_contact": 16,
+      "defence": 49
+    }
+  }
+}

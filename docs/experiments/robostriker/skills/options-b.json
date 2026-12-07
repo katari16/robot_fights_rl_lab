@@ -1,0 +1,818 @@
+[
+  {
+    "iteration": 1,
+    "decisions": 131072,
+    "control_steps": 1310720,
+    "elapsed_s": 20.02829358796589,
+    "bouts": 880,
+    "mean_reward": -0.0023485939018428326,
+    "choices": {
+      "baseline": 27113.0,
+      "left_contact": 4056.0,
+      "right_contact": 40104.0,
+      "defence": 59799.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0024449619613733375,
+      "value_loss": 2.908770965412259,
+      "entropy": 1.004040603991598,
+      "kl": 0.004038186666548427
+    }
+  },
+  {
+    "iteration": 2,
+    "decisions": 262144,
+    "control_steps": 2621440,
+    "elapsed_s": 40.056146705988795,
+    "bouts": 2463,
+    "mean_reward": -0.005243127699941397,
+    "choices": {
+      "baseline": 53437.0,
+      "left_contact": 6437.0,
+      "right_contact": 78978.0,
+      "defence": 123292.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0022504609605675796,
+      "value_loss": 3.8476756010204554,
+      "entropy": 0.9576220186427236,
+      "kl": 0.004205490727599681
+    }
+  },
+  {
+    "iteration": 3,
+    "decisions": 393216,
+    "control_steps": 3932160,
+    "elapsed_s": 59.85441026603803,
+    "bouts": 3997,
+    "mean_reward": -0.0018441893626004457,
+    "choices": {
+      "baseline": 80117.0,
+      "left_contact": 8671.0,
+      "right_contact": 117193.0,
+      "defence": 187235.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0021573757148871664,
+      "value_loss": 4.020161256194115,
+      "entropy": 0.9440598669461906,
+      "kl": 0.004079081508507443
+    }
+  },
+  {
+    "iteration": 4,
+    "decisions": 524288,
+    "control_steps": 5242880,
+    "elapsed_s": 78.9994863960892,
+    "bouts": 5578,
+    "mean_reward": -0.00040434219408780336,
+    "choices": {
+      "baseline": 107978.0,
+      "left_contact": 10766.0,
+      "right_contact": 158930.0,
+      "defence": 246614.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.001931089480422088,
+      "value_loss": 4.157163912430406,
+      "entropy": 0.9639655174687505,
+      "kl": 0.00397329895531584
+    }
+  },
+  {
+    "iteration": 5,
+    "decisions": 655360,
+    "control_steps": 6553600,
+    "elapsed_s": 98.23362575797364,
+    "bouts": 7039,
+    "mean_reward": 0.002579843858256936,
+    "choices": {
+      "baseline": 137181.0,
+      "left_contact": 12768.0,
+      "right_contact": 199512.0,
+      "defence": 305899.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0023269184566743206,
+      "value_loss": 3.843793835490942,
+      "entropy": 0.9567250777035952,
+      "kl": 0.0038078841839706
+    }
+  },
+  {
+    "iteration": 6,
+    "decisions": 786432,
+    "control_steps": 7864320,
+    "elapsed_s": 118.13330130814575,
+    "bouts": 8529,
+    "mean_reward": -0.0014873526524752378,
+    "choices": {
+      "baseline": 167136.0,
+      "left_contact": 14550.0,
+      "right_contact": 238852.0,
+      "defence": 365894.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0019950989462813595,
+      "value_loss": 3.8875380847603083,
+      "entropy": 0.9512342480011284,
+      "kl": 0.004016013225282222
+    }
+  },
+  {
+    "iteration": 7,
+    "decisions": 917504,
+    "control_steps": 9175040,
+    "elapsed_s": 139.84005212015472,
+    "bouts": 10067,
+    "mean_reward": 0.00026810046983882785,
+    "choices": {
+      "baseline": 197091.0,
+      "left_contact": 16357.0,
+      "right_contact": 276279.0,
+      "defence": 427777.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.002103433660522569,
+      "value_loss": 4.1396293845027685,
+      "entropy": 0.9488724395632744,
+      "kl": 0.003757060093334985
+    }
+  },
+  {
+    "iteration": 8,
+    "decisions": 1048576,
+    "control_steps": 10485760,
+    "elapsed_s": 182.04275894607417,
+    "bouts": 11660,
+    "mean_reward": -0.0011747555108740926,
+    "choices": {
+      "baseline": 227087.0,
+      "left_contact": 18126.0,
+      "right_contact": 313603.0,
+      "defence": 489760.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent"
+    ],
+    "losses": {
+      "policy_loss": -0.0017003825705614872,
+      "value_loss": 4.1912741512060165,
+      "entropy": 0.9439766025170684,
+      "kl": 0.003598035740196792
+    }
+  },
+  {
+    "iteration": 9,
+    "decisions": 1179648,
+    "control_steps": 11796480,
+    "elapsed_s": 225.86956254998222,
+    "bouts": 13189,
+    "mean_reward": -0.0002012557815760374,
+    "choices": {
+      "baseline": 257684.0,
+      "left_contact": 19801.0,
+      "right_contact": 351764.0,
+      "defence": 550399.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0018363716117164586,
+      "value_loss": 3.9173572435975075,
+      "entropy": 0.9525341065600514,
+      "kl": 0.003904835327489309
+    }
+  },
+  {
+    "iteration": 10,
+    "decisions": 1310720,
+    "control_steps": 13107200,
+    "elapsed_s": 269.2878179741092,
+    "bouts": 14720,
+    "mean_reward": -0.0051756370812654495,
+    "choices": {
+      "baseline": 288576.0,
+      "left_contact": 21495.0,
+      "right_contact": 387835.0,
+      "defence": 612814.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002139198339136783,
+      "value_loss": 3.976521683856845,
+      "entropy": 0.9375827764160931,
+      "kl": 0.0033369465772921103
+    }
+  },
+  {
+    "iteration": 11,
+    "decisions": 1441792,
+    "control_steps": 14417920,
+    "elapsed_s": 312.03355161100626,
+    "bouts": 16280,
+    "mean_reward": 0.0017926441505551338,
+    "choices": {
+      "baseline": 318761.0,
+      "left_contact": 23006.0,
+      "right_contact": 423522.0,
+      "defence": 676503.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.001989485252124723,
+      "value_loss": 4.1466137040406466,
+      "entropy": 0.9240879700519145,
+      "kl": 0.0036807431760053078
+    }
+  },
+  {
+    "iteration": 12,
+    "decisions": 1572864,
+    "control_steps": 15728640,
+    "elapsed_s": 355.04822298302315,
+    "bouts": 17770,
+    "mean_reward": 0.0027427487075328827,
+    "choices": {
+      "baseline": 349377.0,
+      "left_contact": 24640.0,
+      "right_contact": 458654.0,
+      "defence": 740193.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002162202498766419,
+      "value_loss": 3.9532934185117483,
+      "entropy": 0.9225458591245115,
+      "kl": 0.003818509695747707
+    }
+  },
+  {
+    "iteration": 13,
+    "decisions": 1703936,
+    "control_steps": 17039360,
+    "elapsed_s": 398.19832208310254,
+    "bouts": 19287,
+    "mean_reward": -0.002312223892658949,
+    "choices": {
+      "baseline": 381268.0,
+      "left_contact": 26145.0,
+      "right_contact": 492024.0,
+      "defence": 804499.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002273085425258614,
+      "value_loss": 3.881282778456807,
+      "entropy": 0.9187265271320939,
+      "kl": 0.0035362106318643782
+    }
+  },
+  {
+    "iteration": 14,
+    "decisions": 1835008,
+    "control_steps": 18350080,
+    "elapsed_s": 439.3017037929967,
+    "bouts": 20823,
+    "mean_reward": 0.003017211565747857,
+    "choices": {
+      "baseline": 415206.0,
+      "left_contact": 27885.0,
+      "right_contact": 526653.0,
+      "defence": 865264.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002063787667793804,
+      "value_loss": 4.3180523943156,
+      "entropy": 0.935836567543447,
+      "kl": 0.0037951196778749363
+    }
+  },
+  {
+    "iteration": 15,
+    "decisions": 1966080,
+    "control_steps": 19660800,
+    "elapsed_s": 480.8081674959976,
+    "bouts": 22326,
+    "mean_reward": 0.0037763030268251896,
+    "choices": {
+      "baseline": 446720.0,
+      "left_contact": 29546.0,
+      "right_contact": 562854.0,
+      "defence": 926960.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0019267054685769835,
+      "value_loss": 4.050522096455097,
+      "entropy": 0.9166133049875498,
+      "kl": 0.0035010769905738925
+    }
+  },
+  {
+    "iteration": 16,
+    "decisions": 2097152,
+    "control_steps": 20971520,
+    "elapsed_s": 524.2793808779679,
+    "bouts": 24615,
+    "mean_reward": 0.0005200393497943878,
+    "choices": {
+      "baseline": 478261.0,
+      "left_contact": 31584.0,
+      "right_contact": 597920.0,
+      "defence": 989387.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0021533434810407925,
+      "value_loss": 3.6790799740701914,
+      "entropy": 0.917622878216207,
+      "kl": 0.0035857298244081903
+    }
+  },
+  {
+    "iteration": 17,
+    "decisions": 2228224,
+    "control_steps": 22282240,
+    "elapsed_s": 566.7460788111202,
+    "bouts": 26277,
+    "mean_reward": 0.00038838747423142195,
+    "choices": {
+      "baseline": 511008.0,
+      "left_contact": 33395.0,
+      "right_contact": 632000.0,
+      "defence": 1051821.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0021037633887317497,
+      "value_loss": 4.0628456342965364,
+      "entropy": 0.9066680944524705,
+      "kl": 0.003472233459206109
+    }
+  },
+  {
+    "iteration": 18,
+    "decisions": 2359296,
+    "control_steps": 23592960,
+    "elapsed_s": 610.3769054911099,
+    "bouts": 27865,
+    "mean_reward": -0.003468005219474435,
+    "choices": {
+      "baseline": 544994.0,
+      "left_contact": 35474.0,
+      "right_contact": 665424.0,
+      "defence": 1113404.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0023050078889355063,
+      "value_loss": 3.924882333725691,
+      "entropy": 0.9082114351913333,
+      "kl": 0.003287562265086308
+    }
+  },
+  {
+    "iteration": 19,
+    "decisions": 2490368,
+    "control_steps": 24903680,
+    "elapsed_s": 652.9700301270932,
+    "bouts": 29504,
+    "mean_reward": 0.00028684886638075113,
+    "choices": {
+      "baseline": 579469.0,
+      "left_contact": 37430.0,
+      "right_contact": 698907.0,
+      "defence": 1174562.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002248441704068682,
+      "value_loss": 3.912507789209485,
+      "entropy": 0.9034219295717776,
+      "kl": 0.003777013725539291
+    }
+  },
+  {
+    "iteration": 20,
+    "decisions": 2621440,
+    "control_steps": 26214400,
+    "elapsed_s": 695.4686273219995,
+    "bouts": 31133,
+    "mean_reward": 0.004370882175862789,
+    "choices": {
+      "baseline": 613387.0,
+      "left_contact": 39225.0,
+      "right_contact": 731125.0,
+      "defence": 1237703.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0023303218076762278,
+      "value_loss": 4.060530964285135,
+      "entropy": 0.89690478798002,
+      "kl": 0.0036192677739563806
+    }
+  },
+  {
+    "iteration": 21,
+    "decisions": 2752512,
+    "control_steps": 27525120,
+    "elapsed_s": 738.3137878000271,
+    "bouts": 32731,
+    "mean_reward": 0.0027601777110248804,
+    "choices": {
+      "baseline": 647663.0,
+      "left_contact": 40857.0,
+      "right_contact": 762372.0,
+      "defence": 1301620.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002273764608617057,
+      "value_loss": 4.029877105727792,
+      "entropy": 0.8779925578273833,
+      "kl": 0.0039881006847508615
+    }
+  },
+  {
+    "iteration": 22,
+    "decisions": 2883584,
+    "control_steps": 28835840,
+    "elapsed_s": 772.799270888092,
+    "bouts": 34358,
+    "mean_reward": 0.0018431912176311016,
+    "choices": {
+      "baseline": 683579.0,
+      "left_contact": 42482.0,
+      "right_contact": 792845.0,
+      "defence": 1364678.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0023861299514464918,
+      "value_loss": 4.168146930634975,
+      "entropy": 0.8783949073404074,
+      "kl": 0.0032964951811891297
+    }
+  },
+  {
+    "iteration": 23,
+    "decisions": 3014656,
+    "control_steps": 30146560,
+    "elapsed_s": 792.5990138789639,
+    "bouts": 35889,
+    "mean_reward": -0.0017802952788770199,
+    "choices": {
+      "baseline": 719053.0,
+      "left_contact": 44042.0,
+      "right_contact": 823970.0,
+      "defence": 1427591.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0024652265947224805,
+      "value_loss": 3.833352053537965,
+      "entropy": 0.8808321068063378,
+      "kl": 0.0038126069276813723
+    }
+  },
+  {
+    "iteration": 24,
+    "decisions": 3145728,
+    "control_steps": 31457280,
+    "elapsed_s": 813.2714177309535,
+    "bouts": 37495,
+    "mean_reward": 3.239169018343091e-05,
+    "choices": {
+      "baseline": 754437.0,
+      "left_contact": 45447.0,
+      "right_contact": 856738.0,
+      "defence": 1489106.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.00234832419664599,
+      "value_loss": 3.9953063540160656,
+      "entropy": 0.8876172350719571,
+      "kl": 0.0038995571464965906
+    }
+  },
+  {
+    "iteration": 25,
+    "decisions": 3276800,
+    "control_steps": 32768000,
+    "elapsed_s": 834.3735242129769,
+    "bouts": 39103,
+    "mean_reward": 0.000736018642783165,
+    "choices": {
+      "baseline": 789300.0,
+      "left_contact": 47012.0,
+      "right_contact": 890802.0,
+      "defence": 1549686.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0022542972401424777,
+      "value_loss": 3.9400704074651003,
+      "entropy": 0.8979330956935883,
+      "kl": 0.003660224893110353
+    }
+  },
+  {
+    "iteration": 26,
+    "decisions": 3407872,
+    "control_steps": 34078720,
+    "elapsed_s": 856.4393018679693,
+    "bouts": 40697,
+    "mean_reward": 0.0033877333626151085,
+    "choices": {
+      "baseline": 825231.0,
+      "left_contact": 48373.0,
+      "right_contact": 923691.0,
+      "defence": 1610577.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002234819296063506,
+      "value_loss": 4.04119292832911,
+      "entropy": 0.8902173708193004,
+      "kl": 0.003640079237698046
+    }
+  },
+  {
+    "iteration": 27,
+    "decisions": 3538944,
+    "control_steps": 35389440,
+    "elapsed_s": 877.3593875530642,
+    "bouts": 42351,
+    "mean_reward": 0.0005221746396273375,
+    "choices": {
+      "baseline": 861688.0,
+      "left_contact": 49834.0,
+      "right_contact": 954874.0,
+      "defence": 1672548.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0025265480599045986,
+      "value_loss": 4.091630721464753,
+      "entropy": 0.8880262183956802,
+      "kl": 0.0038359763688049497
+    }
+  },
+  {
+    "iteration": 28,
+    "decisions": 3670016,
+    "control_steps": 36700160,
+    "elapsed_s": 898.6574963261373,
+    "bouts": 43950,
+    "mean_reward": -0.002134486334398389,
+    "choices": {
+      "baseline": 899213.0,
+      "left_contact": 51340.0,
+      "right_contact": 986014.0,
+      "defence": 1733449.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002007645807680092,
+      "value_loss": 3.865250000730157,
+      "entropy": 0.8898297660052776,
+      "kl": 0.0038651602986874423
+    }
+  },
+  {
+    "iteration": 29,
+    "decisions": 3801088,
+    "control_steps": 38010880,
+    "elapsed_s": 920.510179333156,
+    "bouts": 45566,
+    "mean_reward": 0.0005198132712393999,
+    "choices": {
+      "baseline": 936251.0,
+      "left_contact": 52793.0,
+      "right_contact": 1017678.0,
+      "defence": 1794366.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002175859438466432,
+      "value_loss": 3.96436638943851,
+      "entropy": 0.8855817229487002,
+      "kl": 0.0035421517333134034
+    }
+  },
+  {
+    "iteration": 30,
+    "decisions": 3932160,
+    "control_steps": 39321600,
+    "elapsed_s": 941.6955982670188,
+    "bouts": 47133,
+    "mean_reward": -0.002375044859945774,
+    "choices": {
+      "baseline": 972613.0,
+      "left_contact": 54304.0,
+      "right_contact": 1049335.0,
+      "defence": 1855908.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.002613986005599145,
+      "value_loss": 4.007395399734378,
+      "entropy": 0.888543238863349,
+      "kl": 0.003707125901769359
+    }
+  },
+  {
+    "iteration": 31,
+    "decisions": 4063232,
+    "control_steps": 40632320,
+    "elapsed_s": 963.2659008081537,
+    "bouts": 48801,
+    "mean_reward": 0.00115874782204628,
+    "choices": {
+      "baseline": 1008119.0,
+      "left_contact": 55935.0,
+      "right_contact": 1082508.0,
+      "defence": 1916670.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.0021497990237548947,
+      "value_loss": 4.194956811144948,
+      "entropy": 0.8885046308860183,
+      "kl": 0.003791685493638397
+    }
+  },
+  {
+    "iteration": 32,
+    "decisions": 4194304,
+    "control_steps": 41943040,
+    "elapsed_s": 986.0103262441698,
+    "bouts": 50531,
+    "mean_reward": -8.34024976938963e-05,
+    "choices": {
+      "baseline": 1042932.0,
+      "left_contact": 57456.0,
+      "right_contact": 1116293.0,
+      "defence": 1977623.0
+    },
+    "pool": [
+      "release_ego",
+      "release_opponent",
+      "candidate_00008.pt",
+      "candidate_00016.pt",
+      "candidate_00024.pt"
+    ],
+    "losses": {
+      "policy_loss": -0.001846909190135193,
+      "value_loss": 3.845441037788987,
+      "entropy": 0.89435293385759,
+      "kl": 0.003633425945054114
+    }
+  }
+]

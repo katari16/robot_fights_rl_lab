@@ -1,14 +1,14 @@
 # Robot fights RL lab
 
-[![RoboStriker G1 fighters in contact physics](docs/experiments/robostriker/00-release.gif)](docs/experiments/robostriker/00-release.mp4)
+[![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)
 
-[Watch the released fighter](docs/experiments/robostriker/00-release.mp4) · [Boxing experiment diary](docs/experiments/robostriker/index.html) · [RoboStriker setup and training](docs/robostriker.md) · [Experimental checkpoints](fighter/checkpoints/robostriker/README.md)
+[Watch the trained selector](docs/experiments/robostriker/skills/04-selector-final.mp4) · [Experiment diary](docs/experiments/robostriker/skills/index.html) · [Replay and resume the checkpoint](fighter/checkpoints/robostriker/README.md) · [Training guide](docs/robostriker_skills.md)
 
-The current experiment reproduces RoboStriker's released controller with the authors' boxing URDF and collision geometry in Isaac Lab. A local strategy learner trains against frozen original and historical opponents while retaining the motion prior and decoder. The diary records measured results and failed candidates. Matching the paper's numbers remains unverified because its comparison checkpoints and benchmark driver are absent from the preview.
+A categorical RL policy chooses among four frozen reactive skills: baseline, reflected left contact, trained right contact and defence. It chooses at 5 Hz while the selected motor controller reacts at 50 Hz. Training completed 5.01 million decisions, representing 50.14 million control steps, using RoboStriker's released boxing G1 model and actuators in Isaac Lab. Three specialist runs separately completed 88.47 million steps.
 
-Six local experiments completed 145 million additional simulation steps. The final candidate scored 52.03% against a 50.60% baseline on unused seeds, with a score-difference interval of −0.46 to +3.34 percentage points. No candidate passed both acceptance stages, so the released policy remains the baseline. Two experimental checkpoints are available for replay and further training.
+On 3,072 independent bouts per policy, the selector scores 51.48%, compared with 50.15% for the released controller and 50.42% for the selected constant skill. The selector-minus-release interval is −0.47 to +3.13 percentage points; falls are 29.04% versus 28.35%. These results do not establish an improvement. The checkpoint remains experimental and the release remains the reference. The diary includes the full replays, architecture, failed attempts, uncertainty intervals and individual bout records.
 
-The next experiment trains contact specialists and a separate RL skill selector above their frozen actors. See the [skill-selection guide](docs/robostriker_skills.md) and [training diary](docs/experiments/robostriker/skills/index.html) for the architecture, checkpoints and measured progress.
+The [earlier boxing diary](docs/experiments/robostriker/index.html) preserves six continuation experiments with 145 million additional steps and the released baseline video. Paper benchmark parity remains unverified because its comparison checkpoints and benchmark driver are absent from the preview. [Baseline setup](docs/robostriker.md).
 
 The earlier stack places two Unitree G1 mode 15 robots in shared contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays that simulation, with keyboard and gamepad controls. [Contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Earlier diary](docs/experiments/fighter/index.html) · [Geometry and actuators](docs/g1_physics.md).
 

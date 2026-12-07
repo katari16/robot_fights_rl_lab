@@ -165,30 +165,35 @@
       },
       "motion_reference_pairs": 88226
     },
-    "completion": null,
+    "completion": {
+      "iterations": 300,
+      "samples": 29491200,
+      "elapsed_s": 2944.6399831641465,
+      "frozen_controller_unchanged": true
+    },
     "continuation": null,
     "latest": {
-      "iteration": 275,
-      "samples": 27033600,
-      "elapsed_s": 2609.361229193164,
-      "mean_reward": 0.02026848867535591,
-      "bouts": 32355,
+      "iteration": 300,
+      "samples": 29491200,
+      "elapsed_s": 2944.4638760581147,
+      "mean_reward": 0.018496399745345116,
+      "bouts": 35235,
       "pool_size": 4,
       "updates": 96,
-      "latent_std_mean": 4.076068878173828,
-      "anchor_mean_rms": 52.96586608886719,
+      "latent_std_mean": 4.066793441772461,
+      "anchor_mean_rms": 52.9625244140625,
       "loss": {
-        "policy_loss": -0.02401630626748859,
-        "value_loss": 1.1937428812185924,
-        "anchor_loss": 5.0508995950222015,
-        "kl": 0.015266679128671967,
-        "grad_norm": 5.229350122312705
+        "policy_loss": -0.02315626939040764,
+        "value_loss": 1.463467785467704,
+        "anchor_loss": 5.444081783294678,
+        "kl": 0.015424690172343011,
+        "grad_norm": 5.473191325863202
       },
       "motion_discriminator": {
-        "loss": 1.6000890135765076,
-        "real_accuracy": 0.997314453125,
-        "fake_accuracy": 0.9942626953125,
-        "gradient_penalty": 0.1507693398743868
+        "loss": 1.5744664520025253,
+        "real_accuracy": 0.99755859375,
+        "fake_accuracy": 0.993896484375,
+        "gradient_penalty": 0.14695623889565468
       }
     }
   },
@@ -360,30 +365,35 @@
       },
       "motion_reference_pairs": 88226
     },
-    "completion": null,
+    "completion": {
+      "iterations": 300,
+      "samples": 29491200,
+      "elapsed_s": 3157.8033571438864,
+      "frozen_controller_unchanged": true
+    },
     "continuation": null,
     "latest": {
-      "iteration": 221,
-      "samples": 21725184,
-      "elapsed_s": 2422.5677412308287,
-      "mean_reward": 0.030390821397304535,
-      "bouts": 26062,
+      "iteration": 300,
+      "samples": 29491200,
+      "elapsed_s": 3157.686447413871,
+      "mean_reward": 0.034467898309230804,
+      "bouts": 35999,
       "pool_size": 4,
       "updates": 96,
-      "latent_std_mean": 4.079986095428467,
-      "anchor_mean_rms": 53.048866271972656,
+      "latent_std_mean": 4.048201560974121,
+      "anchor_mean_rms": 52.877437591552734,
       "loss": {
-        "policy_loss": -0.024973342592905585,
-        "value_loss": 1.6200484198828538,
-        "anchor_loss": 4.11128110686938,
-        "kl": 0.015995144195130706,
-        "grad_norm": 5.646774937709172
+        "policy_loss": -0.02485702635749476,
+        "value_loss": 1.9036758070190747,
+        "anchor_loss": 5.517157698671023,
+        "kl": 0.014164519590849523,
+        "grad_norm": 5.959903712073962
       },
       "motion_discriminator": {
-        "loss": 1.5497757345438004,
-        "real_accuracy": 0.998779296875,
-        "fake_accuracy": 0.99462890625,
-        "gradient_penalty": 0.14781026728451252
+        "loss": 1.5616817623376846,
+        "real_accuracy": 0.99853515625,
+        "fake_accuracy": 0.993896484375,
+        "gradient_penalty": 0.1473123524338007
       }
     }
   },
@@ -555,30 +565,35 @@
       },
       "motion_reference_pairs": 88226
     },
-    "completion": null,
+    "completion": {
+      "iterations": 300,
+      "samples": 29491200,
+      "elapsed_s": 3132.725857401034,
+      "frozen_controller_unchanged": true
+    },
     "continuation": null,
     "latest": {
-      "iteration": 210,
-      "samples": 20643840,
-      "elapsed_s": 2355.4712977351155,
-      "mean_reward": 0.017131175845861435,
-      "bouts": 25043,
+      "iteration": 300,
+      "samples": 29491200,
+      "elapsed_s": 3132.6126914010383,
+      "mean_reward": 0.01672441139817238,
+      "bouts": 35408,
       "pool_size": 4,
       "updates": 96,
-      "latent_std_mean": 4.102316379547119,
-      "anchor_mean_rms": 53.69137954711914,
+      "latent_std_mean": 4.073604583740234,
+      "anchor_mean_rms": 53.15903854370117,
       "loss": {
-        "policy_loss": -0.02272506116423756,
-        "value_loss": 1.558901811639468,
-        "anchor_loss": 4.0078242147962255,
-        "kl": 0.017772268071591196,
-        "grad_norm": 5.75754098345836
+        "policy_loss": -0.023889304116892163,
+        "value_loss": 1.4655249391992886,
+        "anchor_loss": 5.287308504184087,
+        "kl": 0.015957511380596163,
+        "grad_norm": 5.642346777021885
       },
       "motion_discriminator": {
-        "loss": 1.5839214622974396,
-        "real_accuracy": 0.998779296875,
-        "fake_accuracy": 0.995849609375,
-        "gradient_penalty": 0.1496608853340149
+        "loss": 1.5670384466648102,
+        "real_accuracy": 0.998291015625,
+        "fake_accuracy": 0.9915771484375,
+        "gradient_penalty": 0.14537674747407436
       }
     }
   },
@@ -669,29 +684,157 @@
       }
     },
     "completion": null,
-    "continuation": null,
+    "continuation": {
+      "status": "continued",
+      "checkpoint": "candidate_00025.pt",
+      "iteration": 25,
+      "decisions": 819200,
+      "control_steps": 8192000,
+      "elapsed_s": 1869.7928228040691,
+      "next_run": "options-b",
+      "reason": "Resume with 8192 environments for approximately the same total sample budget; skills and objective unchanged. Any partial post-save rollout is discarded."
+    },
     "latest": {
-      "iteration": 15,
-      "decisions": 491520,
-      "control_steps": 4915200,
-      "elapsed_s": 1237.643276438117,
-      "bouts": 6910,
-      "mean_reward": -0.011287513189017773,
+      "iteration": 25,
+      "decisions": 819200,
+      "control_steps": 8192000,
+      "elapsed_s": 1869.7928228040691,
+      "bouts": 11123,
+      "mean_reward": -0.005454273894429207,
       "choices": {
-        "baseline": 111471.0,
-        "left_contact": 53852.0,
-        "right_contact": 152712.0,
-        "defence": 173485.0
+        "baseline": 177183.0,
+        "left_contact": 63587.0,
+        "right_contact": 264624.0,
+        "defence": 313806.0
       },
       "pool": [
         "release_ego",
         "release_opponent"
       ],
       "losses": {
-        "policy_loss": -0.004102278973732609,
-        "value_loss": 4.320720329880714,
-        "entropy": 1.0681234262883663,
-        "kl": 0.004250086380579887
+        "policy_loss": -0.0033601303075556643,
+        "value_loss": 3.934679001569748,
+        "entropy": 0.9879705999046564,
+        "kl": 0.003250312731779559
+      }
+    }
+  },
+  {
+    "run": "options-b",
+    "configuration": {
+      "skills": [],
+      "names": [
+        "baseline",
+        "left_contact",
+        "right_contact",
+        "defence"
+      ],
+      "num_envs": 8192,
+      "iterations": 32,
+      "rollout_steps": 16,
+      "period": 10,
+      "learning_rate": 0.0003,
+      "entropy_coef": 0.01,
+      "seed": 13002,
+      "save_every": 8,
+      "resume": "fighter/output/robostriker/options-a/candidate_00025.pt",
+      "output": "fighter/output/robostriker/options-b",
+      "enable_cameras": false,
+      "xr": false,
+      "device": "cuda:0",
+      "cpu": false,
+      "verbose": false,
+      "info": false,
+      "rendering_mode": null,
+      "kit_args": "",
+      "anim_recording_enabled": false,
+      "anim_recording_start_time": 0,
+      "anim_recording_stop_time": 10,
+      "fast_shutdown": true,
+      "headless": true,
+      "hide_ui": true,
+      "create_new_stage": false,
+      "physics_gpu": 0,
+      "active_gpu": 0,
+      "method": "Categorical PPO over frozen reactive skills; fixed original and frozen historical opponents",
+      "skill_hashes": [
+        "97e0653b62a51e2d16de061ff94b77a0de7bbd4d2daeda42c29db6326a2a6852",
+        "239d6e0ec0fb1c76b1c315ad549f853573723b63542d625b65c1a2a3d1eef8b5",
+        "2dda4a10381cd6a4c45efd36a89d1da22857021af420a5d775ad8e29f6dd192b",
+        "c57adaebb903ba9d4db1fcda30107be554350473988b16a348a157b70efc3070"
+      ],
+      "release_sha256": "9f8bb366cdb3fd9d2752d7f7aed67a7391d9ca58aadf361f0f569b35ed54f8bc",
+      "normalization": "Shared, frozen source-role B statistics; actor 192 plus previous-skill one-hot; critic 225 plus one-hot",
+      "reward": "One per first filtered contact per attempt; -1 received; +10 opponent fall, -10 own fall; .1 per second orientation penalty",
+      "reset_semantics": "Terminal reward included; subsequent ticks in that interval use baseline and are excluded from return. Global decision cadence is retained.",
+      "restart_semantics": "Selector, critic and Adam resume; physical episodes, RNG and opponent history restart",
+      "code_sha256": {
+        "test_comparison.py": "44be980a59400ca9f71f67659735bb809767f282b93bdbda5dcec99f861e8419",
+        "train.py": "78d4d0a60ff04790a76c25d34a0757c91a1e282167073c914c16c669ccbb7caa",
+        "style.py": "7fd696c8f1f292eb8b35413499289b5966455cba242996670cd63ed2a36ea89c",
+        "policies.py": "4a4b247882cbf9e13c2f930cb5014c6f745edb382ff5b76f189ade2299b0d879",
+        "reflect_checkpoint.py": "8e08b86216b18618f554824c4cf0350a85f40da143589e822bf3a5c6ff9e857b",
+        "metrics.py": "e8ee5ab1aff91e77c4c0d9a6bcdbed4e9a7e45c517ff4296d6c73e1026eb8c5c",
+        "evaluation.py": "d36d55023c02cdf664aa56a0f8c772b635c9739fc7ff21e3c614d74cf4245f1f",
+        "test_options.py": "7e576c0f6ab36d5928c533e2840e97d070127d34d405564885e4de8a6cdfe192",
+        "publish.py": "1cff1e61c12afad71fa838913def7e20d6798a0609ac3592355fb8aca8d5a181",
+        "reward_state.py": "ee13b940d078a0ca2682a3230452a519874f177cbfd46d01d5b201b77c550288",
+        "compare_strikes.py": "9406d35952a290ff1c8e4cf8722a232febaf49994d1bec5d7c37f717afb2c59f",
+        "publish_options.py": "169db273462025fd2994652c0614c645258c952e40483763a2fe38d06c65c38e",
+        "physics_errors.py": "7f1974c19c72e6a96cc7f098bd345aa813e3c66dfcd22e45d90e4d3f65a442da",
+        "run.py": "3ee9615cfe7c461ed8d68e445496c4b907f01521bc739e57babeeba52c6d1f6d",
+        "batch_evaluation.py": "ca6b5a2b291921b59acfce429295c4c53193dc0da584f2f2b459cb5bb67f1d7c",
+        "test_strike_comparison.py": "0b7550ff564dcda73707d84f5a6d1c18f046178b8f422ddb014b90c183955626",
+        "compare.py": "5b55866739b11baa08676403d83e8eaddea7aeaa83b8d95b294a7b226d68032e",
+        "test_symmetry.py": "3138de5de6c7017a3c270836cac4d6bf7f4597a1286d178de60e4a3850c0efcc",
+        "robot_audit.py": "0149c4f862a4b795a0057c40974b0a5ccfa13a16538ccf41c26648ab43640b85",
+        "symmetry.py": "4bea0b05462c0acc39541b76608e7956ab399c9504bee3fd13cb18aa7908916e",
+        "options.py": "6a2cd2c1f91c61ef35610edef8d37b908801d4a93a4132a2cfb4f610dec23e15",
+        "train_options.py": "62b64380e31f90ba2e7504cc1611980518c719b943f36844d4ac5102ceacb04e",
+        "test_metrics.py": "768252bd8e7571e85300c098fc154b793efef2f1d5fdaf4f35a54e3fda3edf6a",
+        "learning.py": "822e5917efd11841a6b9545095cf4e1918e2e1f4b52e445c3cc54333d7b4dbc6",
+        "runtime.py": "58dcf801896fd186e98e68fc2058bc83874762640bc8392c030aa12dfbdef498",
+        "test_physics_errors.py": "65c63397270eabe151d3862395f24d9a8b1b02d25dfe0368686601b55c90e978",
+        "bootstrap.py": "23c9b91dcc85f05b046f441f6787b1372298fc8802ec18ea03be58e95edbffd3",
+        "test_learning.py": "69d3fcfe167b5608421cac78204321368f2a35c76589902daa02e3d99aba6aea",
+        "environment.py": "df996b3c1d1a0c6b40f7a1554e8f178fe967f20a08461c0e2bb7da9d16d50329",
+        "test_style.py": "0dd91d2ea2cd31fbf396438bf1eab2c9c73c897253ac11bd9afeb1a694dbd2da",
+        "evaluate.py": "16f921543506e5bf0761cc2379f8e75044e16db6ad117f38beb99b5bf1715424"
+      }
+    },
+    "completion": {
+      "iterations": 32,
+      "decisions": 4194304,
+      "control_steps": 41943040,
+      "elapsed_s": 986.1297815111466,
+      "frozen_skills_and_controller_unchanged": true
+    },
+    "continuation": null,
+    "latest": {
+      "iteration": 32,
+      "decisions": 4194304,
+      "control_steps": 41943040,
+      "elapsed_s": 986.0103262441698,
+      "bouts": 50531,
+      "mean_reward": -8.34024976938963e-05,
+      "choices": {
+        "baseline": 1042932.0,
+        "left_contact": 57456.0,
+        "right_contact": 1116293.0,
+        "defence": 1977623.0
+      },
+      "pool": [
+        "release_ego",
+        "release_opponent",
+        "candidate_00008.pt",
+        "candidate_00016.pt",
+        "candidate_00024.pt"
+      ],
+      "losses": {
+        "policy_loss": -0.001846909190135193,
+        "value_loss": 3.845441037788987,
+        "entropy": 0.89435293385759,
+        "kl": 0.003633425945054114
       }
     }
   }

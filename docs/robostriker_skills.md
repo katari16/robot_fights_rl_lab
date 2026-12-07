@@ -4,6 +4,8 @@
 
 The strategy now has two stages. First, build reactive contact skills from the released fighter through separate training objectives and a complete controller reflection for the left hand. Then freeze those actors and train a categorical PPO policy that chooses among them and the unchanged released baseline. A selected skill still reacts to the measured state at every control tick. It is not a recorded joint trajectory.
 
+The completed selector run used 50,135,040 control steps. On three unused seeds, it scored 51.48% versus 50.15% for the release over 3,072 bouts each. Its score-difference interval includes zero, and it did not pass the registered gate. The [self-contained checkpoint](../fighter/checkpoints/robostriker/README.md) supports replay and continued upper-policy training. Its four embedded actors remain frozen; the release remains the reference.
+
 ![Skill selection architecture](experiments/robostriker/skills/architecture.svg)
 
 The environment uses RoboStriker's released boxing G1 model and actuators in Isaac Lab. Its verified imported collision shapes, self-collision, physics settings and bout rules are retained. The separate GigaBrain/mjlab controller remains available through the [earlier skill interface](fighter.md).
@@ -52,6 +54,8 @@ OMNI_KIT_ACCEPT_EULA=YES ACCEPT_EULA=Y OMP_NUM_THREADS=8 \
   --num-envs 2048 --iterations 150 --rollout-steps 16 --period 10 \
   --seed 13001 --save-every 25 --output fighter/output/robostriker/my-selector
 ```
+
+The native actor input includes proprioception, the robot's link positions and relative hand-to-torso targets for both fighters. The targets currently come from simulation state. A physical implementation needs estimates of the opponent's torso and hands; encoders and an IMU alone do not provide those observations.
 
 The selector chooses at 5 Hz. The active skill, prior and decoder run at 50 Hz, and physics runs at 200 Hz. Skill switches preserve the physical robot state. Each rollout contains 16 decisions, each spanning ten control ticks. The return includes the terminal reward and excludes rewards after automatic reset. The remaining ticks of that interval use the baseline skill, with a new decision at the next boundary.
 
