@@ -1,5 +1,8 @@
 # RoboStriker reproduction
 
+[Skill selector training and results](robostriker_skills.md) documents the next experiment: frozen punch specialists with a separate categorical fighting policy.
+
+
 This experiment starts from the released G1 boxing agent. Its original checkpoint stays fixed as an opponent. Candidate training, development evaluation and final evaluation use separate records. The existing GigaBrain and mjlab experiment remains available.
 
 ## Targets

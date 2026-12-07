@@ -8,6 +8,8 @@ The current experiment reproduces RoboStriker's released controller with the aut
 
 Six local experiments completed 145 million additional simulation steps. The final candidate scored 52.03% against a 50.60% baseline on unused seeds, with a score-difference interval of −0.46 to +3.34 percentage points. No candidate passed both acceptance stages, so the released policy remains the baseline. Two experimental checkpoints are available for replay and further training.
 
+The next experiment trains contact specialists and a separate RL skill selector above their frozen actors. See the [skill-selection guide](docs/robostriker_skills.md) and [training diary](docs/experiments/robostriker/skills/index.html) for the architecture, checkpoints and measured progress.
+
 The earlier stack places two Unitree G1 mode 15 robots in shared contact physics in mjlab on the GPU, with official CAD contact shells and WBC-AGILE delayed motor dynamics. Frozen GigaBrain controllers execute qualified Kimodo-derived punches, a right kick and guard. A separate RL policy learns which skill to request. mjswan displays that simulation, with keyboard and gamepad controls. [Contact test](docs/experiments/fighter/07-mode15-agile.mp4) · [Earlier diary](docs/experiments/fighter/index.html) · [Geometry and actuators](docs/g1_physics.md).
 
 ```bash

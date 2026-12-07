@@ -57,6 +57,18 @@
     ],
     "selection": "Highest development bout score among saved selectors with fall rate no more than 2 percentage points above original; if none qualifies, evaluate the final selector diagnostically",
     "promotion": "Both development and independent evaluation must pass the existing paired bootstrap gate: score improvement lower 95% bound above zero; fall increase upper 95% bound at most 2 percentage points. Report contacts and constant-skill controls separately.",
-    "paper_parity": false
+    "paper_parity": false,
+    "iterations": 150,
+    "environments": 2048,
+    "decisions_per_rollout": 16,
+    "training_seed": 13001,
+    "saves": [
+      25,
+      50,
+      75,
+      100,
+      125,
+      150
+    ]
   }
 }

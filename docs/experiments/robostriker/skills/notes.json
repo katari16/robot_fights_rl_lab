@@ -1,0 +1,28 @@
+[
+  {
+    "stage": "Starting point",
+    "title": "Keep the verified fighter",
+    "text": "Earlier continuation runs did not establish a statistically accepted improvement. Keep the released actor as the control, and test a different hierarchy: learned contact specialists followed by a separate skill selector. The existing video shows the released physics baseline.",
+    "video": "../00-release.mp4"
+  },
+  {
+    "stage": "Specialist training",
+    "title": "Separate the punching objectives",
+    "text": "Train left-contact, right-contact and defence objectives from the same C250 parent. Give bounded credit for measured hand-to-torso contacts, with balance and terminal penalties retained. The labels describe the objectives; qualification must measure whether the behaviours are distinct and useful."
+  },
+  {
+    "stage": "Implementation check",
+    "title": "Preserve optimizer connections",
+    "text": "The first right-hand attempt exposed an actor-loader change that detached the optimizer from the active actor. Stop and exclude that run, preserve Parameter identities, add a regression test and restart. The left-hand run was already using the original loader and continued updating normally."
+  },
+  {
+    "stage": "Upper policy",
+    "title": "Learn when to use a skill",
+    "text": "A categorical PPO policy chooses every 0.2 seconds. Each frozen skill still reacts to current state at 50 Hz. The initial physics smoke test completed with all skill actors and the motor controller unchanged. Full training and separate evaluation follow."
+  },
+  {
+    "stage": "Checkpoint verification",
+    "title": "Resume the complete hierarchy",
+    "text": "The checkpoint embeds all frozen skill actors. A separate physics continuation restored identical selector weights, advanced Adam from step 8 to 12 and kept the embedded skills unchanged. Replay can also lock one skill for inspection."
+  }
+]

@@ -45,6 +45,7 @@ class OptionActor(nn.Module):
         self.choices = None
         self.tick = 0
         self.counts = None
+        self.forced_choice = None
 
     def forward(self, observation):
         if self.choices is None or len(self.choices) != len(observation):
@@ -52,7 +53,10 @@ class OptionActor(nn.Module):
             self.counts = torch.zeros(len(self.names), device=observation.device, dtype=torch.long)
             self.tick = 0
         if self.tick % self.period == 0:
-            self.choices = self.selector(with_previous(observation, self.choices, len(self.names))).argmax(-1)
+            if self.forced_choice is None:
+                self.choices = self.selector(with_previous(observation, self.choices, len(self.names))).argmax(-1)
+            else:
+                self.choices.fill_(self.forced_choice)
             self.counts += torch.bincount(self.choices, minlength=len(self.names))
         self.tick += 1
         return choose_latent(self.experts, observation, self.choices)

@@ -34,6 +34,7 @@ def main():
     parser.add_argument("--opponent-policy", choices=("best_response", "average"))
     parser.add_argument("--opponent-checkpoint", type=Path)
     parser.add_argument("--swap-sides", action="store_true")
+    parser.add_argument("--fixed-skill", help="For an option checkpoint, inspect one embedded skill instead of using the selector")
     from isaaclab.app import AppLauncher
 
     AppLauncher.add_app_launcher_args(parser)
@@ -68,12 +69,18 @@ def main():
         opponent_checkpoint = torch.load(opponent_checkpoint_path, weights_only=True, map_location=base.device)
         load_role(runner, checkpoint, args.ego_role, "opponent" if args.swap_sides else "ego", args.policy)
         load_role(runner, opponent_checkpoint, args.opponent_role, "ego" if args.swap_sides else "opponent", args.opponent_policy or args.policy)
+        if args.fixed_skill:
+            actor = getattr(runner.alg.policy, "taskpolicy_opponent" if args.swap_sides else "taskpolicy_ego")
+            if not hasattr(actor, "names") or args.fixed_skill not in actor.names:
+                raise ValueError("--fixed-skill must name a skill embedded in the option checkpoint")
+            actor.forced_choice = actor.names.index(args.fixed_skill)
         policy = runner.get_inference_policy(device=base.device)
         obs, extras = env.get_observations()
         report = {
             "checkpoint_sha256": digest, "policy": args.policy, "source_commit": "52f54137770ff632391dd091e973ceb098ba3f98",
             "seed": args.seed, "num_envs": args.num_envs, "steps_requested": args.steps,
             "ego_role": args.ego_role, "opponent_role": args.opponent_role, "swap_sides": args.swap_sides,
+            "fixed_skill": args.fixed_skill,
             "collision_view": args.collision_view,
             "opponent_policy": args.opponent_policy or args.policy,
             "opponent_checkpoint_sha256": hashlib.sha256(Path(opponent_checkpoint_path).read_bytes()).hexdigest(),
@@ -114,7 +121,10 @@ def main():
                     for i, agent in enumerate(("robot_A", "robot_B")):
                         total_rewards[i] += rewards[agent]
                     if step % 5 == 0:
-                        trace.append({"step": step, "roots": [base.scene[a].data.root_pos_w[0].tolist() for a in ("robot_A", "robot_B")]})
+                        trace.append({"step": step, "roots": [base.scene[a].data.root_pos_w[0].tolist() for a in ("robot_A", "robot_B")],
+                                      "skills": {role: actor.names[int(actor.choices[0])]
+                                                 for role in ("ego", "opponent")
+                                                 if hasattr(actor := getattr(runner.alg.policy, f"taskpolicy_{role}"), "choices")}})
                     if writer is not None:
                         if update_collision_view:
                             update_collision_view()
@@ -124,7 +134,18 @@ def main():
                         # Follow translation without rotating with the fighters.
                         camera_target = midpoint if camera_target is None or bool(dones[0]) else 0.94 * camera_target + 0.06 * midpoint
                         base.sim.set_camera_view(camera_target + np.array([2.6, -3.2, 1.5]), camera_target)
-                        writer.append_data(base.render())
+                        frame = base.render()
+                        actor = getattr(runner.alg.policy, "taskpolicy_opponent" if args.swap_sides else "taskpolicy_ego")
+                        if hasattr(actor, "choices"):
+                            from PIL import Image, ImageDraw, ImageFont
+                            frame = Image.fromarray(frame)
+                            draw = ImageDraw.Draw(frame)
+                            font = ImageFont.load_default(size=24)
+                            label = f"Skill: {actor.names[int(actor.choices[0])]}   |   {(step+1)*base.step_dt:.1f} s"
+                            draw.rectangle((18,18,560,60), fill=(20,28,35))
+                            draw.text((30,25), label, font=font, fill='white')
+                            frame = np.asarray(frame)
+                        writer.append_data(frame)
                     if (step + 1) % 250 == 0:
                         print(json.dumps({"step": step + 1, "resets": resets, "elapsed_s": round(time.monotonic() - start, 2)}), flush=True)
         finally:
