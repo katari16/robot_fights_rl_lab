@@ -94,6 +94,33 @@ def main():
     axes[1].set_ylabel('Completed training bouts')
     save_svg(fig,out/'training.svg')
     plt.close(fig)
+    choice_figure = ''
+    option_curves = [(name, records) for name, records in curves if records and 'choices' in records[-1]]
+    if option_curves:
+        fig, axes = plt.subplots(1,2,figsize=(11,3.5),layout='constrained')
+        offset = 0
+        palette = ['#336b96','#9b6ad0','#bd7736','#248c79']
+        for stage, (name, records) in enumerate(option_curves):
+            x = [(offset+r['control_steps'])/1e6 for r in records]
+            for i, skill in enumerate(records[0]['choices']):
+                frequencies = []
+                previous = dict.fromkeys(records[0]['choices'],0)
+                for record in records:
+                    counts=record['choices']
+                    total=sum(counts[k]-previous[k] for k in counts)
+                    frequencies.append((counts[skill]-previous[skill])/max(1,total))
+                    previous=counts
+                axes[0].plot(x,frequencies,color=palette[i%len(palette)],label=skill if stage==0 else None)
+            axes[1].plot(x,[r['losses'].get('entropy',float('nan')) for r in records],label=name)
+            if stage:
+                for ax in axes:ax.axvline(offset/1e6,color='#536b7d',linestyle=':',linewidth=1)
+            offset += records[-1]['control_steps']
+        for ax in axes:
+            ax.set_xlabel('Selector control steps (millions)');ax.grid(alpha=.2);ax.legend(fontsize=8)
+        axes[0].set_ylabel('Fraction of decisions in each rollout');axes[0].set_ylim(0,1)
+        axes[1].set_ylabel('Categorical policy entropy')
+        save_svg(fig,out/'choices.svg');plt.close(fig)
+        choice_figure='<img src="choices.svg" alt="Skill choice frequencies and selector entropy during training"><p class="muted">The dotted line marks continuation with a larger batch. Choices are sampled during training; match evaluation uses deterministic choices.</p>'
     strike_figure = ''
     if strikes:
         comparison = strikes[-1]
@@ -111,7 +138,7 @@ def main():
             ax.set_xlabel(f'{hand.capitalize()} contacts per second: difference from release')
             ax.grid(alpha=.2)
         save_svg(fig,out/'contacts.svg');plt.close(fig)
-        strike_figure='<img src="contacts.svg" alt="Paired contact-rate differences with 95 percent intervals"><p class="muted">Latest comparison: '+html.escape(comparison['evaluation'])+'. Reflection changes which hand lands; contact rates alone do not establish stronger fighting.</p>'
+        strike_figure='<img src="contacts.svg" alt="Paired contact-rate differences with 95 percent intervals"><p class="muted">Latest comparison: '+html.escape(comparison['evaluation'])+'. Contact rates are measured separately from match score and falls.</p>'
     score_figure = ''
     if comparisons:
         latest = comparisons[-1]
@@ -152,6 +179,8 @@ def main():
         label=Path(r['checkpoint']).parent.name+'/'+Path(r['checkpoint']).stem
         rows+=f'<tr><td>{esc(r["evaluation"])}<br>{esc(label)}</td><td>{r["bouts"]:,}</td><td>{r["score"]:.1%}</td><td>{r["fall_rate"]:.1%}</td><td>{r["landing_rate"]:.1%}</td><td>{r["hands"]["left"]["landed"]:.0f}</td><td>{r["hands"]["right"]["landed"]:.0f}</td></tr>'
     status=''.join(f'<li>{esc(r["run"])}: '+('complete' if r['completion'] else 'continued in '+r['continuation']['next_run'] if r['continuation'] else 'running')+f'; {r["latest"].get("control_steps",r["latest"].get("samples",0)):,} control steps</li>' for r in training)
+    verification_link = ' · <a href="verification.json">Frozen-weight verification</a>' if (out/'verification.json').exists() else ''
+    physics_link = ' · <a href="physics.json">Imported model audit</a>' if (out/'physics.json').exists() else ''
     archive_link = ' · <a href="evaluation-records.zip">Individual bouts</a>' if (out/'evaluation-records.zip').exists() else ''
     page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>G1 skill selection</title>
 <style>body{{margin:0;background:#f4f6f7;color:#172734;font:17px/1.6 system-ui}}main{{max-width:1050px;margin:auto;padding:28px}}h1{{font-size:32px}}h2{{font-size:23px}}article{{margin:28px 0;padding:24px;background:white;border:1px solid #d5dfe5;border-radius:10px}}a{{color:#176b99}}video,img{{width:100%;height:auto;border-radius:7px}}.muted{{color:#536b7d;font-size:14px}}.table{{overflow:auto}}table{{border-collapse:collapse;font-size:14px;min-width:800px}}th,td{{padding:12px;border-bottom:1px solid #ccc;text-align:left}}@media(max-width:500px){{main{{padding:14px}}article{{padding:16px}}}}</style>
@@ -159,10 +188,10 @@ def main():
 <p>Learn punch and defence behaviours in contact physics, freeze them, then train a separate fighter to choose among them. This is experimental simulation work on the released boxing G1 model.</p>
 {lead}
 <img src="architecture.svg" alt="A trainable selector chooses among frozen reactive skills; the frozen prior and decoder command both robots in physics">
-{cards}<h2>Training</h2><ul>{status}</ul><img src="training.svg" alt="Training reward and completed bouts over additional simulation steps"><p class="muted">Training rewards use different objectives and are not directly comparable. Match score is win plus half a draw, under the preview's fall and timeout rules.</p>
+{cards}<h2>Training</h2><ul>{status}</ul>{choice_figure}<img src="training.svg" alt="Training reward and completed bouts over additional simulation steps"><p class="muted">Training rewards use different objectives and are not directly comparable. Match score is win plus half a draw, under the preview's fall and timeout rules.</p>
 <h2>Evaluation</h2>{score_figure}{strike_figure}<div class="table"><table><thead><tr><th>Comparison / policy</th><th>Bouts</th><th>Score</th><th>Falls</th><th>Landing</th><th>Left hits</th><th>Right hits</th></tr></thead><tbody>{rows}</tbody></table></div>
 <p>Hands count completed attempts with measured wrist-to-torso contact. More force earns no extra reward. Per-hand rates and all uncertainty intervals are in the data files. Named training objectives do not establish reliable commands or hardware readiness.</p>
-<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="constant-comparisons.json">Constant-skill control</a> · <a href="selections.json">Checkpoint selection</a> · <a href="strikes.json">Contact-rate intervals</a>{archive_link}</p></main></html>'''
+<p><a href="plan.json">Evaluation plan</a> · <a href="training.json">Training configurations</a> · <a href="results.json">Results</a> · <a href="comparisons.json">Paired comparisons</a> · <a href="constant-comparisons.json">Constant-skill control</a> · <a href="selections.json">Checkpoint selection</a> · <a href="strikes.json">Contact-rate intervals</a>{archive_link}{verification_link}{physics_link}</p></main></html>'''
     (out/'index.html').write_text(page)
 
 
