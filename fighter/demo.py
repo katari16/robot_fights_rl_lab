@@ -20,7 +20,7 @@ from fighter.world import World
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def build(world, output):
+def build(world, output, frontend=ROOT / "fighter/web", *, hide_front=False):
     output.mkdir(parents=True, exist_ok=True)
     # Keep the two MuJoCo Python environments separate. Only mjswan's browser
     # build is reused; all physical integration and ONNX inference stay here.
@@ -43,6 +43,11 @@ def build(world, output):
     # interpenetrating robots at the origin. This archive is a renderer input;
     # the authoritative world continues in the Python physics backend.
     view_spec = world.spec.copy()
+    if hide_front:
+        # Leave the physical wall intact. It obscures the side-by-side replay.
+        for geom in list(view_spec.geoms):
+            if geom.name.startswith(("panel_0_-1", "rail_0_-1_", "stanchion_0_-1_")):
+                view_spec.delete(geom)
     # setPose runs mj_forward in WASM. The browser only needs transforms;
     # Python supplies all actual contacts, forces and integration.
     import mujoco
@@ -91,7 +96,7 @@ def build(world, output):
         k: v for k, v in collision_view.assets.items() if k in used_files
     }
     module.to_zip_deflated(collision_view, str(output / "collisions.mjz"))
-    for path in (ROOT / "fighter/web").iterdir():
+    for path in frontend.iterdir():
         shutil.copyfile(path, output / path.name)
 
 
