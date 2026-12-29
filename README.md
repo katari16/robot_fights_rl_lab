@@ -1,5 +1,7 @@
 # Robot fights RL lab
 
+[Evaluate a G1 controller](docs/controller_eval.md) · [ONNX input and output format](fighter/checkpoints/eval/contract.json) · [Example checkpoint](fighter/checkpoints/eval/student.onnx)
+
 [![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)
 
 [Watch the trained selector](docs/experiments/robostriker/skills/04-selector-final.mp4) · [Experiment diary](docs/experiments/robostriker/skills/index.html) · [Replay and resume the checkpoint](fighter/checkpoints/robostriker/README.md) · [Training guide](docs/robostriker_skills.md)

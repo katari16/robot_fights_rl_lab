@@ -8,6 +8,8 @@ The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, phy
 
 For operator episodes and the optional livestream guard, see [controller data collection](collection.md).
 
+For username and checkpoint submissions, see [G1 controller evaluation](controller_eval.md). It uses the same skill references and motor model in two parallel trials.
+
 ## Run the live demo
 
 From the repository root:

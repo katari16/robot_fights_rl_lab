@@ -4,6 +4,8 @@
 
 [Watch the contact test](experiments/fighter/05-mjlab-contacts.mp4) · [Run the live demo](fighter.md) · [Experiment diary and videos](experiments/fighter/index.html)
 
+[Evaluate your ONNX controller](controller_eval.md) in the same arena. Compare each skill with and without a timed torso push, replay the result and download its measurements.
+
 *Measured punches and a kick in mjlab GPU physics, shown beside the collision shapes. Two independent GigaBrain controllers execute the motions. This contact test is separate from the learned selector evaluations retained in the diary.*
 
 This repository describes how we would build a humanoid fighting league around Unitree G1 robots, and gives developers a starting point for the control, training and deployment work.
