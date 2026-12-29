@@ -5,6 +5,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
   "giga-brain-wbc[evaluation,download]",
   "mujoco==3.5.0",
+  "onnx>=1.17,<2",
   "gymnasium>=1.2,<2",
   "stable-baselines3>=2.7,<3",
   "sb3-contrib>=2.7,<3",

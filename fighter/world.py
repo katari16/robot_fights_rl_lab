@@ -18,6 +18,7 @@ class World:
         backend="mujoco",
         device="cuda:0",
         robot_contacts=True,
+        controller_factory=None,
     ):
         self.robot_model = robot_model
         self.spec = build_spec(robot_model).copy()
@@ -39,8 +40,11 @@ class World:
         self.physics = make_physics(self.model, backend, device)
         self.data = self.physics.data
         self.clips = clips or library()
-        shared = policy or Policy()
-        self.controllers = [Controller(shared, self.clips) for _ in range(2)]
+        if controller_factory is None:
+            shared = policy or Policy()
+            self.controllers = [Controller(shared, self.clips) for _ in range(2)]
+        else:
+            self.controllers = [controller_factory(self.clips, i) for i in range(2)]
         self.torso = [self.model.body(f"g1_{i}/torso_link").id for i in range(2)]
         self.effort_limits = np.minimum(
             self.model.actuator_forcerange[:, 1],
@@ -50,7 +54,15 @@ class World:
         self.geom_names = [self.model.geom(i).name for i in range(self.model.ngeom)]
         self.reset()
 
-    def reset(self, separation=2.1, yaw=0.0, *, actuator_seed=0, motor_delay=None):
+    def reset(
+        self,
+        separation=2.1,
+        yaw=0.0,
+        *,
+        actuator_seed=0,
+        motor_delay=None,
+        parallel=False,
+    ):
         if not 0.5 <= separation <= 3:
             raise ValueError("Separation must be between 0.5 and 3 m")
         mujoco.mj_resetData(self.model, self.data)
@@ -60,7 +72,7 @@ class World:
             self.data.qpos[36 * i : 36 * i + 36] = nominal()
             self.data.qpos[36 * i] = (-0.5 if i == 0 else 0.5) * separation
             self.data.qpos[36 * i + 3 : 36 * i + 7] = Rotation.from_euler(
-                "z", yaw + i * np.pi
+                "z", yaw if parallel else yaw + i * np.pi
             ).as_quat()[[3, 0, 1, 2]]
             controller.reset()
             controller.start("hold", self.data.qpos[36 * i : 36 * i + 36])

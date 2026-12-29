@@ -57,6 +57,9 @@ class Controller:
             n: np.zeros(shape, np.float32)
             for n, shape in self.policy.cache_shapes.items()
         }
+        self.reset_motion()
+
+    def reset_motion(self):
         self.last_action = np.zeros(29)
         self.frame, self.skill = 0, "hold"
         self.origin = np.zeros(3)
@@ -81,7 +84,7 @@ class Controller:
         self.frame, self.skill = 0, skill
         return True
 
-    def step(self, qpos, qvel, qacc):
+    def inputs(self, qpos, qvel, qacc):
         local = np.array(qpos, copy=True)
         local[:3] = self.heading.inv().apply(qpos[:3] - self.origin)
         local[3:7] = (
@@ -96,6 +99,10 @@ class Controller:
         motion = self.library[self.skill]
         frame = min(self.frame, len(motion["joint_pos"]) - 1)
         encoded = _encoder_input(frame, motion, local)
+        return data, encoded
+
+    def step(self, qpos, qvel, qacc):
+        data, encoded = self.inputs(qpos, qvel, qacc)
         token = self.policy.encoder.run(None, {"obs_dict": encoded})[0]
         obs = _policy_input(
             data,
