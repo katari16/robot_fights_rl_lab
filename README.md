@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 0.91 | 2,628 | 21,650 |
-| doubleq | 0.90 | 2,808 | 25,861 |
-| paired | 0.76 | 2,232 | 18,284 |
+| ppo | 1.08 | 3,204 | 28,186 |
+| doubleq | 1.08 | 3,384 | 31,053 |
+| paired | 0.92 | 2,772 | 22,961 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -42,7 +42,7 @@ The last round tested the following finalists against ppo/step_000030 on 32 fres
 |:---|:---|---:|:---|
 | ppo | ppo/step_000058 | 100.0% | explore |
 | doubleq | doubleq/step_000063 | 71.0% | standard |
-| paired | paired/step_000031 | 70.2% | standard |
+| paired | paired/step_000056 | 57.4% | standard |
 
 ## Response to kicks
 
@@ -83,7 +83,7 @@ This experiment stays separate from the three learners and their final test.
 | left_punch | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
 | doubleq/step_000063 | 144 | 98 | 41 | 5 | 82.3% | 0.0% | 2.53 | 0.75 |
 | paired/step_000001 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
-| ppo/step_000058 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
+| ppo/step_000030 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
 
 | Selector | Hold | Guard | Left punch | Right punch | Right kick |
 |:---|---:|---:|---:|---:|---:|
@@ -91,7 +91,7 @@ This experiment stays separate from the three learners and their final test.
 | left_punch | 0 | 0 | 1148 | 0 | 0 |
 | doubleq/step_000063 | 31 | 73 | 839 | 227 | 12 |
 | paired/step_000001 | 0 | 0 | 1148 | 0 | 0 |
-| ppo/step_000058 | 0 | 0 | 1148 | 0 | 0 |
+| ppo/step_000030 | 0 | 0 | 1148 | 0 | 0 |
 
 ## mjlab cross check
 
