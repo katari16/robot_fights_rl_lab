@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 4.08 | 14,220 | 186,690 |
-| doubleq | 4.07 | 13,644 | 144,186 |
-| paired | 3.93 | 13,392 | 147,857 |
+| ppo | 5.08 | 17,928 | 245,084 |
+| doubleq | 5.08 | 17,028 | 179,467 |
+| paired | 4.92 | 16,956 | 214,417 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -26,23 +26,23 @@ We froze the development leader at Double DQN update 63 and compared it with two
 
 ## Opening search
 
-The search has completed 8 rounds. The training pool now includes 3 of the tested openings.
+The search has completed 9 rounds. The training pool now includes 3 of the tested openings.
 The last round tested the following finalists against doubleq/step_000063 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| hold then left_punch | 0 | 32 | 0 | 50.0% |
+| left_punch then left_punch then hold then right_punch then left_punch | 0 | 29 | 3 | 45.3% |
 | left_punch then hold then right_punch then left_punch | 1 | 25 | 6 | 42.2% |
-| left_punch then guard then right_punch | 2 | 17 | 13 | 32.8% |
-| left_punch then right_punch | 0 | 18 | 14 | 28.1% |
+| left_punch then right_punch | 0 | 24 | 8 | 37.5% |
+| left_punch then guard then right_punch | 0 | 23 | 9 | 35.9% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_000353 | 45.7% | standard |
-| doubleq | doubleq/step_000341 | 38.9% | standard |
-| paired | paired/step_000347 | 51.6% | standard |
+| ppo | ppo/step_000456 | 59.4% | standard |
+| doubleq | doubleq/step_000435 | 50.7% | standard |
+| paired | paired/step_000445 | 45.6% | standard |
 
 ## Response to kicks
 
@@ -82,7 +82,7 @@ This experiment stays separate from the three learners and their final test.
 | reference | 144 | 17 | 74 | 53 | 37.5% | 0.0% | 1.13 | 1.73 |
 | left_punch | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
 | doubleq/step_000063 | 144 | 98 | 41 | 5 | 82.3% | 0.0% | 2.53 | 0.75 |
-| paired/step_000001 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
+| paired/step_000413 | 144 | 96 | 46 | 2 | 82.6% | 0.0% | 2.33 | 0.59 |
 | ppo/step_000115 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
 
 | Selector | Hold | Guard | Left punch | Right punch | Right kick |
@@ -90,17 +90,17 @@ This experiment stays separate from the three learners and their final test.
 | reference | 0 | 0 | 0 | 1008 | 144 |
 | left_punch | 0 | 0 | 1148 | 0 | 0 |
 | doubleq/step_000063 | 31 | 73 | 839 | 227 | 12 |
-| paired/step_000001 | 0 | 0 | 1148 | 0 | 0 |
+| paired/step_000413 | 157 | 0 | 785 | 332 | 33 |
 | ppo/step_000115 | 33 | 0 | 1148 | 0 | 0 |
 
 ## mjlab cross check
 
 | Selector | Bouts | Wins | Draws | Losses | Score | Falls | Points for | Points against |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| doubleq/step_000011 | 8 | 4 | 4 | 0 | 75.0% | 0.0% | 1.62 | 1.00 |
+| doubleq/step_000063 | 8 | 4 | 4 | 0 | 75.0% | 0.0% | 1.12 | 0.38 |
 | left_punch | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 1.62 | 0.25 |
 | paired/step_000001 | 8 | 4 | 3 | 1 | 68.8% | 0.0% | 1.38 | 0.50 |
-| ppo/step_000010 | 8 | 4 | 1 | 3 | 56.2% | 0.0% | 0.62 | 0.50 |
+| ppo/step_000115 | 8 | 5 | 2 | 1 | 75.0% | 0.0% | 1.25 | 0.38 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
 
 ## Development matches between learners
@@ -110,8 +110,8 @@ Results are from the first selector’s perspective.
 | First selector | Opponent | Wins | Draws | Losses | Score |
 |:---|:---|---:|---:|---:|---:|
 | ppo/step_000115 | doubleq/step_000063 | 0 | 16 | 0 | 50.0% |
-| ppo/step_000115 | paired/step_000001 | 0 | 16 | 0 | 50.0% |
-| doubleq/step_000063 | paired/step_000001 | 0 | 16 | 0 | 50.0% |
+| ppo/step_000115 | paired/step_000413 | 0 | 16 | 0 | 50.0% |
+| doubleq/step_000063 | paired/step_000413 | 0 | 16 | 0 | 50.0% |
 
 Development scores are used for checkpoint selection. The final test is pending.
 
