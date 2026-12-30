@@ -1,5 +1,7 @@
 # Robot fights RL lab
 
+[G1 simulation training](docs/state_league.md) · [Current scores and playable checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
+
 [Evaluate a G1 controller](docs/controller_eval.md) · [ONNX input and output format](fighter/checkpoints/eval/contract.json) · [Example checkpoint](fighter/checkpoints/eval/student.onnx)
 
 [![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)
