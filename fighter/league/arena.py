@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -116,13 +117,28 @@ def constant(skill):
     )
 
 
+@dataclass(frozen=True)
+class Opening:
+    """Request a sequence at legal decision boundaries, then use a frozen selector."""
+
+    moves: tuple[int, ...]
+    weights: tuple
+
+
 class Frozen:
     def __init__(self, env, side, weights):
+        self.opening = iter(())
+        if isinstance(weights, Opening):
+            self.opening = iter(weights.moves)
+            weights = weights.weights
         self.env, self.side, self.weights = env, side, weights
 
     def predict(self, observation, *, action_masks, deterministic=True):
         if not action_masks[1]:
             return 0, None
+        move = next(self.opening, None)
+        if move is not None:
+            return move, None
         if isinstance(self.weights, int):
             return self.weights, None
         obs = (
@@ -153,10 +169,15 @@ def bout(env, policy, rival, opponent, seed, side, explore=0.0, seconds=30):
     rng = np.random.default_rng(seed + 10000000)
     start = float(env.world.data.qpos[36] - env.world.data.qpos[0])
     rows = []
+    prefix = ()
+    if isinstance(policy, Opening):
+        prefix, policy = policy.moves, policy.weights
     while True:
         x = state(env, side)
         scores = forward(policy, obs if policy[0].shape[1] == 108 else x)
-        if isinstance(explore, tuple):
+        if len(rows) < len(prefix):
+            action = prefix[len(rows)]
+        elif isinstance(explore, tuple):
             pivot, shift = explore
             action = (
                 int(scores.argmax()) + (shift if len(rows) == pivot else 0)

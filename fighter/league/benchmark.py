@@ -9,7 +9,7 @@ from itertools import combinations
 
 import numpy as np
 
-from fighter.league import RUNS
+from fighter.league import RUNS, training_complete
 from fighter.league.arena import (
     ACTIONS,
     RIVALS,
@@ -310,7 +310,7 @@ def main():
     name = "mjlab" if args.gpu else "dev"
     lock = (STORE / (name + ".lock")).open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    final = all((STORE / m / "complete.json").exists() for m in RUNS)
+    final = training_complete(STORE)
     if args.gpu and final and not (STORE / "selection.json").exists():
         return
     if len(latest()) != len(RUNS) or (STORE / "STOP").exists():

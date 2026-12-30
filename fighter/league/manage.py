@@ -4,14 +4,16 @@ import argparse
 import fcntl
 import hashlib
 import json
+import os
 import shlex
 import shutil
+import signal
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-from fighter.league import RUNS
+from fighter.league import RUNS, finished, training_complete
 
 ROOT = Path(__file__).resolve().parents[2]
 STORE = ROOT / "fighter/output/state_league"
@@ -19,6 +21,51 @@ PYTHON = ROOT / "fighter/.venv/bin/python"
 CRON = STORE / "supercronic"
 DIGEST = "e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
 TRAINERS = RUNS
+
+
+def recover_stalled(method, now):
+    """Only stop a verified trainer process group after its own rollout timeout."""
+    pane = subprocess.run(
+        [
+            "tmux",
+            "list-panes",
+            "-t",
+            "=g1-" + method,
+            "-F",
+            "#{pane_pid} #{pane_start_command}",
+        ],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    if pane.returncode or len(pane.stdout.splitlines()) != 1:
+        return
+    pid = int(pane.stdout.split()[0])
+    proc = Path("/proc") / str(pid)
+    try:
+        cmd = (proc / "cmdline").read_bytes().decode().rstrip("\0").split("\0")
+        if (
+            cmd[1:] != ["-m", "fighter.league.train", method]
+            or (proc / "cwd").resolve() != ROOT
+            or (proc / "exe").resolve() != PYTHON.resolve()
+            or os.getpgid(pid) != pid
+        ):
+            return
+        # A relaunch can have an old status file until it finishes a full batch.
+        started = float(
+            subprocess.check_output(
+                ["ps", "-o", "etimes=", "-p", str(pid)], text=True
+            ).strip()
+        )
+        status = STORE / method / "status.json"
+        if started < 1500 or (status.exists() and now - status.stat().st_mtime < 1500):
+            return
+        if (STORE / "STOP").exists():
+            return
+        print("Restarting unresponsive trainer", method, pid, flush=True)
+        os.killpg(pid, signal.SIGTERM)
+    except (ProcessLookupError, FileNotFoundError, subprocess.CalledProcessError):
+        return
 
 
 def session(name):
@@ -50,7 +97,9 @@ def spawn(name, cmd):
 
 
 def complete():
-    return all((STORE / f).is_file() for f in ("final.json", "mjlab_final.json"))
+    return training_complete(STORE) and all(
+        (STORE / f).is_file() for f in ("final.json", "mjlab_final.json")
+    )
 
 
 def check():
@@ -76,7 +125,7 @@ def check():
         "-m",
     ]
     for m in TRAINERS:
-        if (STORE / m / "complete.json").is_file():
+        if finished(STORE, m):
             continue
         status = STORE / m / "status.json"
         if status.exists():
@@ -90,13 +139,22 @@ def check():
                 flush=True,
             )
         if session(m):
-            if status.exists() and now - status.stat().st_mtime > 1500:
-                print("STALE", m, "check worker timeout and log", flush=True)
+            if not status.exists() or now - status.stat().st_mtime > 1500:
+                recover_stalled(m, now)
             continue
         spawn(m, [*prefix, "fighter.league.train", m])
     if not all(any((STORE / m).glob("step_*.npz")) for m in TRAINERS):
         return
-    final = all((STORE / m / "complete.json").exists() for m in TRAINERS)
+    final = training_complete(STORE)
+    if not final and (STORE / "board.json").exists():
+        board = json.loads((STORE / "board.json").read_text())
+        archive = STORE / "counters.json"
+        last_search = json.loads(archive.read_text()) if archive.exists() else {}
+        if (
+            board["leader"] != "reference"
+            and now - last_search.get("finished", 0) >= 1800
+        ):
+            spawn("search", [*prefix, "fighter.league.search"])
     if final:
         run_cpu = not (STORE / "final.json").exists()
         run_gpu = (STORE / "selection.json").exists() and not (
@@ -167,8 +225,17 @@ def start(enable_publication):
         + " && "
         + shlex.join([sys.executable, "-m", "fighter.league.manage"])
     )
+    log = " >> " + shlex.quote(str(STORE / "checks.log")) + " 2>&1"
     tab.write_text(
-        "*/3 * * * * " + cmd + " check\n" + "7 * * * * " + cmd + " publish-if-enabled\n"
+        "*/3 * * * * "
+        + cmd
+        + " check"
+        + log
+        + "\n7 * * * * "
+        + cmd
+        + " publish-if-enabled"
+        + log
+        + "\n"
     )
     subprocess.run([CRON, "-test", tab], check=True)
     # Finite outer lifetime even if a persistent dependency fails. Starting
@@ -204,8 +271,17 @@ def main():
             if complete()
             else "In progress"
         )
-        for name in ("cron", *TRAINERS, "dev", "mjlab"):
+        for name in ("cron", *TRAINERS, "dev", "mjlab", "search"):
             print(name, "running" if session(name) else "idle")
+        if (STORE / "counters.json").exists():
+            counters = json.loads((STORE / "counters.json").read_text())
+            print(
+                "Opening search",
+                counters["rounds"],
+                "rounds,",
+                len(counters["archive"]),
+                "counters retained",
+            )
         for name in [
             *(m + "/status" for m in TRAINERS),
             "board",

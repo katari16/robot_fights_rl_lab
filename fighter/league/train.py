@@ -8,11 +8,9 @@ from collections import Counter
 
 import numpy as np
 
-from fighter.league import RUNS
-from fighter.league.arena import ACTIONS, STORE, contract, exported
+from fighter.league import RUNS, TARGET_SECONDS, finished
+from fighter.league.arena import ACTIONS, STORE, Opening, contract, exported
 from fighter.league.rollouts import Bouts, aggregate, anchors
-
-TARGET = 52 * 3600
 
 
 def write_json(path, data):
@@ -32,6 +30,34 @@ def export(path, params):
     tmp.replace(path)
 
 
+def adapt(learner, method, board):
+    """Use only the last evaluated development snapshot to set exploration."""
+    row = next(
+        (v for k, v in board.get("latest", {}).items() if k.startswith(method + "/")),
+        None,
+    )
+    if row is None:
+        return {}
+    counts = row["actions"]
+    share = max(counts.values()) / sum(counts.values())
+    stuck = share >= 0.95 and row["score"] <= board["constant"]["score"]
+    change = {
+        "player": row["player"],
+        "score": row["score"],
+        "dominant_share": share,
+        "mode": "explore" if stuck else "standard",
+    }
+    if method == "ppo":
+        learner.entropy = 0.065 if stuck else 0.017
+        change["entropy"] = learner.entropy
+    elif method == "doubleq":
+        learner.floor = 0.20 if stuck else 0.09
+        change["epsilon_floor"] = learner.floor
+    else:
+        change["second_choice_probability"] = 0.5 if stuck else 0.1
+    return change
+
+
 def lineup(fixed, policy, history, rng, count, step):
     rivals = {k: v for k, v in fixed.items() if k != "scripted"}
     rivals["self"] = policy
@@ -47,6 +73,13 @@ def lineup(fixed, policy, history, rng, count, step):
     if champion.exists():
         rivals["champion"] = exported(champion)
         pool["champion"] = 0.09
+    archive = STORE / "counters.json"
+    if archive.exists() and (counters := json.loads(archive.read_text())["archive"]):
+        trial = counters[int(rng.integers(len(counters)))]
+        rivals["counter"] = Opening(
+            tuple(trial["moves"]), exported(STORE / (trial["parent"] + ".npz"))
+        )
+        pool["counter"] = 0.15
     # Keep a floor on sampling all fixed opponents, even those already beaten.
     mass = 1 - sum(pool.values())
     hardness = {
@@ -66,7 +99,7 @@ def train(method, workers, batch, hours):
     out.mkdir(parents=True, exist_ok=True)
     lock = (out / "lock").open("a")
     fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    if (out / "complete.json").exists() or (STORE / "STOP").exists():
+    if finished(STORE, method, hours * 3600) or (STORE / "STOP").exists():
         return
     pool = Bouts(workers)
     try:
@@ -115,6 +148,12 @@ def train(method, workers, batch, hours):
         )
         while elapsed < hours * 3600 and not (STORE / "STOP").exists():
             start = time.monotonic()
+            board = STORE / "board.json"
+            tuning = (
+                adapt(learner, method, json.loads(board.read_text()))
+                if board.exists()
+                else {}
+            )
             rng = np.random.default_rng(seed + step)
             actor = weights(learner.actor)
             paired = method == "paired"
@@ -127,7 +166,11 @@ def train(method, workers, batch, hours):
                 # identical simulations. Oversample the opening exchange.
                 tasks = []
                 for r in rivals:
-                    pivot = 0 if rng.random() < 0.30 else int(rng.integers(8))
+                    pivot = (
+                        1
+                        if rng.random() < tuning.get("second_choice_probability", 0.1)
+                        else int(rng.integers(8))
+                    )
                     alternative = (pivot, int(rng.integers(1, len(ACTIONS))))
                     tasks.extend(((actor, *r, 0.0), (actor, *r, alternative)))
             else:
@@ -179,6 +222,8 @@ def train(method, workers, batch, hours):
                 "bouts": bouts,
                 "ticks": ticks,
                 "exploration": eps,
+                "tuning": tuning,
+                "counter_bouts": sum(r["rival"] == "counter" for r in records),
                 "training_batch": aggregate(records),
                 "opponent_scores": history,
                 "actions": {a: counts[i] for i, a in enumerate(ACTIONS)},
@@ -202,4 +247,4 @@ if __name__ == "__main__":
         parser.error("Paired comparisons require batches divisible by four")
     if args.batch < 2 or args.batch % 2 or args.batch > 2000 or args.workers < 1:
         parser.error("Use a positive worker count and an even batch from 2 to 2000")
-    train(args.method, args.workers, args.batch, TARGET // 3600)
+    train(args.method, args.workers, args.batch, TARGET_SECONDS // 3600)
