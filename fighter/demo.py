@@ -101,10 +101,37 @@ def build(world, output, frontend=ROOT / "fighter/web", *, hide_front=False):
 
 
 class LiveSimulation:
-    def __init__(self, world, policy_path=None, capture_dir=None, episode_seconds=30):
+    def __init__(
+        self,
+        world,
+        policy_path=None,
+        capture_dir=None,
+        episode_seconds=30,
+        *,
+        footwork=False,
+        timing_path=None,
+    ):
         from fighter.env import SkillFightEnv
 
         self.world = world
+        self.timing_path = timing_path
+        self.footwork = footwork or timing_path is not None
+        self.step_factory = None
+        if self.footwork:
+            from fighter.league import footwork as steps
+
+            if not policy_path or Path(policy_path).suffix != ".npz":
+                raise ValueError("Footwork requires a league selector")
+            steps.qualified()
+            step_env = steps.arena(world, episode_seconds)
+            step_env.two_sided = True
+            self.step_factory = partial(steps.DelayedStep, 8)
+            if timing_path:
+                from fighter.league.timing import Approach, load_policy, signature
+
+                self.step_factory = partial(
+                    Approach, load_policy(timing_path, signature(Path(policy_path)))
+                )
         self.observer = SkillFightEnv(world=world, episode_seconds=episode_seconds)
         self.capture_dir = capture_dir or ROOT / "fighter/output/captures"
         self.episode_steps = round(episode_seconds * 50)
@@ -126,15 +153,24 @@ class LiveSimulation:
         if policy_path and Path(policy_path).suffix == ".npz":
             from fighter.league.arena import ACTIONS, Frozen, exported
 
-            if world.robot_model != "boxing_agile" or set(world.clips) != set(ACTIONS):
+            if self.footwork:
+                self.policy_observer = step_env
+            elif world.robot_model != "boxing_agile" or set(world.clips) != set(
+                ACTIONS
+            ):
                 raise ValueError(
                     "League policies require boxing_agile and its five standard skills"
                 )
-            self.policy_observer = SkillFightEnv(
-                world=world, episode_seconds=episode_seconds, skills=ACTIONS
-            )
+            else:
+                self.policy_observer = SkillFightEnv(
+                    world=world, episode_seconds=episode_seconds, skills=ACTIONS
+                )
             self.selector = Frozen(self.policy_observer, 1, exported(policy_path))
             self.policy_name = Path(policy_path).name
+            if self.footwork:
+                self.policy_name += " + " + (
+                    Path(timing_path).name if timing_path else "delayed step"
+                )
         elif policy_path:
             import torch
             from fighter.checkpoint import load, verify
@@ -172,6 +208,9 @@ class LiveSimulation:
             self.end_recording("input_timeout")
             return
         if self.selector is not None and self.world.steps % 10 == 0:
+            if self.step_factory and self.world.steps == 0:
+                self.selector.decisions = 0
+                self.selector.decide = self.step_factory()
             self.policy_observer.decisions = self.world.steps // 10
             action, _ = self.selector.predict(
                 self.policy_observer.observe(1),
@@ -290,6 +329,18 @@ class LiveSimulation:
                     {
                         "kind": "policy" if self.selector else "hold",
                         "path": str(self.policy_path) if self.policy_path else None,
+                        **(
+                            {
+                                "approach": "learned"
+                                if self.timing_path
+                                else "delayed",
+                                "timing_path": str(self.timing_path)
+                                if self.timing_path
+                                else None,
+                            }
+                            if self.footwork
+                            else {}
+                        ),
                     },
                     seed,
                     self.session_id,
@@ -367,8 +418,17 @@ def serve(
     policy_path=None,
     capture_dir=None,
     episode_seconds=30,
+    footwork=False,
+    timing_path=None,
 ):
-    live = LiveSimulation(world, policy_path, capture_dir, episode_seconds)
+    live = LiveSimulation(
+        world,
+        policy_path,
+        capture_dir,
+        episode_seconds,
+        footwork=footwork,
+        timing_path=timing_path,
+    )
 
     class Handler(SimpleHTTPRequestHandler):
         def log_message(self, *_):
@@ -456,6 +516,15 @@ if __name__ == "__main__":
         "--capture-dir", type=Path, default=ROOT / "fighter/output/captures"
     )
     parser.add_argument("--episode-seconds", type=float, default=30)
+    step = parser.add_mutually_exclusive_group()
+    step.add_argument(
+        "--footwork",
+        action="store_true",
+        help="Enable steps and a delayed approach in MuJoCo",
+    )
+    step.add_argument(
+        "--timing", type=Path, help="Enable steps with a learned timing policy"
+    )
     args = parser.parse_args()
     if not 1 <= args.episode_seconds <= 300:
         parser.error("Episode duration must be 1..300 seconds")
@@ -482,4 +551,6 @@ if __name__ == "__main__":
             args.policy,
             args.capture_dir,
             args.episode_seconds,
+            args.footwork,
+            args.timing,
         )

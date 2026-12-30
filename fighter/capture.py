@@ -82,6 +82,8 @@ class Recorder:
         }
         if opponent.get("path"):
             self.metadata["opponent"]["sha256"] = digest(opponent["path"])
+        if opponent.get("timing_path"):
+            self.metadata["opponent"]["timing_sha256"] = digest(opponent["timing_path"])
         write_json(self.path / "metadata.json", self.metadata)
         self.event_file = (self.path / "events.jsonl").open("x")
         self.snapshot()

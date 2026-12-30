@@ -7,7 +7,7 @@ export function startInput(command, state) {
     const pads = Array.from(navigator.getGamepads?.() || []);
     pad = pads.find(p => p && p.mapping === 'standard') || null;
     $('pad-state').textContent = pad ? `Connected: ${pad.id}` : 'No standard gamepad connected.';
-    const skills = ['left_punch', 'right_punch', 'right_kick', 'guard', null, 'guard_livestream'];
+    const skills = ['left_punch', 'right_punch', 'right_kick', 'guard', 'step_forward', 'guard_livestream'];
     if (pad) skills.forEach((skill, i) => {
       if (!skill || !state()?.skills?.includes(skill)) return;
       const down = pad.buttons[i]?.pressed;
@@ -23,7 +23,7 @@ export function startInput(command, state) {
   }
   window.addEventListener('keydown', e => {
     if (e.repeat || ['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName)) return;
-    const skill = {a:'left_punch',s:'right_punch',d:'right_kick',g:'guard',h:'guard_livestream'}[e.key.toLowerCase()];
+    const skill = {a:'left_punch',s:'right_punch',d:'right_kick',g:'guard',h:'guard_livestream',w:'step_forward'}[e.key.toLowerCase()];
     if (skill && state()?.skills?.includes(skill)) {
       e.preventDefault();
       command({type:'skill',player:0,skill,source:'human_keyboard',input:{key:e.key,client_ms:performance.now()}});
