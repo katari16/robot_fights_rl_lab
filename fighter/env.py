@@ -170,8 +170,6 @@ class SkillFightEnv(gym.Env):
         own = self.agent_side
         other = 1 - own
         before = self.world.score.copy()
-        if self.action_masks()[int(action)]:
-            self.world.command(own, self.names[int(action)])
         if self.opponent_policy is not None:
             other_action = int(
                 self.opponent_policy.predict(
@@ -198,6 +196,10 @@ class SkillFightEnv(gym.Env):
             other_action = int(
                 self.np_random.choice(np.flatnonzero(self.masks_for(other)))
             )
+        # Both selectors must observe the same instant, before either request
+        # changes the active skill, phase or action mask.
+        if self.action_masks()[int(action)]:
+            self.world.command(own, self.names[int(action)])
         self.world.command(other, self.names[other_action])
         for _ in range(self.low_ticks):
             self.world.step()

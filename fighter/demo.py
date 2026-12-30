@@ -123,7 +123,19 @@ class LiveSimulation:
         self.next_demo_step = 0
         self.policy_name = None
         self.policy_observer = None
-        if policy_path:
+        if policy_path and Path(policy_path).suffix == ".npz":
+            from fighter.league.arena import ACTIONS, Frozen, exported
+
+            if world.robot_model != "boxing_agile" or set(world.clips) != set(ACTIONS):
+                raise ValueError(
+                    "League policies require boxing_agile and its five standard skills"
+                )
+            self.policy_observer = SkillFightEnv(
+                world=world, episode_seconds=episode_seconds, skills=ACTIONS
+            )
+            self.selector = Frozen(self.policy_observer, 1, exported(policy_path))
+            self.policy_name = Path(policy_path).name
+        elif policy_path:
             import torch
             from fighter.checkpoint import load, verify
             from fighter.env import SkillFightEnv
