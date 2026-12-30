@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G1 self play · RSL</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="mark.svg" alt="RSL" width="57" height="28">
+    <h1>G1 self play</h1>
+    <span class="divider"></span><span class="subtitle">Robotic Sports League</span>
+    <div class="sim"><i></i> MuJoCo <span>200 Hz</span></div>
+  </header>
+  <main>
+    <section class="arena" aria-label="Match viewer">
+      <div id="viewport"></div>
+      <div class="scoreboard">
+        <div class="red fighter"><strong>Red</strong><span id="move0">Ready</span></div>
+        <div class="scores"><b id="score0">0</b><time id="clock">30.0</time><b id="score1">0</b></div>
+        <div class="blue fighter"><strong>Blue</strong><span id="move1">Ready</span></div>
+      </div>
+      <div id="message" role="status">Loading arena</div>
+      <div class="transport">
+        <div class="track"><div id="markers"></div><input id="seek" type="range" min="0" max="1499" value="0" aria-label="Match time"></div>
+        <div class="buttons">
+          <button id="play" class="primary" disabled>Pause</button>
+          <button id="replay" disabled>Replay</button>
+          <button id="next">Next bout <span>→</span></button>
+          <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+          <select id="camera" aria-label="Camera"><option value="ringside">Ringside</option><option value="wide">Wide</option><option value="overhead">Overhead</option></select>
+        </div>
+      </div>
+    </section>
+    <aside>
+      <section>
+        <h2>Match settings</h2>
+        <label for="agent">Policy on both robots</label>
+        <select id="agent" disabled></select>
+        <form id="start">
+          <label for="seed">Start seed</label>
+          <div class="row"><input id="seed" type="number" step="1" min="1" max="2000000000" value="365006" required><button>Load</button></div>
+        </form>
+        <label class="auto"><input type="checkbox" id="auto" checked> Play next bout automatically</label>
+      </section>
+      <section class="log">
+        <h2>Scoring contacts <span id="count">0</span></h2>
+        <p id="empty">Scoring punches and kicks appear here.</p>
+        <div id="events"></div>
+      </section>
+      <footer><span id="source">Waiting for simulation</span><p>Both G1s run the same policy with independent observations. Select a contact to replay it.</p></footer>
+    </aside>
+  </main>
+  <script type="module" src="watch.js"></script>
+</body>
+</html>

@@ -41,7 +41,9 @@ def record(env, name, rival, seed, checkpoint=None):
 def render(
     model, traces, names, rival, seed, output, *, poster_frame=45, panel="Development"
 ):
-    w, h = 768, 552
+    single = len(traces) == 1
+    w, h = (1152, 648) if single else (768, 552)
+    width = w * len(traces)
     fps = 30
     model.vis.global_.offwidth, model.vis.global_.offheight = w, h
     data = mujoco.MjData(model)
@@ -54,7 +56,11 @@ def render(
         if geom.bodyid[0] == 0 and geom.pos[1] < -1.5:
             geom.rgba[3] = 0
     camera = mujoco.MjvCamera()
-    camera.distance, camera.azimuth, camera.elevation = 2.55, 101, -23
+    camera.distance, camera.azimuth, camera.elevation = (
+        (2.35 if single else 2.55),
+        101,
+        -23,
+    )
     camera.lookat[:] = [0, 0, 0.66]
     fonts = get_data_path() + "/fonts/ttf/DejaVuSans"
     title = ImageFont.truetype(fonts + "-Bold.ttf", 25)
@@ -76,7 +82,7 @@ def render(
     ):
         for frame in range(frames):
             tick = min(round(frame * 50 / fps), max(map(len, traces)) - 1)
-            img = Image.new("RGB", (w * 2, h + 148), "#0d1420")
+            img = Image.new("RGB", (width, h + 148), "#0d1420")
             draw = ImageDraw.Draw(img)
             for i, trace in enumerate(traces):
                 pose, score, skills = trace[min(tick, len(trace) - 1)]
@@ -89,7 +95,9 @@ def render(
                 draw.text((x + 24, 14), names[i], font=title, fill="#f3f6fa")
                 draw.text(
                     (x + 24, 48),
-                    "Red gloves   /   Unitree G1   /   MuJoCo",
+                    "Both robots   /   Unitree G1   /   MuJoCo"
+                    if single
+                    else "Red gloves   /   Unitree G1   /   MuJoCo",
                     font=small,
                     fill="#9aacc2",
                 )
@@ -105,28 +113,32 @@ def render(
                 ):
                     draw.text(
                         (px, h + 96),
-                        skills[j].replace("_", " ").title(),
+                        (("Red   /   " if j == 0 else "Blue   /   ") if single else "")
+                        + skills[j].replace("_", " ").title(),
                         anchor="lm" if j == 0 else "rm",
                         font=label,
                         fill=color,
                     )
-            draw.line((w, 0, w, h + 148), fill="#243347", width=3)
+            if not single:
+                draw.line((w, 0, w, h + 148), fill="#243347", width=3)
             draw.text(
                 (24, h + 129),
-                f"{panel} start {seed}   /   {rival.replace('_', ' ')} opponent",
+                f"{panel} start {seed}"
+                if single
+                else f"{panel} start {seed}   /   {rival.replace('_', ' ')} opponent",
                 anchor="lm",
                 font=small,
                 fill="#9aacc2",
             )
             draw.text(
-                (w * 2 - 24, h + 129),
+                (width - 24, h + 129),
                 f"{(tick + 1) / 50:04.1f} s",
                 anchor="rm",
                 font=small,
                 fill="#9aacc2",
             )
             draw.line(
-                (0, h + 146, (frame + 1) * w * 2 / frames, h + 146),
+                (0, h + 146, (frame + 1) * width / frames, h + 146),
                 fill="#72e7cf",
                 width=3,
             )
