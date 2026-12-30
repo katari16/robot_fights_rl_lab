@@ -1,6 +1,7 @@
 """Publish only measured results and compact inference weights on a separate ref."""
 
 import json
+import os
 import re
 import subprocess
 import time
@@ -68,6 +69,7 @@ def history():
 
 def chart(data, path):
     """Plot all measured development checkpoints, including regressions."""
+    os.environ.setdefault("MPLCONFIGDIR", str(STORE / "matplotlib"))
     from matplotlib.figure import Figure
     from matplotlib.ticker import PercentFormatter, StrMethodFormatter
 
@@ -160,7 +162,7 @@ def render(data):
                 difference = f"{effect['delta'] * 100:+.2f} pp"
                 interval = f"{low * 100:+.2f} to {high * 100:+.2f} pp"
             lines.append(
-                f"| {name} | {row['wins']} | {row['draws']} | {row['losses']} | {row['score']:.1%} | {difference} | {interval} |"
+                f"| {name} | {row['wins']} | {row['draws']} | {row['losses']} | {row['score']:.2%} | {difference} | {interval} |"
             )
     if "counters" in data:
         search = data["counters"]

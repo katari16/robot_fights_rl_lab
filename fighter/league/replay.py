@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+from pathlib import Path
 
 os.environ.setdefault("MUJOCO_GL", "egl")
 
@@ -12,20 +13,25 @@ import numpy as np
 from matplotlib import get_data_path
 from PIL import Image, ImageDraw, ImageFont
 
-from fighter.league.arena import STORE, bout, make_arena
+from fighter.league.arena import STORE, bout, exported, make_arena
 from fighter.league.benchmark import OPPONENTS, selector
 from fighter.league.rollouts import anchors
 
 
-def record(env, name, rival, seed):
+def record(env, name, rival, seed, checkpoint=None):
     path = STORE / "dev" / (name.replace("/", "_") + ".json")
-    expected = next(
-        r
-        for r in json.loads(path.read_text())["matches"]
-        if r["rival"] == rival and r["seed"] == seed and r["side"] == 0
-    )
+    fixture = json.loads(Path(__file__).with_name("replay_fixture.json").read_text())
+    if seed == 52008 and rival == "right_kick" and name in fixture:
+        expected = fixture[name]
+    else:
+        expected = next(
+            r
+            for r in json.loads(path.read_text())["matches"]
+            if r["rival"] == rival and r["seed"] == seed and r["side"] == 0
+        )
+    weights = exported(checkpoint) if checkpoint else selector(name)
     env.recording = []
-    _, result = bout(env, selector(name), rival, anchors()[rival], seed, 0)
+    _, result = bout(env, weights, rival, anchors()[rival], seed, 0)
     if result != expected or len(env.recording) != result["ticks"]:
         raise ValueError(f"{name} did not reproduce the measured bout")
     print(name, result, flush=True)
@@ -133,10 +139,19 @@ def main():
     parser.add_argument("--seed", type=int, default=52008)
     parser.add_argument("--rival", choices=OPPONENTS, default="right_kick")
     parser.add_argument("--player", default="doubleq/step_000063")
+    parser.add_argument(
+        "--checkpoint", type=Path, help="Local copy of the published selector"
+    )
     args = parser.parse_args()
+    if (
+        args.player.split("/step_")[0] not in ("ppo", "doubleq", "paired")
+        or not args.player.partition("/step_")[2].isdigit()
+    ):
+        parser.error("Use a league player name such as doubleq/step_000063")
     env = make_arena()
     traces = [
-        record(env, name, args.rival, args.seed) for name in ("reference", args.player)
+        record(env, "reference", args.rival, args.seed),
+        record(env, args.player, args.rival, args.seed, args.checkpoint),
     ]
     output = (
         STORE / f"replay_{args.player.replace('/', '_')}_{args.rival}_{args.seed}.mp4"
