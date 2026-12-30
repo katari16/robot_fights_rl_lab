@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 2.08 | 6,840 | 75,954 |
-| doubleq | 2.07 | 6,696 | 66,859 |
-| paired | 1.93 | 6,228 | 60,748 |
+| ppo | 3.08 | 10,476 | 131,426 |
+| doubleq | 3.07 | 10,188 | 107,450 |
+| paired | 2.93 | 9,828 | 106,904 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -26,23 +26,23 @@ We froze the development leader at Double DQN update 63 and compared it with two
 
 ## Opening search
 
-The search has completed 4 rounds. The training pool now includes 1 of the tested openings.
+The search has completed 6 rounds. The training pool now includes 3 of the tested openings.
 The last round tested the following finalists against doubleq/step_000063 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| hold then right_punch | 2 | 28 | 2 | 50.0% |
-| left_punch then left_punch then left_punch then right_kick | 2 | 17 | 13 | 32.8% |
-| left_punch then right_punch then left_punch then right_punch | 0 | 21 | 11 | 32.8% |
-| left_punch then right_punch then right_punch | 0 | 21 | 11 | 32.8% |
+| hold then right_punch | 3 | 27 | 2 | 51.6% |
+| hold then right_punch then left_punch | 3 | 27 | 2 | 51.6% |
+| left_punch then guard then right_punch | 1 | 25 | 6 | 42.2% |
+| left_punch then right_punch then left_punch then right_punch then left_punch | 1 | 24 | 7 | 40.6% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_000149 | 100.0% | explore |
-| doubleq | doubleq/step_000150 | 44.6% | standard |
-| paired | paired/step_000148 | 45.5% | standard |
+| ppo | ppo/step_000251 | 55.5% | standard |
+| doubleq | doubleq/step_000245 | 57.6% | standard |
+| paired | paired/step_000248 | 48.1% | standard |
 
 ## Response to kicks
 
