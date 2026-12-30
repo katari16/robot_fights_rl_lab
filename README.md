@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 7.92 | 27,504 | 404,729 |
-| doubleq | 7.90 | 25,740 | 267,591 |
-| paired | 7.73 | 25,848 | 373,715 |
+| ppo | 7.96 | 27,540 | 405,497 |
+| doubleq | 7.93 | 25,776 | 267,926 |
+| paired | 7.75 | 25,884 | 374,221 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -31,7 +31,7 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 912 bouts and 456 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 984 bouts and 492 matched choices. Both robots can step during self play.
 
 At update 12, the candidate scored 58.33% across 120 development bouts. The original selector scored 61.25%. The paired 95% interval for the difference was -12.08 to +6.67 percentage points.
 
@@ -45,7 +45,10 @@ Each selector played both sides against all six opponents on 64 additional start
 |:---|---:|---:|---:|---:|---:|:---|
 | doubleq/step_000063 | 509 | 230 | 29 | 81.25% | +2.86 pp | +1.24 to +4.56 pp |
 | left_punch | 487 | 230 | 51 | 78.39% |  |  |
+| paired/step_000696 | 476 | 249 | 43 | 78.19% | -0.20 pp | -2.15 to +1.82 pp |
 | response | 494 | 236 | 38 | 79.69% | +1.30 pp | -0.33 to +2.99 pp |
+
+[Paired update 696](paired696.npz) scored -3.06 percentage points relative to [Double DQN update 63](doubleq63.npz). The paired 95% interval was -4.82 to -1.30 points.
 
 ## Opening search
 

@@ -3474,6 +3474,87 @@
         "score": 0.7838541666666666,
         "wins": 487
       },
+      "paired/step_000696": {
+        "actions": {
+          "guard": 2116,
+          "hold": 5849,
+          "left_punch": 3020,
+          "right_kick": 163,
+          "right_punch": 522
+        },
+        "bouts": 768,
+        "by_opponent": {
+          "left_punch": {
+            "bouts": 128,
+            "conceded_per_bout": 0.421875,
+            "draws": 118,
+            "fall_rate": 0.0,
+            "losses": 5,
+            "points_per_bout": 0.421875,
+            "score": 0.5,
+            "wins": 5
+          },
+          "previous": {
+            "bouts": 128,
+            "conceded_per_bout": 0.8828125,
+            "draws": 16,
+            "fall_rate": 0.0,
+            "losses": 19,
+            "points_per_bout": 2.625,
+            "score": 0.7890625,
+            "wins": 93
+          },
+          "random": {
+            "bouts": 128,
+            "conceded_per_bout": 0.5625,
+            "draws": 37,
+            "fall_rate": 0.0,
+            "losses": 2,
+            "points_per_bout": 2.03125,
+            "score": 0.83984375,
+            "wins": 89
+          },
+          "right_kick": {
+            "bouts": 128,
+            "conceded_per_bout": 1.7890625,
+            "draws": 34,
+            "fall_rate": 0.0,
+            "losses": 9,
+            "points_per_bout": 2.6484375,
+            "score": 0.796875,
+            "wins": 85
+          },
+          "right_punch": {
+            "bouts": 128,
+            "conceded_per_bout": 0.0,
+            "draws": 11,
+            "fall_rate": 0.0,
+            "losses": 0,
+            "points_per_bout": 3.609375,
+            "score": 0.95703125,
+            "wins": 117
+          },
+          "scripted": {
+            "bouts": 128,
+            "conceded_per_bout": 0.8828125,
+            "draws": 33,
+            "fall_rate": 0.0,
+            "losses": 8,
+            "points_per_bout": 1.9296875,
+            "score": 0.80859375,
+            "wins": 87
+          }
+        },
+        "conceded_per_bout": 0.7565104166666666,
+        "draws": 249,
+        "fall_rate": 0.0,
+        "losses": 43,
+        "player": "paired/step_000696",
+        "points_per_bout": 2.2109375,
+        "ring_out_rate": 0.0013020833333333333,
+        "score": 0.7819010416666666,
+        "wins": 476
+      },
       "response": {
         "actions": {
           "guard": 0,
@@ -3556,12 +3637,28 @@
         "wins": 494
       }
     },
+    "vs_doubleq": {
+      "delta": -0.03059895833333333,
+      "interval95": [
+        -0.048177083333333336,
+        -0.013020833333333332
+      ],
+      "seeds": 64
+    },
     "vs_left": {
       "doubleq/step_000063": {
         "delta": 0.028645833333333332,
         "interval95": [
           0.012369791666666664,
           0.045572916666666664
+        ],
+        "seeds": 64
+      },
+      "paired/step_000696": {
+        "delta": -0.001953125,
+        "interval95": [
+          -0.021484375,
+          0.018229166666666668
         ],
         "seeds": 64
       },
@@ -3978,11 +4075,11 @@
     "threshold": 0.5
   },
   "timing": {
-    "active_seconds": 947.2,
-    "bouts": 912,
-    "comparisons": 456,
-    "step": 38,
-    "updated": 1798624762
+    "active_seconds": 1061.17,
+    "bouts": 984,
+    "comparisons": 492,
+    "step": 41,
+    "updated": 1798624876
   },
   "timing_eval": {
     "best_step": 0,
@@ -4166,12 +4263,12 @@
   },
   "training": {
     "doubleq": {
-      "active_seconds": 28447.67,
-      "bouts": 25740,
-      "counter_bouts": 2,
-      "decisions": 267591,
-      "step": 715,
-      "ticks": 38605360,
+      "active_seconds": 28562.22,
+      "bouts": 25776,
+      "counter_bouts": 0,
+      "decisions": 267926,
+      "step": 716,
+      "ticks": 38659360,
       "tuning": {
         "dominant_share": 0.49931287219422815,
         "epsilon_floor": 0.09,
@@ -4179,15 +4276,15 @@
         "player": "doubleq/step_000705",
         "score": 0.7986111111111112
       },
-      "updated": 1798624722
+      "updated": 1798624836
     },
     "paired": {
-      "active_seconds": 27818.19,
-      "bouts": 25848,
-      "counter_bouts": 8,
-      "decisions": 373715,
-      "step": 718,
-      "ticks": 38768670,
+      "active_seconds": 27917.27,
+      "bouts": 25884,
+      "counter_bouts": 4,
+      "decisions": 374221,
+      "step": 719,
+      "ticks": 38822670,
       "tuning": {
         "dominant_share": 0.5496661101836394,
         "mode": "standard",
@@ -4195,15 +4292,15 @@
         "score": 0.8506944444444444,
         "second_choice_probability": 0.1
       },
-      "updated": 1798624696
+      "updated": 1798624795
     },
     "ppo": {
-      "active_seconds": 28524.7,
-      "bouts": 27504,
-      "counter_bouts": 8,
-      "decisions": 404729,
-      "step": 764,
-      "ticks": 41254860,
+      "active_seconds": 28645.95,
+      "bouts": 27540,
+      "counter_bouts": 6,
+      "decisions": 405497,
+      "step": 765,
+      "ticks": 41308860,
       "tuning": {
         "dominant_share": 0.44170403587443946,
         "entropy": 0.017,
@@ -4211,7 +4308,7 @@
         "player": "ppo/step_000751",
         "score": 0.7916666666666666
       },
-      "updated": 1798624718
+      "updated": 1798624839
     }
   }
 }
