@@ -2,7 +2,67 @@
 
 [Current results and checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results) · [First comparison](https://github.com/katari16/robot_fights_rl_lab/tree/79ec37b68f331e13b54fbc4fe054d125875d8424) · [Simulation setup](fighter.md)
 
-Can a selector beat the best single move? The existing GigaBrain controller stays frozen. Both robots start upright, facing each other at 0.55 to 0.75 m. They have five choices and no walking skill. This measures close range exchanges in simulation. It says little about closing distance across a ring.
+Can a selector beat the best single move? The GigaBrain controller stays frozen. Both robots start upright, facing each other at 0.55 to 0.75 m. The main league keeps five skills so we can compare the full training run. A separate experiment adds one forward step.
+
+## Closing the distance
+
+[![Red G1 with and without a step after the first exchange](experiments/fighter/league-footwork.jpg)](experiments/fighter/league-footwork.mp4)
+
+[Watch the 30 second replay](experiments/fighter/league-footwork.mp4). On start 362137 the two copies of paired update 413 finished 0 to 0. In the right view, red stepped forward and won 6 to 0. We chose this example to show the change in distance. The [renderer](../fighter/league/step_replay.py) checks the actions and final score of both bouts before drawing a frame.
+
+The first exchange often pushed both robots out of reach. In 100 of 128 diagnostic bouts the pelvises were at least 0.75 m apart at the next decision. Six follow ups with the original skills failed to score above 50% on a subset of those starts.
+
+We took a short segment of the [ProtoMotions G1 walk](../external/ProtoMotions/data/g1-kimodo-generated/output_walk.csv) and blended it into the nominal pose. GigaBrain tracks the resulting reference in MuJoCo with the same gloves, motors and contacts. We screened 24 segments and retested four across four motor delay seeds and three push levels. The chosen step passed all 12 checks and moved forward 0.35 m on average. The 0, 40 and 80 N torso forces lasted 0.2 seconds during recovery, after the 99 frame clip. These tests cover simulation only.
+
+The [fixed rule](../fighter/league/footwork.py) checks the opponent's current skill and forward distance at the first decision after the opener. If the opponent shows a left punch at least 0.75 m ahead, the robot waits eight ticks of 0.2 seconds each, then takes one step. Closing the gap during the wait cancels the step. We picked the delay on 16 starts from both sides. Stepping immediately lost 14 of 32 bouts. Waiting 1.6 seconds won 16, drew 16 and lost none.
+
+| Test | Original wins / draws / losses | With step | Score change | Paired 95% interval |
+|:---|:---|:---|---:|:---|
+| Frozen 413, 64 starts | 1 / 126 / 1 | 41 / 76 / 11 | +11.72 pp | +5.86 to +17.97 pp |
+| Frozen 413, 64 more starts | 2 / 124 / 2 | 51 / 68 / 9 | +16.41 pp | +10.55 to +22.66 pp |
+| Six opponents, 16 starts each | 115 / 71 / 6 | 123 / 61 / 8 | +1.56 pp | −2.08 to +4.95 pp |
+
+Both sides played every start. Only the challenger had the extra move. A win counts as one point and a draw as half. We resample whole starts for each interval. The fixed rule beat its frozen parent. Against the broader panel it gained eight wins against repeated left punches and took two extra losses against the cyclic opponent. The overall difference remains uncertain.
+
+An early version could restart the timer after an unrelated hold. The table uses the corrected rule. The second group of 64 starts was unused before that correction. All three groups stay outside the main league ranking and final test.
+
+## Learning when to step
+
+The [timing learner](../fighter/league/timing.py) uses the same 218 simulator observations as the original selector. After the opening move it can leave the selector alone, wait 0.6 seconds, or approach after 0, 1, 1.6, 2.2 or 2.8 seconds. It cancels the approach when the opponent is closer than 0.60 m ahead or more than 0.35 m to the side. The original selector handles all later decisions.
+
+We replay the same opening with two choices. The training signal is the difference in returns through the end of the bout. Both robots can step in self play. Other opponents include the frozen pilot rule, fixed attacks and earlier controllers. A legacy selector sees the pose and phase of the step with all five skill indicators off.
+
+At update 12 the policy won 42, drew 56 and lost 22 against five practice opponents. It scored 58.3% to the original selector's 61.3%. We kept the original. Every 100 updates we compare on new starts. A candidate must avoid falls and ring exits and have a positive lower bound against both the original and the retained policy. These repeated checks guide development. They use separate starts from the three main runs.
+
+## Practice with footwork
+
+Complete the [GigaBrain setup](fighter.md#run-the-live-demo). From the repository root, fetch the frozen parent, run the recovery checks and start mjswan.
+
+```bash
+git fetch origin state-league-results
+mkdir -p fighter/output/state_league/paired
+git show FETCH_HEAD:paired413.npz > fighter/output/state_league/paired/step_000413.npz
+fighter/.venv/bin/python -m fighter.league.footwork pushes
+fighter/.venv/bin/python -m fighter.demo --robot boxing_agile --backend mujoco \
+  --policy fighter/output/state_league/paired/step_000413.npz \
+  --footwork --port 18771 --no-browser --output fighter/output/step-viewer
+```
+
+For a remote session run `ssh -N -L 18771:127.0.0.1:18771 hans-dev` on your laptop. Open [the viewer](http://127.0.0.1:18771) and press Reset for a new opening. Use W or the left bumper to step. A and S punch, D kicks and G guards. The second robot uses the fixed delay. To try a promoted timing checkpoint, replace `--footwork` with `--timing path/to/timing.npz` and keep the same parent.
+
+To reproduce the comparisons and video, keep the same setup and run the commands below. The video needs EGL. Each comparison uses 24 CPU workers by default.
+
+```bash
+for stage in screen compare confirm panel replication summarize
+do
+  fighter/.venv/bin/python -m fighter.league.footwork "$stage" || exit 1
+done
+fighter/.venv/bin/python -m fighter.league.step_replay
+```
+
+For a short training run use `fighter/.venv/bin/python -m fighter.league.timing --batches 2`. For the full schedule, create `fighter/output/state_league/timing.enabled` after the recovery checks. The supervisor starts 24 additional CPU workers, resumes from saved batches and stops the timing experiment when the three main runs finish training. The same STOP file pauses all four learners.
+
+## Earlier comparisons
 
 [![Original selector and Double DQN against a kicking opponent](experiments/fighter/league-doubleq63.jpg)](experiments/fighter/league-doubleq63.mp4)
 
@@ -10,21 +70,26 @@ Can a selector beat the best single move? The existing GigaBrain controller stay
 
 ## Development progress
 
+Paired update 696 scored 85.1% with 102 wins, 41 draws and one loss in the 144 bout panel. It still drew every match against the other two selected learners. This is the five skill benchmark.
+
 Double DQN at update 63 scored 82.3% over 144 bouts with 98 wins, 41 draws and five losses. It used all five skills and recorded no falls or ring exits. Against repeated kicks it won 19 of 24 bouts. Against repeated left punches it drew all 24. Its overall lead over the fixed left punch was 0.69 percentage points. The paired 95% interval ran from −2.78 to +4.51 points.
 
 The [progress chart](https://github.com/katari16/robot_fights_rl_lab/blob/state-league-results/progress.png) includes every evaluated checkpoint. The score and the share of left punches help distinguish changes in behavior from a return to the fixed baseline.
 
 ## Check on new starts
 
-We froze update 63 and compared it with two simple policies on 64 additional starts, both sides and six opponents. These 768 bouts per selector are separate from the final evaluation after 52 active hours. The [saved results](https://github.com/katari16/robot_fights_rl_lab/tree/f019198887a1bfa1530e5ec575b038189a534f0d) include the weights and opponent breakdown.
+We compared the two frozen development leaders with two simple policies on 64 additional starts, both sides and six opponents. These 768 bouts per selector are separate from the final evaluation after 52 active hours. The [saved results](https://github.com/katari16/robot_fights_rl_lab/tree/9437fca215481ec4bf778b0ce24e8b80dd1e9956) include the weights and opponent breakdown.
 
 | Selector | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
 | Double DQN update 63 | 509 | 230 | 29 | 81.25% |
 | Respond to kicks by distance | 494 | 236 | 38 | 79.69% |
 | Repeat left punch | 487 | 230 | 51 | 78.39% |
+| Paired update 696 | 476 | 249 | 43 | 78.19% |
 
-Double DQN gained 2.86 percentage points over the fixed left punch. The paired 95% interval was +1.24 to +4.56 points. Its largest gain came against repeated kicks. Against the fixed left punch itself, Double DQN won five, drew 118 and lost five. Breaking that stalemate remains an open problem.
+Double DQN gained 2.86 percentage points over the fixed left punch. The paired 95% interval was +1.24 to +4.56 points. Its largest gain came against repeated kicks. Against the fixed left punch itself, Double DQN won five, drew 118 and lost five.
+
+The order changed when we moved from 12 development starts to these 64 starts. Paired update 696 trailed Double DQN by 3.06 percentage points, with a paired 95% interval from −4.82 to −1.30. The largest differences were against repeated kicks and random actions. We use Double DQN update 63 as the current five skill reference for practice. The main league still follows its original selection protocol.
 
 ## First comparison
 
@@ -86,7 +151,7 @@ Double DQN at update 33 won 16 of 24 development bouts against repeated kicks. T
 
 We chose the distance on 16 starts against repeated kicks. The rule won 31 of 32 bouts there. On 16 fresh starts it won 22 of 32 against kicks, compared with 18 for the fixed left punch. Across all six opponents the score rose from 76.6% to 78.1%. The paired 95% interval for the difference ran from −0.78 to +4.17 percentage points. The advantage remains uncertain.
 
-The experiment uses separate seeds and leaves the league ranking unchanged. To reproduce it, run `fighter/.venv/bin/python -m fighter.league.response` and then rerun the same command with `--replicate` for 64 new starts per opponent. Add `--compare-leader` in a third run with the original update 63 stored at `fighter/output/state_league/doubleq/step_000063.npz`. These commands use 48 CPU workers by default. Change the count with `--workers`.
+The experiment uses separate seeds and leaves the league ranking unchanged. To reproduce it, run `fighter/.venv/bin/python -m fighter.league.response` and then rerun the same command with `--replicate` for 64 new starts per opponent. Add `--compare-leader` in a third run with the published `doubleq63.npz` stored at `fighter/output/state_league/doubleq/step_000063.npz`. Run once more with `--compare-paired` and `paired696.npz` stored at `fighter/output/state_league/paired/step_000696.npz`. Each opponent's results are saved separately so an interrupted comparison can resume. These commands use 48 CPU workers by default. Change the count with `--workers`.
 
 ## How to read the results
 
@@ -105,7 +170,7 @@ Complete the [GigaBrain setup](fighter.md#run-the-live-demo). From the repositor
 ```bash
 git fetch origin state-league-results
 mkdir -p fighter/output
-git show FETCH_HEAD:doubleq.npz > fighter/output/opponent.npz
+git show FETCH_HEAD:doubleq63.npz > fighter/output/opponent.npz
 fighter/.venv/bin/python -m fighter.demo --robot boxing_agile \
   --backend mujoco --policy fighter/output/opponent.npz
 ```
@@ -133,6 +198,8 @@ fighter/.venv/bin/python -m fighter.league.manage status
 ```
 
 The launcher verifies the scheduler digest and starts a user cron process for up to 72 hours. Every three minutes it records progress in `fighter/output/state_league/checks.log` and resumes missing jobs. After 25 minutes without an update it checks the trainer's identity and age before terminating a stalled process group. The next check resumes training. A reboot stops tmux and cron. Run `start` again to continue from local checkpoints.
+
+Every three hours the supervisor records a local progress summary in `fighter/output/state_league/reviews/` once the selected checkpoints and their matches agree. It flags stalled learners, repeated draws, unchanged leaders and stale local publication files. These checks run on the training host even if a remote review cannot connect.
 
 Only completed batches advance the active clock. The final evaluation requires 52 active hours and a saved final selector for each method. An unexpected exit can lose about three minutes of updates. A full restart preserves the optimizer and replay but opponent availability can change.
 

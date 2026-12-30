@@ -2,6 +2,12 @@
 
 [G1 simulation training](docs/state_league.md) · [Current scores and playable checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
 
+[![A G1 stepping back into range, compared with the same start without footwork](docs/experiments/fighter/league-footwork.jpg)](docs/experiments/fighter/league-footwork.mp4)
+
+[Watch the footwork comparison](docs/experiments/fighter/league-footwork.mp4) · [Try it in mjswan](docs/state_league.md#practice-with-footwork) · [Experiment diary](docs/experiments/fighter/index.html)
+
+The red G1 uses the same trained selector in both views. On the right, a timing rule adds one step after the opening exchange. This selected MuJoCo replay shows how it closed the gap. The [full comparison](docs/state_league.md#closing-the-distance) includes the losses and draws.
+
 [Evaluate a G1 controller](docs/controller_eval.md) · [ONNX input and output format](fighter/checkpoints/eval/contract.json) · [Example checkpoint](fighter/checkpoints/eval/student.onnx)
 
 [![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)
