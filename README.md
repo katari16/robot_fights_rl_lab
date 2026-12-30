@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 20.02 | 61,056 | 1,217,524 |
-| doubleq | 20.00 | 59,112 | 622,975 |
-| paired | 19.80 | 59,148 | 795,388 |
+| ppo | 21.01 | 63,468 | 1,270,747 |
+| doubleq | 21.01 | 61,488 | 651,333 |
+| paired | 20.81 | 61,380 | 822,647 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -31,9 +31,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 60,072 bouts and 30,036 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 64,176 bouts and 32,088 matched choices. Both robots can step during self play.
 
-At update 2500, the candidate scored 76.25% across 120 development bouts. The original selector scored 61.25%. The paired 95% interval for the difference was +4.99 to +24.58 percentage points.
+At update 2600, the candidate scored 80.42% across 120 development bouts. The original selector scored 59.58%. The paired 95% interval for the difference was +14.58 to +26.67 percentage points.
 
 The retained timing policy is [update 2300](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -56,10 +56,10 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 864 bouts and 207 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 4,368 bouts and 1,046 matched choices. Its opening policy stays frozen at update 2300.
 
-At update 12, the challenger scored 65.00% and the frozen opening scored 64.17% in development.
-The frozen opening remains the reference.
+At update 100, the challenger scored 71.25% and the frozen opening scored 67.08% in development.
+Retained [update 100](followup.npz).
 
 ## Additional starts
 
@@ -76,23 +76,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 35 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 37 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_001492 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| left_punch then left_punch then hold | 0 | 32 | 0 | 50.0% |
-| left_punch then left_punch | 0 | 32 | 0 | 50.0% |
-| hold then right_punch | 0 | 32 | 0 | 50.0% |
-| left_punch then hold then hold | 0 | 32 | 0 | 50.0% |
+| left_punch then left_punch then hold | 0 | 30 | 2 | 46.9% |
+| left_punch then left_punch | 0 | 30 | 2 | 46.9% |
+| left_punch then left_punch then hold then hold | 0 | 29 | 3 | 45.3% |
+| left_punch then left_punch then right_kick | 3 | 13 | 16 | 29.7% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_001675 | 41.1% | standard |
-| doubleq | doubleq/step_001623 | 36.9% | standard |
-| paired | paired/step_001634 | 30.6% | standard |
+| ppo | ppo/step_001743 | 52.9% | standard |
+| doubleq | doubleq/step_001689 | 55.0% | standard |
+| paired | paired/step_001697 | 32.5% | standard |
 
 ## Response to kicks
 
@@ -147,10 +147,10 @@ This experiment stays separate from the three learners and their final test.
 
 | Selector | Bouts | Wins | Draws | Losses | Score | Falls | Points for | Points against |
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
-| doubleq/step_000773 | 8 | 5 | 2 | 1 | 75.0% | 0.0% | 1.62 | 1.00 |
+| doubleq/step_001597 | 8 | 5 | 3 | 0 | 81.2% | 0.0% | 1.88 | 0.62 |
 | left_punch | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 1.62 | 0.25 |
 | paired/step_000696 | 8 | 7 | 1 | 0 | 93.8% | 0.0% | 3.12 | 0.38 |
-| ppo/step_001311 | 8 | 5 | 2 | 1 | 75.0% | 0.0% | 1.62 | 0.50 |
+| ppo/step_001492 | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 2.00 | 0.62 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
 
 ## Development matches between learners
