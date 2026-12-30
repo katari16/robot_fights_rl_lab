@@ -16,7 +16,8 @@ from pathlib import Path
 from fighter.league import RUNS, finished, review, training_complete
 
 ROOT = Path(__file__).resolve().parents[2]
-STORE = ROOT / "fighter/output/state_league"
+RUNTIME_STORE = ROOT / "fighter/output/state_league"
+STORE = RUNTIME_STORE
 PYTHON = ROOT / "fighter/.venv/bin/python"
 CRON = STORE / "supercronic"
 DIGEST = "e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
@@ -26,6 +27,10 @@ AUXILIARY = ("timing", "followup")
 
 def recover_stalled(method, now):
     """Only stop a verified trainer process group after its own rollout timeout."""
+    # Trainers write to a fixed checkout path. A test or an offline assessment
+    # of another store cannot determine whether these live sessions are stale.
+    if STORE != RUNTIME_STORE or method not in (*TRAINERS, *AUXILIARY):
+        return
     pane = subprocess.run(
         [
             "tmux",

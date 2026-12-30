@@ -275,6 +275,7 @@ class ImprovementTests(unittest.TestCase):
         with (
             tempfile.TemporaryDirectory() as d,
             patch.object(manage, "STORE", Path(d)),
+            patch.object(manage, "RUNTIME_STORE", Path(d)),
             patch.object(manage.subprocess, "run", return_value=pane),
             patch.object(manage.subprocess, "check_output", return_value="10") as age,
             patch.object(manage.os, "getpgid", return_value=555),

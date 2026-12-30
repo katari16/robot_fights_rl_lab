@@ -158,13 +158,29 @@ class LeagueTests(unittest.TestCase):
             patch.object(manage, "STORE", Path(d)),
             patch.object(manage, "spawn") as spawn,
             patch.object(manage, "session", return_value=True),
+            patch.object(manage, "recover_stalled") as recover,
         ):
             manage.check()
             spawn.assert_not_called()
+            self.assertEqual(recover.call_count, len(RUNS))
+            recover.reset_mock()
             (Path(d) / "STOP").touch()
             with patch.object(manage, "session", return_value=False):
                 manage.check()
                 spawn.assert_not_called()
+                recover.assert_not_called()
+
+    def test_temporary_store_cannot_inspect_or_signal_live_trainers(self):
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(manage, "STORE", Path(d)),
+            patch.object(manage.subprocess, "run") as inspect,
+            patch.object(manage.os, "killpg") as signal_group,
+        ):
+            for name in (*RUNS, *manage.AUXILIARY):
+                manage.recover_stalled(name, 10**10)
+            inspect.assert_not_called()
+            signal_group.assert_not_called()
 
     def test_round_robin_is_symmetric_and_cached(self):
         ev = benchmark.Evaluator.__new__(benchmark.Evaluator)
