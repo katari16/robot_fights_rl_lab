@@ -5,6 +5,7 @@ import fcntl
 import json
 import shutil
 import time
+from itertools import combinations
 
 import numpy as np
 
@@ -169,6 +170,40 @@ class Evaluator:
         table = self.evaluate("dev", [*ACTIONS[2:], *latest()], DEV)
         self.rank(table, final)
 
+    def crossplay(self, board, final):
+        """One physical bout yields both players' results. Matchups never select the leader."""
+        players = [board["best"][m]["player"] for m in RUNS]
+        stage = "crossplay_final" if final else "crossplay"
+        folder = STORE / stage
+        folder.mkdir(parents=True, exist_ok=True)
+        seeds = range(93001, 93033) if final else range(63001, 63009)
+        pairs = []
+        for a, b in combinations(players, 2):
+            if (STORE / "STOP").exists():
+                raise SystemExit
+            file = folder / (f"{a}_vs_{b}".replace("/", "_") + ".json")
+            if not file.exists():
+                first, second = selector(a), selector(b)
+                tasks = [
+                    (first, b, second, seed, side)
+                    for seed in seeds
+                    for side in range(2)
+                ]
+                records = [r for _, r in self.pool.play(tasks)]
+                write_json(
+                    file,
+                    {
+                        "first": a,
+                        "second": b,
+                        "matches": records,
+                        "summary": aggregate(records),
+                    },
+                )
+            pair = read(file)
+            pairs.append({"first": a, "second": b, **pair["summary"]})
+        write_json(STORE / (stage + ".json"), pairs)
+        print(stage, pairs, flush=True)
+
     def rank(self, table, final):
         ref = table["reference"]
         for path in (STORE / "dev").glob("*.json"):
@@ -209,6 +244,8 @@ class Evaluator:
             "evaluated": len(table),
         }
         write_json(STORE / "board.json", board)
+        if not final:
+            self.crossplay(board, False)
         if final:
             # Freeze selection before opening the held-out seeds. Never feed their
             # outcomes back into development or the training opponent sampler.
@@ -216,6 +253,7 @@ class Evaluator:
             if not selection.exists():
                 write_json(selection, board)
             board = read(selection)
+            self.crossplay(board, True)
             chosen = [s["player"] for s in board["best"].values()]
             results = self.evaluate(
                 "final", [*chosen, board["constant"]["player"]], FINAL

@@ -73,6 +73,26 @@ def render(data):
                 lines.append(
                     f"| {name} | {counts['hold']} | {counts['guard']} | {counts['left_punch']} | {counts['right_punch']} | {counts['right_kick']} |"
                 )
+    for key, title in (
+        ("crossplay", "Development matches between learners"),
+        ("crossplay_final", "Final matches between learners"),
+    ):
+        if key in data:
+            lines.extend(
+                [
+                    "",
+                    "## " + title,
+                    "",
+                    "Results are from the first selector’s perspective.",
+                    "",
+                    "| First selector | Opponent | Wins | Draws | Losses | Score |",
+                    "|:---|:---|---:|---:|---:|---:|",
+                ]
+            )
+            for row in data[key]:
+                lines.append(
+                    f"| {row['first']} | {row['second']} | {row['wins']} | {row['draws']} | {row['losses']} | {row['score']:.1%} |"
+                )
     if "final" not in data:
         lines.extend(
             [
@@ -118,6 +138,9 @@ def collect():
         return json.loads((STORE / path).read_text())
 
     data = {"training": {}, "evaluations": {}}
+    for key in ("crossplay", "crossplay_final"):
+        if (STORE / (key + ".json")).exists():
+            data[key] = read(key + ".json")
     if (STORE / "audit.json").exists():
         data["audit"] = read("audit.json")["summary"]
     files = {}

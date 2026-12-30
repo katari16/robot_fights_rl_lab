@@ -112,6 +112,12 @@ def check():
             for m in TRAINERS
         )
         board = STORE / "board.json"
+        cross = STORE / "crossplay.json"
+        run_cpu = (
+            run_cpu
+            or not cross.exists()
+            or (board.exists() and cross.stat().st_mtime < board.stat().st_mtime)
+        )
         run_cpu = (
             run_cpu
             or not board.exists()

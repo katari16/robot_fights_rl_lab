@@ -52,6 +52,8 @@ The development panel uses 12 starts, both sides and six opponents. These are th
 
 The [evaluator](../fighter/league/benchmark.py) retains a candidate above the reference score if fall and ring exit rates each rise by at most one percentage point and points scored stay above 90% of the reference. It keeps the strongest fixed move as a second benchmark. The best development selector also joins the training pool. Repeated selection can overfit this panel.
 
+The three selected learners also face each other. Each pairing plays from both sides on eight development starts and 32 fresh final starts. These matches show which policy beats which. They do not determine checkpoint selection.
+
 After all three runs reach 52 active hours, the evaluator freezes the selection and runs 64 fresh seeds per opponent on both sides, or 768 bouts per selector. A positive result requires positive lower bounds against both benchmarks in 95% paired bootstrap intervals, resampling whole seeds. The final test uses fresh starts against the same opponent types. Periodic mjlab checks use separate seeds and run on CUDA. Final mjlab checks cover 48 bouts per selector. CPU and GPU scores stay separate.
 
 ## Run a checkpoint

@@ -9,7 +9,7 @@ import numpy as np
 import torch
 
 from fighter.demo import LiveSimulation
-from fighter.league import RUNS, manage, train
+from fighter.league import RUNS, benchmark, manage, train
 from fighter.league.arena import (
     WIDTH,
     bout,
@@ -165,3 +165,45 @@ class LeagueTests(unittest.TestCase):
             with patch.object(manage, "session", return_value=False):
                 manage.check()
                 spawn.assert_not_called()
+
+    def test_round_robin_is_symmetric_and_cached(self):
+        ev = benchmark.Evaluator.__new__(benchmark.Evaluator)
+
+        class FakePool:
+            calls = 0
+
+            def play(self, tasks):
+                self.calls += 1
+                return [
+                    (
+                        None,
+                        {
+                            "outcome": 1 if side else -1,
+                            "fell": False,
+                            "points": side,
+                            "against": 1 - side,
+                        },
+                    )
+                    for _, _, _, _, side in tasks
+                ]
+
+        ev.pool = FakePool()
+        board = {"best": {m: {"player": m + "/step_000001"} for m in RUNS}}
+        with (
+            tempfile.TemporaryDirectory() as d,
+            patch.object(benchmark, "STORE", Path(d)),
+            patch.object(benchmark, "selector", return_value=None),
+        ):
+            ev.crossplay(board, False)
+            ev.crossplay(board, False)
+            rows = benchmark.read(Path(d) / "crossplay.json")
+            self.assertEqual(len(rows), 3)
+            self.assertEqual(ev.pool.calls, 3)
+            for row in rows:
+                self.assertEqual(
+                    (row["wins"], row["losses"], row["score"]), (8, 8, 0.5)
+                )
+            ev.crossplay(board, True)
+            final = benchmark.read(Path(d) / "crossplay_final.json")
+            self.assertEqual(ev.pool.calls, 6)
+            self.assertEqual(final[0]["bouts"], 64)
