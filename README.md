@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 0.89 | 2,556 | 20,994 |
-| doubleq | 0.89 | 2,772 | 25,554 |
-| paired | 0.74 | 2,160 | 17,676 |
+| ppo | 0.91 | 2,628 | 21,650 |
+| doubleq | 0.90 | 2,808 | 25,861 |
+| paired | 0.76 | 2,232 | 18,284 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -20,9 +20,9 @@ We froze the development leader at Double DQN update 63 and compared it with two
 
 | Selector | Wins | Draws | Losses | Score | Change from fixed left punch | Paired 95% interval |
 |:---|---:|---:|---:|---:|---:|:---|
-| doubleq/step_000063 | 509 | 230 | 29 | 81.2% | +2.86 pp | +1.24 to +4.56 pp |
-| left_punch | 487 | 230 | 51 | 78.4% |  |  |
-| response | 494 | 236 | 38 | 79.7% | +1.30 pp | -0.33 to +2.99 pp |
+| doubleq/step_000063 | 509 | 230 | 29 | 81.25% | +2.86 pp | +1.24 to +4.56 pp |
+| left_punch | 487 | 230 | 51 | 78.39% |  |  |
+| response | 494 | 236 | 38 | 79.69% | +1.30 pp | -0.33 to +2.99 pp |
 
 ## Opening search
 
