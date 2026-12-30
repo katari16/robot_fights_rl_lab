@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 8.05 | 27,792 | 411,554 |
-| doubleq | 8.03 | 26,028 | 270,548 |
-| paired | 7.86 | 26,136 | 378,327 |
+| ppo | 9.05 | 30,564 | 476,284 |
+| doubleq | 9.03 | 28,836 | 299,512 |
+| paired | 8.87 | 29,016 | 421,063 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -31,11 +31,11 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 1,488 bouts and 744 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 6,504 bouts and 3,252 matched choices. Both robots can step during self play.
 
-At update 12, the candidate scored 58.33% across 120 development bouts. The original selector scored 61.25%. The paired 95% interval for the difference was -12.08 to +6.67 percentage points.
+At update 200, the candidate scored 79.17% across 120 development bouts. The original selector scored 62.50%. The paired 95% interval for the difference was +9.58 to +23.33 percentage points.
 
-No timing checkpoint has passed the promotion checks yet.
+The retained timing policy is [update 100](timing.npz). It requires the timing runner and paired413.npz.
 
 ## Additional starts
 
@@ -52,23 +52,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 15 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 16 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against paired/step_000696 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| hold then left_punch then hold then hold then left_punch | 0 | 32 | 0 | 50.0% |
-| hold then right_punch then hold then guard | 0 | 31 | 1 | 48.4% |
-| left_punch then left_punch then hold then hold then left_punch | 0 | 31 | 1 | 48.4% |
-| left_punch then hold then hold then left_punch then left_punch | 0 | 31 | 1 | 48.4% |
+| left_punch then left_punch then hold then hold then hold | 6 | 26 | 0 | 59.4% |
+| left_punch then hold then hold then hold then left_punch | 5 | 27 | 0 | 57.8% |
+| left_punch then left_punch then hold then hold then left_punch | 1 | 31 | 0 | 51.6% |
+| hold then left_punch then hold then hold then left_punch | 1 | 31 | 0 | 51.6% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_000751 | 44.2% | standard |
-| doubleq | doubleq/step_000705 | 49.9% | standard |
-| paired | paired/step_000716 | 42.7% | standard |
+| ppo | ppo/step_000819 | 47.4% | standard |
+| doubleq | doubleq/step_000773 | 40.7% | standard |
+| paired | paired/step_000790 | 71.0% | standard |
 
 ## Response to kicks
 
@@ -107,17 +107,17 @@ This experiment stays separate from the three learners and their final test.
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | reference | 144 | 17 | 74 | 53 | 37.5% | 0.0% | 1.13 | 1.73 |
 | left_punch | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
-| doubleq/step_000063 | 144 | 98 | 41 | 5 | 82.3% | 0.0% | 2.53 | 0.75 |
+| doubleq/step_000773 | 144 | 100 | 40 | 4 | 83.3% | 0.0% | 2.48 | 0.74 |
 | paired/step_000696 | 144 | 102 | 41 | 1 | 85.1% | 0.0% | 2.44 | 0.68 |
-| ppo/step_000115 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
+| ppo/step_000819 | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.73 | 0.78 |
 
 | Selector | Hold | Guard | Left punch | Right punch | Right kick |
 |:---|---:|---:|---:|---:|---:|
 | reference | 0 | 0 | 0 | 1008 | 144 |
 | left_punch | 0 | 0 | 1148 | 0 | 0 |
-| doubleq/step_000063 | 31 | 73 | 839 | 227 | 12 |
+| doubleq/step_000773 | 761 | 64 | 639 | 378 | 30 |
 | paired/step_000696 | 1317 | 382 | 559 | 101 | 37 |
-| ppo/step_000115 | 33 | 0 | 1148 | 0 | 0 |
+| ppo/step_000819 | 492 | 0 | 774 | 366 | 0 |
 
 ## mjlab cross check
 
@@ -125,7 +125,7 @@ This experiment stays separate from the three learners and their final test.
 |:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | doubleq/step_000063 | 8 | 4 | 4 | 0 | 75.0% | 0.0% | 1.12 | 0.38 |
 | left_punch | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 1.62 | 0.25 |
-| paired/step_000001 | 8 | 4 | 3 | 1 | 68.8% | 0.0% | 1.38 | 0.50 |
+| paired/step_000696 | 8 | 7 | 1 | 0 | 93.8% | 0.0% | 3.12 | 0.38 |
 | ppo/step_000115 | 8 | 5 | 2 | 1 | 75.0% | 0.0% | 1.25 | 0.38 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
 
@@ -135,9 +135,9 @@ Results are from the first selector’s perspective.
 
 | First selector | Opponent | Wins | Draws | Losses | Score |
 |:---|:---|---:|---:|---:|---:|
-| ppo/step_000115 | doubleq/step_000063 | 0 | 16 | 0 | 50.0% |
-| ppo/step_000115 | paired/step_000696 | 0 | 16 | 0 | 50.0% |
-| doubleq/step_000063 | paired/step_000696 | 0 | 16 | 0 | 50.0% |
+| ppo/step_000819 | doubleq/step_000773 | 2 | 14 | 0 | 56.2% |
+| ppo/step_000819 | paired/step_000696 | 2 | 14 | 0 | 56.2% |
+| doubleq/step_000773 | paired/step_000696 | 0 | 16 | 0 | 50.0% |
 
 Development scores are used for checkpoint selection. The final test is pending.
 
