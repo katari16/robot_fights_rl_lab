@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 6.08 | 21,636 | 305,951 |
-| doubleq | 6.07 | 20,412 | 213,276 |
-| paired | 5.92 | 20,520 | 284,328 |
+| ppo | 7.08 | 25,200 | 361,074 |
+| doubleq | 7.07 | 23,688 | 246,268 |
+| paired | 6.93 | 23,832 | 339,273 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -26,23 +26,23 @@ We froze the development leader at Double DQN update 63 and compared it with two
 
 ## Opening search
 
-The search has completed 11 rounds. The training pool now includes 4 of the tested openings.
+The search has completed 13 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against paired/step_000413 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| left_punch then hold then hold then right_punch then left_punch | 2 | 30 | 0 | 53.1% |
-| left_punch then left_punch | 1 | 30 | 1 | 50.0% |
-| left_punch then left_punch then left_punch | 1 | 30 | 1 | 50.0% |
-| left_punch then hold then left_punch | 0 | 32 | 0 | 50.0% |
+| left_punch then hold then hold then hold then left_punch | 4 | 28 | 0 | 56.2% |
+| left_punch then hold then hold then left_punch then left_punch | 2 | 30 | 0 | 53.1% |
+| left_punch then hold then right_punch then hold then left_punch | 4 | 24 | 4 | 50.0% |
+| left_punch then hold then hold then guard then left_punch | 0 | 28 | 4 | 43.8% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_000560 | 52.7% | standard |
-| doubleq | doubleq/step_000530 | 42.5% | standard |
-| paired | paired/step_000545 | 67.2% | standard |
+| ppo | ppo/step_000662 | 44.4% | standard |
+| doubleq | doubleq/step_000623 | 58.6% | standard |
+| paired | paired/step_000639 | 43.4% | standard |
 
 ## Response to kicks
 
