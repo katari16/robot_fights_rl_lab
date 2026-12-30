@@ -1,0 +1,158 @@
+"""Replay a scored development bout with both selectors on identical starts."""
+
+import argparse
+import json
+import os
+
+os.environ.setdefault("MUJOCO_GL", "egl")
+
+import imageio.v2 as imageio
+import mujoco
+import numpy as np
+from matplotlib import get_data_path
+from PIL import Image, ImageDraw, ImageFont
+
+from fighter.league.arena import STORE, bout, make_arena
+from fighter.league.benchmark import OPPONENTS, selector
+from fighter.league.rollouts import anchors
+
+
+def record(env, name, rival, seed):
+    path = STORE / "dev" / (name.replace("/", "_") + ".json")
+    expected = next(
+        r
+        for r in json.loads(path.read_text())["matches"]
+        if r["rival"] == rival and r["seed"] == seed and r["side"] == 0
+    )
+    env.recording = []
+    _, result = bout(env, selector(name), rival, anchors()[rival], seed, 0)
+    if result != expected or len(env.recording) != result["ticks"]:
+        raise ValueError(f"{name} did not reproduce the measured bout")
+    print(name, result, flush=True)
+    return env.recording
+
+
+def render(model, traces, names, rival, seed, output):
+    w, h = 768, 552
+    fps = 30
+    model.vis.global_.offwidth, model.vis.global_.offheight = w, h
+    data = mujoco.MjData(model)
+    option = mujoco.MjvOption()
+    option.geomgroup[3] = 0
+    # Rendering happens only after both recorded matches have been verified.
+    # Hide the near wall and rail so the support feet remain visible.
+    for i in range(model.ngeom):
+        geom = model.geom(i)
+        if geom.bodyid[0] == 0 and geom.pos[1] < -1.5:
+            geom.rgba[3] = 0
+    camera = mujoco.MjvCamera()
+    camera.distance, camera.azimuth, camera.elevation = 2.55, 101, -23
+    camera.lookat[:] = [0, 0, 0.66]
+    fonts = get_data_path() + "/fonts/ttf/DejaVuSans"
+    title = ImageFont.truetype(fonts + "-Bold.ttf", 25)
+    label = ImageFont.truetype(fonts + ".ttf", 20)
+    small = ImageFont.truetype(fonts + ".ttf", 17)
+    frames = round(max(map(len, traces)) * fps / 50)
+    output.parent.mkdir(exist_ok=True, parents=True)
+    partial = output.with_suffix(".partial.mp4")
+    with (
+        mujoco.Renderer(model, h, w) as renderer,
+        imageio.get_writer(
+            str(partial),
+            fps=fps,
+            codec="libx264",
+            quality=7,
+            macro_block_size=2,
+            ffmpeg_params=["-movflags", "+faststart"],
+        ) as writer,
+    ):
+        for frame in range(frames):
+            tick = min(round(frame * 50 / fps), max(map(len, traces)) - 1)
+            img = Image.new("RGB", (w * 2, h + 148), "#0d1420")
+            draw = ImageDraw.Draw(img)
+            for i, trace in enumerate(traces):
+                pose, score, skills = trace[min(tick, len(trace) - 1)]
+                x = i * w
+                data.qpos[:] = pose
+                mujoco.mj_forward(model, data)
+                camera.lookat[:2] = (pose[:2] + pose[36:38]) * 0.5
+                renderer.update_scene(data, camera, scene_option=option)
+                img.paste(Image.fromarray(renderer.render()), (x, 76))
+                draw.text((x + 24, 14), names[i], font=title, fill="#f3f6fa")
+                draw.text(
+                    (x + 24, 48),
+                    "Red gloves   /   Unitree G1   /   MuJoCo",
+                    font=small,
+                    fill="#9aacc2",
+                )
+                draw.text(
+                    (x + w - 30, 35),
+                    f"{score[0]}    :    {score[1]}",
+                    anchor="rm",
+                    font=title,
+                    fill="#f3f6fa",
+                )
+                for j, (px, color) in enumerate(
+                    ((x + 24, "#72e7cf"), (x + w - 24, "#c6a9ff"))
+                ):
+                    draw.text(
+                        (px, h + 96),
+                        skills[j].replace("_", " ").title(),
+                        anchor="lm" if j == 0 else "rm",
+                        font=label,
+                        fill=color,
+                    )
+            draw.line((w, 0, w, h + 148), fill="#243347", width=3)
+            draw.text(
+                (24, h + 129),
+                f"Development start {seed}   /   {rival.replace('_', ' ')} opponent",
+                anchor="lm",
+                font=small,
+                fill="#9aacc2",
+            )
+            draw.text(
+                (w * 2 - 24, h + 129),
+                f"{(tick + 1) / 50:04.1f} s",
+                anchor="rm",
+                font=small,
+                fill="#9aacc2",
+            )
+            draw.line(
+                (0, h + 146, (frame + 1) * w * 2 / frames, h + 146),
+                fill="#72e7cf",
+                width=3,
+            )
+            writer.append_data(np.asarray(img))
+            if frame == 45:
+                img.save(output.with_suffix(".jpg"))
+    partial.replace(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=52008)
+    parser.add_argument("--rival", choices=OPPONENTS, default="right_kick")
+    parser.add_argument("--player", default="doubleq/step_000063")
+    args = parser.parse_args()
+    env = make_arena()
+    traces = [
+        record(env, name, args.rival, args.seed) for name in ("reference", args.player)
+    ]
+    output = (
+        STORE / f"replay_{args.player.replace('/', '_')}_{args.rival}_{args.seed}.mp4"
+    )
+    method, step = args.player.split("/step_")
+    label = {"doubleq": "Double DQN", "ppo": "PPO", "paired": "Paired"}[method]
+    render(
+        env.world.model,
+        traces,
+        ["Original selector", f"{label}    /    Update {int(step)}"],
+        args.rival,
+        args.seed,
+        output,
+    )
+    print(output, flush=True)
+
+
+if __name__ == "__main__":
+    main()
