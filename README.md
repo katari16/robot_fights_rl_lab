@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 11.05 | 36,036 | 598,809 |
-| doubleq | 11.03 | 34,200 | 353,267 |
-| paired | 10.86 | 34,344 | 486,494 |
+| ppo | 12.05 | 38,844 | 663,344 |
+| doubleq | 12.03 | 37,008 | 381,074 |
+| paired | 11.86 | 37,188 | 517,445 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -31,9 +31,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 16,056 bouts and 8,028 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 21,048 bouts and 10,524 matched choices. Both robots can step during self play.
 
-At update 600, the candidate scored 73.75% across 120 development bouts. The original selector scored 56.67%. The paired 95% interval for the difference was +7.08 to +26.67 percentage points.
+At update 800, the candidate scored 75.42% across 120 development bouts. The original selector scored 59.17%. The paired 95% interval for the difference was +7.50 to +25.42 percentage points.
 
 The retained timing policy is [update 100](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -52,23 +52,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 20 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 21 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against paired/step_000696 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| left_punch then left_punch then right_punch then hold then hold | 2 | 29 | 1 | 51.6% |
-| left_punch then left_punch then hold then hold then right_punch | 0 | 32 | 0 | 50.0% |
-| hold then right_punch then hold | 1 | 30 | 1 | 50.0% |
-| left_punch then left_punch then hold then right_punch | 1 | 29 | 2 | 48.4% |
+| hold then right_punch then hold | 1 | 31 | 0 | 51.6% |
+| left_punch then left_punch then right_punch then hold then hold | 1 | 30 | 1 | 50.0% |
+| left_punch then left_punch then left_punch then hold then hold | 0 | 32 | 0 | 50.0% |
+| left_punch then left_punch then right_punch then hold then guard | 0 | 29 | 3 | 45.3% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_000973 | 49.5% | standard |
-| doubleq | doubleq/step_000924 | 45.7% | standard |
-| paired | paired/step_000941 | 43.2% | standard |
+| ppo | ppo/step_001049 | 40.7% | standard |
+| doubleq | doubleq/step_001000 | 52.4% | standard |
+| paired | paired/step_001018 | 57.1% | standard |
 
 ## Response to kicks
 
