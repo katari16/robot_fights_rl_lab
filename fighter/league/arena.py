@@ -59,7 +59,9 @@ def state(env, side):
             q[other, 7:] / 3,
             v[other, 6:] / 20,
             [q[other, 2]],
-            np.eye(len(ACTIONS))[ACTIONS.index(c.skill)],
+            # The isolated footwork trial adds one unknown action. A legacy
+            # opponent still sees the motion and phase, with no skill bit set.
+            np.asarray([c.skill == name for name in ACTIONS]),
             [phase, w.ready(other)],
             inv.apply(q[other, :3] - q[side, :3]),
             inv.apply(velocities - v[side, :3]).reshape(-1) / 4,
@@ -126,7 +128,9 @@ class Opening:
 
 
 class Frozen:
-    def __init__(self, env, side, weights):
+    def __init__(self, env, side, weights, decide=None):
+        self.decide = decide
+        self.decisions = 0
         self.opening = iter(())
         if isinstance(weights, Opening):
             self.opening = iter(weights.moves)
@@ -146,7 +150,14 @@ class Frozen:
             if self.weights[0].shape[1] == 108
             else state(self.env, self.side)
         )
-        return int(forward(self.weights, obs).argmax()), None
+        scores = forward(self.weights, obs)
+        if self.decide is not None:
+            action = self.decide(obs, scores, self.decisions)
+            self.decisions += 1
+            if not action_masks[action]:
+                raise ValueError("Opponent requested a masked action")
+            return action, None
+        return int(scores.argmax()), None
 
 
 def make_arena(backend="mujoco"):
@@ -156,14 +167,26 @@ def make_arena(backend="mujoco"):
     return env
 
 
-def bout(env, policy, rival, opponent, seed, side, explore=0.0, seconds=30):
+def bout(
+    env,
+    policy,
+    rival,
+    opponent,
+    seed,
+    side,
+    explore=0.0,
+    seconds=30,
+    *,
+    decide=None,
+    opponent_decide=None,
+):
     """Collect complete, variable-duration skill decisions. Terminal targets never bootstrap."""
     if rival in ("scripted", "random"):
         env.opponent_mode = rival
         env.pool = []
     else:
         env.opponent_mode = "snapshot"
-        env.pool = [Frozen(env, 1 - side, opponent)]
+        env.pool = [Frozen(env, 1 - side, opponent, opponent_decide)]
     env.episode_steps = round(seconds / 0.2)
     obs, _ = env.reset(seed=seed, options={"side": side})
     rng = np.random.default_rng(seed + 10000000)
@@ -175,7 +198,9 @@ def bout(env, policy, rival, opponent, seed, side, explore=0.0, seconds=30):
     while True:
         x = state(env, side)
         scores = forward(policy, obs if policy[0].shape[1] == 108 else x)
-        if len(rows) < len(prefix):
+        if decide is not None:
+            action = decide(x, scores, len(rows))
+        elif len(rows) < len(prefix):
             action = prefix[len(rows)]
         elif isinstance(explore, tuple):
             pivot, shift = explore

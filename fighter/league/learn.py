@@ -184,13 +184,17 @@ class DoubleQ:
 class Paired:
     """Learn action rankings from matched counterfactual simulation returns."""
 
-    def __init__(self, reference):
-        self.actor = network(len(ACTIONS))
+    def __init__(self, reference, *, choices=None, initial=None):
+        if choices is None:
+            choices = len(ACTIONS)
+        if initial is None:
+            initial = ACTIONS.index("left_punch")
+        self.actor = network(choices)
         with torch.no_grad():
-            # Start with the strongest fixed policy found on development seeds.
+            # Start with the strongest fixed move or a specified fallback.
             self.actor[-1].weight.zero_()
             self.actor[-1].bias.zero_()
-            self.actor[-1].bias[ACTIONS.index("left_punch")] = 0.55
+            self.actor[-1].bias[initial] = 0.55
             # Give the network resolution within the narrow starting range.
             self.actor[0].weight[:8].zero_()
             self.actor[0].weight[:8, 183] = 15.0

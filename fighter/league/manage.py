@@ -13,7 +13,7 @@ import sys
 import time
 from pathlib import Path
 
-from fighter.league import RUNS, finished, training_complete
+from fighter.league import RUNS, finished, review, training_complete
 
 ROOT = Path(__file__).resolve().parents[2]
 STORE = ROOT / "fighter/output/state_league"
@@ -44,8 +44,13 @@ def recover_stalled(method, now):
     proc = Path("/proc") / str(pid)
     try:
         cmd = (proc / "cmdline").read_bytes().decode().rstrip("\0").split("\0")
+        expected = (
+            ["-m", "fighter.league.timing"]
+            if method == "timing"
+            else ["-m", "fighter.league.train", method]
+        )
         if (
-            cmd[1:] != ["-m", "fighter.league.train", method]
+            cmd[1:] != expected
             or (proc / "cwd").resolve() != ROOT
             or (proc / "exe").resolve() != PYTHON.resolve()
             or os.getpgid(pid) != pid
@@ -190,6 +195,14 @@ def check():
         spawn("dev", [*prefix, "fighter.league.benchmark"])
     if run_gpu:
         spawn("mjlab", [*prefix, "fighter.league.benchmark", "--gpu"])
+    if not final:
+        if (STORE / "timing.enabled").is_file() and not (STORE / "STOP").exists():
+            status = STORE / "timing/status.json"
+            if not session("timing"):
+                spawn("timing", [*prefix, "fighter.league.timing"])
+            elif not status.exists() or now - status.stat().st_mtime > 1500:
+                recover_stalled("timing", now)
+        review.record(STORE, now)
 
 
 def publish():
@@ -271,7 +284,7 @@ def main():
             if complete()
             else "In progress"
         )
-        for name in ("cron", *TRAINERS, "dev", "mjlab", "search"):
+        for name in ("cron", *TRAINERS, "dev", "mjlab", "search", "timing"):
             print(name, "running" if session(name) else "idle")
         if (STORE / "counters.json").exists():
             counters = json.loads((STORE / "counters.json").read_text())
@@ -284,6 +297,7 @@ def main():
             )
         for name in [
             *(m + "/status" for m in TRAINERS),
+            "timing/status",
             "board",
             "mjlab",
             "final",
