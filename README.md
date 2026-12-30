@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 19.92 | 60,804 | 1,211,789 |
-| doubleq | 19.92 | 58,896 | 620,613 |
-| paired | 19.71 | 58,932 | 793,466 |
+| ppo | 20.02 | 61,056 | 1,217,524 |
+| doubleq | 20.00 | 59,112 | 622,975 |
+| paired | 19.80 | 59,148 | 795,388 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -31,9 +31,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 59,976 bouts and 29,988 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 60,072 bouts and 30,036 matched choices. Both robots can step during self play.
 
-At update 2400, the candidate scored 71.25% across 120 development bouts. The original selector scored 60.42%. The paired 95% interval for the difference was +0.83 to +19.58 percentage points.
+At update 2500, the candidate scored 76.25% across 120 development bouts. The original selector scored 61.25%. The paired 95% interval for the difference was +4.99 to +24.58 percentage points.
 
 The retained timing policy is [update 2300](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -56,7 +56,7 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 456 bouts and 102 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 864 bouts and 207 matched choices. Its opening policy stays frozen at update 2300.
 
 At update 12, the challenger scored 65.00% and the frozen opening scored 64.17% in development.
 The frozen opening remains the reference.
