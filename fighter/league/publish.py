@@ -194,6 +194,69 @@ def render(data):
                     else "No timing checkpoint has passed the promotion checks yet.",
                 ]
             )
+    if "approach" in data:
+        lines.extend(
+            [
+                "",
+                "### Timing update 2300",
+                "",
+                "The [self play viewer](https://github.com/katari16/robot_fights_rl_lab/blob/feat/g1-skill-fighter/docs/state_league.md#watch-self-play) uses [timing 2300](timing2300.npz) with [paired 413](paired413.npz). The [mirror matches](timing2300_vs_timing2300.json) use the same policy for both sides.",
+                "",
+                "| Opponents | Policy | Wins | Draws | Losses | Ring exits | Score |",
+                "|:---|:---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for panel, label in (
+            ("standard", "Six standard"),
+            ("duels", "Three with footwork"),
+        ):
+            comparison = data["approach"][panel]
+            for name, row in comparison["results"].items():
+                lines.append(
+                    f"| {label} | {name} | {row['wins']} | {row['draws']} | {row['losses']} | {row['ring_outs']} | {row['score']:.2%} |"
+                )
+        for panel, baseline in (
+            ("standard", "Double DQN 63"),
+            ("duels", "the fixed rule"),
+        ):
+            effect = data["approach"][panel]["paired"]
+            low, high = effect["interval95"]
+            lines.extend(
+                [
+                    "",
+                    f"Relative to {baseline}, timing 2300 scored {effect['delta'] * 100:+.2f} percentage points. The paired 95% interval was {low * 100:+.2f} to {high * 100:+.2f} points.",
+                ]
+            )
+        lines.extend(
+            [
+                "",
+                "Each comparison uses 64 starts and both sides. Only timing 2300 has a step in the standard comparison. Both sides can step in the second comparison, which includes the two contestants as opponents and [timing 1300](timing1300.npz).",
+            ]
+        )
+    if "followup" in data:
+        status = data["followup"]
+        lines.extend(
+            [
+                "",
+                "### Second approach",
+                "",
+                f"The follow up policy has trained on {status['bouts']:,} bouts and {status['comparisons']:,} matched choices. Its opening policy stays frozen at update 2300.",
+            ]
+        )
+        if "followup_eval" in data:
+            check = data["followup_eval"]
+            scores = check["results"]
+            lines.extend(
+                [
+                    "",
+                    f"At update {check['step']}, the challenger scored {scores['candidate']['score']:.2%} and the frozen opening scored {scores['base']['score']:.2%} in development.",
+                ]
+            )
+            lines.append(
+                f"Retained [update {check['best_step']}](followup.npz)."
+                if check["best_step"]
+                else "The frozen opening remains the reference."
+            )
     if "new_starts" in data:
         comparison = data["new_starts"]
         rows = comparison["results"]
@@ -412,6 +475,34 @@ def collect():
             best = evaluation["best_step"]
             if best:
                 files["timing.npz"] = STORE / f"timing/step_{best:06}.npz"
+        checks = STORE / "approach_check"
+        if all((checks / name).is_file() for name in ("standard.json", "duels.json")):
+            data["approach"] = {
+                p: read(f"approach_check/{p}.json") for p in ("standard", "duels")
+            }
+            for step in (1300, 2300):
+                files[f"timing{step}.npz"] = STORE / f"timing/step_{step:06}.npz"
+            for panel in data["approach"].values():
+                for name, row in panel["results"].items():
+                    for rival in row.get("by_opponent", {}):
+                        filename = f"{name}_vs_{rival}.json"
+                        if not re.fullmatch(
+                            r"(rule|timing2300)_vs_[a-z0-9_]+\.json", filename
+                        ):
+                            raise ValueError("Unexpected approach fixture name")
+                        files[filename] = checks / filename
+            files["check_doubleq63.json"] = STORE / "check_doubleq63.json"
+        if (STORE / "followup/status.json").is_file():
+            status = read("followup/status.json")
+            data["followup"] = {
+                k: status[k]
+                for k in ("step", "active_seconds", "bouts", "comparisons", "updated")
+            }
+        if (STORE / "followup/evaluation.json").is_file():
+            evaluation = read("followup/evaluation.json")
+            data["followup_eval"] = evaluation
+            if best_followup := evaluation["best_step"]:
+                files["followup.npz"] = STORE / f"followup/step_{best_followup:06}.npz"
     if (STORE / "response.json").exists():
         data["response"] = read("response.json")
         files["response.npz"] = STORE / "response.npz"

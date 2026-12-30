@@ -71,11 +71,12 @@ def record(store, now):
         "retained": len(counters.get("archive", [])),
         "flags": flags,
     }
-    if (store / "timing/status.json").is_file():
-        status = read("timing/status")
-        review["timing"] = {k: status[k] for k in ("bouts", "comparisons", "step")}
-        if status["step"] <= previous.get("timing", {}).get("step", 0):
-            flags.append("Timing learner did not advance")
+    for method in ("timing", "followup"):
+        if (store / method / "status.json").is_file():
+            status = read(method + "/status")
+            review[method] = {k: status[k] for k in ("bouts", "comparisons", "step")}
+            if status["step"] <= previous.get(method, {}).get("step", 0):
+                flags.append(method.capitalize() + " learner did not advance")
     path = folder / name
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(review, indent=2, allow_nan=False) + "\n")

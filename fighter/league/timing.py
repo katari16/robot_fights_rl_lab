@@ -44,6 +44,7 @@ class Approach:
         if not self.pending:
             return original
         if self.choice == 1:
+            self.pending = index <= 3
             return 0 if index <= 3 else original
         delay = int(OPTIONS[self.choice][4:])
         if x[183] < 0.60 or abs(x[184]) > 0.35:
@@ -181,21 +182,26 @@ def promote(challenger, incumbent, base):
     )
 
 
-def evaluate(pool, fixed, actor, step, spec):
-    latest = OUT / "evaluation.json"
-    previous = json.loads(latest.read_text()) if latest.exists() else {}
-    best = previous.get("best_step", 0)
-    players = {"base": None, "candidate": actor}
-    if best:
-        players["incumbent"] = load_policy(OUT / f"step_{best:06}.npz", spec)
-    opponents = {
+def evaluation_opponents(fixed):
+    return {
         "delayed": None,
         "parent": None,
         "previous": fixed["previous"],
         "left_punch": fixed["left_punch"],
         "right_kick": fixed["right_kick"],
     }
-    block = EVALUATION + step * 20
+
+
+def evaluate(pool, fixed, actor, step, spec, experiment):
+    out = experiment.OUT
+    opponents = experiment.evaluation_opponents(fixed)
+    latest = out / "evaluation.json"
+    previous = json.loads(latest.read_text()) if latest.exists() else {}
+    best = previous.get("best_step", 0)
+    players = {"base": None, "candidate": actor}
+    if best:
+        players["incumbent"] = load_policy(out / f"step_{best:06}.npz", spec)
+    block = experiment.EVALUATION + step * 20
     rows = {name: [] for name in players}
     for rival, weights in opponents.items():
         if (STORE / "STOP").exists():
@@ -206,9 +212,9 @@ def evaluate(pool, fixed, actor, step, spec):
             for seed in range(block, block + 12)
             for side in range(2)
         ]
-        results = pool.map_async(play, jobs, chunksize=1).get(timeout=1200)
+        results = pool.map_async(experiment.play, jobs, chunksize=1).get(timeout=1200)
         # A long evaluation still reports progress to the trainer watchdog.
-        (OUT / "status.json").touch(exist_ok=True)
+        (out / "status.json").touch(exist_ok=True)
         for i, name in enumerate(players):
             rows[name].extend(r for _, r in results[24 * i : 24 * (i + 1)])
     candidate, base = rows["candidate"], rows["base"]
@@ -230,7 +236,7 @@ def evaluate(pool, fixed, actor, step, spec):
             for rival in opponents
         },
     }
-    write_json(OUT / f"eval_{step:06}.json", {"summary": result, "matches": rows})
+    write_json(out / f"eval_{step:06}.json", {"summary": result, "matches": rows})
     write_json(latest, result)
     print(
         "Timing check",
@@ -242,25 +248,35 @@ def evaluate(pool, fixed, actor, step, spec):
     )
 
 
-def train(workers=24, batch=24, batches=None):
+def train(workers=24, batch=24, batches=None, *, experiment=None):
+    if experiment is None:
+        import sys
+
+        experiment = sys.modules[__name__]
+    out = experiment.OUT
     if batch % 4 or batch < 4 or batch > 400 or workers < 1:
         raise ValueError(
             "Use positive workers and batches of 4 to 400, divisible by four"
         )
-    OUT.mkdir(parents=True, exist_ok=True)
-    with (OUT / "lock").open("a") as lock:
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / "lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         if (STORE / "STOP").exists() or training_complete(STORE):
             return
-        run(workers, batch, batches)
+        run(workers, batch, batches, experiment)
 
 
-def run(workers, batch, batches):
+def setup():
     global _env, _parent
     f.qualified()
     _env = f.arena()
     _parent = exported(PARENT)
-    spec = signature()
+    return signature()
+
+
+def run(workers, batch, batches, experiment):
+    out = experiment.OUT
+    spec = experiment.setup()
     with multiprocessing.get_context("fork").Pool(workers) as pool:
         import torch
 
@@ -270,7 +286,7 @@ def run(workers, batch, batches):
         torch.manual_seed(31243)
         fixed = anchors()
         learner = Paired(None, choices=len(OPTIONS), initial=0)
-        resume = OUT / "resume.pt"
+        resume = out / "resume.pt"
         step = bouts = comparisons = 0
         elapsed = 0.0
         if resume.exists():
@@ -281,24 +297,26 @@ def run(workers, batch, batches):
             torch.set_rng_state(ck["rng"])
             step, bouts, comparisons, elapsed = ck["counters"]
             del ck
-        print("Timing training from batch", step, flush=True)
+        print(out.name, "training from batch", step, flush=True)
         end = step + batches if batches is not None else None
         while not (STORE / "STOP").exists() and not training_complete(STORE):
             if step and (step == 12 or step % 100 == 0):
-                evaluation = OUT / "evaluation.json"
+                evaluation = out / "evaluation.json"
                 if (
                     not evaluation.exists()
                     or json.loads(evaluation.read_text())["step"] < step
                 ):
                     actor = weights(learner.actor)
-                    save_policy(OUT / f"step_{step:06}.npz", actor, spec)
-                    evaluate(pool, fixed, actor, step, spec)
+                    save_policy(out / f"step_{step:06}.npz", actor, spec)
+                    evaluate(pool, fixed, actor, step, spec, experiment)
                     continue
             if end is not None and step >= end:
                 break
             start = time.monotonic()
-            jobs = list(tasks(weights(learner.actor), fixed, batch, step))
-            results = pool.map_async(play, jobs, chunksize=1).get(timeout=1200)
+            jobs = list(experiment.tasks(weights(learner.actor), fixed, batch, step))
+            results = pool.map_async(experiment.play, jobs, chunksize=1).get(
+                timeout=1200
+            )
             episodes, matches = zip(*results, strict=True)
             metrics = learner.update(episodes)
             comparisons += metrics["comparisons"]
@@ -333,14 +351,20 @@ def run(workers, batch, batches):
                     tmp,
                 )
                 tmp.replace(resume)
-            write_json(OUT / "status.json", status)
+            write_json(out / "status.json", status)
             print(json.dumps(status), flush=True)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def main(experiment=None):
+    parser = argparse.ArgumentParser(
+        description=experiment.__doc__ if experiment else __doc__
+    )
     parser.add_argument("--workers", type=int, default=24)
     parser.add_argument("--batch", type=int, default=24)
     parser.add_argument("--batches", type=int)
     args = parser.parse_args()
-    train(args.workers, args.batch, args.batches)
+    train(args.workers, args.batch, args.batches, experiment=experiment)
+
+
+if __name__ == "__main__":
+    main()

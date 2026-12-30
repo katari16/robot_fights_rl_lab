@@ -21,6 +21,7 @@ PYTHON = ROOT / "fighter/.venv/bin/python"
 CRON = STORE / "supercronic"
 DIGEST = "e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
 TRAINERS = RUNS
+AUXILIARY = ("timing", "followup")
 
 
 def recover_stalled(method, now):
@@ -45,8 +46,8 @@ def recover_stalled(method, now):
     try:
         cmd = (proc / "cmdline").read_bytes().decode().rstrip("\0").split("\0")
         expected = (
-            ["-m", "fighter.league.timing"]
-            if method == "timing"
+            ["-m", "fighter.league." + method]
+            if method in AUXILIARY
             else ["-m", "fighter.league.train", method]
         )
         if (
@@ -196,12 +197,17 @@ def check():
     if run_gpu:
         spawn("mjlab", [*prefix, "fighter.league.benchmark", "--gpu"])
     if not final:
-        if (STORE / "timing.enabled").is_file() and not (STORE / "STOP").exists():
-            status = STORE / "timing/status.json"
-            if not session("timing"):
-                spawn("timing", [*prefix, "fighter.league.timing"])
+        for method in AUXILIARY:
+            if (
+                not (STORE / (method + ".enabled")).is_file()
+                or (STORE / "STOP").exists()
+            ):
+                continue
+            status = STORE / method / "status.json"
+            if not session(method):
+                spawn(method, [*prefix, "fighter.league." + method])
             elif not status.exists() or now - status.stat().st_mtime > 1500:
-                recover_stalled("timing", now)
+                recover_stalled(method, now)
         review.record(STORE, now)
 
 
@@ -284,7 +290,7 @@ def main():
             if complete()
             else "In progress"
         )
-        for name in ("cron", *TRAINERS, "dev", "mjlab", "search", "timing"):
+        for name in ("cron", *TRAINERS, "dev", "mjlab", "search", *AUXILIARY):
             print(name, "running" if session(name) else "idle")
         if (STORE / "counters.json").exists():
             counters = json.loads((STORE / "counters.json").read_text())
@@ -297,7 +303,7 @@ def main():
             )
         for name in [
             *(m + "/status" for m in TRAINERS),
-            "timing/status",
+            *(m + "/status" for m in AUXILIARY),
             "board",
             "mjlab",
             "final",
