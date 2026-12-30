@@ -38,7 +38,9 @@ def record(env, name, rival, seed, checkpoint=None):
     return env.recording
 
 
-def render(model, traces, names, rival, seed, output):
+def render(
+    model, traces, names, rival, seed, output, *, poster_frame=45, panel="Development"
+):
     w, h = 768, 552
     fps = 30
     model.vis.global_.offwidth, model.vis.global_.offheight = w, h
@@ -111,7 +113,7 @@ def render(model, traces, names, rival, seed, output):
             draw.line((w, 0, w, h + 148), fill="#243347", width=3)
             draw.text(
                 (24, h + 129),
-                f"Development start {seed}   /   {rival.replace('_', ' ')} opponent",
+                f"{panel} start {seed}   /   {rival.replace('_', ' ')} opponent",
                 anchor="lm",
                 font=small,
                 fill="#9aacc2",
@@ -129,7 +131,7 @@ def render(model, traces, names, rival, seed, output):
                 width=3,
             )
             writer.append_data(np.asarray(img))
-            if frame == 45:
+            if frame == poster_frame:
                 img.save(output.with_suffix(".jpg"))
     partial.replace(output)
 

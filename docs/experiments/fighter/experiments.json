@@ -161,6 +161,27 @@
       "video": "10-agile-1024-sampled.mp4",
       "poster": "10-agile-1024-sampled.poster.jpg",
       "caption": "First 12 seconds of the same seed 4001, side 0. Red samples the trained distribution; blue uses the cyclic opponent. This records a physical rollout, not kinematic playback."
+    },
+    {
+      "stage": "MuJoCo · Double DQN update 63",
+      "title": "Selecting skills from simulator state",
+      "note": "The selector sees both robots and chooses when a skill finishes. It scored 81.25% on 768 additional bouts, compared with 78.39% for a fixed left punch. The strongest learners still drew all 48 bouts against each other.",
+      "video": "league-doubleq63.mp4",
+      "poster": "league-doubleq63.jpg",
+      "caption": "Start 52008 against a kicking opponent. We chose this example because the trained selector switches skills. The original drew 1 to 1 and Double DQN won 7 to 5."
+    },
+    {
+      "stage": "MuJoCo · Paired update 413",
+      "title": "Closing the gap after a punch",
+      "note": "After the first exchange the robots often stood beyond reach. A short forward step passed 12 recovery checks. We tried four timings. Waiting 1.6 seconds before stepping worked best against a copy of the original selector. On 64 additional starts from both sides the rule won 51, drew 68 and lost nine. Across six other opponents its advantage was uncertain.",
+      "video": "league-footwork.mp4",
+      "poster": "league-footwork.jpg",
+      "caption": "Start 362137. Red uses the same selector in both views. The fixed rule on the right turned a scoreless draw into a 6 to 0 win. This is a selected example."
+    },
+    {
+      "stage": "MuJoCo · Timing update 12",
+      "title": "Learning when to approach",
+      "note": "The new learner tries a different delay on the same opening and compares the final returns. Both robots can step during self play. The first checkpoint scored 58.3% over 120 bouts against five practice opponents. The original scored 61.3%. We kept the original and continued training."
     }
   ]
 }
