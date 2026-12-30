@@ -90,6 +90,22 @@ class ImprovementTests(unittest.TestCase):
             train.write_json(path, candidate)
             result = response.compare_leader()
             self.assertEqual(result["vs_left"][candidate["player"]]["delta"], 0)
+            checkpoint = Path(d) / "paired/step_000696.npz"
+            checkpoint.parent.mkdir()
+            train.export(checkpoint, constant("left_punch"))
+
+            def simulated(pool, policy, rivals, seeds):
+                return {
+                    "paired/step_000696": [r for r in matches if r["rival"] in rivals]
+                }
+
+            with patch.object(response, "play", side_effect=simulated) as play:
+                joint = response.compare_leader(object(), include_paired=True)
+                self.assertEqual(joint["vs_doubleq"]["delta"], 0)
+                self.assertEqual(play.call_count, len(response.OPPONENTS))
+                (Path(d) / "check_paired696.json").unlink()
+                response.compare_leader(object(), include_paired=True)
+                self.assertEqual(play.call_count, len(response.OPPONENTS))
             train.write_json(path, {**candidate, "matches": matches[1:] + matches[1:2]})
             with self.assertRaisesRegex(ValueError, "fixtures"):
                 response.compare_leader()

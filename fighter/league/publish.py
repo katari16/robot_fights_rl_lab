@@ -140,6 +140,60 @@ def render(data):
                 "Each dot shows a tested checkpoint on the same 144 development bouts. Lines connect observations. The tables below retain each method’s best eligible checkpoint.",
             ]
         )
+    if "footwork" in data:
+        step = data["footwork"]
+        lines.extend(
+            [
+                "",
+                "## Step timing in MuJoCo",
+                "",
+                "The original selector is [paired update 413](paired413.npz). The challenger can take one forward step after the opening exchange. The comparison uses a fixed timing rule. Only the challenger has the extra move.",
+                "",
+                "| Opponents | Selector | Wins | Draws | Losses | Score | Steps |",
+                "|:---|:---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for key, label in (
+            ("confirm", "Paired 413"),
+            ("replication", "Paired 413 on new starts"),
+            ("panel", "Six opponents"),
+        ):
+            for name, title in (("base", "Original"), ("timed8", "Delayed step")):
+                row = step[key][name]
+                lines.append(
+                    f"| {label} | {title} | {row['wins']} | {row['draws']} | {row['losses']} | {row['score']:.2%} | {row['steps']} |"
+                )
+        lines.extend(
+            [
+                "",
+                "Each start was played from both sides. The [first comparison](step_confirm.json), [repeat on 64 new starts](step_replication.json) and [six opponent panel](step_panel.json) are separate from the main league.",
+            ]
+        )
+    if "timing" in data:
+        status = data["timing"]
+        lines.extend(
+            [
+                "",
+                "### Learned timing",
+                "",
+                f"The separate timing policy has trained on {status['bouts']:,} bouts and {status['comparisons']:,} matched choices. Both robots can step during self play.",
+            ]
+        )
+        if "timing_eval" in data:
+            check = data["timing_eval"]
+            rows = check["results"]
+            effect = check["vs_base"]
+            low, high = effect["interval95"]
+            lines.extend(
+                [
+                    "",
+                    f"At update {check['step']}, the candidate scored {rows['candidate']['score']:.2%} across {rows['candidate']['bouts']} development bouts. The original selector scored {rows['base']['score']:.2%}. The paired 95% interval for the difference was {low * 100:+.2f} to {high * 100:+.2f} percentage points.",
+                    "",
+                    f"The retained timing policy is [update {check['best_step']}](timing.npz). It requires the timing runner and paired413.npz."
+                    if check["best_step"]
+                    else "No timing checkpoint has passed the promotion checks yet.",
+                ]
+            )
     if "new_starts" in data:
         comparison = data["new_starts"]
         rows = comparison["results"]
@@ -148,7 +202,7 @@ def render(data):
                 "",
                 "## Additional starts",
                 "",
-                "We froze the development leader at Double DQN update 63 and compared it with two simple policies on 64 new starts. Each played both sides against all six opponents. These matches stay outside checkpoint selection and the final test.",
+                "Each selector played both sides against all six opponents on 64 additional starts. These matches stay outside checkpoint selection and the final test.",
                 "",
                 "| Selector | Wins | Draws | Losses | Score | Change from fixed left punch | Paired 95% interval |",
                 "|:---|---:|---:|---:|---:|---:|:---|",
@@ -163,6 +217,15 @@ def render(data):
                 interval = f"{low * 100:+.2f} to {high * 100:+.2f} pp"
             lines.append(
                 f"| {name} | {row['wins']} | {row['draws']} | {row['losses']} | {row['score']:.2%} | {difference} | {interval} |"
+            )
+        if "vs_doubleq" in comparison:
+            effect = comparison["vs_doubleq"]
+            low, high = effect["interval95"]
+            lines.extend(
+                [
+                    "",
+                    f"[Paired update 696](paired696.npz) scored {effect['delta'] * 100:+.2f} percentage points relative to [Double DQN update 63](doubleq63.npz). The paired 95% interval was {low * 100:+.2f} to {high * 100:+.2f} points.",
+                ]
             )
     if "counters" in data:
         search = data["counters"]
@@ -331,6 +394,24 @@ def collect():
     if (STORE / "audit.json").exists():
         data["audit"] = read("audit.json")["summary"]
     files = {}
+    if (STORE / "footwork.json").exists():
+        data["footwork"] = read("footwork.json")
+        files["paired413.npz"] = STORE / "paired/step_000413.npz"
+        for panel in ("compare", "confirm", "panel", "replication"):
+            filename = "step_" + panel + ".json"
+            files[filename] = STORE / filename
+        if (STORE / "timing/status.json").exists():
+            status = read("timing/status.json")
+            data["timing"] = {
+                k: status[k]
+                for k in ("step", "active_seconds", "bouts", "comparisons", "updated")
+            }
+        if (STORE / "timing/evaluation.json").exists():
+            evaluation = read("timing/evaluation.json")
+            data["timing_eval"] = evaluation
+            best = evaluation["best_step"]
+            if best:
+                files["timing.npz"] = STORE / f"timing/step_{best:06}.npz"
     if (STORE / "response.json").exists():
         data["response"] = read("response.json")
         files["response.npz"] = STORE / "response.npz"
@@ -341,6 +422,9 @@ def collect():
     if (STORE / "new_starts.json").exists():
         data["new_starts"] = read("new_starts.json")
         files["doubleq63.npz"] = STORE / "doubleq/step_000063.npz"
+        if (STORE / "paired_starts.json").exists():
+            data["new_starts"] = read("paired_starts.json")
+            files["paired696.npz"] = STORE / "paired/step_000696.npz"
     for m in TRAINERS:
         status = read(m + "/status.json")
         data["training"][m] = {

@@ -2,6 +2,7 @@
 
 import argparse
 import fcntl
+import hashlib
 import json
 
 from fighter.league.arena import ACTIONS, STORE, constant, exported
@@ -100,22 +101,40 @@ def replicate(pool):
     write_json(STORE / "replication.json", summary)
 
 
-def compare_leader(pool=None):
-    """Compare the preselected Double DQN snapshot on the same fixtures."""
-    player = "doubleq/step_000063"
-    saved = STORE / "check_doubleq63.json"
+def compare_leader(pool=None, *, include_paired=False):
+    """Compare frozen development leaders on the same additional starts."""
+    player = "paired/step_000696" if include_paired else "doubleq/step_000063"
+    saved = STORE / (
+        "check_paired696.json" if include_paired else "check_doubleq63.json"
+    )
     if not saved.exists():
         if pool is None:
             raise FileNotFoundError(saved)
-        policy = {player: exported(STORE / (player + ".npz"))}
+        checkpoint = STORE / (player + ".npz")
+        policy = {player: exported(checkpoint)}
+        digest = hashlib.sha256(checkpoint.read_bytes()).hexdigest()
         matches = []
         for rival in OPPONENTS:
-            matches.extend(play(pool, policy, [rival], REPLICATION)[player])
+            if (STORE / "STOP").exists():
+                raise SystemExit
+            part = STORE / (saved.stem + "_" + rival + ".json")
+            panel = json.loads(part.read_text()) if part.exists() else {}
+            if panel.get("sha256") != digest or panel.get("seeds") != list(REPLICATION):
+                rows = play(pool, policy, [rival], REPLICATION)[player]
+                panel = {"sha256": digest, "seeds": list(REPLICATION), "matches": rows}
+                write_json(part, panel)
+            matches.extend(panel["matches"])
+            print("Checked", player, rival, len(matches), flush=True)
         write_json(saved, {"player": player, "matches": matches})
     candidate = json.loads(saved.read_text())
     if candidate["player"] != player:
         raise ValueError("Unexpected selector")
     rows = json.loads((STORE / "replication_matches.json").read_text())
+    if include_paired:
+        original = json.loads((STORE / "check_doubleq63.json").read_text())
+        if original["player"] != "doubleq/step_000063":
+            raise ValueError("Missing original comparison")
+        rows[original["player"]] = original["matches"]
     rows[player] = candidate["matches"]
     expected = {
         (seed, rival, side)
@@ -135,7 +154,11 @@ def compare_leader(pool=None):
             if k != "left_punch"
         },
     }
-    write_json(STORE / "new_starts.json", summary)
+    if include_paired:
+        summary["vs_doubleq"] = paired(rows[player], rows["doubleq/step_000063"])
+    write_json(
+        STORE / ("paired_starts.json" if include_paired else "new_starts.json"), summary
+    )
     return summary
 
 
@@ -144,6 +167,7 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--replicate", action="store_true")
     mode.add_argument("--compare-leader", action="store_true")
+    mode.add_argument("--compare-paired", action="store_true")
     parser.add_argument("--workers", type=int, default=48)
     args = parser.parse_args()
     if args.workers < 1:
@@ -155,8 +179,8 @@ def main():
         return
     pool = Bouts(args.workers)
     try:
-        if args.compare_leader:
-            print(compare_leader(pool)["vs_left"])
+        if args.compare_leader or args.compare_paired:
+            print(compare_leader(pool, include_paired=args.compare_paired)["vs_left"])
         elif args.replicate:
             replicate(pool)
         else:
