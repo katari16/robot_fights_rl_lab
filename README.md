@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 0.16 | 540 | 4,522 |
-| doubleq | 0.16 | 576 | 5,596 |
-| paired | 0.01 | 36 | 295 |
+| ppo | 0.23 | 720 | 5,996 |
+| doubleq | 0.23 | 792 | 7,519 |
+| paired | 0.09 | 288 | 2,346 |
 
 ## First checkpoint check in MuJoCo
 
@@ -26,6 +26,22 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 | reference | 144 | 17 | 74 | 53 | 37.5% | 0.0% | 1.13 | 1.73 |
 | right_kick | 144 | 9 | 77 | 58 | 33.0% | 0.0% | 1.49 | 2.10 |
 | right_punch | 144 | 46 | 46 | 52 | 47.9% | 0.0% | 1.24 | 1.49 |
+
+## MuJoCo development
+
+| Selector | Bouts | Wins | Draws | Losses | Score | Falls | Points for | Points against |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| reference | 144 | 17 | 74 | 53 | 37.5% | 0.0% | 1.13 | 1.73 |
+| left_punch | 144 | 96 | 43 | 5 | 81.6% | 0.0% | 2.31 | 0.56 |
+| doubleq/step_000001 | 144 | 46 | 48 | 50 | 48.6% | 0.0% | 1.24 | 1.48 |
+| ppo/step_000010 | 144 | 46 | 46 | 52 | 47.9% | 0.0% | 1.24 | 1.49 |
+
+| Selector | Hold | Guard | Left punch | Right punch | Right kick |
+|:---|---:|---:|---:|---:|---:|
+| reference | 0 | 0 | 0 | 1008 | 144 |
+| left_punch | 0 | 0 | 1148 | 0 | 0 |
+| doubleq/step_000001 | 0 | 0 | 84 | 984 | 77 |
+| ppo/step_000010 | 0 | 0 | 0 | 1152 | 0 |
 
 ## mjlab cross check
 
