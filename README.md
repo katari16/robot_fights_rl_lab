@@ -6,9 +6,9 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 0.25 | 792 | 6,574 |
-| doubleq | 0.25 | 864 | 8,147 |
-| paired | 0.10 | 324 | 2,641 |
+| ppo | 0.32 | 1,044 | 8,598 |
+| doubleq | 0.33 | 1,152 | 10,651 |
+| paired | 0.17 | 576 | 4,684 |
 
 ## First checkpoint check in MuJoCo
 
@@ -52,6 +52,16 @@ Frozen GigaBrain controllers in contact physics. Each learner targets 52 active 
 | doubleq/step_000001 | 8 | 3 | 2 | 3 | 50.0% | 0.0% | 1.25 | 1.25 |
 | ppo/step_000001 | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.50 | 0.75 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
+
+## Development matches between learners
+
+Results are from the first selector’s perspective.
+
+| First selector | Opponent | Wins | Draws | Losses | Score |
+|:---|:---|---:|---:|---:|---:|
+| ppo/step_000010 | doubleq/step_000011 | 0 | 0 | 16 | 0.0% |
+| ppo/step_000010 | paired/step_000001 | 0 | 0 | 16 | 0.0% |
+| doubleq/step_000011 | paired/step_000001 | 0 | 15 | 1 | 46.9% |
 
 Development scores are used for checkpoint selection. The final test is pending.
 

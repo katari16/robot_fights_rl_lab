@@ -747,6 +747,44 @@
       "wins": 17
     }
   },
+  "crossplay": [
+    {
+      "bouts": 16,
+      "conceded_per_bout": 3.5,
+      "draws": 0,
+      "fall_rate": 0.0,
+      "first": "ppo/step_000010",
+      "losses": 16,
+      "points_per_bout": 0.0,
+      "score": 0.0,
+      "second": "doubleq/step_000011",
+      "wins": 0
+    },
+    {
+      "bouts": 16,
+      "conceded_per_bout": 3.6875,
+      "draws": 0,
+      "fall_rate": 0.0,
+      "first": "ppo/step_000010",
+      "losses": 16,
+      "points_per_bout": 0.0,
+      "score": 0.0,
+      "second": "paired/step_000001",
+      "wins": 0
+    },
+    {
+      "bouts": 16,
+      "conceded_per_bout": 0.4375,
+      "draws": 15,
+      "fall_rate": 0.0,
+      "first": "doubleq/step_000011",
+      "losses": 1,
+      "points_per_bout": 0.375,
+      "score": 0.46875,
+      "second": "paired/step_000001",
+      "wins": 0
+    }
+  ],
   "evaluations": {
     "First checkpoint check in MuJoCo": {
       "doubleq": {
@@ -1856,28 +1894,28 @@
   },
   "training": {
     "doubleq": {
-      "active_seconds": 908.5,
-      "bouts": 864,
-      "decisions": 8147,
-      "step": 24,
-      "ticks": 1292970,
-      "updated": 1798596977
+      "active_seconds": 1180.39,
+      "bouts": 1152,
+      "decisions": 10651,
+      "step": 32,
+      "ticks": 1724940,
+      "updated": 1798597285
     },
     "paired": {
-      "active_seconds": 355.53,
-      "bouts": 324,
-      "decisions": 2641,
-      "step": 9,
-      "ticks": 486000,
-      "updated": 1798596957
+      "active_seconds": 615.69,
+      "bouts": 576,
+      "decisions": 4684,
+      "step": 16,
+      "ticks": 864000,
+      "updated": 1798597257
     },
     "ppo": {
-      "active_seconds": 910.6,
-      "bouts": 792,
-      "decisions": 6574,
-      "step": 22,
-      "ticks": 1188000,
-      "updated": 1798596979
+      "active_seconds": 1166.94,
+      "bouts": 1044,
+      "decisions": 8598,
+      "step": 29,
+      "ticks": 1566000,
+      "updated": 1798597260
     }
   }
 }
