@@ -187,6 +187,22 @@
       "stage": "MuJoCo · Paired update 696",
       "title": "Checking the development leader",
       "note": "The five skill learner reached 85.1% on 12 development starts. On 64 additional starts it scored 78.19%, behind Double DQN at 81.25%. Repeated kicks and random actions accounted for most of the gap. We kept Double DQN as the practice reference. The final evaluation is still reserved."
+    },
+    {
+      "stage": "MuJoCo · Timing update 2300",
+      "title": "Learning when to step",
+      "note": "Against three opponents with footwork, learned timing scored 56.51% and the fixed delay scored 37.50% over 384 bouts each. Against the six standard opponents, timing scored 83.85% and left the ring twice against repeated kicks.",
+      "video": "league-timing.mp4",
+      "poster": "league-timing.jpg",
+      "caption": "Selected start 365024. Red lost 1 to 4 with the fixed delay and won 6 to 0 with learned timing. Blue used the fixed rule in both views."
+    },
+    {
+      "stage": "MuJoCo · Self play",
+      "title": "Watching the same policy on both sides",
+      "note": "Two copies of timing 2300 drew 120 of 128 mirrored bouts. We kept the opening frozen and trained one later decision when a G1 is level or behind and outside striking range. The first check gained 0.83 percentage points. The interval included zero, so we kept the original policy.",
+      "video": "league-selfplay.mp4",
+      "poster": "league-selfplay.jpg",
+      "caption": "Selected start 365006. Blue won 4 to 3. The mjswan viewer starts on this bout and can replay each scoring contact."
     }
   ]
 }

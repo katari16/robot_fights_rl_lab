@@ -4,6 +4,35 @@
 
 Can a selector beat the best single move? The GigaBrain controller stays frozen. Both robots start upright, facing each other at 0.55 to 0.75 m. The main league keeps five skills so we can compare the full training run. A separate experiment adds one forward step.
 
+## Watch self play
+
+[![Self play viewer with the two current skills, score and contact timeline](experiments/fighter/selfplay-viewer.png)](experiments/fighter/league-selfplay.mp4)
+
+[Watch the opening bout](experiments/fighter/league-selfplay.mp4) or run the viewer below. Both G1s use the same weights. Each has its own observations, timing decision and GigaBrain controller. The simulator samples both decisions before applying either command.
+
+The first bout uses timing update 2300 on start 365006. Blue won 4 to 3. We picked it for the visible exchanges. The other starts include long draws. Use **Next bout** to advance, **Replay** to repeat the same start, or click a scoring contact to watch from one second before it landed. The policy menu changes both sides and keeps the seed. It also lists local development leaders when their checkpoints are available.
+
+If the viewer is already running on `hans-dev`, run this on your laptop and open [localhost:18773](http://127.0.0.1:18773).
+
+```bash
+ssh -N -L 18773:127.0.0.1:18773 hans-dev
+```
+
+For a new installation, complete the [GigaBrain setup](fighter.md#run-the-live-demo) and run these commands from the repository root. Skip the downloads if the two pinned checkpoints are already present.
+
+```bash
+set -e
+git fetch origin state-league-results
+d=fighter/output/state_league
+mkdir -p "$d/paired" "$d/timing"
+git show FETCH_HEAD:paired413.npz > "$d/paired/step_000413.npz"
+git show FETCH_HEAD:timing2300.npz > "$d/timing/step_002300.npz"
+fighter/.venv/bin/python -m fighter.league.footwork pushes
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 fighter/.venv/bin/python -m fighter.league.spectate --no-browser
+```
+
+Open [the viewer](http://127.0.0.1:18773) on the same machine or use the tunnel above. Python simulates new starts in MuJoCo at 200 Hz. The controller runs at 50 Hz. The server streams poses in half second batches and caches the last eight matches. mjswan plays those poses at the chosen speed. Rewinding and slow motion leave the simulation unchanged. The viewer runs separate matches and does not change training.
+
 ## Closing the distance
 
 [![Red G1 with and without a step after the first exchange](experiments/fighter/league-footwork.jpg)](experiments/fighter/league-footwork.mp4)
@@ -34,6 +63,41 @@ We replay the same opening with two choices. The training signal is the differen
 
 At update 12 the policy won 42, drew 56 and lost 22 against five practice opponents. It scored 58.3% to the original selector's 61.3%. We kept the original. Every 100 updates we compare on new starts. A candidate must avoid falls and ring exits and have a positive lower bound against both the original and the retained policy. These repeated checks guide development. They use separate starts from the three main runs.
 
+## Timing results
+
+[![The fixed delay and the learned timing policy on the same start](experiments/fighter/league-timing.jpg)](experiments/fighter/league-timing.mp4)
+
+[Watch the comparison](experiments/fighter/league-timing.mp4). On start 365024, red lost 1 to 4 with the fixed delay. Waiting 1 second instead of 1.6 seconds changed the exchange and red won 6 to 0. This is a selected example. The [replay script](../fighter/league/timing_replay.py) checks the actions and score against each saved bout before rendering.
+
+We froze timing update 2300 and played both sides on 64 starts per opponent. A win counts as one point and a draw as half. We resampled starts together across sides and opponents for the paired intervals.
+
+| Opponents | Policy | Wins | Draws | Losses | Score | Ring exits |
+|:---|:---|---:|---:|---:|---:|---:|
+| Six standard | Double DQN 63 | 509 | 230 | 29 | 81.25% | 0 |
+| Six standard | Timing 2300 | 572 | 144 | 52 | 83.85% | 2 |
+| Three with footwork | Fixed rule | 39 | 210 | 135 | 37.50% | 0 |
+| Three with footwork | Timing 2300 | 78 | 278 | 28 | 56.51% | 0 |
+
+Against the six standard opponents, timing gained 2.60 percentage points with a 95% interval of +0.07 to +5.21. It also lost more often and left the ring twice against repeated kicks. Only the timing policy could step. This comparison changes both the policy and the available moves.
+
+With footwork available to everyone, both contestants faced the fixed rule, timing 1300 and timing 2300. Timing gained 19.01 points with an interval of +12.37 to +25.65. Against the rule alone it won 64, drew 49 and lost 15. Against timing 1300 it won 10, drew 109 and lost 9. Against itself it drew 120 of 128 bouts. These panels are separate from the final league test. [Match records and weights](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
+
+In 21 of the 26 scoreless draws against the rule, the opponent was at least 0.70 m ahead at a decision between 8 and 21 seconds. The [follow up experiment](../fighter/league/followup.py) keeps update 2300 frozen. It offers one more timing choice between 9 and 23 seconds if the robot is level or behind, the opponent is at least 0.70 m ahead and the lateral offset is at most 0.35 m. The first check scored 65.00% against 64.17% for the frozen policy. Its paired interval ran from −5.00 to +7.50 points, so we kept the frozen policy.
+
+To reproduce the two videos or run the [two evaluation panels](../fighter/league/approach_check.py), use the same setup as the self play viewer. The standard comparison reads the saved Double DQN results. The duels and follow up learner also require timing 1300.
+
+```bash
+git fetch origin state-league-results
+d=fighter/output/state_league
+git show FETCH_HEAD:timing1300.npz > "$d/timing/step_001300.npz"
+git show FETCH_HEAD:check_doubleq63.json > "$d/check_doubleq63.json"
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+fighter/.venv/bin/python -m fighter.league.timing_replay --self-play
+fighter/.venv/bin/python -m fighter.league.timing_replay
+fighter/.venv/bin/python -m fighter.league.approach_check standard
+fighter/.venv/bin/python -m fighter.league.approach_check duels
+```
+
 ## Practice with footwork
 
 Complete the [GigaBrain setup](fighter.md#run-the-live-demo). From the repository root, fetch the frozen parent, run the recovery checks and start mjswan.
@@ -60,7 +124,7 @@ done
 fighter/.venv/bin/python -m fighter.league.step_replay
 ```
 
-For a short training run use `fighter/.venv/bin/python -m fighter.league.timing --batches 2`. For the full schedule, create `fighter/output/state_league/timing.enabled` after the recovery checks. The supervisor starts 24 additional CPU workers, resumes from saved batches and stops the timing experiment when the three main runs finish training. The same STOP file pauses all four learners.
+For a short training run use `fighter/.venv/bin/python -m fighter.league.timing --batches 2`. For the full schedule, create `fighter/output/state_league/timing.enabled` after the recovery checks. The supervisor starts 24 additional CPU workers, resumes from saved batches and stops the timing experiment when the three main runs finish training. To enable the later decision after installing the pinned checkpoints, create `fighter/output/state_league/followup.enabled`. This adds another 24 workers. The same STOP file pauses all five learners.
 
 ## Earlier comparisons
 
@@ -135,7 +199,7 @@ Training mixes self play, frozen snapshots, earlier selectors, random actions an
 
 ## What changed after the first matches
 
-The three selected learners drew all 48 bouts against each other. In a separate 240 bout check, we replaced one of the first three decisions in a repeated left punch sequence. We tried each of the five choices on eight starts from both sides against the same fixed left punch. No change scored above 50%.
+In the first comparison the three selected learners drew all 48 bouts against each other. In a separate 240 bout check, we replaced one of the first three decisions in a repeated left punch sequence. We tried each of the five choices on eight starts from both sides against the same fixed left punch. No change scored above 50%.
 
 We now [search for openings](../fighter/league/search.py) against a frozen copy of the current leader. Both robots use that same policy once the opening ends. We tested all 25 pairs of skills first. Each later round keeps four finalists, varies them and adds unrelated sequences of up to five moves. A new search can start 30 minutes after the last one finishes.
 
