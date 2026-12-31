@@ -31,10 +31,12 @@ def _play(task):
 
 
 class Bouts:
-    def __init__(self, workers):
+    def __init__(self, workers, *, arena=None):
         global _arena
         # Construct only the single-threaded CPU world here. Never fork CUDA.
-        _arena = make_arena()
+        if arena is not None and arena.world.backend != "mujoco":
+            raise ValueError("Forked rollouts require the CPU MuJoCo backend")
+        _arena = make_arena() if arena is None else arena
         self.pool = multiprocessing.get_context("fork").Pool(workers)
 
     def play(self, tasks):
