@@ -8,6 +8,8 @@
 
 Both G1s use timing update 2300. Each sees the other robot from its own position and decides independently. We chose this 3 to 4 bout because it shows several scoring exchanges. The same policy drew 120 of 128 mirrored bouts. The [timing comparison](docs/state_league.md#timing-results) shows where it improved and where it still struggles.
 
+[Whole body control under contact](docs/g1_contact.md) · [Watch the balance comparison](docs/experiments/fighter/league-contact.mp4)
+
 [Evaluate a G1 controller](docs/controller_eval.md) · [ONNX input and output format](fighter/checkpoints/eval/contract.json) · [Example checkpoint](fighter/checkpoints/eval/student.onnx)
 
 [![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)

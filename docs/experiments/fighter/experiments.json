@@ -203,6 +203,19 @@
       "video": "league-selfplay.mp4",
       "poster": "league-selfplay.jpg",
       "caption": "Selected start 365006. Blue won 4 to 3. The mjswan viewer starts on this bout and can replay each scoring contact."
+    },
+    {
+      "stage": "MuJoCo · Balance update 23",
+      "title": "Learning balance during contact",
+      "note": "The controller learned small hip, ankle and waist corrections from moving and spring mounted pads. On fresh starts, mean peak tilt fell from 10.38° to 8.88°. It passed 151 of 192 loaded trials against 150 for GigaBrain. Both completed 84 of 90 exchanges with physical contact against another G1. We kept the original league controller.",
+      "video": "league-contact.mp4",
+      "poster": "league-contact.jpg",
+      "caption": "Selected development starts. The correction helped the first recovery. Both G1s completed the spring pad test. In the last trial the correction moved the G1 beyond the displacement limit."
+    },
+    {
+      "stage": "MuJoCo · Matched training comparison",
+      "title": "Testing the effect of contact during training",
+      "note": "We repeated all 736 training trials with the pads out of reach. That controller passed 150 of 192 loaded trials and reduced peak tilt to 9.08°. The contact trained controller passed one more trial. The difference is uncertain. All 41 of its failures exceeded the displacement limit."
     }
   ]
 }

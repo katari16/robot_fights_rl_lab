@@ -4,6 +4,8 @@
 
 The [G1 fighter baseline](state_league.md) compares PPO, Double DQN and paired action trials in parallel MuJoCo simulations. It uses mjlab for independent GPU checks.
 
+The [contact experiment](g1_contact.md) trains a small part of the whole body controller while the robot interacts with moving and spring mounted pads. It runs in CPU MuJoCo and leaves the league controllers unchanged.
+
 The current controller is **GigaBrain-WBC-0.5**. Kimodo proposes G1 motions, physical evaluation filters them, and a separate PPO policy chooses between the admitted skills. The default demo and new training runs use **mjlab 1.2.0 with MuJoCo Warp 3.5.0 on CUDA**. Both robots occupy the same physical world. Earlier diary runs used CPU MuJoCo. The browser displays their measured states while Python runs the physics and controllers.
 
 ![G1 fighter architecture](assets/fighter-architecture.svg)

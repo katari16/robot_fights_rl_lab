@@ -2,7 +2,7 @@
 
 [Current results and checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results) · [First comparison](https://github.com/katari16/robot_fights_rl_lab/tree/79ec37b68f331e13b54fbc4fe054d125875d8424) · [Simulation setup](fighter.md)
 
-Can a selector beat the best single move? The GigaBrain controller stays frozen. Both robots start upright, facing each other at 0.55 to 0.75 m. The main league keeps five skills so we can compare the full training run. A separate experiment adds one forward step.
+Can a selector beat the best single move? The GigaBrain controller stays frozen in the league. Both robots start upright, facing each other at 0.55 to 0.75 m. The main league keeps five skills so we can compare the full training run. Separate experiments add one forward step and [train balance corrections from contact](g1_contact.md).
 
 ## Watch self play
 
