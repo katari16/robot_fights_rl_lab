@@ -113,12 +113,110 @@ def chart(data, path):
     fig.savefig(path, dpi=145)
 
 
+def balance_report(data):
+    status = data["balance"]
+    lines = [
+        "",
+        "## Whole body control under contact",
+        "",
+        f"A separate controller has trained on {status['trials']:,} MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.",
+    ]
+    for phase, label in (
+        ("dev", "Development"),
+        ("replication", "Fresh starts"),
+        ("final", "Held out"),
+    ):
+        if not (report := data.get("balance_" + phase)):
+            continue
+        if "summary" not in report:
+            lines.extend(
+                [
+                    "",
+                    "Training finished without a qualifying controller. The held out cases remain unused.",
+                ]
+            )
+            continue
+        summary = report["summary"]
+        lines.extend(
+            [
+                "",
+                f"### {label} comparison at update {report['step']}",
+                "",
+                "Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.",
+                "",
+                "| Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |",
+                "|:---|---:|---:|---:|",
+            ]
+        )
+        for mode, name in (
+            ("moving", "Incoming pad"),
+            ("resistance", "Spring pad"),
+            ("clean", "Unloaded"),
+        ):
+            base, actor = summary[mode]["base"], summary[mode]["actor"]
+            n = base["trials"]
+            lines.append(
+                f"| {name} | {base['passed']} / {n} | {actor['passed']} / {n} | {base['contact']} / {actor['contact']} |"
+            )
+        delta = summary["loaded"]["passed_delta"]
+        lo, hi = delta["interval95"]
+        base, actor = summary["loaded"]["base"], summary["loaded"]["actor"]
+        lines.extend(
+            [
+                "",
+                f"Across both pad tests, the pass rate changed by {100 * delta['mean']:+.1f} percentage points. The paired 95% interval was {100 * lo:+.1f} to {100 * hi:+.1f} points. [Cases and weights](balance_{phase}.json).",
+                "",
+                f"Mean peak tilt changed from {base['tilt_deg']:.2f}° to {actor['tilt_deg']:.2f}°. The G1 settled in {base['settled']} of {base['trials']} loaded trials with GigaBrain and {actor['settled']} with the correction.",
+            ]
+        )
+        if phase == "dev":
+            best = report.get("best")
+            lines.extend(
+                [
+                    "",
+                    f"[Update {best['step']}](balance_best.json) passed the development checks."
+                    if best
+                    else "No update has passed the development checks yet.",
+                ]
+            )
+    if "balance_ablation" in data:
+        report = data["balance_ablation"]
+        summary = report["contact_minus_unloaded"]["loaded"]
+        lo, hi = summary["passed_delta"]["interval95"]
+        lines.extend(
+            [
+                "",
+                "### Effect of contact during training",
+                "",
+                f"We repeated {report['step']} updates with the pads parked. On the same fresh starts, the controller trained with contact passed {summary['actor']['passed']} of {summary['actor']['trials']} loaded trials. The one trained without contact passed {summary['base']['passed']}. The paired 95% interval for the difference was {100 * lo:+.1f} to {100 * hi:+.1f} percentage points.",
+                "",
+                "[Unloaded training results](balance_ablation.json) · [Original development checkpoint](balance_replication_source.json)",
+            ]
+        )
+    if "balance_transfer" in data:
+        transfer = data["balance_transfer"]
+        row = transfer["summary"]
+        left, right, count = row["base"], row["actor"], row["trials"]
+        lo, hi = row["success_delta"]["interval95"]
+        lines.extend(
+            [
+                "",
+                "### Contact with another G1",
+                "",
+                f"On {count} short exchanges per controller, GigaBrain made contact, completed the movement, stayed upright and settled {left['success']} times. Update {transfer['step']} did so {right['success']} times. The paired 95% interval for the difference was {100 * lo:+.1f} to {100 * hi:+.1f} percentage points.",
+                "",
+                "Both sides followed fixed skill requests. This test has no match scoring. [Individual exchanges](balance_transfer.json).",
+            ]
+        )
+    return lines
+
+
 def render(data):
     lines = [
         "# G1 simulation results",
         "",
         (
-            "Frozen GigaBrain controllers in contact physics. Each learner targets 52 active hours. "
+            "The three main learners use frozen GigaBrain controllers in contact physics. Each targets 52 active hours. "
             "Scores count one point per win and half a point per draw."
         ),
         "",
@@ -140,6 +238,8 @@ def render(data):
                 "Each dot shows a tested checkpoint on the same 144 development bouts. Lines connect observations. The tables below retain each method’s best eligible checkpoint.",
             ]
         )
+    if "balance" in data:
+        lines.extend(balance_report(data))
     if "footwork" in data:
         step = data["footwork"]
         lines.extend(
@@ -457,6 +557,57 @@ def collect():
     if (STORE / "audit.json").exists():
         data["audit"] = read("audit.json")["summary"]
     files = {}
+    if (STORE / "balance/status.json").is_file():
+        status = read("balance/status.json")
+        data["balance"] = {
+            k: status[k]
+            for k in ("step", "active_seconds", "trials", "control_ticks", "updated")
+        }
+        if (STORE / "balance/evaluation.json").is_file():
+            evaluation = read("balance/evaluation.json")
+            data["balance_dev"] = evaluation
+            files["balance_dev.json"] = (
+                STORE / f"balance/dev_{evaluation['step']:06}.json"
+            )
+            if best := evaluation.get("best"):
+                files["balance_best.json"] = (
+                    STORE / f"balance/dev_{best['step']:06}.json"
+                )
+        for phase in ("replication", "final"):
+            path = STORE / "balance" / (phase + ".json")
+            if not path.is_file():
+                continue
+            report = read("balance/" + phase + ".json")
+            data["balance_" + phase] = {
+                k: report[k] for k in ("step", "summary") if k in report
+            }
+            files["balance_" + phase + ".json"] = path
+            if phase == "replication":
+                source = STORE / f"balance/dev_{report['step']:06}.json"
+                if source.is_file():
+                    files["balance_replication_source.json"] = source
+                transfer = STORE / f"balance/transfer_{report['step']:06}.json"
+                if transfer.is_file():
+                    check = json.loads(transfer.read_text())
+                    if (
+                        check["weights"] != report["weights"]
+                        or check["step"] != report["step"]
+                    ):
+                        raise ValueError("Mismatched transfer weights")
+                    data["balance_transfer"] = {
+                        k: check[k] for k in ("step", "summary")
+                    }
+                    files["balance_transfer.json"] = transfer
+        if (
+            STORE / "balance/ablation.json"
+        ).is_file() and "balance_replication" in data:
+            report = read("balance/ablation.json")
+            if report["step"] != data["balance_replication"]["step"]:
+                raise ValueError("Mismatched contact training duration")
+            data["balance_ablation"] = {
+                k: report[k] for k in ("step", "trials", "contact_minus_unloaded")
+            }
+            files["balance_ablation.json"] = STORE / "balance/ablation.json"
     if (STORE / "footwork.json").exists():
         data["footwork"] = read("footwork.json")
         files["paired413.npz"] = STORE / "paired/step_000413.npz"

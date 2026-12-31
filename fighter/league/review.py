@@ -71,10 +71,15 @@ def record(store, now):
         "retained": len(counters.get("archive", [])),
         "flags": flags,
     }
-    for method in ("timing", "followup"):
+    for method in ("timing", "followup", "balance"):
         if (store / method / "status.json").is_file():
             status = read(method + "/status")
-            review[method] = {k: status[k] for k in ("bouts", "comparisons", "step")}
+            keys = (
+                ("trials", "control_ticks", "step")
+                if method == "balance"
+                else ("bouts", "comparisons", "step")
+            )
+            review[method] = {k: status[k] for k in keys}
             if status["step"] <= previous.get(method, {}).get("step", 0):
                 flags.append(method.capitalize() + " learner did not advance")
     path = folder / name

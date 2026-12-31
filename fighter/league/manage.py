@@ -22,7 +22,7 @@ PYTHON = ROOT / "fighter/.venv/bin/python"
 CRON = STORE / "supercronic"
 DIGEST = "e618162b8c48b42027460defcfebf68349011c99c65e263a9965623a035be48f"
 TRAINERS = RUNS
-AUXILIARY = ("timing", "followup")
+AUXILIARY = ("timing", "followup", "balance")
 
 
 def recover_stalled(method, now):
@@ -108,9 +108,10 @@ def spawn(name, cmd):
 
 
 def complete():
-    return training_complete(STORE) and all(
-        (STORE / f).is_file() for f in ("final.json", "mjlab_final.json")
-    )
+    required = ["final.json", "mjlab_final.json"]
+    if (STORE / "balance.enabled").is_file():
+        required.append("balance/final.json")
+    return training_complete(STORE) and all((STORE / f).is_file() for f in required)
 
 
 def check():
@@ -201,18 +202,22 @@ def check():
         spawn("dev", [*prefix, "fighter.league.benchmark"])
     if run_gpu:
         spawn("mjlab", [*prefix, "fighter.league.benchmark", "--gpu"])
+    for method in AUXILIARY:
+        if (
+            not (STORE / (method + ".enabled")).is_file()
+            or (STORE / "STOP").exists()
+            or (
+                final
+                and (method != "balance" or (STORE / "balance/final.json").is_file())
+            )
+        ):
+            continue
+        status = STORE / method / "status.json"
+        if not session(method):
+            spawn(method, [*prefix, "fighter.league." + method])
+        elif not status.exists() or now - status.stat().st_mtime > 1500:
+            recover_stalled(method, now)
     if not final:
-        for method in AUXILIARY:
-            if (
-                not (STORE / (method + ".enabled")).is_file()
-                or (STORE / "STOP").exists()
-            ):
-                continue
-            status = STORE / method / "status.json"
-            if not session(method):
-                spawn(method, [*prefix, "fighter.league." + method])
-            elif not status.exists() or now - status.stat().st_mtime > 1500:
-                recover_stalled(method, now)
         review.record(STORE, now)
 
 
@@ -319,10 +324,11 @@ def main():
                 continue
             data = json.loads(path.read_text())
             if "active_seconds" in data:
+                unit = "trials" if name == "balance/status" else "bouts"
                 print(
                     name,
-                    data["bouts"],
-                    "bouts,",
+                    data[unit],
+                    unit + ",",
                     round(data["active_seconds"] / 3600, 3),
                     "active hours",
                 )
