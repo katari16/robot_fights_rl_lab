@@ -185,16 +185,20 @@ class BalanceWorld(World):
         self.motors.delay[29:] = self.motors.delay[:29]
         d.qvel[70:] = case.speed
         mujoco.mj_forward(m, d)
-        self.impulse = np.zeros(2)
-        self.first = np.full(2, -1)
-        self.touch_steps = np.zeros(2, dtype=int)
-        self.link_ticks = [{}, {}]
+        self.clear_contacts()
         for i, weights in enumerate(pair):
             if weights.shape != SHAPE or not np.isfinite(weights).all():
                 raise ValueError("Invalid balance parameters")
             self.controllers[i].weights = weights
             if not self.command(i, case.skill):
                 raise ValueError("Failed to start movement")
+
+    def clear_contacts(self):
+        self.impulse = np.zeros(2)
+        self.first = np.full(2, -1)
+        self.touch_steps = np.zeros(2, dtype=int)
+        self.link_ticks = [{}, {}]
+        self.link_impulses = [{}, {}]
 
     def _contacts(self):
         # Integrate the measured pad contact at every 5 ms substep.
@@ -212,7 +216,10 @@ class BalanceWorld(World):
                         raise RuntimeError("Unexpected pad collision outside its lane")
                     link = name.split("/", 1)[1]
                     self.link_ticks[side].setdefault(link, self.steps)
-                    self.impulse[side] += force[0] * self.model.opt.timestep
+                    impulse = force[0] * self.model.opt.timestep
+                    self.impulse[side] += impulse
+                    samples = self.link_impulses[side]
+                    samples[link] = samples.get(link, 0.0) + impulse
                     hit[side] = True
                     if self.first[side] < 0:
                         self.first[side] = self.steps
@@ -221,6 +228,10 @@ class BalanceWorld(World):
     def trial(self, case, pair, record=None):
         self.begin(case, pair)
         ref = self.clips[case.skill]["joint_pos"]
+        return self.rollout(case, (ref, ref), record)
+
+    def rollout(self, case, references, record=None):
+        start = self.data.time
         data = np.empty((TICKS, 2, 11))
         limbs = np.empty((TICKS, 2, 3, 3))
         for t in range(TICKS):
@@ -233,7 +244,9 @@ class BalanceWorld(World):
             limbs[t] = (self.data.xpos[self.limbs] - q[:, None, :3]) @ rotation
             limbs[t, :, :, 2] = self.data.xpos[self.limbs, 2]
             tilt = np.arccos(np.clip(rotation[:, 2, 2], -1, 1))
-            delta = q[:, 7:] - ref[min(t, len(ref) - 1)]
+            delta = q[:, 7:] - np.stack(
+                [ref[min(t, len(ref) - 1)] for ref in references]
+            )
             torque = np.abs(np.asarray(self.substep_torque)) / self.effort_limits
             data[t] = np.stack(
                 [
@@ -247,7 +260,13 @@ class BalanceWorld(World):
                     np.linalg.norm(
                         q[:, :2] - np.column_stack((LANES, [0.0, 0.0])), axis=1
                     ),
-                    np.mean([c.correction**2 for c in self.controllers], axis=(1, 2)),
+                    np.mean(
+                        [
+                            getattr(c, "correction", ZERO[:, :, 0]) ** 2
+                            for c in self.controllers
+                        ],
+                        axis=(1, 2),
+                    ),
                     np.maximum(
                         self.limits[:, :, 0] - q[:, 7:], q[:, 7:] - self.limits[:, :, 1]
                     ).max(axis=1),
@@ -255,7 +274,10 @@ class BalanceWorld(World):
                 ],
                 axis=1,
             )
-        if not np.isfinite(data).all() or abs(self.data.time - TICKS / 50) > 0.001:
+        if (
+            not np.isfinite(data).all()
+            or abs(self.data.time - start - TICKS / 50) > 0.001
+        ):
             raise FloatingPointError("Invalid trial or solver reset")
         return [
             measure(
@@ -268,7 +290,7 @@ class BalanceWorld(World):
                 self.link_ticks[i],
                 len(ref),
             )
-            for i in range(2)
+            for i, ref in enumerate(references)
         ]
 
 

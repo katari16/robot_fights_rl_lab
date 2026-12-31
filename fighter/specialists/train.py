@@ -18,6 +18,27 @@ RATE = 50
 STEPS = 320_000
 
 
+def rotation_error(q1, q2):
+    """Shortest rotation vector. Keep both branches finite at zero angle."""
+    import torch
+
+    w, xyz = q1[..., :1], q1[..., 1:]
+    a, b = q2[..., :1], q2[..., 1:]
+    real = w * a + (xyz * b).sum(-1, keepdim=True)
+    imag = a * xyz - w * b - torch.linalg.cross(xyz, b)
+    imag = torch.where(real < 0, -imag, imag)
+    s = torch.linalg.vector_norm(imag, dim=-1, keepdim=True)
+    angle = 2 * torch.atan2(s, real.abs().clamp_min(1e-20))
+    return imag * torch.where(
+        s < 1e-6, 2 + angle.square() / 12, angle / s.clamp_min(1e-6)
+    )
+
+
+def pad_errors(box_pos, box_quat, ref_pos, ref_quat):
+    v = rotation_error(ref_quat, box_quat)
+    return (ref_pos - box_pos).square().sum(-1), v.square().sum(-1)
+
+
 def reference(skill, tempo):
     source = ROOT / "fighter/skills" / (skill + ".npz")
     sha = hashlib.sha256(source.read_bytes()).hexdigest()
@@ -166,7 +187,11 @@ def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=Fals
         raise ValueError("Incompatible reference or training configuration")
     atomic_json(spec, info)
     print("G1 training", info, torch.cuda.get_device_name(0), flush=True)
+    from supermimic.envs.mdp import rewards
+
     box.get_box_spec = pad_spec
+    box.box_errors = pad_errors
+    rewards.quat_box_minus = rotation_error
     cfg = TrainConfig()
     cfg.run_name = run.name
     cfg.log_root = STORE
@@ -200,18 +225,28 @@ def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=Fals
 
     class Session(Trainer):
         def act(self, obs):
+            output = super().act(obs)
+            if not torch.isfinite(output).all():
+                raise FloatingPointError(
+                    f"Nonfinite action at iteration {self.iteration}"
+                )
             if self.iteration % 50 == 0 and (
                 (STORE / "STOP").exists()
                 or (STORE.parent / "state_league/STOP").exists()
             ):
                 self.save()
                 raise SystemExit("Paused at user request")
-            return super().act(obs)
+            return output
 
         def save(self, name="ckpt_latest.pt"):
             # Publish one atomic restart point and keep the previous one.
             if name != "ckpt_latest.pt":
                 return
+            for model in (self.wm, self.critic, self.policy):
+                if not all(torch.isfinite(p).all() for p in model.parameters()):
+                    raise FloatingPointError(
+                        "Refusing to overwrite the last finite checkpoint"
+                    )
             super().save("ckpt_next.pt")
             if checkpoint.exists():
                 os.replace(checkpoint, run / "ckpt_previous.pt")

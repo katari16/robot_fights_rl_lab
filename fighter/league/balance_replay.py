@@ -36,7 +36,7 @@ def replay(world, report, seed):
     return case, row, traces
 
 
-def render(report, seeds, output):
+def render(report, seeds, output, *, replay_fn=replay, candidate_label=None):
     w, h, fps = 640, 516, 25
     world = BalanceWorld()
     model = world.model
@@ -72,7 +72,7 @@ def render(report, seeds, output):
         ) as writer,
     ):
         for index, seed in enumerate(seeds):
-            case, row, traces = replay(world, report, seed)
+            case, row, traces = replay_fn(world, report, seed)
             print("Verified", seed, case.mode, case.skill, flush=True)
             kind = {
                 "moving": f"Incoming pad from {case.direction}",
@@ -100,7 +100,8 @@ def render(report, seeds, output):
                     (
                         ("GigaBrain", "base", "#92d9f4"),
                         (
-                            f"GigaBrain + correction   /   {report['step']}",
+                            candidate_label
+                            or f"GigaBrain + correction   /   {report['step']}",
                             "actor",
                             "#76edcc",
                         ),
@@ -124,7 +125,7 @@ def render(report, seeds, output):
                     x = i * w
                     img.paste(Image.fromarray(renderer.render()), (x, 88))
                     draw.text((x + 24, 63), name, font=title, fill=color, anchor="lm")
-                    contact = row[key]["first_tick"]
+                    contact = row[key].get("limb_tick", row[key]["first_tick"])
                     if contact >= 0 and tick >= contact:
                         draw.text(
                             (x + w - 24, 64),
@@ -166,7 +167,9 @@ def render(report, seeds, output):
                 )
                 if (
                     index == 0
-                    and tick // 2 == max(0, row["base"]["first_tick"] + 5) // 2
+                    and tick // 2
+                    == max(0, row["base"]["first_tick"] + (0 if candidate_label else 5))
+                    // 2
                 ):
                     img.save(output.with_suffix(".jpg"), quality=92)
                 writer.append_data(np.asarray(img))
