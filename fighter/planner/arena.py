@@ -45,7 +45,7 @@ def role(name):
 
 
 class Arena:
-    def __init__(self, n, hz=500, punches=(), *, range_step=False):
+    def __init__(self, n, hz=500, punches=(), *, range_step=False, boxing=False):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
         self.substeps = hz // 50
@@ -150,6 +150,11 @@ class Arena:
             if len({p.skill for p in self.punches}) != len(self.punches):
                 raise ValueError("Duplicate specialist for a single skill")
             self.punch_hashes = contract(punches)
+        self.boxing = boxing
+        if boxing:
+            from .boxing import prepare
+
+            prepare(self.tracker, self.punches)
         self.reset(np.full(n, 0.7), np.arange(n))
         for _ in range(3):
             self._control()
@@ -173,6 +178,8 @@ class Arena:
         pos[:, :, 4:6] = 0
         pos[:, :, 6] = np.sin(angle * 0.5)
         self.q.copy_(torch.as_tensor(pos.reshape(-1, 36)))
+        if self.boxing:
+            self.q[:, 22:] = self.tracker.initial_guard
         delays = np.empty((self.n, 58), np.int32)
         for i, seed in enumerate(seeds):
             self.motor.reset(int(seed))
