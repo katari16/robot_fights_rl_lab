@@ -2,16 +2,44 @@
 
 [Protocol and videos](https://github.com/katari16/robot_fights_rl_lab/blob/feat/g1-skill-fighter/docs/g1_specialists.md) · [Measured history](results.json)
 
+## Contact with a second G1
+
+Means across 12 attempts at three distances, including misses. Forward impulse integrates the first 100 ms of legal contact. The peak is the largest net force in that window. These values come from MuJoCo.
+
+| GigaBrain reference | Hits | Forward impulse in N·s | Mean peak in N |
+| --- | ---: | ---: | ---: |
+| left_punch | 12 / 12 | 2.60 | 123.2 |
+| right_punch | 4 / 12 | 0.70 | 33.8 |
+| right_kick | 11 / 12 | 4.96 | 360.1 |
+| mirrored_right_punch | 10 / 12 | 2.01 | 119.6 |
+
+## Paired check with fresh motor delays
+
+Each comparison uses 24 starts. The last two columns include only starts where both versions landed a legal strike. The kick comparison uses the assisted specialist at step 1,000.
+
+| Motion | Hits | N·s per attempt | Both landed | Mean peak in N on those hits | Mean N·s on those hits |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Original punch | 8 / 24 | 0.71 | 8 | 106.8 | 2.12 |
+| Mirrored punch | 20 / 24 | 2.12 | 8 | 150.7 | 3.46 |
+| Original kick | 22 / 24 | 4.78 | 22 | 401.1 | 5.22 |
+| Assisted kick | 24 / 24 | 4.76 | 22 | 322.4 | 4.97 |
+
 ## SuperMimic development trials
 
-Each evaluation includes four spring pad trials and two unloaded trials. A selected checkpoint must pass all six. A blank entry means the measurement is pending.
+Selection requires six pad and unloaded passes plus stable returns against a second G1. Impulse is measured on the selected checkpoint. Assisted evaluations reuse the corresponding impact weights. Retired experiments keep their history.
 
-| Experiment | Training steps saved | Tested step | Passes | Upright | Selected step |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| left_punch | 1000 | 1000 | 0 | 0 |  |
-| right_punch | 4000 | 3000 | 0 | 0 |  |
-| right_kick |  |  |  |  |  |
-| entry_left_punch | 1500 | 1250 | 0 | 0 |  |
+| Experiment | Training steps saved | Tested step | Passes | Upright | Selected step | N·s per attempt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| left_punch (retired) | 1000 | 1000 | 0 | 0 |  |  |
+| right_punch | 5000 | 5000 | 0 | 0 |  |  |
+| right_kick (retired) |  |  |  |  |  |  |
+| entry_left_punch (retired) | 1500 | 1500 | 0 | 0 |  |  |
+| impact_left_punch | 2000 | 2000 | 0 | 0 |  |  |
+| assisted_left_punch | 2000 | 1500 | 6 | 6 | 1500 | 1.52 |
+| impact_right_punch | 2500 | 2000 | 0 | 0 |  |  |
+| assisted_right_punch | 2500 | 2000 | 6 | 6 | 2000 | 0.71 |
+| impact_right_kick | 2000 | 2000 | 0 | 0 |  |  |
+| assisted_right_kick | 2000 | 2000 | 6 | 6 | 1000 | 5.59 |
 
 ## GigaBrain timing tests
 
@@ -30,6 +58,10 @@ Medians include successful pad trials only. Time starts at the skill request.
 
 Development uses 14 fixed bouts at each checkpoint. The score counts each draw as half a win. Training bouts include self play and use separate seeds.
 
-**tempo_selector**  2,560 training bouts. Development score 78.6% at step 150.
+**selector**  464 training bouts. Development score 92.9% at step 25. Per bout the policy delivered 3.92 N·s and received 3.03 N·s. Its 28 hits in 56 attempts averaged 0.98 N·s per attempt. The policy chose 56 × left punch. A fixed move can reproduce this behavior on these starts.
 
-**selector**  Waiting for a completed evaluation.
+**tempo_selector**  3,504 training bouts. Development score 78.6% at step 200. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
+
+**impact_selector**  608 training bouts. Development score 75.0% at step 25. Per bout the policy delivered 2.07 N·s and received 0.66 N·s. Its 12 hits in 84 attempts averaged 0.34 N·s per attempt. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
+
+**mirror_selector**  224 training bouts. Development score 39.3% at step 1. Per bout the policy delivered 2.69 N·s and received 2.94 N·s. Its 10 hits in 70 attempts averaged 0.54 N·s per attempt. The policy chose 56 × right punch, 14 × right kick.
