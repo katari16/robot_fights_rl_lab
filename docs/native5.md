@@ -1,0 +1,124 @@
+# G1 physical training
+
+[Experiment diary](experiments/fighter/native5/index.html) · [Initial rollout](experiments/fighter/native5/random.mp4) · [Previous league](state_league.md) · [Contact specialists](g1_specialists.md)
+
+Can a state policy learn to time an attack and return to range? Compare a frozen player with three simple policies that always request the same strike. Give all four players the same starts, delay draws, opponents and clock. The script used during training is only one of those opponents.
+
+```mermaid
+flowchart TD
+    G[Two mode 15 G1s in the RSL arena] --> O[223 measured state features and 33 legal action flags]
+    O --> P[PufferLib 5 MinGRU at 50 Hz]
+    O --> D[Scripted opponent]
+    P --> S[Shared skill scheduler]
+    D --> S
+    S --> W[Frozen GigaBrain control and separate attention caches]
+    W --> M[Delayed AGILE motors at 500 Hz]
+    M --> G
+    G --> R[Legal contacts and confirmed falls]
+    R --> B[GPU rollouts and native PPO with Muon]
+    B --> P
+    B --> C[Frozen checkpoints]
+    C --> E[Paired development bouts and measured replays]
+```
+
+## First result
+
+[Initial policy](experiments/fighter/native5/baseline_step_000000.mp4) · [Update 16](experiments/fighter/native5/baseline_step_000016.mp4) · [Configuration](experiments/fighter/native5/baseline.json) · [Training log](experiments/fighter/native5/baseline.jsonl)
+
+The first physical run took 715.3 measured seconds for 4,194,304 transitions, averaging 5,864 learner steps per second. During training the sampled policy won 163 rounds, lost 115 and drew 239. The greedy policy never attempted a strike in either development run. Do not promote it.
+
+| Greedy policy or fixed control | Wins | Losses | Draws | Mean point margin |
+| --- | ---: | ---: | ---: | ---: |
+| [Initial policy](experiments/fighter/native5/step_000000.json) | 0 | 97 | 31 | −1.10 |
+| [After 16 updates](experiments/fighter/native5/step_000016.json) | 0 | 94 | 34 | −1.04 |
+| Repeated kick | 3 | 39 | 86 | −0.43 |
+| Repeated left jab | 24 | 4 | 100 | +0.22 |
+| Repeated right jab | 52 | 1 | 75 | +0.61 |
+
+Each row covers 128 opening windows of 10.24 seconds. Fixed controls come from the update 16 run. Their outcomes varied slightly on repeated Warp runs with the same seeds. The three fewer losses are inconclusive. The trained policy started 160 forward steps and 354 guards. It trailed the right jab by 56.6 percentage points in paired match score, counting draws as half a win. The 95% seed bootstrap interval was −66.0 to −46.1 points. This is a development screen with just 16 independent seed groups.
+
+The next comparison changes the clock to 10 seconds to increase the fraction of ticks near an opponent. A separate run keeps the 120 second clock and changes the initial learning rate to 0.003. Both start from seed 419 and use the original reward.
+
+## Source audit
+
+The original worktree and PR 3 retain the CPU MuJoCo league, mjlab reference, older Python PufferLib integration, independent SuperMimic trials, evaluation service and mjswan viewers. The [old state encoder](../fighter/league/arena.py) has 218 inputs. An earlier selector repeated a left punch on every recorded choice. The [impact study](g1_specialists.md) found the reflected left reference improved right punch reach. We reuse this clip, the Kimodo walk segment, official CAD shells, gloves, ring, and mode 15 AGILE parameters. Specialists remain separate experiments.
+
+| Component | Public source inspected | Independent implementation |
+| --- | --- | --- |
+| Physical experiment | [21 September run](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/validation/observable-balance-physical-training-20260921.md) used 512 arenas, 1,024 robots and a fresh policy. Its 204 wins, 274 losses and 34 draws came from changing weights. | [Training](../fighter/planner/train.py) retains the run budget and scripted opponent structure. A frozen comparison is reported separately. |
+| Native learning | [Build](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/build_native.sh) pins 773f923d and adds masking, initial model and temporal credit patches. | [Official 5.0 revision](https://github.com/PufferAI/PufferLib/tree/64e45702080a4fd60873ba0fbd0de6f08a16520b/src) already has masked sampling and PPO, terminal aware recurrent scans and carry snapshots. [Our bridge](../fighter/planner/bridge.cu) uses upstream FP32 initialization, inverse CDF sampling, values, clipped PPO, GAE and Muon. No edits to upstream. Python owns orchestration. |
+| Simulator | [Native backend](https://github.com/xinpw8/PufferLib/tree/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/mujoco_gpu) schedules compiled kernels and Newton solves directly. [Runtime](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/runtime.cu) takes ten substeps and samples contact after each. | [Warp](../fighter/planner/arena.py) builds our independent physics graph with implicitfast and elliptic contacts. Torch captures GigaBrain inference separately. Native CUDA computes torque and contact. CUDA events order the learner and physics streams. Device copies move inputs to native rollout storage. |
+| Motions | [Commands](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/g1_semantic_action_table.c) distinguish continue, held directions and timed moves. [Routes](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native_motion_routes.c) rely on existing clips and an external controller. | [Scheduler](../fighter/planner/task.py) runs complete independent references including recovery. Discrete movement steps replace continuous held controls. |
+| Opponent | The script approaches above 1.25 m, backs off below 0.72 m, prioritizes heading errors over 0.16 rad, then cycles attacks. It uses the current pose before the learner command. | Same thresholds. Cycle right front kick, left jab and right jab. Invalid requests fall back to neutral if ready, otherwise continue. No self play in this run. |
+| Referee | [Normalized reward](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/normalized_reward.h) uses only new points and confirmed own falls. [Round shaping](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/round_reward.h) is separate. | Same reward equation with our independent one point legal contact rule. A fall or ring exit ends our round. No reconstructed countout or controller reset protocol. |
+| Competition | [Tournament and human sessions](https://github.com/xinpw8/PufferLib/tree/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/league) separate fixtures, checkpoint hashes, deterministic selection, input and worker sessions. | [Evaluator](../fighter/planner/evaluate.py) freezes weights, swaps sides and pairs controls. Existing human and upload interfaces still use their earlier contracts. |
+
+The fork's [September training branch](https://github.com/xinpw8/PufferLib/tree/73c918b6b443fb79f751c0f3a716da3b8dd750d9) contains earlier solver experiments. The later [T800 source core](https://github.com/xinpw8/PufferLib/tree/9139823a502846f2a616e1fafb6718cee43ce22b) is a separate release. [Trajectory PPO](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/authentic_ppo.cu) reconstructs recorded behavior prefixes. Compact surrogate throughput and the [other training trials](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/TRAINING_LEARNING.md) are excluded from the physical comparison.
+
+The [PufferLib MIT license](https://github.com/PufferAI/PufferLib/blob/64e45702080a4fd60873ba0fbd0de6f08a16520b/LICENSE) accompanies the verified source download. The fork also has a root MIT license. We read the fork as a technical reference. Its reports do not provide the production controller weights or permission to redistribute proprietary assets. We use no such material. See [model and actuator sources](g1_physics.md), the [GigaBrain release](https://huggingface.co/open-gigaai/GigaBrain-WBC-0.5) and [motion provenance](../fighter/skills/provenance). The [SuperMimic object work](https://github.com/lamb97/supermimic_humanoid/tree/4a85658c95390ba90b3b9a9564a25352b24199ab) has its own training path.
+
+## Reproduce
+
+Use the repository root, Linux, Python 3.12 and the GPU environment in the fighter lockfile. The build targets the visible GPU and links the CUDA 13 libraries supplied with Torch, NCCL and the host driver. Tested on an RTX PRO 6000 Blackwell Server Edition.
+
+```bash
+uv sync --project fighter --extra mjlab --locked
+py=fighter/.venv/bin/python
+$py -m fighter.download
+$py -m fighter.gloves
+$py -m fighter.cad
+uv pip install --python "$py" --target fighter/output/planner/cuda -r fighter/planner/toolkit.txt
+$py -m fighter.planner.build
+$py -m fighter.planner.validate --hz 200
+$py -m fighter.planner.validate --hz 500
+$py -m fighter.planner.contact_check
+G1_NATIVE_TEST=1 $py -m unittest -v fighter.tests.test_planner
+$py -m fighter.planner.train --record
+$py -m fighter.planner.evaluate fighter/output/planner/baseline/step_0000{00,16}.npz --out fighter/output/planner/dev_baseline
+MUJOCO_GL=egl $py -m fighter.render fighter/output/planner/baseline/random.npz --output fighter/output/planner/random.mp4
+MUJOCO_GL=egl $py -m fighter.planner.report --videos
+```
+
+The [build](../fighter/planner/build.py) verifies the upstream digests. The old optional Python PufferLib extra is only needed for historical checkpoints. Training reads the local 500 Hz screen. Revalidate after any change to motions, physics or controller weights. Repeating a training command resumes the latest complete local checkpoint. Parameters, momentum, sampler, counters and recurrent carry are saved. A restarted process uses fresh settled starts and clears recurrent carry through the terminal signal. It does not resume a partly played match. Checkpoint files are trusted local artifacts. Never expose this loader to uploads.
+
+[Archived inference weights](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/baseline) are paired with the measured report and digests. The [publisher](../fighter/planner/publish.py) verifies the training checkpoint against its evaluation, then exports only inference weights and compatibility metadata to a separate results branch. Use a fresh output directory when evaluating an export.
+
+## Physical contract
+
+One learner step is one arena at 50 Hz. The other G1 is scripted. Each 20 ms command advances ten 2 ms substeps. The 200 Hz comparison uses four 5 ms substeps. The policy gains and limits stay fixed. Group delays of 0, 5, 10, 15 and 20 ms become 0, 6, 10, 16 and 20 ms by rounding up. The arms retain zero delay. The 100 ms impulse window spans 50 or 20 substeps respectively.
+
+The [500 Hz motion screen](experiments/fighter/native5/validation_500.json) covered 132 trials with both slots. All 11 motions passed this limited screen. The forward step and right strafe crossed nominal joint limits by up to 0.0119 and 0.0096 rad, below the 0.02 rad simulation tolerance. At [200 Hz](experiments/fighter/native5/validation_200.json), one kick exceeded that tolerance. No hardware limits changed. An independent [device event profile](experiments/fighter/native5/timing_128.json) separates captured steps from eager solver diagnostics. Run it with `$py -m fighter.planner.profile`.
+
+The [contact check](experiments/fighter/native5/contact_check.json) used three strike types and both sides. MuJoCo on CPU decoded the same Warp solver state with `mj_contactForce` and the existing strike code. The maximum absolute difference in any component at first contact was 0.000020 N. Comparing entire trajectories across solvers remains separate.
+
+The [CUDA scorer](../fighter/planner/arena.cu) rotates the elliptic constraint forces into world space, accounts for geometry order, and integrates along the direction toward the defender at first contact. The active hand, or right shin or foot for the kick, must touch the other G1's head, torso or pelvis at 10 N or more. At most one award per strike. The simulator records signed forward impulse in N·s. A point does not imply a strong strike.
+
+The reward is `clip((own new points − opponent new points − own new confirmed fall) / 100, −1, 1)`. No terminal bonus. Loss of height below 0.55 m or upright cosine below 0.7 for 1.5 s confirms a fall. The pelvis leaving ±2.2 m by ±1.5 m ends the bout. Clock expiry uses the score. The GPU restores just the finished worlds to their own settled starting snapshots, including both attention histories and motor state. The tactical RNN sees the terminal flag before the next observation.
+
+## State and actions
+
+The [reference adapter](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native5/observable_balance.h) reserves 86 columns per fighter. Local offsets 0 to 6 hold root position and quaternion, 7 to 9 heading aligned finite differences, 12 yaw rate, 13 to 41 wrapped hinges, 42 to 70 hinge rates and 71 to 76 heading, tilt, height and availability. The physical report marks joint correspondence unavailable. Opponent columns 86 and 87 instead carry range and bearing divided by π for the angle. Only 172 to 175 carry the actor yaw quaternion in the next block. Slot, phase, duration and time divided by 120, points, referee and history flags, counts and score changes occupy 184, 185, 188 to 191, 202 to 205 and 217 to 218. The adapter excludes other fields and rejects derivatives across gaps longer than 250 ms.
+
+Our version `rsl.g1.privileged.v1` has 223 real inputs. It cannot consume reference checkpoints. Inputs use the acting G1's yaw frame, ordered self then rival, and clip to ±10. Joint and angular velocity axes stay local. Neither policy sees the other player's next action.
+
+| Indices | Values |
+| --- | --- |
+| 0 to 85 and 86 to 171 | Per G1, arena position XY divided by 2, height, first two local rotation columns, linear speed divided by 3, angular speed divided by 5, 29 angles divided by 3, 29 rates divided by 20, offsets to two gloves and right foot, upright cosine, ready flag, phase and fraction of fall timeout |
+| 172 to 183 | Per G1, signed forward, lateral and turn commands and three strike indicators |
+| 184 to 201 | Two gloves and right foot velocities per G1, divided by 5 |
+| 202 to 210 | Four wall distances divided by 4, relative XY and range divided by 2, both scores divided by 10 |
+| 211 to 222 | Paired score changes, decayed impulse, normalized contact ages, falls, guards, then clock fraction and score margin divided by 10 |
+
+The [33 category registry](../fighter/planner/__init__.py) enables 0 continue, 1 neutral, 2 to 7 forward, backward, lateral and turning steps, 18 right front kick, 21 and 24 straight punches, and 32 guard. ID 18 deliberately differs from the reference side kick. ID 32 replaces the emote. Other categories are masked. Neutral locks the next 10 ticks. Continue stays available while a motion is locked through recovery. Report command starts separately from continued execution.
+
+## Experiment management
+
+The physical run uses two 256 wide MinGRU layers, 512 arenas, 512 ticks per update, minibatches of 8,192, replay ratio 1, initial learning rate 0.0001 with cosine decay, entropy 0.001, gamma 0.9998844821426083, lambda 0.9978673240629938 and seed 419. Sixteen updates yield 4,194,304 transitions. The 6,161.35 SPS published on Spark includes PPO and checkpoint writes. Our clock includes rollout, training and checkpoint writes. It excludes compilation, initial settling, rendering and external monitoring. GPU utilization and memory are machine wide. The GPUs, contact geometry, action masks, controller and referee differ.
+
+The default queue runs the reference, paired development, a 500 tick round ablation and a batch size sweep. The independent `--queue rate` queue runs the learning rate comparison. The first rollout at each batch size is warmup. The supervisor uses a file lock, bounds retries and checks resources. It never replaces unrelated jobs. Inspect `fighter/output/planner/supervisor.json`, `baseline/progress.jsonl` and `index.html`. Touch `fighter/output/planner/STOP` to stop. On a fresh machine, run the queue after validation with an explicit Unix deadline.
+
+```bash
+fighter/.venv/bin/python -m fighter.planner.supervise --until "$(date -u -d '+72 hours' +%s)"
+```
+
+The development panel groups both starting sides and four opponents by seed. The confidence interval resamples complete seed groups. Treat short windows as diagnostics. Reserve separate full matches, unseen opponents and independent seeds for promotion. The initial evaluation does not support promoting any policy.

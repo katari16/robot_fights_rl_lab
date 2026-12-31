@@ -1,5 +1,11 @@
 # Robot fights RL lab
 
+[Native G1 training](docs/native5.md) · [Physical experiment diary](docs/experiments/fighter/native5/index.html) · [Initial rollout at 500 Hz](docs/experiments/fighter/native5/random.mp4)
+
+[![Initial physical run in the G1 arena](docs/experiments/fighter/native5/random.poster.jpg)](docs/experiments/fighter/native5/random.mp4)
+
+The new trainer runs 512 arenas with GigaBrain control and native PufferLib 5. The first [frozen policy](docs/experiments/fighter/native5/baseline_step_000016.mp4) made no strike attempts in 128 short tests. The older playable policy remains available below.
+
 [G1 simulation training](docs/state_league.md) · [Current scores and playable checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
 
 [![Two G1s using the same learned timing policy in MuJoCo](docs/experiments/fighter/league-selfplay.jpg)](docs/experiments/fighter/league-selfplay.mp4)

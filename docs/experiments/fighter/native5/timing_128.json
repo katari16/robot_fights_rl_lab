@@ -1,0 +1,21 @@
+{
+  "worlds": 128,
+  "mean_ms_per_call": {
+    "observe_dummy": 2.6255520218983293,
+    "policy": 0.21052950021112338,
+    "scheduled_frame": 75.88030314445496,
+    "ppo_update": 11.059136390686035,
+    "tracker": 3.7716460041701794,
+    "physics_graph": 7.08750659301877
+  },
+  "eager_mean_ms_per_substep": {
+    "motors": 0.005678400010219775,
+    "collision": 3.6573140010237695,
+    "make_constraint": 0.11992320017889142,
+    "solve": 21.800220823287965,
+    "contacts": 0.04380400068475865,
+    "measure": 0.03350600029807538,
+    "physics_eager": 30.558276867866518
+  },
+  "note": "Inclusive GPU stream times on a shared device. Do not sum overlapping measurements."
+}

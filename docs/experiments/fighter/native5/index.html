@@ -1,0 +1,259 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>G1 physical training</title><style>
+    body{background:#101820;color:#e3edf4;font:16px/1.5 system-ui;margin:auto;max-width:1060px;padding:4vw}
+    h1,h2,h3{line-height:1.2;font-weight:580}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.04em}h2{margin-top:42px}
+    small,p{color:#b4c6cf}a,b{color:#58e1cb}p{max-width:78ch}video{width:100%;border-radius:8px}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px}
+    article{padding:18px;border:1px solid #344851;border-radius:8px;background:#15222b}article h3{margin:0 0 6px;font-size:15px}
+    svg{width:100%}b{font-size:23px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    td,th{text-align:right;border-bottom:1px solid #344851;padding:9px}td:first-child,th:first-child{text-align:left}
+    div{overflow-x:auto}meter{width:55%;accent-color:#58e1cb}td{white-space:nowrap}strong{color:#fbcc83}
+    </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 31 December 2026</small><h1>G1 physical training</h1>
+    <p>Can a recurrent policy beat repeated strikes? Both G1s use frozen GigaBrain control in the same MuJoCo Warp arena. Native PufferLib 5 selects commands at 50 Hz. Each decision advances ten physics steps.</p>
+<video controls muted playsinline preload="metadata" src="random.mp4"></video><p>Arena zero during the first rollout. The untrained policy samples actions. Neither G1 scores in these 10.24 seconds.</p>
+<h2>First result</h2><p>The greedy policy won 0.0% of windows. The strongest fixed strategy was right with 52 wins. The paired match score difference was -56.6% with a 95% seed bootstrap interval from -66.0% to -46.1%. A draw counts as half a win. The comparison uses the same opponents on both starting sides.</p><p>Started commands included guard 68.9%, forward 31.1%. Entropy was 0.62 nats. Mean distance was 0.68 m. The policy spent 23.9% of live ticks in a movement skill.</p>
+<p>Fixed controls varied slightly between repeated GPU simulations with identical commands. Use the controls measured in the same run for each comparison. Small differences between runs are inconclusive.</p>
+<h2>Physical baseline</h2><p>Test 120 second rounds against the approach script. The first five updates showed fewer contacts as the robots drifted apart. The next run changes the round length alone.</p><p>16 updates · 4,194,304 transitions · 715.3 measured seconds · 5,864 transitions/s. GPU usage includes other jobs.</p><section>
+<article><h3>Completed training rounds</h3><b>163 / 115 / 239</b><p>Wins, losses and draws with changing weights. Use the paired tests below to assess a frozen policy.</p></article>
+<article><h3>Learner throughput</h3><b>6,374 steps/s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner throughput by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,21.14 42.40,21.83 72.80,21.26 103.20,35.33 133.60,46.77 164.00,16.00 194.40,24.48 224.80,19.77 255.20,18.92 285.60,21.95 316.00,22.73 346.40,21.41 376.80,16.18 407.20,28.10 437.60,18.83 468.00,16.34" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 6,397</small></article>
+<article><h3>GPU utilization</h3><b>90 %</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU utilization by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,20.00 42.40,18.00 72.80,24.00 103.20,21.00 133.60,22.00 164.00,20.00 194.40,21.00 224.80,17.00 255.20,22.00 285.60,26.00 316.00,16.00 346.40,17.00 376.80,17.00 407.20,20.00 437.60,16.00 468.00,22.00" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 96</small></article>
+<article><h3>Started command entropy</h3><b>2.351 nats</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Started command entropy by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.45 42.40,16.66 72.80,16.76 103.20,16.65 133.60,16.31 164.00,16.83 194.40,16.49 224.80,16.51 255.20,16.56 285.60,16.83 316.00,16.44 346.40,16.00 376.80,16.77 407.20,16.47 437.60,16.28 468.00,16.93" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 2.374</small></article>
+<article><h3>Value loss</h3><b>4.644e-05 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Value loss by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 42.40,48.27 72.80,50.36 103.20,48.22 133.60,45.82 164.00,53.72 194.40,63.83 224.80,64.93 255.20,69.22 285.60,73.37 316.00,76.48 346.40,76.79 376.80,75.28 407.20,77.96 437.60,78.15 468.00,79.67" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 0.0001379</small></article>
+<article><h3>PPO time</h3><b>0.084 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="PPO time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,48.85 42.40,61.23 72.80,51.56 103.20,16.00 133.60,25.01 164.00,52.38 194.40,61.96 224.80,48.12 255.20,42.84 285.60,27.19 316.00,68.76 346.40,62.92 376.80,59.98 407.20,22.74 437.60,45.96 468.00,49.05" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 0.1281</small></article>
+<article><h3>Rollout time</h3><b>41.03 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Rollout time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,43.10 42.40,42.55 72.80,43.00 103.20,30.38 133.60,16.00 164.00,46.78 194.40,40.43 224.80,44.12 255.20,44.75 285.60,42.52 316.00,41.82 346.40,42.86 376.80,46.64 407.20,37.42 437.60,44.81 468.00,46.56" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 60.18</small></article>
+<article><h3>GPU memory</h3><b>2.362e+04 MiB</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU memory by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,23.50 42.40,23.50 72.80,23.50 103.20,16.00 133.60,21.34 164.00,23.43 194.40,23.50 224.80,23.50 255.20,23.50 285.60,23.50 316.00,23.50 346.40,23.50 376.80,23.50 407.20,16.37 437.60,23.50 468.00,23.50" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 2.562e+04</small></article>
+<article><h3>Host CPU</h3><b>99.93 % of one core</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Host CPU by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.01 42.40,16.01 72.80,16.02 103.20,16.10 133.60,16.09 164.00,16.16 194.40,16.10 224.80,16.11 255.20,16.12 285.60,16.01 316.00,16.00 346.40,16.03 376.80,16.11 407.20,16.10 437.60,16.15 468.00,16.14" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 100.1</small></article>
+<article><h3>Learner contacts</h3><b>20 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 42.40,52.14 72.80,81.51 103.20,93.93 133.60,88.28 164.00,96.19 194.40,100.71 224.80,101.84 255.20,101.84 285.60,99.58 316.00,101.84 346.40,81.51 376.80,22.78 407.20,69.08 437.60,74.73 468.00,89.41" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 85</small></article>
+<article><h3>Opponent contacts</h3><b>17 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Opponent contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 42.40,63.06 72.80,80.00 103.20,76.24 133.60,83.76 164.00,74.35 194.40,85.65 224.80,68.71 255.20,63.06 285.60,66.82 316.00,83.76 346.40,61.18 376.80,57.41 407.20,80.00 437.60,87.53 468.00,80.00" fill="none"/>
+    </svg><small>Update 1 to 16 · axis 0 to 51</small></article>
+</section><h3>Commands started during training</h3><div><table><tr><th>Command</th><th>Starts</th><th>Share</th></tr>
+<tr><td>guard</td><td>4,566</td><td><meter value="0.13384926567584204"></meter> 13.4%</td></tr>
+<tr><td>forward</td><td>4,417</td><td><meter value="0.12948142936710344"></meter> 12.9%</td></tr>
+<tr><td>strafe right</td><td>3,579</td><td><meter value="0.10491601442265412"></meter> 10.5%</td></tr>
+<tr><td>right jab</td><td>3,433</td><td><meter value="0.10063612112684314"></meter> 10.1%</td></tr>
+<tr><td>turn right</td><td>3,312</td><td><meter value="0.09708908627209568"></meter> 9.7%</td></tr>
+<tr><td>turn left</td><td>3,202</td><td><meter value="0.09386450913141618"></meter> 9.4%</td></tr>
+<tr><td>left jab</td><td>2,605</td><td><meter value="0.07636384955881922"></meter> 7.6%</td></tr>
+<tr><td>strafe left</td><td>2,478</td><td><meter value="0.07264092867821652"></meter> 7.3%</td></tr>
+<tr><td>right front kick</td><td>2,445</td><td><meter value="0.07167355553601266"></meter> 7.2%</td></tr>
+<tr><td>neutral</td><td>2,064</td><td><meter value="0.06050479289420455"></meter> 6.1%</td></tr>
+<tr><td>backward</td><td>2,012</td><td><meter value="0.058980447336792426"></meter> 5.9%</td></tr>
+</table></div><p>Continue accounted for 99.19% of ticks. This includes locked execution and recovery.</p>
+<h3>Frozen policy at update 0</h3><p>Paired development windows of 10.24 seconds. Each strategy faces the same four opponents from both sides. The final panel stays sealed.</p>
+<div><table><tr><th>Strategy</th><th>W / L / D</th><th>Points Δ</th><th>Attempts</th><th>Impulse out / in (N·s)</th></tr>
+<tr><td>greedy</td><td>0 / 97 / 31</td><td>-1.10</td><td>0</td><td>0.00 / 4.81</td></tr>
+<tr><td>kick</td><td>3 / 37 / 88</td><td>-0.42</td><td>384</td><td>1.83 / 2.53</td></tr>
+<tr><td>left</td><td>19 / 6 / 103</td><td>+0.16</td><td>512</td><td>0.70 / 0.55</td></tr>
+<tr><td>right</td><td>52 / 0 / 76</td><td>+0.56</td><td>512</td><td>2.56 / 0.86</td></tr>
+</table></div>
+<div><table><tr><th>Greedy policy against</th><th>W / L / D</th><th>Points Δ</th><th>Attempts</th><th>Impulse out / in (N·s)</th></tr>
+<tr><td>approach</td><td>0 / 20 / 12</td><td>-0.62</td><td>0</td><td>0.00 / 3.51</td></tr>
+<tr><td>kick</td><td>0 / 26 / 6</td><td>-1.28</td><td>0</td><td>0.00 / 6.71</td></tr>
+<tr><td>left</td><td>0 / 21 / 11</td><td>-1.03</td><td>0</td><td>0.00 / 3.19</td></tr>
+<tr><td>right</td><td>0 / 30 / 2</td><td>-1.47</td><td>0</td><td>0.00 / 5.83</td></tr>
+</table></div>
+<p>The greedy policy won 0.0% of windows. The strongest fixed strategy was right with 52 wins. The paired match score difference was -58.2% with a 95% seed bootstrap interval from -66.0% to -48.4%. A draw counts as half a win. The comparison uses the same opponents on both starting sides.</p><p>Started commands included guard 62.3%, forward 37.7%. Entropy was 0.66 nats. Mean distance was 0.66 m. The policy spent 30.4% of live ticks in a movement skill.</p>
+<p><strong>No strike attempts. Do not promote this checkpoint.</strong></p>
+<video controls muted playsinline preload="metadata" src="baseline_step_000000.mp4"></video><p>First development start. Red is the greedy policy. Blue runs the approach script. Both use the same camera and start across checkpoints.</p>
+<h3>Frozen policy at update 16</h3><p>Paired development windows of 10.24 seconds. Each strategy faces the same four opponents from both sides. The final panel stays sealed.</p>
+<div><table><tr><th>Strategy</th><th>W / L / D</th><th>Points Δ</th><th>Attempts</th><th>Impulse out / in (N·s)</th></tr>
+<tr><td>greedy</td><td>0 / 94 / 34</td><td>-1.04</td><td>0</td><td>0.00 / 4.66</td></tr>
+<tr><td>kick</td><td>3 / 39 / 86</td><td>-0.43</td><td>384</td><td>1.69 / 2.31</td></tr>
+<tr><td>left</td><td>24 / 4 / 100</td><td>+0.22</td><td>512</td><td>0.82 / 0.61</td></tr>
+<tr><td>right</td><td>52 / 1 / 75</td><td>+0.61</td><td>512</td><td>2.72 / 0.88</td></tr>
+</table></div>
+<div><table><tr><th>Greedy policy against</th><th>W / L / D</th><th>Points Δ</th><th>Attempts</th><th>Impulse out / in (N·s)</th></tr>
+<tr><td>approach</td><td>0 / 20 / 12</td><td>-0.62</td><td>0</td><td>0.00 / 3.52</td></tr>
+<tr><td>kick</td><td>0 / 23 / 9</td><td>-1.06</td><td>0</td><td>0.00 / 5.90</td></tr>
+<tr><td>left</td><td>0 / 21 / 11</td><td>-1.00</td><td>0</td><td>0.00 / 3.41</td></tr>
+<tr><td>right</td><td>0 / 30 / 2</td><td>-1.47</td><td>0</td><td>0.00 / 5.80</td></tr>
+</table></div>
+<p>The greedy policy won 0.0% of windows. The strongest fixed strategy was right with 52 wins. The paired match score difference was -56.6% with a 95% seed bootstrap interval from -66.0% to -46.1%. A draw counts as half a win. The comparison uses the same opponents on both starting sides.</p><p>Started commands included guard 68.9%, forward 31.1%. Entropy was 0.62 nats. Mean distance was 0.68 m. The policy spent 23.9% of live ticks in a movement skill.</p>
+<p><strong>No strike attempts. Do not promote this checkpoint.</strong></p>
+<video controls muted playsinline preload="metadata" src="baseline_step_000016.mp4"></video><p>First development start. Red is the greedy policy. Blue runs the approach script. Both use the same camera and start across checkpoints.</p>
+<h2>Short rounds</h2><p>Test whether more frequent returns to the starting distance give the agent more chances to learn. Keep training steps, opponent, physics and rewards fixed.</p><p>8 updates · 2,097,152 transitions · 434.0 measured seconds · 4,833 transitions/s. GPU usage includes other jobs.</p><section>
+<article><h3>Completed training rounds</h3><b>608 / 258 / 3230</b><p>Wins, losses and draws with changing weights. Use the paired tests below to assess a frozen policy.</p></article>
+<article><h3>Learner throughput</h3><b>4,057 steps/s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner throughput by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,17.11 77.14,16.00 142.29,23.83 207.43,47.10 272.57,55.02 337.71,55.25 402.86,52.12 468.00,54.60" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 6,785</small></article>
+<article><h3>GPU utilization</h3><b>93 %</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU utilization by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,17.02 77.14,23.15 142.29,20.09 207.43,17.02 272.57,21.11 337.71,20.09 402.86,16.00 468.00,17.02" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 94</small></article>
+<article><h3>Started command entropy</h3><b>2.364 nats</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Started command entropy by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.46 77.14,16.28 142.29,16.39 207.43,16.43 272.57,16.34 337.71,16.00 402.86,16.34 468.00,16.57" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 2.378</small></article>
+<article><h3>Value loss</h3><b>0.0003779 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Value loss by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 77.14,40.41 142.29,61.09 207.43,77.18 272.57,89.78 337.71,98.74 402.86,104.74 468.00,108.39" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 0.01005</small></article>
+<article><h3>PPO time</h3><b>0.121 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="PPO time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,67.97 77.14,71.29 142.29,70.54 207.43,25.48 272.57,24.56 337.71,16.00 402.86,34.27 468.00,42.73" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 0.1677</small></article>
+<article><h3>Rollout time</h3><b>64.48 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Rollout time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,54.56 77.14,55.22 142.29,50.15 207.43,28.05 272.57,16.36 337.71,16.00 402.86,20.97 468.00,17.01" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 65.17</small></article>
+<article><h3>GPU memory</h3><b>2.793e+04 MiB</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU memory by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,30.82 77.14,28.11 142.29,30.82 207.43,16.00 272.57,16.00 337.71,16.00 402.86,16.00 468.00,16.00" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 2.793e+04</small></article>
+<article><h3>Host CPU</h3><b>100 % of one core</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Host CPU by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.06 77.14,16.18 142.29,16.11 207.43,16.00 272.57,16.01 337.71,16.02 402.86,16.12 468.00,16.07" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 100.1</small></article>
+<article><h3>Learner contacts</h3><b>82 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,22.40 77.14,25.14 142.29,26.06 207.43,37.94 272.57,16.00 337.71,17.83 402.86,16.91 468.00,37.03" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 105</small></article>
+<article><h3>Opponent contacts</h3><b>56 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Opponent contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,27.59 77.14,16.00 142.29,45.79 207.43,45.79 272.57,42.48 337.71,32.55 402.86,42.48 468.00,19.31" fill="none"/>
+    </svg><small>Update 1 to 8 · axis 0 to 58</small></article>
+</section><h3>Commands started during training</h3><div><table><tr><th>Command</th><th>Starts</th><th>Share</th></tr>
+<tr><td>forward</td><td>2,473</td><td><meter value="0.12665164396189696"></meter> 12.7%</td></tr>
+<tr><td>guard</td><td>2,468</td><td><meter value="0.1263955751305951"></meter> 12.6%</td></tr>
+<tr><td>strafe right</td><td>2,068</td><td><meter value="0.1059100686264468"></meter> 10.6%</td></tr>
+<tr><td>turn right</td><td>1,878</td><td><meter value="0.09617945303697634"></meter> 9.6%</td></tr>
+<tr><td>right jab</td><td>1,835</td><td><meter value="0.0939772610877804"></meter> 9.4%</td></tr>
+<tr><td>turn left</td><td>1,779</td><td><meter value="0.09110929017719963"></meter> 9.1%</td></tr>
+<tr><td>left jab</td><td>1,575</td><td><meter value="0.08066168186008399"></meter> 8.1%</td></tr>
+<tr><td>right front kick</td><td>1,563</td><td><meter value="0.08004711666495955"></meter> 8.0%</td></tr>
+<tr><td>strafe left</td><td>1,456</td><td><meter value="0.07456724367509987"></meter> 7.5%</td></tr>
+<tr><td>neutral</td><td>1,226</td><td><meter value="0.06278807743521458"></meter> 6.3%</td></tr>
+<tr><td>backward</td><td>1,205</td><td><meter value="0.0617125883437468"></meter> 6.2%</td></tr>
+</table></div><p>Continue accounted for 99.07% of ticks. This includes locked execution and recovery.</p>
+<h2>Learning rate</h2><p>The original greedy policy started no attacks. Test whether a starting rate of 0.003 changes its choices in the same 120 second rounds. Keep the cosine schedule and reward fixed.</p><p>4 updates · 1,048,576 transitions · 257.9 measured seconds · 4,066 transitions/s. GPU usage includes other jobs.</p><section>
+<article><h3>Completed training rounds</h3><b>2 / 0 / 0</b><p>Wins, losses and draws with changing weights. Use the paired tests below to assess a frozen policy.</p></article>
+<article><h3>Learner throughput</h3><b>4,012 steps/s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner throughput by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 164.00,18.98 316.00,18.15 468.00,19.39" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 4,160</small></article>
+<article><h3>GPU utilization</h3><b>91 %</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU utilization by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 164.00,21.88 316.00,17.96 468.00,22.86" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 98</small></article>
+<article><h3>Started command entropy</h3><b>2.361 nats</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Started command entropy by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 164.00,16.38 316.00,16.08 468.00,16.10" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 2.363</small></article>
+<article><h3>Value loss</h3><b>0.008675 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Value loss by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,22.41 164.00,16.00 316.00,104.63 468.00,97.58" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 0.05777</small></article>
+<article><h3>PPO time</h3><b>0.1598 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="PPO time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,57.43 164.00,16.39 316.00,39.16 468.00,16.00" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 0.1598</small></article>
+<article><h3>Rollout time</h3><b>65.16 s</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Rollout time by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,19.31 164.00,16.44 316.00,17.23 468.00,16.00" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 65.16</small></article>
+<article><h3>GPU memory</h3><b>2.889e+04 MiB</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="GPU memory by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,19.21 164.00,19.21 316.00,19.21 468.00,16.00" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 2.889e+04</small></article>
+<article><h3>Host CPU</h3><b>100 % of one core</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Host CPU by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.02 164.00,16.00 316.00,16.07 468.00,16.06" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 100.1</small></article>
+<article><h3>Learner contacts</h3><b>20 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Learner contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 164.00,74.18 316.00,86.79 468.00,92.61" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 99</small></article>
+<article><h3>Opponent contacts</h3><b>12 </b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="Opponent contacts by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="12.00,16.00 164.00,52.77 316.00,85.45 468.00,87.49" fill="none"/>
+    </svg><small>Update 1 to 4 · axis 0 to 47</small></article>
+</section><h3>Commands started during training</h3><div><table><tr><th>Command</th><th>Starts</th><th>Share</th></tr>
+<tr><td>forward</td><td>1,179</td><td><meter value="0.13465052535404295"></meter> 13.5%</td></tr>
+<tr><td>guard</td><td>1,135</td><td><meter value="0.12962539972590223"></meter> 13.0%</td></tr>
+<tr><td>strafe right</td><td>952</td><td><meter value="0.10872544540886249"></meter> 10.9%</td></tr>
+<tr><td>right jab</td><td>867</td><td><meter value="0.09901781635449977"></meter> 9.9%</td></tr>
+<tr><td>turn right</td><td>847</td><td><meter value="0.09673366834170855"></meter> 9.7%</td></tr>
+<tr><td>turn left</td><td>803</td><td><meter value="0.09170854271356783"></meter> 9.2%</td></tr>
+<tr><td>left jab</td><td>677</td><td><meter value="0.0773184102329831"></meter> 7.7%</td></tr>
+<tr><td>strafe left</td><td>655</td><td><meter value="0.07480584741891275"></meter> 7.5%</td></tr>
+<tr><td>right front kick</td><td>601</td><td><meter value="0.06863864778437642"></meter> 6.9%</td></tr>
+<tr><td>neutral</td><td>542</td><td><meter value="0.061900411146642305"></meter> 6.2%</td></tr>
+<tr><td>backward</td><td>498</td><td><meter value="0.0568752855185016"></meter> 5.7%</td></tr>
+</table></div><p>Continue accounted for 99.16% of ticks. This includes locked execution and recovery.</p>
+<h2>Contact verification</h2><p>MuJoCo decoded the same 6 first contacts on the CPU. The largest difference from the CUDA scorer on a single force component was 0.000020 N. This checks force extraction from the same solver state. It does not compare the trajectories of two solvers.</p>
+<h2>GPU timing</h2><p>Separate 128 arena probe on a shared device. Ten captured physics steps took 70.9 ms, batched GigaBrain 3.77 ms and the tactical policy 0.21 ms. The main cost was physics.</p>
+<h2>Physical motion screen</h2><p>12 starts per motion at 500 Hz. Both sides and varied motor delays. Each strike faced an actively controlled stationary G1. The 200 Hz comparison used the same conditions.</p>
+<div><table><tr><th>Motion</th><th>Passed</th><th>Hits</th><th>Mean N·s</th><th>Peak N</th><th>Limit excursion (rad)</th></tr>
+<tr><td>hold</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>guard</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>left punch</td><td>12 / 12</td><td>10</td><td>3.26</td><td>180.9</td><td>0.0000</td></tr>
+<tr><td>right punch</td><td>12 / 12</td><td>12</td><td>2.87</td><td>153.0</td><td>0.0000</td></tr>
+<tr><td>right kick</td><td>12 / 12</td><td>12</td><td>5.84</td><td>449.9</td><td>0.0000</td></tr>
+<tr><td>step forward</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0119</td></tr>
+<tr><td>step back</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>turn left</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>turn right</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>step left</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0000</td></tr>
+<tr><td>step right</td><td>12 / 12</td><td>0</td><td>0.00</td><td>0.0</td><td>0.0096</td></tr>
+</table></div><p>The 500 Hz motion screen allowed up to 0.02 rad of soft constraint excursion. The forward and rightward steps exceeded the nominal angle limit. At 200 Hz one kick also exceeded the screening tolerance. These results apply to simulation only.</p>
+</main></html>
