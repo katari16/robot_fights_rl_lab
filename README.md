@@ -1,18 +1,22 @@
 # G1 simulation results
 
-Frozen GigaBrain controllers in contact physics. Each learner targets 52 active hours. Scores count one point per win and half a point per draw.
+The three main learners use frozen GigaBrain controllers in contact physics. Each targets 52 active hours. Scores count one point per win and half a point per draw.
 
 [Training and evaluation protocol](https://github.com/katari16/robot_fights_rl_lab/blob/feat/g1-skill-fighter/docs/state_league.md)
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 21.01 | 63,468 | 1,270,747 |
-| doubleq | 21.01 | 61,488 | 651,333 |
-| paired | 20.81 | 61,380 | 822,647 |
+| ppo | 22.01 | 65,376 | 1,317,043 |
+| doubleq | 22.01 | 63,396 | 673,690 |
+| paired | 21.81 | 63,216 | 847,286 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
 Each dot shows a tested checkpoint on the same 144 development bouts. Lines connect observations. The tables below retain each method’s best eligible checkpoint.
+
+## Whole body control under contact
+
+A separate controller has trained on 704 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
 
 ## Step timing in MuJoCo
 
@@ -31,9 +35,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 64,176 bouts and 32,088 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 67,200 bouts and 33,600 matched choices. Both robots can step during self play.
 
-At update 2600, the candidate scored 80.42% across 120 development bouts. The original selector scored 59.58%. The paired 95% interval for the difference was +14.58 to +26.67 percentage points.
+At update 2700, the candidate scored 70.83% across 120 development bouts. The original selector scored 59.17%. The paired 95% interval for the difference was +2.50 to +21.25 percentage points.
 
 The retained timing policy is [update 2300](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -56,9 +60,9 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 4,368 bouts and 1,046 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 6,960 bouts and 1,696 matched choices. Its opening policy stays frozen at update 2300.
 
-At update 100, the challenger scored 71.25% and the frozen opening scored 67.08% in development.
+At update 200, the challenger scored 68.75% and the frozen opening scored 65.42% in development.
 Retained [update 100](followup.npz).
 
 ## Additional starts
@@ -76,23 +80,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 37 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 38 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_001492 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| left_punch then left_punch then hold | 0 | 30 | 2 | 46.9% |
-| left_punch then left_punch | 0 | 30 | 2 | 46.9% |
-| left_punch then left_punch then hold then hold | 0 | 29 | 3 | 45.3% |
-| left_punch then left_punch then right_kick | 3 | 13 | 16 | 29.7% |
+| hold then left_punch then hold then hold | 1 | 31 | 0 | 51.6% |
+| left_punch then hold then hold then hold | 0 | 32 | 0 | 50.0% |
+| left_punch then hold | 0 | 32 | 0 | 50.0% |
+| left_punch then right_punch then right_kick | 4 | 6 | 22 | 21.9% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_001743 | 52.9% | standard |
-| doubleq | doubleq/step_001689 | 55.0% | standard |
-| paired | paired/step_001697 | 32.5% | standard |
+| ppo | ppo/step_001799 | 40.4% | standard |
+| doubleq | doubleq/step_001742 | 43.7% | standard |
+| paired | paired/step_001749 | 47.2% | standard |
 
 ## Response to kicks
 
