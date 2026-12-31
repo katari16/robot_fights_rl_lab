@@ -1,0 +1,232 @@
+{
+  "inference_sha256": "fcb99629c3eb6e570f1910155d6ac75547673508e7a40081e4dc69b460b4ba53",
+  "configuration": {
+    "seed": 419,
+    "worlds": 512,
+    "horizon": 512,
+    "epochs": 16,
+    "puffer": "64e45702080a4fd60873ba0fbd0de6f08a16520b",
+    "schema": "rsl.g1.privileged.v1",
+    "enabled": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      18,
+      21,
+      24,
+      32
+    ],
+    "physics_hz": 500,
+    "policy_hz": 50,
+    "reward": "normalized_points_falls_v1",
+    "opponent": "approach_v1",
+    "learning_rate": 0.003
+  },
+  "measurement": {
+    "checkpoint": "step_000016.npz",
+    "sha256": "817d126a531bf77cc30259194c3138358131f29a42eac678143a8fce30ee3bc5",
+    "panel": "development_v1",
+    "ticks": 512,
+    "actions": [
+      65137,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      143,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      256
+    ],
+    "entropy": 0.6524897178574456,
+    "controls": {
+      "greedy": {
+        "n": 128,
+        "wins": 3,
+        "losses": 9,
+        "draws": 116,
+        "mean_score_diff": -0.0546875,
+        "mean_points": 0.09375,
+        "mean_against": 0.1484375,
+        "delivered_ns": 0.2743728756904602,
+        "received_ns": 0.9000251889228821,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 143,
+        "hits_per_attempt": 0.0839160829782486,
+        "mean_distance": 0.8013191223144531,
+        "movement_fraction": 0.0
+      },
+      "kick": {
+        "n": 128,
+        "wins": 3,
+        "losses": 42,
+        "draws": 83,
+        "mean_score_diff": -0.4765625,
+        "mean_points": 0.2734375,
+        "mean_against": 0.75,
+        "delivered_ns": 1.678067922592163,
+        "received_ns": 2.8203775882720947,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 384,
+        "hits_per_attempt": 0.0911458358168602,
+        "mean_distance": 0.736507773399353,
+        "movement_fraction": 0.0
+      },
+      "left": {
+        "n": 128,
+        "wins": 20,
+        "losses": 6,
+        "draws": 102,
+        "mean_score_diff": 0.1640625,
+        "mean_points": 0.28125,
+        "mean_against": 0.1171875,
+        "delivered_ns": 0.7175551652908325,
+        "received_ns": 0.5845529437065125,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 512,
+        "hits_per_attempt": 0.0703125,
+        "mean_distance": 0.8355704545974731,
+        "movement_fraction": 0.0
+      },
+      "right": {
+        "n": 128,
+        "wins": 53,
+        "losses": 1,
+        "draws": 74,
+        "mean_score_diff": 0.609375,
+        "mean_points": 0.7578125,
+        "mean_against": 0.1484375,
+        "delivered_ns": 2.6456494331359863,
+        "received_ns": 0.9773223996162415,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 512,
+        "hits_per_attempt": 0.189453125,
+        "mean_distance": 0.8234058022499084,
+        "movement_fraction": 0.0
+      }
+    },
+    "by_rival": {
+      "approach": {
+        "n": 32,
+        "wins": 0,
+        "losses": 0,
+        "draws": 32,
+        "mean_score_diff": 0.0,
+        "mean_points": 0.0,
+        "mean_against": 0.0,
+        "delivered_ns": 0.0,
+        "received_ns": 0.0,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 32,
+        "hits_per_attempt": 0.0,
+        "mean_distance": 0.7463594079017639,
+        "movement_fraction": 0.0
+      },
+      "kick": {
+        "n": 32,
+        "wins": 3,
+        "losses": 9,
+        "draws": 20,
+        "mean_score_diff": -0.21875,
+        "mean_points": 0.375,
+        "mean_against": 0.59375,
+        "delivered_ns": 1.0974915027618408,
+        "received_ns": 3.6001007556915283,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 47,
+        "hits_per_attempt": 0.25531914830207825,
+        "mean_distance": 0.6519273519515991,
+        "movement_fraction": 0.0
+      },
+      "left": {
+        "n": 32,
+        "wins": 0,
+        "losses": 0,
+        "draws": 32,
+        "mean_score_diff": 0.0,
+        "mean_points": 0.0,
+        "mean_against": 0.0,
+        "delivered_ns": 0.0,
+        "received_ns": 0.0,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 32,
+        "hits_per_attempt": 0.0,
+        "mean_distance": 0.8994947671890259,
+        "movement_fraction": 0.0
+      },
+      "right": {
+        "n": 32,
+        "wins": 0,
+        "losses": 0,
+        "draws": 32,
+        "mean_score_diff": 0.0,
+        "mean_points": 0.0,
+        "mean_against": 0.0,
+        "delivered_ns": 0.0,
+        "received_ns": 0.0,
+        "losses_by_fall_or_exit": 0,
+        "attempts": 32,
+        "hits_per_attempt": 0.0,
+        "mean_distance": 0.9074950814247131,
+        "movement_fraction": 0.0
+      }
+    },
+    "paired": {
+      "kick": {
+        "match_score_delta": 0.12890625,
+        "points_delta": 0.421875,
+        "seed_clusters": 16,
+        "interval95": [
+          0.08193359375000003,
+          0.17578125
+        ]
+      },
+      "left": {
+        "match_score_delta": -0.078125,
+        "points_delta": -0.21875,
+        "seed_clusters": 16,
+        "interval95": [
+          -0.1484375,
+          -0.0078125
+        ]
+      },
+      "right": {
+        "match_score_delta": -0.2265625,
+        "points_delta": -0.6640625,
+        "seed_clusters": 16,
+        "interval95": [
+          -0.265625,
+          -0.1875
+        ]
+      }
+    }
+  }
+}
