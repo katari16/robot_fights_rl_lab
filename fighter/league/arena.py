@@ -237,4 +237,6 @@ def bout(
         "ticks": env.world.steps,
         "actions": [a for _, a, _, _ in rows],
     }
+    if hasattr(env, "transfer_record"):
+        record.update(env.transfer_record())
     return rows, record

@@ -28,6 +28,13 @@ class Actor:
         with np.load(path, allow_pickle=False) as archive:
             arrays = {key: archive[key] for key in archive.files}
         self.reference = json.loads(str(arrays.pop("reference")))
+        if self.reference.get("protocol") == 2:
+            from fighter.specialists.residual import BOUND
+
+            if self.reference.get("residual") != BOUND:
+                raise ValueError("Incompatible residual bound")
+        elif self.reference.get("protocol") != 1:
+            raise ValueError("Unknown actor protocol")
         self.iteration = int(arrays.pop("iteration"))
         self.skill = self.reference["name"]
         if (
@@ -75,9 +82,30 @@ class Actor:
         )
         o = obs.astype(np.float32) * self.params["decoder.scale"]
         action = self.mlp("decoder", np.concatenate((z, o)))
+        if self.reference["protocol"] == 2:
+            from fighter.specialists.residual import residual_action
+
+            action = residual_action(action, goal, self.scale)
         if action.shape != (29,) or not np.isfinite(action).all():
             raise FloatingPointError("Invalid specialist action")
         return action
+
+
+SUPPORT = "gigabrain_limb_v1"
+LIMB_JOINTS = {
+    "left_punch": slice(15, 22),
+    "right_punch": slice(22, 29),
+    "right_kick": slice(6, 12),
+}
+
+
+def assisted_target(actor, current, base, target, alpha):
+    """Keep GigaBrain in control of stance and add the learned limb correction."""
+    limb = LIMB_JOINTS[actor.skill]
+    correction = target - actor.q0 - actor.goals[current, :29]
+    result = base.copy()
+    result[limb] += 0.35 * alpha * correction[limb]
+    return result
 
 
 class Handoff(Controller):
@@ -119,6 +147,13 @@ class Handoff(Controller):
             return False
         self.skill = skill
         self.actor = self.actors[skill]
+        self.assisted = getattr(self.actor, "support", None) == SUPPORT
+        if self.assisted and (
+            self.actor.reference["protocol"] != 2
+            or self.actor.reference["tempo"] != 1
+            or self.actor.frames != len(self.library[skill]["joint_pos"])
+        ):
+            raise ValueError("Assistance requires a residual on the original reference")
         self.active = True
         self.aborted = self.returned = False
         self.tick = self.quiet = 0
@@ -133,7 +168,7 @@ class Handoff(Controller):
             return super().step(qpos, qvel, qacc)
         # Keep a live recurrent nominal policy. Never reset physics, delays or its cache.
         requested = self.skill
-        self.skill = "hold"
+        self.skill = requested if self.assisted else "hold"
         try:
             base = super().step(qpos, qvel, qacc)
         finally:
@@ -197,4 +232,8 @@ class Handoff(Controller):
             self.skill = "hold"
             self.frame = 0
             return base
+        if self.assisted:
+            result = assisted_target(actor, current, base, target, self.alpha)
+            self.raw = (result - actor.q0) / actor.scale
+            return result
         return base + self.alpha * (target - base)

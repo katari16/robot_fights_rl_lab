@@ -11,7 +11,8 @@ import numpy as np
 from fighter.controller import Controller
 from fighter.league.balance_env import ZERO, BalanceWorld, scenario
 from fighter.specialists import SKILLS, STORE, run_name
-from fighter.specialists.controller import Actor, Handoff
+from fighter.specialists.controller import SUPPORT, Actor, Handoff
+from fighter.specialists.impact import OBJECTIVE, cases, opponent_panel, summarize
 from fighter.specialists.train import atomic_json, reference
 
 VERSION = 1
@@ -30,12 +31,12 @@ def panel(skill, final=False):
     ]
 
 
-def paired(world, actor, case, record=None, *, tempo=None):
+def paired(world, actor, case, record=None, *, tempo=None, clip=None):
     """Use matched lanes, including GigaBrain warmup, delays and initial disturbance."""
     skill = case.skill
     policy = world.controllers[0].policy
     if actor is not None:
-        if skill != actor.skill or tempo is not None:
+        if skill != actor.skill or tempo is not None or clip is not None:
             raise ValueError("Wrong movement for this trial")
         ctrl = Handoff(
             policy,
@@ -44,7 +45,7 @@ def paired(world, actor, case, record=None, *, tempo=None):
             lambda: world.data.xmat[world.torso[1]].reshape(3, 3),
         )
         tempo = actor.reference["tempo"]
-    q, _ = reference(skill, tempo)
+    q = reference(skill, tempo)[0] if clip is None else clip
     if actor is None:
         library = dict(world.clips)
         library[skill] = {
@@ -121,15 +122,33 @@ def summary(rows, key):
     }
 
 
-def rank(report):
-    """Admit only complete passes. Prefer earlier controlled contact, then tracking."""
+def passes_pad(report):
     s = report["summary"]["actor"]
-    if s["passed"] != s["trials"] or s["median_touch_s"] is None:
+    return s["trials"] == 6 and s["passed"] == 6 and s["pad_passes"] == 4
+
+
+def rank(report):
+    """Rank by opponent impulse including misses. Reject incomplete or unstable panels."""
+    if report.get("objective") != OBJECTIVE or not passes_pad(report):
         return None
-    return (s["median_touch_s"], s["mean_rmse"])
+    rows = report.get("opponent", {}).get("matches", [])
+    if [(r["seed"], r["gap_m"], r["stance"], r["side"]) for r in rows] != cases():
+        return None
+    result = summarize(rows)
+    if result["stable"] != len(rows) or result["mean_forward_ns"] <= 0:
+        return None
+    return (
+        -result["mean_forward_ns"],
+        -result["hits"],
+        report["summary"]["actor"]["mean_rmse"],
+    )
 
 
-def evaluate(skill, run, final=False):
+def evaluate(skill, run, final=False, *, assisted=False):
+    source = run
+    if assisted:
+        run = run.parent / ("assisted_" + skill)
+        run.mkdir(exist_ok=True)
     best = run / "best.json"
     if final:
         if (run / "final.json").exists():
@@ -139,12 +158,13 @@ def evaluate(skill, run, final=False):
             raise ValueError("No qualified development actor")
         path = run / info["snapshot"]
     else:
-        path = run / "actor.npz"
+        path = source / "actor.npz"
     raw = path.read_bytes()
     fingerprint = hashlib.sha256(raw).hexdigest()
     if final and fingerprint != info["sha256"]:
         raise ValueError("Selected weights changed")
     actor = Actor(io.BytesIO(raw))
+    actor.support = SUPPORT if assisted else None
     if actor.skill != skill:
         raise ValueError("Unexpected checkpoint")
     cases = panel(skill, final)
@@ -152,6 +172,8 @@ def evaluate(skill, run, final=False):
     rows = [paired(world, actor, case) for case in cases]
     report = {
         "version": VERSION,
+        "objective": OBJECTIVE,
+        "support": actor.support,
         "iteration": actor.iteration,
         "skill": skill,
         "sha256": fingerprint,
@@ -160,6 +182,9 @@ def evaluate(skill, run, final=False):
         "summary": {key: summary(rows, key) for key in ("base", "actor")},
         "matches": rows,
     }
+    if final or passes_pad(report):
+        report["opponent"] = opponent_panel(skill, actor, final)
+        print("Opponent", report["opponent"]["summary"], flush=True)
     print(skill, actor.iteration, report["summary"], flush=True)
     if final:
         report["snapshot"] = info["snapshot"]
@@ -168,7 +193,9 @@ def evaluate(skill, run, final=False):
     folder = run / "dev"
     folder.mkdir(exist_ok=True)
     prev = json.loads(best.read_text()) if best.exists() else None
-    selected = rank(report) is not None and (not prev or rank(report) < rank(prev))
+    selected = rank(report) is not None and (
+        not prev or rank(prev) is None or rank(report) < rank(prev)
+    )
     # Preserve the first export for reproducible before/after replays.
     if selected or not any(folder.glob("*.npz")):
         snapshot = folder / f"{actor.iteration:07d}.npz"
@@ -185,10 +212,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("skill", choices=SKILLS)
     p.add_argument("--entry", action="store_true")
+    p.add_argument("--impact", action="store_true")
+    p.add_argument("--assisted", action="store_true")
     p.add_argument(
         "--final",
         action="store_true",
         help="Run once after freezing the selected policy",
     )
     args = p.parse_args()
-    evaluate(args.skill, STORE / run_name(args.skill, args.entry), args.final)
+    evaluate(
+        args.skill,
+        STORE / run_name(args.skill, args.entry, args.impact or args.assisted),
+        args.final,
+        assisted=args.assisted,
+    )

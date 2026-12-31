@@ -155,7 +155,17 @@ def atomic_json(path, value):
     tmp.replace(path)
 
 
-def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=False):
+def train(
+    skill,
+    tempo,
+    workers,
+    steps,
+    interval,
+    hours,
+    entry=False,
+    eager=False,
+    impact=False,
+):
     import torch
     from supermimic.config import TrainConfig
     from supermimic.envs import box
@@ -170,10 +180,20 @@ def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=Fals
         raise ValueError("Expected the pinned upstream revision")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
-    run = STORE / run_name(skill, entry)
+    run = STORE / run_name(skill, entry, impact)
     clips = run / "clips"
     info = prepare(skill, tempo, clips)
     info.update(workers=workers, steps=steps, protocol=1)
+    if impact:
+        from fighter.specialists import residual
+
+        info.update(
+            protocol=2,
+            residual=residual.BOUND,
+            horizon=residual.HORIZON,
+            policy_lr=residual.LR,
+            objective="pad_momentum_v1",
+        )
     if entry:
         from fighter.specialists.stances import install
 
@@ -208,6 +228,9 @@ def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=Fals
     cfg.wm_trainer.batch_size = 512
     cfg.wm_trainer.batches_per_update = 5
     cfg.policy_trainer.batch_size = 1024
+    if impact:
+        cfg.policy_trainer.horizon = residual.HORIZON
+        cfg.policy_trainer.lr = cfg.policy_trainer.critic_lr = residual.LR
     if eager:
         cfg.wm_trainer.compile = cfg.policy_trainer.compile = None
     cfg.world_model.hidden = (1024, 1024, 1024)
@@ -264,7 +287,10 @@ def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=Fals
             )
             print("Saved", skill, self.iteration, flush=True)
 
-    Session(cfg).run()
+    session = Session(cfg)
+    if impact:
+        residual.install(session, skill, PAD)
+    session.run()
 
 
 def export(trainer, run, info):
@@ -327,6 +353,7 @@ if __name__ == "__main__":
     p.add_argument("--interval", type=int, default=1000)
     p.add_argument("--hours", type=float, default=24.0)
     p.add_argument("--entry", action="store_true")
+    p.add_argument("--impact", action="store_true")
     p.add_argument(
         "--eager", action="store_true", help="Disable Torch compilation for diagnostics"
     )

@@ -128,6 +128,12 @@ class World:
                     "normal": contact.frame[:3].tolist(),
                     "geoms": names,
                 }
+                if getattr(self, "measure_transfer", False):
+                    # The MuJoCo contact frame has basis vectors in its rows.
+                    # The wrench is exerted on geom 1 by geom 0.
+                    sample["force_on_second_n"] = (
+                        force[:3] @ contact.frame.reshape(3, 3)
+                    ).tolist()
                 self.contacts.append(sample)
                 self.last_contact = sample
                 self.contact_impulse_ns += normal_force * self.model.opt.timestep
