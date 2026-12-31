@@ -1,0 +1,203 @@
+{
+  "checkpoint": "step_000016.npz",
+  "sha256": "e957aaea4724c8c13761999665859949e65d1eacd159828326196ce3432c46dc",
+  "panel": "development_v1",
+  "ticks": 512,
+  "actions": [
+    65022,
+    0,
+    153,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    361
+  ],
+  "entropy": 0.6088731780403546,
+  "controls": {
+    "greedy": {
+      "n": 128,
+      "wins": 0,
+      "losses": 96,
+      "draws": 32,
+      "mean_score_diff": -1.0546875,
+      "mean_points": 0.0,
+      "mean_against": 1.0546875,
+      "delivered_ns": 0.0,
+      "received_ns": 4.464813232421875,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 0,
+      "hits_per_attempt": 0.0,
+      "mean_distance": 0.6838581562042236,
+      "movement_fraction": 0.228790283203125
+    },
+    "kick": {
+      "n": 128,
+      "wins": 4,
+      "losses": 32,
+      "draws": 92,
+      "mean_score_diff": -0.3671875,
+      "mean_points": 0.2578125,
+      "mean_against": 0.625,
+      "delivered_ns": 1.5839723348617554,
+      "received_ns": 2.2330808639526367,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 384,
+      "hits_per_attempt": 0.0859375,
+      "mean_distance": 0.7362295389175415,
+      "movement_fraction": 0.0
+    },
+    "left": {
+      "n": 128,
+      "wins": 27,
+      "losses": 4,
+      "draws": 97,
+      "mean_score_diff": 0.265625,
+      "mean_points": 0.375,
+      "mean_against": 0.109375,
+      "delivered_ns": 0.9142571687698364,
+      "received_ns": 0.5406657457351685,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 512,
+      "hits_per_attempt": 0.09375,
+      "mean_distance": 0.829322874546051,
+      "movement_fraction": 0.0
+    },
+    "right": {
+      "n": 128,
+      "wins": 52,
+      "losses": 0,
+      "draws": 76,
+      "mean_score_diff": 0.59375,
+      "mean_points": 0.7421875,
+      "mean_against": 0.1484375,
+      "delivered_ns": 2.738961696624756,
+      "received_ns": 0.9309701919555664,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 512,
+      "hits_per_attempt": 0.185546875,
+      "mean_distance": 0.8263096809387207,
+      "movement_fraction": 0.0
+    }
+  },
+  "by_rival": {
+    "approach": {
+      "n": 32,
+      "wins": 0,
+      "losses": 20,
+      "draws": 12,
+      "mean_score_diff": -0.625,
+      "mean_points": 0.0,
+      "mean_against": 0.625,
+      "delivered_ns": 0.0,
+      "received_ns": 3.5138721466064453,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 0,
+      "hits_per_attempt": 0.0,
+      "mean_distance": 0.7330589890480042,
+      "movement_fraction": 0.2452392578125
+    },
+    "kick": {
+      "n": 32,
+      "wins": 0,
+      "losses": 25,
+      "draws": 7,
+      "mean_score_diff": -1.125,
+      "mean_points": 0.0,
+      "mean_against": 1.125,
+      "delivered_ns": 0.0,
+      "received_ns": 5.1534318923950195,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 0,
+      "hits_per_attempt": 0.0,
+      "mean_distance": 0.6048789024353027,
+      "movement_fraction": 0.251220703125
+    },
+    "left": {
+      "n": 32,
+      "wins": 0,
+      "losses": 21,
+      "draws": 11,
+      "mean_score_diff": -1.0,
+      "mean_points": 0.0,
+      "mean_against": 1.0,
+      "delivered_ns": 0.0,
+      "received_ns": 3.400789260864258,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 0,
+      "hits_per_attempt": 0.0,
+      "mean_distance": 0.666869044303894,
+      "movement_fraction": 0.227294921875
+    },
+    "right": {
+      "n": 32,
+      "wins": 0,
+      "losses": 30,
+      "draws": 2,
+      "mean_score_diff": -1.46875,
+      "mean_points": 0.0,
+      "mean_against": 1.46875,
+      "delivered_ns": 0.0,
+      "received_ns": 5.791158199310303,
+      "losses_by_fall_or_exit": 0,
+      "attempts": 0,
+      "hits_per_attempt": 0.0,
+      "mean_distance": 0.7306258678436279,
+      "movement_fraction": 0.19140625
+    }
+  },
+  "paired": {
+    "kick": {
+      "match_score_delta": -0.265625,
+      "points_delta": -0.6875,
+      "seed_clusters": 16,
+      "interval95": [
+        -0.33203125,
+        -0.19921875
+      ]
+    },
+    "left": {
+      "match_score_delta": -0.46484375,
+      "points_delta": -1.3203125,
+      "seed_clusters": 16,
+      "interval95": [
+        -0.54296875,
+        -0.375
+      ]
+    },
+    "right": {
+      "match_score_delta": -0.578125,
+      "points_delta": -1.6484375,
+      "seed_clusters": 16,
+      "interval95": [
+        -0.6602539062499999,
+        -0.4765625
+      ]
+    }
+  }
+}

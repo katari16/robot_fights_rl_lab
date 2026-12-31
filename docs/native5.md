@@ -13,6 +13,8 @@ flowchart TD
     D --> S
     S --> W[Frozen GigaBrain control and separate attention caches]
     W --> M[Delayed AGILE motors at 500 Hz]
+    W --> A[Optional SuperMimic correction for the active arm]
+    A --> M
     M --> G
     G --> R[Legal contacts and confirmed falls]
     R --> B[GPU rollouts and native PPO with Muon]
@@ -37,11 +39,87 @@ The first physical run took 715.3 measured seconds for 4,194,304 transitions, av
 
 Each row covers 128 opening windows of 10.24 seconds. Fixed controls come from the update 16 run. Their outcomes varied slightly on repeated Warp runs with the same seeds. The three fewer losses are inconclusive. The trained policy started 160 forward steps and 354 guards. It trailed the right jab by 56.6 percentage points in paired match score, counting draws as half a win. The 95% seed bootstrap interval was −66.0 to −46.1 points. This is a development screen with just 16 independent seed groups.
 
-The next comparison changes the clock to 10 seconds to increase the fraction of ticks near an opponent. A separate run keeps the 120 second clock and changes the initial learning rate to 0.003. Both start from seed 419 and use the original reward.
+## Tactical comparisons
+
+Both runs kept the original reward, seed 419 and 4,194,304 samples. The development panel uses the same 128 opening windows. During training the policy samples commands. At evaluation it takes the highest probability legal command.
+
+| Single change | Wins | Losses | Draws | Strike attempts | Replay |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [10 second rounds](experiments/fighter/native5/short_eval.json) | 0 | 96 | 32 | 0 | [First start](experiments/fighter/native5/short_step_000016.mp4) |
+| [Initial learning rate 0.003](experiments/fighter/native5/rate_eval.json) | 3 | 9 | 116 | 143 | [First start](experiments/fighter/native5/rate_step_000016.mp4) |
+
+Short rounds produced more points in sampled training, yet the frozen player still never attacked. With a higher learning rate the player chose guard and right punch. Repeating the right punch won 53 times, lost once and drew 74 times in the same panel. Keep that fixed control in every comparison. The next run gives both players the new punches and keeps the higher learning rate, 120 second clock and original score.
+
+## SuperMimic punches
+
+[Left comparison](experiments/fighter/native5/left_punch.mp4) · [Right comparison](experiments/fighter/native5/right_punch.mp4) · [Search history](experiments/fighter/native5/search.json)
+
+How much momentum does a punch transfer to another simulated G1? The first column in each video uses GigaBrain alone. The second applies a correction to the striking arm. The clips show the first neutral start at 0.60 m. The numbers below include every start, counting a miss as zero.
+
+| Trials | Hits out of 96 | Mean peak force | Mean forward impulse | 95% interval for impulse gain |
+| --- | ---: | ---: | ---: | ---: |
+| [Left](experiments/fighter/native5/left_punch_trials.json) | 93 → 96 | 136.2 → 158.2 N | 3.015 → 3.789 N·s | +0.713 to +0.839 N·s |
+| [Right, mirrored actor](experiments/fighter/native5/right_punch_trials.json) | 80 → 80 | 85.7 → 103.8 N | 2.040 → 2.794 N·s | +0.592 to +0.922 N·s |
+| [Right, original actor](experiments/fighter/native5/right_original_trials.json) | 80 → 80 | 85.7 → 94.0 N | 2.072 → 2.095 N·s | −0.007 to +0.055 N·s |
+
+Each pair shared the same initial gap (0.55, 0.60 or 0.65 m), defender command (hold or guard), motor delay draw and starting side. We tested eight fresh delay draws per gap and command in both slots. The mirrored run used its own draws. We resampled the 48 paired seed groups 10,000 times, keeping both sides together. These intervals describe this test grid. Generalization to moving opponents remains open.
+
+The [scorer](../fighter/planner/arena.cu) measures the peak magnitude of the net contact force and integrates its forward component for 100 ms after legal contact. The 0.000020 N in the contact check below measures decoder disagreement. Both adapted punches passed all 96 stability checks per hand. The screen checks height, tilt, joint speed, saturation and position limits, followed by half a second of stable recovery. Motor limits were unchanged. Every right miss occurred against guard at 0.65 m.
+
+We first varied the correction strength for the [left](experiments/fighter/native5/sweep_left_punch.json), [right](experiments/fighter/native5/sweep_right_punch.json) and [kick](experiments/fighter/native5/sweep_right_kick.json). At gain 0.7 the kick transferred 6.16 N·s compared with 4.14 N·s, but two of 24 trials exceeded the joint tolerance and hits fell from 19 to 18. We left this correction disabled.
+
+The [search](../fighter/planner/fit.py) keeps GigaBrain and the trained SuperMimic weights frozen. It fits ten parameters covering blend strength, reference timing and two sets of four joint corrections. Each of four generations compares 16 settings on 12 physical starts. The output stays within the original residual limits. The original right actor showed an inconclusive impulse gain. We reflected the left actor's observations and outputs, then fitted the right hand separately. The [planner](../fighter/planner/punches.py) checks the source digest, recovery, hit count and both confidence intervals before enabling either adapter. This is a simulation experiment.
+
+### Reproduce the punch comparisons
+
+After the environment and motion checks in [Reproduce](#reproduce), fetch the project trained actor. The two selected punches share these weights. The original right and kick trials are historical comparisons with separate actors.
+
+```bash
+py=fighter/.venv/bin/python
+s=fighter/output/planner
+mkdir -p "$s/actors"
+curl -fL 'https://raw.githubusercontent.com/katari16/robot_fights_rl_lab/21bb77859969e7d6f3e372730bca8c72f75ddd95/actors/left_punch.npz' -o "$s/actors/left_punch.npz"
+echo "a55b287420a2d6de77ef24507459f31715397abe80235ec6057cc7e8feb7f4f8  $s/actors/left_punch.npz" | sha256sum --check
+G1_PUNCH_TEST=1 G1_NATIVE_TEST=1 $py -m unittest -v fighter.tests.test_planner fighter.tests.test_planner_punches
+$py -m fighter.planner.fit --skills left_punch
+MUJOCO_GL=egl $py -m fighter.planner.paired --videos
+$py -m fighter.planner.fit --skills right_punch --mirror "$s/fit/left_punch/paired.json" --out "$s/mirrored"
+MUJOCO_GL=egl $py -m fighter.planner.paired --root "$s/mirrored" --videos
+```
+
+To run the controlled planner experiment directly, the archived actor and the checked in comparison files suffice. The supervisor uses the fitted parameters in [left](experiments/fighter/native5/left_punch.json) and [right](experiments/fighter/native5/right_punch.json). It saves their hashes with the run. A new search may select different parameters on a different GPU.
+
+```bash
+$py -m fighter.planner.supervise --queue punches --until "$(date -u -d '+72 hours' +%s)"
+```
+
+## Step length and reach
+
+[Watch the comparison](experiments/fighter/native5/approach_repeat.mp4) · [Full step](experiments/fighter/native5/approach.json) · [Short step](experiments/fighter/native5/approach_short.json) · [Repeat with fresh delays](experiments/fighter/native5/approach_repeat.json)
+
+The defender holds position for 99 frames, then starts guarding as the attacker punches. The attacker either waits or steps during those first 99 frames. Both use the fitted punches. The trial includes the transfer back to nominal control. The table shows the right hand, with both sides and eight motor delay draws at each starting distance.
+
+| Starting gap | Stand still, hits | Full step, hits | Full step, passed | Short step, hits | Short step, passed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 0.65 m | 0/16 | 13/16 | 0/16 | 16/16 | 16/16 |
+| 0.75 m | 0/16 | 16/16 | 10/16 | 15/16 | 16/16 |
+| 0.85 m | 0/16 | 16/16 | 16/16 | 0/16 | 16/16 |
+| 0.95 m | 0/16 | 14/16 | 16/16 | 0/16 | 16/16 |
+
+The full step closed too much distance at 0.65 m. It left only 0.33 m between the robots and exceeded the joint tolerance. Scaling forward travel and sagittal leg excursions to 43% kept the same duration and left 0.54 m. In a separate repeat starting at 0.65 m, all 16 right punches landed and passed, with mean forward impulse of 5.05 N·s. The left averaged 5.68 N·s and also landed 16/16. The replay shows the first right punch pair in that repeat. Frame values belong to that single trial.
+
+The next tactical comparison uses the same forward command. It selects a short step when the measured gap is at least 0.64 m and below 0.80 m. Below 0.64 m the forward command is disabled. A longer step remains available from 0.80 m. These thresholds interpolate between tested starts. The controller keeps its choice until the end of the step. The training reward and punch corrections stay fixed. Success against a stationary guard does not establish an advantage in bouts.
+
+```bash
+$py -m fighter.planner.approach
+$py -m fighter.planner.approach --fraction 0.43 --out "$s/approach_short.json"
+MUJOCO_GL=egl $py -m fighter.planner.approach --fraction 0.43 --seed 1791900000 --out "$s/approach_repeat.json" --video "$s/approach_repeat.mp4"
+$py -m fighter.planner.supervise --queue footwork --until "$(date -u -d '+72 hours' +%s)"
+```
 
 ## Source audit
 
-The original worktree and PR 3 retain the CPU MuJoCo league, mjlab reference, older Python PufferLib integration, independent SuperMimic trials, evaluation service and mjswan viewers. The [old state encoder](../fighter/league/arena.py) has 218 inputs. An earlier selector repeated a left punch on every recorded choice. The [impact study](g1_specialists.md) found the reflected left reference improved right punch reach. We reuse this clip, the Kimodo walk segment, official CAD shells, gloves, ring, and mode 15 AGILE parameters. Specialists remain separate experiments.
+The original worktree and PR 3 retain the CPU MuJoCo league, mjlab reference, older Python PufferLib integration, independent SuperMimic trials, evaluation service and mjswan viewers. The [old state encoder](../fighter/league/arena.py) has 218 inputs. An earlier selector repeated a left punch on every recorded choice. The [impact study](g1_specialists.md) found the reflected left reference improved right punch reach. We reuse this clip, the Kimodo walk segment, official CAD shells, gloves, ring, and mode 15 AGILE parameters. The reference run keeps the specialists disabled.
 
 | Component | Public source inspected | Independent implementation |
 | --- | --- | --- |

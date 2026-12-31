@@ -1,10 +1,14 @@
 # Robot fights RL lab
 
-[Native G1 training](docs/native5.md) · [Physical experiment diary](docs/experiments/fighter/native5/index.html) · [Initial rollout at 500 Hz](docs/experiments/fighter/native5/random.mp4)
+[Native G1 training](docs/native5.md) · [Physical experiment diary](docs/experiments/fighter/native5/index.html) · [First rollout](docs/experiments/fighter/native5/random.mp4)
 
-[![Initial physical run in the G1 arena](docs/experiments/fighter/native5/random.poster.jpg)](docs/experiments/fighter/native5/random.mp4)
+[![Matched right punch from 0.65 m, standing and after a short step](docs/experiments/fighter/native5/approach_repeat.jpg)](docs/experiments/fighter/native5/approach_repeat.mp4)
 
-The new trainer runs 512 arenas with GigaBrain control and native PufferLib 5. The first [frozen policy](docs/experiments/fighter/native5/baseline_step_000016.mp4) made no strike attempts in 128 short tests. The older playable policy remains available below.
+[Watch the footwork test](docs/experiments/fighter/native5/approach_repeat.mp4). From 0.65 m, the red G1 missed all 16 right punches against a guard when it stayed in place. A short step brought it within reach on all 16 attempts. This clip shows a controlled skill test.
+
+Two G1s run under GigaBrain control in each of 512 MuJoCo Warp arenas. In [matched trials](docs/native5.md#supermimic-punches), SuperMimic corrections increased mean forward impulse by 26% on the [left punch](docs/experiments/fighter/native5/left_punch.mp4) and 37% on the [right punch](docs/experiments/fighter/native5/right_punch.mp4). Both returned to a stable stance in all 96 trials per arm.
+
+The [first PufferLib 5 policy](docs/experiments/fighter/native5/baseline_step_000016.mp4) never attacked in 128 short tests. A [higher learning rate](docs/experiments/fighter/native5/rate_step_000016.mp4) led to 143 strike attempts and three wins. A fixed right jab still wins more often. The older playable policy remains available below.
 
 [G1 simulation training](docs/state_league.md) · [Current scores and playable checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
 
