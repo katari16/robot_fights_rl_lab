@@ -6,9 +6,9 @@ The three main learners use frozen GigaBrain controllers in contact physics. Eac
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 32.01 | 84,420 | 1,868,858 |
-| doubleq | 31.99 | 83,052 | 918,069 |
-| paired | 31.80 | 82,188 | 1,106,830 |
+| ppo | 33.00 | 86,652 | 1,927,215 |
+| doubleq | 33.00 | 85,320 | 946,350 |
+| paired | 32.80 | 84,348 | 1,167,904 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -77,9 +77,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 98,400 bouts and 49,200 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 102,144 bouts and 51,072 matched choices. Both robots can step during self play.
 
-At update 4000, the candidate scored 77.08% across 120 development bouts. The original selector scored 61.25%. The paired 95% interval for the difference was +9.17 to +22.92 percentage points.
+At update 4200, the candidate scored 80.83% across 120 development bouts. The original selector scored 52.50%. The paired 95% interval for the difference was +22.08 to +34.58 percentage points.
 
 The retained timing policy is [update 2300](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -102,9 +102,9 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 33,288 bouts and 8,406 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 36,360 bouts and 9,235 matched choices. Its opening policy stays frozen at update 2300.
 
-At update 1300, the challenger scored 71.25% and the frozen opening scored 65.42% in development.
+At update 1500, the challenger scored 70.83% and the frozen opening scored 67.08% in development.
 Retained [update 1000](followup.npz).
 
 ## Additional starts
@@ -122,23 +122,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 55 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 57 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_001492 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
 | left_punch then hold then hold | 0 | 32 | 0 | 50.0% |
-| hold then left_punch then hold then left_punch then hold | 0 | 32 | 0 | 50.0% |
-| left_punch then left_punch then hold | 0 | 30 | 2 | 46.9% |
-| hold then right_punch then left_punch then left_punch then left_punch | 0 | 26 | 6 | 40.6% |
+| left_punch then left_punch then hold | 0 | 29 | 3 | 45.3% |
+| left_punch then guard then hold | 0 | 24 | 8 | 37.5% |
+| left_punch then hold then right_punch | 0 | 20 | 12 | 31.2% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_002326 | 46.5% | standard |
-| doubleq | doubleq/step_002288 | 48.0% | standard |
-| paired | paired/step_002276 | 55.1% | standard |
+| ppo | ppo/step_002386 | 46.2% | standard |
+| doubleq | doubleq/step_002350 | 35.4% | standard |
+| paired | paired/step_002336 | 34.3% | standard |
 
 ## Response to kicks
 
