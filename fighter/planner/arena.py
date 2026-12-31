@@ -45,7 +45,7 @@ def role(name):
 
 
 class Arena:
-    def __init__(self, n, hz=500, punches=()):
+    def __init__(self, n, hz=500, punches=(), *, range_step=False):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
         self.substeps = hz // 50
@@ -69,7 +69,8 @@ class Arena:
             self.motor.vids, np.arange(70).reshape(2, 35)[:, 6:].flatten()
         ):
             raise ValueError("Motor order changed")
-        self.tracker = Tracker(2 * n, "cuda")
+        self.range_step = range_step
+        self.tracker = Tracker(2 * n, "cuda", range_step=range_step)
         self.k = Kernels()
         self.m = mw.put_model(model)
         self.d = d = mw.make_data(model, nworld=n, nconmax=192, njmax=768)

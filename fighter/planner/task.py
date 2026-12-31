@@ -128,6 +128,9 @@ class Match:
 
         rel = local(q[a.sides, :3] - q[:, :3])[:, :2]
         gap = rel.norm(dim=1)
+        if a.range_step:
+            # At closer distances the measured guard trials do not support advancing.
+            mask[:, 2] &= gap >= 0.64
         bearing = torch.atan2(rel[:, 1], rel[:, 0])
         # Distances to both pairs of rectangular boundaries along local axes.
         # Each ray intersects the first wall in its direction of travel.

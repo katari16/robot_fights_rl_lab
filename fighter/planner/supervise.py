@@ -58,7 +58,7 @@ def next_job(queue="reference"):
     if queue == "rate":
         runs = [("rate", ["--learning-rate", "0.003"])]
     punches = []
-    if queue == "punches":
+    if queue in {"punches", "footwork"}:
         reports = ROOT / "docs/experiments/fighter/native5"
         punches = [
             "--punch",
@@ -66,7 +66,9 @@ def next_job(queue="reference"):
             "--punch",
             str(reports / "right_punch.json"),
         ]
-        runs = [("punches", ["--learning-rate", "0.003", *punches])]
+        if queue == "footwork":
+            punches.append("--range-step")
+        runs = [(queue, ["--learning-rate", "0.003", *punches])]
     for key, extra in runs:
         run = STORE / key
         if not (run / "step_000016.npz").exists():
@@ -180,7 +182,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--until", required=True, type=int, help="UTC Unix time")
     parser.add_argument(
-        "--queue", choices=("reference", "rate", "punches"), default="reference"
+        "--queue",
+        choices=("reference", "rate", "punches", "footwork"),
+        default="reference",
     )
     args = parser.parse_args()
     base = STORE / (

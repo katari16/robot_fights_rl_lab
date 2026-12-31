@@ -1,11 +1,14 @@
 """Nominal to nominal candidate references. Admission requires physical trials."""
 
 import numpy as np
+import torch
 from evaluation.run import EXPECTED_DOF_NAMES
 from scipy.spatial.transform import Rotation
 
 from fighter.model import nominal
 from fighter.specialists.mirror import reflect
+
+from . import CLIPS
 
 
 def variants(step):
@@ -46,3 +49,32 @@ def variants(step):
         "step_left": side,
         "step_right": reflect(side),
     }
+
+
+def adjust_step(tr, fraction):
+    """Shorten the sagittal reference in place. Leave the torso and support shifts intact."""
+    if not 0 < fraction <= 1:
+        raise ValueError("Step fraction must be in (0, 1]")
+    idx = CLIPS.index("step_forward")
+    offset, length = int(tr.offset[idx]), int(tr.length[idx])
+    step = slice(offset, offset + length)
+    x = tr.pos[step, 0]
+    x.copy_(x[:1].clone() + fraction * (x - x[:1]))
+    base = tr.joints.new_tensor(nominal()[7:])[tr.to_policy]
+    joints = tr.joints[step]
+    mask = torch.tensor(
+        [
+            name.endswith(("hip_pitch_joint", "knee_joint", "ankle_pitch_joint"))
+            for name in EXPECTED_DOF_NAMES
+        ],
+        device=joints.device,
+    )[tr.to_policy]
+    if int(mask.sum()) != 6:
+        raise ValueError("Unexpected leg mapping")
+    joints[:, mask] = base[mask] + fraction * (joints[:, mask] - base[mask])
+
+
+def use_short_step(q, skill, sides):
+    """Latch the reference at command start, so an active step cannot change mid swing."""
+    gap = (q[:, :2] - q[sides, :2]).norm(dim=1)
+    return (skill == CLIPS.index("step_forward")) & (gap < 0.80)

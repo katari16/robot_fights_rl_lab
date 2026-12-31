@@ -86,6 +86,8 @@ class Starts:
             a.active,
         ):
             x.masked_fill_(mask, 0)
+        if a.tracker.short is not None:
+            a.tracker.short.masked_fill_(mask, False)
         a.score.masked_fill_(mask[:, None], 0)
         a.done.zero_()
         # The previous reward and terminal flag travel with the first new state.

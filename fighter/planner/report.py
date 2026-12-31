@@ -82,7 +82,7 @@ def videos(store=STORE):
 
     from fighter.render import render as movie
 
-    for run in ("baseline", "short", "rate", "punches"):
+    for run in ("baseline", "short", "rate", "punches", "footwork"):
         for path in sorted((store / ("dev_" + run)).glob("step_*.json")):
             output = store / f"{run}_{path.stem}.mp4"
             if output.exists():
@@ -153,6 +153,27 @@ def render(store=STORE, output=None):
         parts.append(
             "<p>The original right specialist increased peak force, but its impulse gain was inconclusive. Reflecting the left actor and fitting a separate right adapter improved both measures. The kick failed the joint limit screen on several starts and remains experimental.</p>"
         )
+    if (store / "approach_repeat.json").exists():
+        data = json.loads((store / "approach_repeat.json").read_text())
+        parts.append(
+            "<h2>Distance before a punch</h2><p>Both G1s start 0.65 m apart. Red waits or takes a short step, then punches as Blue guards. Fresh motor delays and both starting sides. A full step at this distance exceeded joint tolerances.</p>"
+        )
+        parts.append(
+            "<div><table><tr><th>Entry</th><th>Punch</th><th>Hits</th><th>Passed</th><th>Peak</th><th>Impulse</th></tr>"
+        )
+        for g in data["groups"]:
+            if g["gap_m"] != 0.65:
+                continue
+            entry = "Wait" if g["entry"] == "hold" else "Short step"
+            hand = g["hand"].split("_")[0].capitalize()
+            parts.append(
+                f"<tr><td>{entry}</td><td>{hand}</td><td>{g['hit']} / {g['n']}</td><td>{g['passed']} / {g['n']}</td><td>{g['peak_n']:.1f} N</td><td>{g['forward_ns']:.2f} N·s</td></tr>"
+            )
+        parts.append("</table></div>")
+        if (output.parent / "approach_repeat.mp4").exists():
+            parts.append(
+                '<video controls muted playsinline preload="metadata" src="approach_repeat.mp4"></video>'
+            )
     if (store / "dev_baseline/step_000016.json").exists():
         parts.append(
             "<h2>First result</h2>"
@@ -181,6 +202,11 @@ def render(store=STORE, output=None):
             "punches",
             "SuperMimic punches",
             "Keep the 0.003 rate and 120 second clock. Give both G1s the two verified SuperMimic adapters. Compare against the learning rate run and fixed controls.",
+        ),
+        (
+            "footwork",
+            "Step length by range",
+            "Keep both punch adapters. Shorten the forward reference at 0.64 to 0.80 m and disable forward below 0.64 m. Compare against the punch run.",
         ),
     ):
         rows = rollouts(store / key)

@@ -180,6 +180,8 @@ def evaluate(t, a, checkpoint, ticks, output):
         },
         "paired": paired(rows),
     }
+    if a.range_step:
+        report["footwork"] = "range_step_v1"
     output.mkdir(exist_ok=True, parents=True)
     label = output / checkpoint.stem
     np.savez(
@@ -211,6 +213,7 @@ def evaluate(t, a, checkpoint, ticks, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoints", nargs="+", type=Path)
+    parser.add_argument("--range-step", action="store_true")
     parser.add_argument("--punch", type=Path, action="append", default=[])
     parser.add_argument("--worlds", type=int, default=512)
     parser.add_argument("--ticks", type=int, default=512)
@@ -220,7 +223,7 @@ def main():
         raise ValueError("Invalid duration")
     with gpu():
         t = Trainer(args.worlds)
-        a = Arena(args.worlds, punches=args.punch)
+        a = Arena(args.worlds, punches=args.punch, range_step=args.range_step)
         for file in args.checkpoints:
             if (STORE / "STOP").exists():
                 break

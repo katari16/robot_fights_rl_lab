@@ -109,7 +109,7 @@ def weights(name, device):
 
 
 class Tracker:
-    def __init__(self, count, device, motions=None):
+    def __init__(self, count, device, motions=None, *, range_step=False):
         self.encoder = weights("encoder", device)
         self.matrix, self.bias, self.freq = weights("decoder", device)
         self.device = device
@@ -143,18 +143,45 @@ class Tracker:
         self.joints = pack("joint_pos")[:, self.to_policy]
         self.rot = rotation(pack("body_quat"))
         self.pos = pack("body_pos")
+        self.short = None
+        if range_step:
+            from .footwork import adjust_step
+
+            self.short = torch.zeros_like(self.skill, dtype=torch.bool)
+            self.opposite = torch.arange(count, device=device) ^ 1
+            index = CLIPS.index("step_forward")
+            start = int(self.offset[index])
+            size = int(self.length[index])
+            original = self.joints, self.rot, self.pos
+            self.joints, self.pos = self.joints.clone(), self.pos.clone()
+            adjust_step(self, 0.43)
+            self.short_offset = len(self.joints) - start
+            self.joints, self.rot, self.pos = [
+                torch.cat((base, variant[start : start + size]))
+                for base, variant in zip(
+                    original, (self.joints, self.rot, self.pos), strict=True
+                )
+            ]
 
     def reset(self):
         self.position.zero_()
         self.cache.zero_()
         self.last.zero_()
         self.skill.zero_()
+        if self.short is not None:
+            self.short.zero_()
         self.frame.zero_()
 
     def start(self, q, skill, mask):
         self.axes.copy_(torch.where(mask[:, None, None], heading(q[:, 3:7]), self.axes))
         self.frame.masked_fill_(mask, 0)
         self.skill.copy_(torch.where(mask, skill, self.skill))
+        if self.short is not None:
+            from .footwork import use_short_step
+
+            self.short.copy_(
+                torch.where(mask, use_short_step(q, skill, self.opposite), self.short)
+            )
 
     def busy(self):
         return (self.skill != 0) & (self.frame < self.length[self.skill])
@@ -164,6 +191,8 @@ class Tracker:
         orient = self.axes.mT @ rotation(q[:, 3:7])
         frame = torch.minimum(self.frame, self.length[self.skill] - 1)
         offset = self.offset[self.skill]
+        if self.short is not None:
+            offset = offset + self.short.long() * self.short_offset
         ix = offset[:, None] + torch.minimum(
             frame[:, None] + self.future, self.length[self.skill, None] - 1
         )

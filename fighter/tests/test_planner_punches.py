@@ -49,6 +49,55 @@ class PunchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stable paired improvement"):
             Punch(None, DATA / "right_original.json")
 
+    def test_short_reference_is_latched(self):
+        from fighter.planner.footwork import use_short_step
+
+        q = torch.zeros(8, 36)
+        q[::2, 0] = torch.tensor([0.65, 0.75, 0.85, 0.95])
+        skills = torch.tensor([CLIPS.index("step_forward"), CLIPS.index("guard")] * 4)
+        self.assertEqual(
+            use_short_step(q, skills, torch.arange(8) ^ 1).tolist(),
+            [True, False, True, False, False, False, False, False],
+        )
+
+    @unittest.skipUnless(
+        os.getenv("G1_PUNCH_TEST") == "1", "Needs GPU and specialist weights"
+    )
+    def test_range_step_entry_and_reset(self):
+        from fighter.planner.arena import Arena, gpu
+        from fighter.planner.reset import Starts
+        from fighter.planner.task import Match
+
+        with gpu():
+            arena = Arena(
+                8,
+                punches=[DATA / f"{side}_punch.json" for side in ("left", "right")],
+                range_step=True,
+            )
+            match = Match(arena)
+            match.start([0.55, 0.65, 0.75, 0.85] * 2, np.arange(8))
+            pool = Starts(match)
+            _, mask, _ = match.observe()
+            self.assertEqual(mask[::2, 2].tolist(), [False, True, True, True] * 2)
+            actions = torch.zeros(16, dtype=torch.long, device="cuda")
+            actions[::2] = mask[::2, 2].long() * 2
+            match.advance(actions, mask)
+            self.assertEqual(
+                arena.tracker.short[::2].tolist(), [False, True, True, False] * 2
+            )
+            arena.step(98)
+            # Closest two eligible steps stayed short after the distance changed.
+            distance = (arena.q[::2, :2] - arena.q[1::2, :2]).norm(dim=1)
+            self.assertTrue(((distance[1::4] > 0.48) & (distance[1::4] < 0.60)).all())
+            self.assertTrue(((distance[3::4] > 0.45) & (distance[3::4] < 0.59)).all())
+            arena.done[1] = True
+            pool.recycle()
+            self.assertEqual(
+                arena.tracker.short[::2].tolist(),
+                [False, False, True, False, False, True, True, False],
+            )
+            arena.check()
+
     @unittest.skipUnless(
         os.getenv("G1_PUNCH_TEST") == "1", "Needs GPU and specialist weights"
     )

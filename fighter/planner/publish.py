@@ -17,7 +17,10 @@ REPORTS = STORE / "reports"
 
 
 def archive(run: str, step: int, folder: Path, store=STORE):
-    if run not in {"baseline", "short", "rate", "punches"} or step not in (0, 16):
+    if run not in {"baseline", "short", "rate", "punches", "footwork"} or step not in (
+        0,
+        16,
+    ):
         raise ValueError("Only measured initial and final checkpoints are eligible")
     label = f"step_{step:06}"
     report = json.loads((store / f"dev_{run}" / f"{label}.json").read_text())
@@ -27,6 +30,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         report["checkpoint"] != source.name
         or hashlib.sha256(source.read_bytes()).hexdigest() != report["sha256"]
         or config.get("punch_adapters", []) != report.get("punch_adapters", [])
+        or config.get("footwork") != report.get("footwork")
         or config["schema"] != SCHEMA
         or config["puffer"] != REVISION
     ):
@@ -162,7 +166,8 @@ def publish(run, step):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
-        "run", choices=["baseline", "short", "rate", "punches", "specialist"]
+        "run",
+        choices=["baseline", "short", "rate", "punches", "footwork", "specialist"],
     )
     parser.add_argument("--step", type=int, default=16, choices=[0, 16])
     args = parser.parse_args()
