@@ -82,7 +82,7 @@ def videos(store=STORE):
 
     from fighter.render import render as movie
 
-    for run in ("baseline", "short", "rate"):
+    for run in ("baseline", "short", "rate", "punches"):
         for path in sorted((store / ("dev_" + run)).glob("step_*.json")):
             output = store / f"{run}_{path.stem}.mp4"
             if output.exists():
@@ -136,6 +136,23 @@ def render(store=STORE, output=None):
         parts.append(
             '<video controls muted playsinline preload="metadata" src="random.mp4"></video><p>Arena zero during the first rollout. The untrained policy samples actions. Neither G1 scores in these 10.24 seconds.</p>'
         )
+    if (store / "mirrored/right_punch/paired.json").exists():
+        parts.append(
+            "<h2>SuperMimic contact trials</h2><p>Each punch was tested on 96 fresh starts per version. The G1s started 0.55, 0.60 or 0.65 m apart, with the defender standing or guarding. Both used the same motor limits. Misses count as zero. Each clip shows the first neutral start at 0.60 m.</p>"
+        )
+        for name, run in (("left_punch", "fit"), ("right_punch", "mirrored")):
+            result = json.loads((store / run / name / "paired.json").read_text())
+            a, b = result["groups"]
+            parts.append(
+                f"<h3>{name.replace('_', ' ').capitalize()}</h3><p>Mean peak force changed from {a['mean_peak_n']:.1f} to {b['mean_peak_n']:.1f} N. Mean forward impulse changed from {a['mean_forward_ns']:.2f} to {b['mean_forward_ns']:.2f} N·s. Hits changed from {a['hits']} to {b['hits']} and {b['passed']} of {b['n']} trials passed the physical screen.</p>"
+            )
+            if (output.parent / (name + ".mp4")).exists():
+                parts.append(
+                    f'<video controls muted playsinline preload="metadata" src="{name}.mp4"></video>'
+                )
+        parts.append(
+            "<p>The original right specialist increased peak force, but its impulse gain was inconclusive. Reflecting the left actor and fitting a separate right adapter improved both measures. The kick failed the joint limit screen on several starts and remains experimental.</p>"
+        )
     if (store / "dev_baseline/step_000016.json").exists():
         parts.append(
             "<h2>First result</h2>"
@@ -159,6 +176,11 @@ def render(store=STORE, output=None):
             "rate",
             "Learning rate",
             "The original greedy policy started no attacks. Test whether a starting rate of 0.003 changes its choices in the same 120 second rounds. Keep the cosine schedule and reward fixed.",
+        ),
+        (
+            "punches",
+            "SuperMimic punches",
+            "Keep the 0.003 rate and 120 second clock. Give both G1s the two verified SuperMimic adapters. Compare against the learning rate run and fixed controls.",
         ),
     ):
         rows = rollouts(store / key)

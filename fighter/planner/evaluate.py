@@ -170,6 +170,7 @@ def evaluate(t, a, checkpoint, ticks, output):
         "checkpoint": checkpoint.name,
         "sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest(),
         "panel": "development_v1",
+        "punch_adapters": a.punch_hashes,
         "ticks": ticks,
         "actions": counts.tolist(),
         "entropy": float(-np.dot(distribution, np.log(distribution.clip(1e-12)))),
@@ -210,6 +211,7 @@ def evaluate(t, a, checkpoint, ticks, output):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoints", nargs="+", type=Path)
+    parser.add_argument("--punch", type=Path, action="append", default=[])
     parser.add_argument("--worlds", type=int, default=512)
     parser.add_argument("--ticks", type=int, default=512)
     parser.add_argument("--out", type=Path, default=STORE / "dev")
@@ -218,7 +220,7 @@ def main():
         raise ValueError("Invalid duration")
     with gpu():
         t = Trainer(args.worlds)
-        a = Arena(args.worlds)
+        a = Arena(args.worlds, punches=args.punch)
         for file in args.checkpoints:
             if (STORE / "STOP").exists():
                 break

@@ -45,7 +45,7 @@ def role(name):
 
 
 class Arena:
-    def __init__(self, n, hz=500):
+    def __init__(self, n, hz=500, punches=()):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
         self.substeps = hz // 50
@@ -138,6 +138,17 @@ class Arena:
             )
         ]
         self.nefc = wp.to_torch(d.nefc)
+        self.punches = []
+        self.punch_hashes = []
+        if punches:
+            from .punches import Punch, contract
+
+            if hz != 500:
+                raise ValueError("Adapters require the validated 500 Hz setup")
+            self.punches = [Punch(self, p) for p in punches]
+            if len({p.skill for p in self.punches}) != len(self.punches):
+                raise ValueError("Duplicate specialist for a single skill")
+            self.punch_hashes = contract(punches)
         self.reset(np.full(n, 0.7), np.arange(n))
         for _ in range(3):
             self._control()
@@ -185,6 +196,8 @@ class Arena:
     def _control(self):
         self.targets.copy_(self.tracker.step(self.q, self.v))
         self.active.copy_(self.tracker.busy())
+        for punch in self.punches:
+            punch.apply(self)
 
     def _physics(self):
         d = self.d

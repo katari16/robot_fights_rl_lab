@@ -17,7 +17,7 @@ REPORTS = STORE / "reports"
 
 
 def archive(run: str, step: int, folder: Path, store=STORE):
-    if run not in {"baseline", "short", "rate"} or step not in (0, 16):
+    if run not in {"baseline", "short", "rate", "punches"} or step not in (0, 16):
         raise ValueError("Only measured initial and final checkpoints are eligible")
     label = f"step_{step:06}"
     report = json.loads((store / f"dev_{run}" / f"{label}.json").read_text())
@@ -26,6 +26,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
     if (
         report["checkpoint"] != source.name
         or hashlib.sha256(source.read_bytes()).hexdigest() != report["sha256"]
+        or config.get("punch_adapters", []) != report.get("punch_adapters", [])
         or config["schema"] != SCHEMA
         or config["puffer"] != REVISION
     ):
@@ -76,6 +77,33 @@ def archive(run: str, step: int, folder: Path, store=STORE):
     return [str(file.relative_to(folder)) for file in (path, meta)]
 
 
+def archive_specialist(folder):
+    """Only the project trained actor used in both validated punch experiments."""
+    from fighter.specialists.controller import Actor
+
+    name = "actors/left_punch.npz"
+    source = STORE / name
+    actor = Actor(source)
+    raw = source.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
+    docs = Path(__file__).resolve().parents[2] / "docs/experiments/fighter/native5"
+    for hand in ("left_punch", "right_punch"):
+        report = json.loads((docs / (hand + ".json")).read_text())
+        if (
+            actor.skill != "left_punch"
+            or report["skill"] != hand
+            or report["sha256"] != digest
+            or report["iteration"] != actor.iteration
+        ):
+            raise ValueError("Unmatched specialist or measurement")
+    path = folder / name
+    path.parent.mkdir(exist_ok=True, parents=True)
+    if path.exists() and path.read_bytes() != raw:
+        raise ValueError("Preserve earlier actors")
+    path.write_bytes(raw)
+    return [name]
+
+
 def publish(run, step):
     verify_remote()
     REPORTS.mkdir(exist_ok=True, parents=True)
@@ -93,7 +121,11 @@ def publish(run, step):
         or repo("branch", "--show-current") != BRANCH
     ):
         raise ValueError("Unexpected results destination")
-    files = archive(run, step, REPORTS)
+    files = (
+        archive_specialist(REPORTS)
+        if run == "specialist"
+        else archive(run, step, REPORTS)
+    )
     (REPORTS / "README.md").write_text(
         "# Native G1 checkpoints\n\n"
         "Each directory pairs measured inference weights with a JSON configuration, "
@@ -102,7 +134,10 @@ def publish(run, step):
         "Use the [native trainer and setup](https://github.com/katari16/"
         "robot_fights_rl_lab/blob/feat/g1-native5/docs/native5.md) and pass a "
         "verified file to `fighter.planner.evaluate`. The archive excludes optimizer "
-        "state, simulator state and all controller assets.\n"
+        "state, simulator state and third party controller weights.\n\n"
+        "The actors directory contains the project trained SuperMimic residual used "
+        "by the two punch adapters. See the [contact results and commands](https://github.com/"
+        "katari16/robot_fights_rl_lab/blob/feat/g1-native5/docs/native5.md#supermimic-punches).\n"
     )
     files.append("README.md")
     repo("add", "--", *files)
@@ -114,7 +149,9 @@ def publish(run, step):
             "user.email=129002230+katari16@users.noreply.github.com",
             "commit",
             "-m",
-            f"Archive measured {run} G1 policy at update {step}",
+            "Archive the validated SuperMimic punch actor"
+            if run == "specialist"
+            else f"Archive measured {run} G1 policy at update {step}",
             "--",
             *files,
         )
@@ -124,7 +161,9 @@ def publish(run, step):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", choices=["baseline", "short", "rate"])
+    parser.add_argument(
+        "run", choices=["baseline", "short", "rate", "punches", "specialist"]
+    )
     parser.add_argument("--step", type=int, default=16, choices=[0, 16])
     args = parser.parse_args()
     publish(args.run, args.step)

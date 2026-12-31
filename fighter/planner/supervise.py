@@ -57,6 +57,16 @@ def next_job(queue="reference"):
     runs = [("baseline", []), ("short", ["--round-ticks", "500"])]
     if queue == "rate":
         runs = [("rate", ["--learning-rate", "0.003"])]
+    punches = []
+    if queue == "punches":
+        reports = ROOT / "docs/experiments/fighter/native5"
+        punches = [
+            "--punch",
+            str(reports / "left_punch.json"),
+            "--punch",
+            str(reports / "right_punch.json"),
+        ]
+        runs = [("punches", ["--learning-rate", "0.003", *punches])]
     for key, extra in runs:
         run = STORE / key
         if not (run / "step_000016.npz").exists():
@@ -73,10 +83,10 @@ def next_job(queue="reference"):
                 return (
                     f"eval_{key}_{step}",
                     "evaluate",
-                    ["--out", str(report), str(path)],
+                    ["--out", str(report), *punches, str(path)],
                     None,
                 )
-    if queue == "rate":
+    if queue != "reference":
         return None
     # Change only number of worlds for the throughput sweep. The first
     # rollout warms the device, the following two supply sustained samples.
@@ -169,9 +179,13 @@ def run(until, queue, status):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--until", required=True, type=int, help="UTC Unix time")
-    parser.add_argument("--queue", choices=("reference", "rate"), default="reference")
+    parser.add_argument(
+        "--queue", choices=("reference", "rate", "punches"), default="reference"
+    )
     args = parser.parse_args()
-    base = STORE / ("supervisor" if args.queue == "reference" else "supervisor_rate")
+    base = STORE / (
+        "supervisor" if args.queue == "reference" else "supervisor_" + args.queue
+    )
     with base.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         run(args.until, args.queue, base.with_suffix(".json"))

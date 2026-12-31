@@ -85,6 +85,10 @@ def train(args):
         "reward": "normalized_points_falls_v1",
         "opponent": "approach_v1",
     }
+    if args.punch:
+        from .punches import contract
+
+        config["punch_adapters"] = contract(args.punch)
     if args.learning_rate != 0.0001:
         config["learning_rate"] = args.learning_rate
     if args.round_ticks != 6000:
@@ -95,7 +99,7 @@ def train(args):
         raise ValueError("Use a new run for a changed configuration")
     atomic_json(out / "config.json", config)
     t = Trainer(n, h, args.seed, args.epochs, args.learning_rate)
-    a = Arena(n)
+    a = Arena(n, punches=args.punch)
     m = Match(a, actions, round_ticks=args.round_ticks)
     files = sorted(out.glob("step_*.npz"))
     if files:
@@ -226,6 +230,7 @@ def main():
     parser.add_argument("--run", type=Path, default=STORE / "baseline")
     parser.add_argument("--record", action="store_true")
     parser.add_argument("--learning-rate", type=float, default=0.0001)
+    parser.add_argument("--punch", type=Path, action="append", default=[])
     parser.add_argument("--round-ticks", type=int, default=6000)
     parser.add_argument("--until", type=int, default=2**62)
     args = parser.parse_args()
