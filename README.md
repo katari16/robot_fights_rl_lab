@@ -8,7 +8,7 @@ The three main learners use frozen GigaBrain controllers in contact physics. Eac
 |:---|---:|---:|---:|
 | ppo | 22.19 | 65,628 | 1,323,620 |
 | doubleq | 22.19 | 63,684 | 676,971 |
-| paired | 21.98 | 63,468 | 855,043 |
+| paired | 22.00 | 63,504 | 855,899 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -16,23 +16,23 @@ Each dot shows a tested checkpoint on the same 144 development bouts. Lines conn
 
 ## Whole body control under contact
 
-A separate controller has trained on 2,528 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
+A separate controller has trained on 2,720 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
 
-### Development comparison at update 40
+### Development comparison at update 80
 
 Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
 
 | Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |
 |:---|---:|---:|---:|
-| Incoming pad | 60 / 80 | 60 / 80 | 80 / 80 |
+| Incoming pad | 60 / 80 | 64 / 80 | 80 / 80 |
 | Spring pad | 48 / 48 | 48 / 48 | 48 / 48 |
 | Unloaded | 18 / 20 | 20 / 20 | 0 / 0 |
 
-Across both pad tests, the pass rate changed by +0.0 percentage points. The paired 95% interval was -5.5 to +6.2 points. [Cases and weights](balance_dev.json).
+Across both pad tests, the pass rate changed by +3.1 percentage points. The paired 95% interval was -2.3 to +9.4 points. [Cases and weights](balance_dev.json).
 
-Mean peak tilt changed from 9.39° to 8.53°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
+Mean peak tilt changed from 9.39° to 8.55°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
 
-[Update 23](balance_best.json) passed the development checks.
+[Update 80](balance_best.json) passed the development checks.
 
 ### Fresh starts comparison at update 23
 
@@ -77,7 +77,7 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 67,392 bouts and 33,696 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 67,416 bouts and 33,708 matched choices. Both robots can step during self play.
 
 At update 2800, the candidate scored 81.25% across 120 development bouts. The original selector scored 62.50%. The paired 95% interval for the difference was +10.00 to +26.67 percentage points.
 
