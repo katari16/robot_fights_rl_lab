@@ -189,6 +189,22 @@ Our version `rsl.g1.privileged.v1` has 223 real inputs. It cannot consume refere
 
 The [33 category registry](../fighter/planner/__init__.py) enables 0 continue, 1 neutral, 2 to 7 forward, backward, lateral and turning steps, 18 right front kick, 21 and 24 straight punches, and 32 guard. ID 18 deliberately differs from the reference side kick. ID 32 replaces the emote. Other categories are masked. Neutral locks the next 10 ticks. Continue stays available while a motion is locked through recovery. Report command starts separately from continued execution.
 
+## Parallel simulation throughput
+
+The [seven batch sizes](experiments/fighter/native5/scale.json) use the reference controller and reward. Each run discarded the first update and timed the next two, including PPO and checkpoint writes. GPU load varied while other training jobs ran. The 512 arena reference run above was a separate, longer measurement. Use these figures for planning on this shared machine.
+
+| Arenas | Learner steps/s | Physics steps/s | Simulated seconds/s | PPO seconds/update | Peak sampled GPU memory (GiB) |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 188 | 1,876 | 3.8 | 0.011 | 26.3 |
+| 32 | 616 | 6,164 | 12.3 | 0.007 | 20.4 |
+| 64 | 1,000 | 9,997 | 20.0 | 0.021 | 22.3 |
+| 128 | 1,802 | 18,016 | 36.0 | 0.023 | 22.9 |
+| 256 | 2,461 | 24,605 | 49.2 | 0.069 | 25.8 |
+| 512 | 3,386 | 33,859 | 67.7 | 0.136 | 30.0 |
+| 1,024 | 5,111 | 51,112 | 102.2 | 0.251 | 30.9 |
+
+Physics steps and simulated time sum across arenas. Memory readings include all processes on the device. Each arena sees just 30.72 simulated seconds across three updates. Only early terminations can finish within that window, so these runs cannot estimate the sustained rate of completed 120 second bouts.
+
 ## Experiment management
 
 The physical run uses two 256 wide MinGRU layers, 512 arenas, 512 ticks per update, minibatches of 8,192, replay ratio 1, initial learning rate 0.0001 with cosine decay, entropy 0.001, gamma 0.9998844821426083, lambda 0.9978673240629938 and seed 419. Sixteen updates yield 4,194,304 transitions. The 6,161.35 SPS published on Spark includes PPO and checkpoint writes. Our clock includes rollout, training and checkpoint writes. It excludes compilation, initial settling, rendering and external monitoring. GPU utilization and memory are machine wide. The GPUs, contact geometry, action masks, controller and referee differ.
