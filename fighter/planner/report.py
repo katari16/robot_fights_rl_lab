@@ -1,0 +1,301 @@
+"""Produce a local HTML diary from immutable evaluation records and training logs."""
+
+import argparse
+import hashlib
+import html
+import json
+import tempfile
+import time
+from pathlib import Path
+
+import numpy as np
+
+from . import ACTIONS, STORE
+
+
+def rollouts(run):
+    p = run / "progress.jsonl"
+    if not p.exists():
+        return []
+    # Training appends a newline only after constructing a complete record.
+    return [
+        json.loads(row)
+        for row in p.read_text().splitlines(keepends=True)
+        if row.endswith("\n") and row.strip()
+    ]
+
+
+def chart(series, label, unit=""):
+    x = np.asarray(series, float)
+    if not len(x):
+        return ""
+    lo = min(0, float(x.min()))
+    hi = max(1e-8, float(x.max()))
+    coords = " ".join(
+        f"{12 + 456 * i / max(1, len(x) - 1):.2f},{112 - 96 * (z - lo) / (hi - lo):.2f}"
+        for i, z in enumerate(x)
+    )
+    return f"""<article><h3>{label}</h3><b>{x[-1]:,.4g} {unit}</b>
+    <svg viewBox="0 0 480 130" role="img" aria-label="{label} by update">
+    <path d="M12 16H468 M12 64H468 M12 112H468" fill="none" stroke="#30434d"/>
+    <polyline stroke="#38dec2" stroke-width="3" points="{coords}" fill="none"/>
+    </svg><small>Update 1 to {len(x)} · axis {lo:,.4g} to {hi:,.4g}</small></article>"""
+
+
+def frozen(result):
+    policy = result["controls"]["greedy"]
+    label, strongest = max(
+        ((k, v) for k, v in result["controls"].items() if k != "greedy"),
+        key=lambda item: (item[1]["wins"] + 0.5 * item[1]["draws"]) / item[1]["n"],
+    )
+    gap = result["paired"][label]
+    bounds = gap["interval95"]
+    interval = (
+        ""
+        if bounds is None
+        else f" with a 95% seed bootstrap interval from {bounds[0]:+.1%} to {bounds[1]:+.1%}"
+    )
+    fractions = np.asarray(result["actions"][1:])
+    n = fractions.sum()
+    starts = (
+        ", ".join(
+            f"{ACTIONS[i + 1].replace('_', ' ')} {fractions[i] / n:.1%}"
+            for i in np.argsort(-fractions)
+            if fractions[i]
+        )
+        or "none"
+    )
+    return (
+        f"<p>The greedy policy won {policy['wins'] / policy['n']:.1%} of windows. "
+        f"The strongest fixed strategy was {label} with {strongest['wins']} wins. "
+        f"The paired match score difference was {gap['match_score_delta']:+.1%}{interval}. "
+        "A draw counts as half a win. The comparison uses the same opponents on both starting sides.</p>"
+        f"<p>Started commands included {starts}. Entropy was {result['entropy']:.2f} nats. "
+        f"Mean distance was {policy['mean_distance']:.2f} m. "
+        f"The policy spent {policy['movement_fraction']:.1%} of live ticks in a movement skill.</p>"
+    )
+
+
+def videos(store=STORE):
+    """Render the preselected first matchup only when its saved results match."""
+    import imageio.v2 as io
+
+    from fighter.render import render as movie
+
+    for run in ("baseline", "short", "rate"):
+        for path in sorted((store / ("dev_" + run)).glob("step_*.json")):
+            output = store / f"{run}_{path.stem}.mp4"
+            if output.exists():
+                continue
+            result = json.loads(path.read_text())
+            source = store / run / (path.stem + ".npz")
+            if hashlib.sha256(source.read_bytes()).hexdigest() != result["sha256"]:
+                raise ValueError(f"Unmatched checkpoint for {path.name}")
+            replay = path.with_name(path.stem + "_replay.npz")
+            with (
+                np.load(path.with_suffix(".npz"), allow_pickle=False) as panel,
+                np.load(replay, allow_pickle=False) as raw,
+            ):
+                if (
+                    panel["side"][0] != 0
+                    or panel["rival"][0] != 0
+                    or raw["qpos"].shape != (result["ticks"], 72)
+                    or not np.isfinite(raw["qpos"]).all()
+                    or not np.array_equal(raw["score"][-1], panel["rows"][0, 1:3])
+                ):
+                    raise ValueError("First matchup and replay disagree")
+                frames = round(30 * result["ticks"] / raw["fps"][0])
+            with tempfile.TemporaryDirectory(dir=store) as tmp:
+                target = Path(tmp) / output.name
+                movie([replay], target)
+                with io.get_reader(str(target)) as reader:
+                    if reader.count_frames() != frames:
+                        raise ValueError(
+                            "Video length differs from the measured replay"
+                        )
+                target.replace(output)
+
+
+def render(store=STORE, output=None):
+    output = output or store / "index.html"
+    parts = [
+        """<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>G1 physical training</title><style>
+    body{background:#101820;color:#e3edf4;font:16px/1.5 system-ui;margin:auto;max-width:1060px;padding:4vw}
+    h1,h2,h3{line-height:1.2;font-weight:580}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.04em}h2{margin-top:42px}
+    small,p{color:#b4c6cf}a,b{color:#58e1cb}p{max-width:78ch}video{width:100%;border-radius:8px}
+    section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:15px}
+    article{padding:18px;border:1px solid #344851;border-radius:8px;background:#15222b}article h3{margin:0 0 6px;font-size:15px}
+    svg{width:100%}b{font-size:23px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+    td,th{text-align:right;border-bottom:1px solid #344851;padding:9px}td:first-child,th:first-child{text-align:left}
+    div{overflow-x:auto}meter{width:55%;accent-color:#58e1cb}td{white-space:nowrap}strong{color:#fbcc83}
+    </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 31 December 2026</small><h1>G1 physical training</h1>
+    <p>Can a recurrent policy beat repeated strikes? Both G1s use frozen GigaBrain control in the same MuJoCo Warp arena. Native PufferLib 5 selects commands at 50 Hz. Each decision advances ten physics steps.</p>"""
+    ]
+    if (output.parent / "random.mp4").exists():
+        parts.append(
+            '<video controls muted playsinline preload="metadata" src="random.mp4"></video><p>Arena zero during the first rollout. The untrained policy samples actions. Neither G1 scores in these 10.24 seconds.</p>'
+        )
+    if (store / "dev_baseline/step_000016.json").exists():
+        parts.append(
+            "<h2>First result</h2>"
+            + frozen(json.loads((store / "dev_baseline/step_000016.json").read_text()))
+        )
+        parts.append(
+            "<p>Fixed controls varied slightly between repeated GPU simulations with identical commands. Use the controls measured in the same run for each comparison. Small differences between runs are inconclusive.</p>"
+        )
+    for key, title, hypothesis in (
+        (
+            "baseline",
+            "Physical baseline",
+            "Test 120 second rounds against the approach script. The first five updates showed fewer contacts as the robots drifted apart. The next run changes the round length alone.",
+        ),
+        (
+            "short",
+            "Short rounds",
+            "Test whether more frequent returns to the starting distance give the agent more chances to learn. Keep training steps, opponent, physics and rewards fixed.",
+        ),
+        (
+            "rate",
+            "Learning rate",
+            "The original greedy policy started no attacks. Test whether a starting rate of 0.003 changes its choices in the same 120 second rounds. Keep the cosine schedule and reward fixed.",
+        ),
+    ):
+        rows = rollouts(store / key)
+        if not rows:
+            continue
+        elapsed = sum(r["wall_s"] for r in rows)
+        steps = rows[-1]["steps"]
+        parts.append(
+            f"<h2>{title}</h2><p>{hypothesis}</p><p>{len(rows)} updates · {steps:,} transitions · {elapsed:.1f} measured seconds · {steps / elapsed:,.0f} transitions/s. GPU usage includes other jobs.</p><section>"
+        )
+        outcome = [
+            sum(r["outcome"][k] for r in rows) for k in ("wins", "losses", "draws")
+        ]
+        parts.append(
+            f"<article><h3>Completed training rounds</h3><b>{int(outcome[0])} / {int(outcome[1])} / {int(outcome[2])}</b><p>Wins, losses and draws with changing weights. Use the paired tests below to assess a frozen policy.</p></article>"
+        )
+        for name, label, unit in (
+            ("learner_sps", "Learner throughput", "steps/s"),
+            ("gpu_busy_pct", "GPU utilization", "%"),
+            ("choice_entropy", "Started command entropy", "nats"),
+            ("value", "Value loss", ""),
+            ("update_s", "PPO time", "s"),
+            ("rollout_s", "Rollout time", "s"),
+            ("gpu_used_mib", "GPU memory", "MiB"),
+            ("host_core_pct", "Host CPU", "% of one core"),
+        ):
+            parts.append(chart([r[name] for r in rows], label, unit))
+        parts.append(chart([r["points"][0] for r in rows], "Learner contacts"))
+        parts.append(chart([r["points"][1] for r in rows], "Opponent contacts"))
+        parts.append(
+            "</section><h3>Commands started during training</h3><div><table><tr><th>Command</th><th>Starts</th><th>Share</th></tr>"
+        )
+        counts = np.sum([r["choices"] for r in rows], 0)
+        for i in np.argsort(-counts):
+            if i == 0 or not counts[i]:
+                continue
+            f = counts[i] / counts[1:].sum()
+            parts.append(
+                f'<tr><td>{ACTIONS[i].replace("_", " ")}</td><td>{counts[i]:,}</td><td><meter value="{f}"></meter> {f:.1%}</td></tr>'
+            )
+        parts.append(
+            f"</table></div><p>Continue accounted for {counts[0] / counts.sum():.2%} of ticks. This includes locked execution and recovery.</p>"
+        )
+        for p in sorted((store / ("dev_" + key)).glob("step_*.json")):
+            result = json.loads(p.read_text())
+            parts.append(
+                f"<h3>Frozen policy at update {int(p.stem.split('_')[1])}</h3><p>Paired development windows of {result['ticks'] / 50:.2f} seconds. Each strategy faces the same four opponents from both sides. The final panel stays sealed.</p>"
+            )
+            for label, group in (
+                ("Strategy", "controls"),
+                ("Greedy policy against", "by_rival"),
+            ):
+                parts.append(
+                    f"<div><table><tr><th>{label}</th><th>W / L / D</th><th>Points Δ</th><th>Attempts</th><th>Impulse out / in (N·s)</th></tr>"
+                )
+                for name, row in result[group].items():
+                    parts.append(
+                        f"<tr><td>{html.escape(name)}</td><td>{row['wins']} / {row['losses']} / {row['draws']}</td><td>{row['mean_score_diff']:+.2f}</td><td>{row['attempts']}</td><td>{row['delivered_ns']:.2f} / {row['received_ns']:.2f}</td></tr>"
+                    )
+                parts.append("</table></div>")
+            parts.append(frozen(result))
+            if result["controls"]["greedy"]["attempts"] == 0:
+                parts.append(
+                    "<p><strong>No strike attempts. Do not promote this checkpoint.</strong></p>"
+                )
+            clip = f"{key}_{p.stem}.mp4"
+            if (output.parent / clip).exists():
+                parts.append(
+                    f'<video controls muted playsinline preload="metadata" src="{clip}"></video><p>First development start. Red is the greedy policy. Blue runs the approach script. Both use the same camera and start across checkpoints.</p>'
+                )
+    check = store / "contact_check.json"
+    if check.exists():
+        records = json.loads(check.read_text())["first_contact"]
+        error = max(item["max_error_n"] for item in records)
+        parts.append(
+            f"<h2>Contact verification</h2><p>MuJoCo decoded the same {len(records)} first contacts on the CPU. The largest difference from the CUDA scorer on a single force component was {error:.6f} N. This checks force extraction from the same solver state. It does not compare the trajectories of two solvers.</p>"
+        )
+    timing = store / "timing_128.json"
+    if timing.exists():
+        t = json.loads(timing.read_text())["mean_ms_per_call"]
+        parts.append(
+            f"<h2>GPU timing</h2><p>Separate 128 arena probe on a shared device. Ten captured physics steps took {10 * t['physics_graph']:.1f} ms, batched GigaBrain {t['tracker']:.2f} ms and the tactical policy {t['policy']:.2f} ms. The main cost was physics.</p>"
+        )
+    parts.append(
+        "<h2>Physical motion screen</h2><p>12 starts per motion at 500 Hz. Both sides and varied motor delays. Each strike faced an actively controlled stationary G1. The 200 Hz comparison used the same conditions.</p>"
+    )
+    parts.append(
+        "<div><table><tr><th>Motion</th><th>Passed</th><th>Hits</th><th>Mean N·s</th><th>Peak N</th><th>Limit excursion (rad)</th></tr>"
+    )
+    for key, v in json.loads((store / "validation_500.json").read_text())[
+        "skills"
+    ].items():
+        parts.append(
+            f"<tr><td>{html.escape(key.replace('_', ' '))}</td><td>{v['passed']} / {v['n']}</td><td>{v['hits']}</td><td>{v['mean_forward_ns']:.2f}</td><td>{v['peak_n']:.1f}</td><td>{v['max_violation_rad']:.4f}</td></tr>"
+        )
+    parts.append(
+        "</table></div><p>The 500 Hz motion screen allowed up to 0.02 rad of soft constraint excursion. The forward and rightward steps exceeded the nominal angle limit. At 200 Hz one kick also exceeded the screening tolerance. These results apply to simulation only.</p>"
+    )
+    scale = []
+    for n in (16, 32, 64, 128, 256, 512, 1024):
+        rows = rollouts(store / f"scale_{n}")
+        if len(rows) >= 3:
+            scale.append((n, 2 * n * 512 / sum(r["wall_s"] for r in rows[1:3])))
+    if scale:
+        parts.append(
+            "<h2>Throughput after warmup</h2><div><table><tr><th>Arenas</th><th>Learner transitions per second</th></tr>"
+        )
+        for n, sps in scale:
+            parts.append(f"<tr><td>{n}</td><td>{sps:,.0f}</td></tr>")
+        parts.append("</table></div>")
+    parts.append("</main></html>")
+    tmp = output.with_suffix(f".{time.time_ns()}.tmp")
+    tmp.write_text("\n".join(parts))
+    tmp.replace(output)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--videos",
+        action="store_true",
+        help="Render verified development replays locally",
+    )
+    parser.add_argument("--watch-until", type=int, default=0)
+    args = parser.parse_args()
+    while True:
+        if args.videos:
+            try:
+                videos()
+            except Exception:
+                if not args.watch_until:
+                    raise
+                import traceback
+
+                traceback.print_exc()
+        render(output=args.output)
+        if time.time() >= args.watch_until or (STORE / "STOP").exists():
+            break
+        time.sleep(60)
