@@ -55,10 +55,10 @@
     },
     "right_punch": {
       "checkpoint": {
-        "iteration": 13000,
-        "updates": 5184,
-        "frames": 13312000,
-        "updated": 1798733765,
+        "iteration": 16000,
+        "updates": 6384,
+        "frames": 16384000,
+        "updated": 1798736988,
         "complete": false
       },
       "retired": false,
@@ -506,10 +506,179 @@
             }
           },
           "opponent": null
+        },
+        {
+          "iteration": 13000,
+          "sha256": "bd7e95af81b589476d4a74daaa11ff3b2534888b5a9e3934931d20838f03d36f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236870972839871,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425701208379968
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 3,
+              "valid": 6,
+              "upright": 6,
+              "reached": 3,
+              "returned": 5,
+              "settled": 6,
+              "mean_rmse": 0.10522751550967058,
+              "peak_speed_ratio": 0.28772573012948505,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 1,
+              "median_touch_s": 0.78,
+              "median_limb_ns": 6.440813432765322
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 14000,
+          "sha256": "b556599a98d5af2c78be1d36f27a289e8f1a2428a5a53e43d1cf0371f786e50c",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08237163058629927,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449708888
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09011165102456246,
+              "peak_speed_ratio": 0.22563255426008155,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.1,
+              "median_limb_ns": 5.464462914633972
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 3,
+            "mean_forward_ns": 0.19682513996400572,
+            "mean_peak_n": 17.289546780443924,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 15000,
+          "sha256": "ad5f709b1e8cbdf838c2a0e02cde0f742b99c611d2ca0b805b94d7b103a176ac",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236639017407078,
+              "peak_speed_ratio": 0.19788386910272263,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 6,
+              "reached": 0,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09328250414980911,
+              "peak_speed_ratio": 0.2270414370114966,
+              "peak_limit_excess_rad": 0.0008284537243579138,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 16000,
+          "sha256": "c6562bd45a1ec152960e65bad8bb349d134c6e160f37e44178cb3701747ac175",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08599017913593675,
+              "peak_speed_ratio": 0.30351029216584813,
+              "peak_limit_excess_rad": 0.004725063587995737,
+              "pad_passes": 4,
+              "median_touch_s": 1.16,
+              "median_limb_ns": 3.056997216550382
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 2,
+            "mean_forward_ns": 0.4010653093117201,
+            "mean_peak_n": 28.643916046543907,
+            "defender_falls": 0
+          }
         }
       ],
-      "selected": null,
-      "selected_opponent": null,
+      "selected": 16000,
+      "selected_opponent": {
+        "trials": 12,
+        "stable": 12,
+        "hits": 2,
+        "mean_forward_ns": 0.4010653093117201,
+        "mean_peak_n": 28.643916046543907,
+        "defender_falls": 0
+      },
       "final": null,
       "final_opponent": null
     },
@@ -762,10 +931,10 @@
     },
     "impact_left_punch": {
       "checkpoint": {
-        "iteration": 15500,
-        "updates": 6184,
-        "frames": 15872000,
-        "updated": 1798733769,
+        "iteration": 22000,
+        "updates": 8784,
+        "frames": 22528000,
+        "updated": 1798737557,
         "complete": false
       },
       "retired": false,
@@ -1879,6 +2048,487 @@
             }
           },
           "opponent": null
+        },
+        {
+          "iteration": 15500,
+          "sha256": "be9e9cae788939c026b4c3475995b52ff1e49ddb4fdafb18155949d12f09e1dc",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08619174356312059,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 4,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.21814938767859218,
+              "peak_speed_ratio": 0.6623110528188908,
+              "peak_limit_excess_rad": 0.008129881177367015,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 16000,
+          "sha256": "abd7e3730e1ec07219be38bf3334b723a1e48c56c915043438def8f6a0b12b96",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621474411950665,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874935192737604
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 3,
+              "upright": 6,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.20343323565197902,
+              "peak_speed_ratio": 0.18477278867550143,
+              "peak_limit_excess_rad": 0.00894293646698252,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 16500,
+          "sha256": "7494f4658884c67e43c2dfb98368af4e5bb7652a2683f5fb9cc9dc43ecbd6fdf",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08622769451559546,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 6,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.20252736301256372,
+              "peak_speed_ratio": 0.21464862522902733,
+              "peak_limit_excess_rad": 0.01140214473424317,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 17000,
+          "sha256": "dd70ac67d5a40c609fcc71373dd858240d18c4de86a6c1db1fcde71a8d79db60",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08620162913366226,
+              "peak_speed_ratio": 0.40033741168105996,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.8743144355839965
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 6,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.18120143087183108,
+              "peak_speed_ratio": 0.2616972927873454,
+              "peak_limit_excess_rad": 0.005033271942504802,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 17500,
+          "sha256": "e215d6e2d51a4f63212ff494a2961b76b27569cbac7cb2dc6f53bc0dee2cafae",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08619759303320212,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.860042022091667
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 1,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2398891821508675,
+              "peak_speed_ratio": 0.7073406475631515,
+              "peak_limit_excess_rad": 0.01986022643052654,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 18000,
+          "sha256": "3f04af9dd61a128e82cb8304245832b12a571836e9e6cb98c27eaa047056b300",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08617110067613286,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 0,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2493122669562983,
+              "peak_speed_ratio": 0.6841273133319951,
+              "peak_limit_excess_rad": 0.029895410846889847,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 18500,
+          "sha256": "7fd7d58e6f0e1faf54ce347d7434bcceef0f49080c0053176cdb0ea53888eaa4",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621839834302436,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.1402961193322947,
+              "peak_speed_ratio": 0.28089061453736963,
+              "peak_limit_excess_rad": 0.005994796352500276,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19000,
+          "sha256": "ee7fc88648746aedb5cfeb150d7e84b2d211f805116262243e22780454ca75c6",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621210404998446,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.1410644310815624,
+              "peak_speed_ratio": 0.2639973941903007,
+              "peak_limit_excess_rad": 0.006642054556063648,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19500,
+          "sha256": "b404d871f4e0473875af2d11890bcba3bda831da983cdcba337b365df5de3401",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621210404998446,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.1555741371132919,
+              "peak_speed_ratio": 0.2657222223793935,
+              "peak_limit_excess_rad": 0.006563095574302624,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20000,
+          "sha256": "22f2da875752933a2a9007095e0c21755533ca5ee2ee9abe4ef5913eae5477f5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621210404998446,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 6,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.146188353896722,
+              "peak_speed_ratio": 0.2582785021077393,
+              "peak_limit_excess_rad": 0.006684150915118425,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20500,
+          "sha256": "b9c269825822a542a9b441712f6361a410f04945002c8f915dd41088c1282a94",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08622981381650933,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 5,
+              "upright": 4,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.18248211362436698,
+              "peak_speed_ratio": 0.8434015378419022,
+              "peak_limit_excess_rad": 0.037476601633852136,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21000,
+          "sha256": "4efb8b66e295869f965c6d7bd512a1d0a1ef687782c807c128422006a3d39ed5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621210404998446,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.1507111705242036,
+              "peak_speed_ratio": 0.2521287575201254,
+              "peak_limit_excess_rad": 0.007275496582188179,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 22000,
+          "sha256": "fbf68cda8ee68378c0cb58d7c3fa5faad9b59516b68220dc8113a680bb4e6b3b",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621838453671209,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.14017804908191792,
+              "peak_speed_ratio": 0.3479123895386415,
+              "peak_limit_excess_rad": 0.008572982768329407,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
         }
       ],
       "selected": null,
@@ -1888,10 +2538,10 @@
     },
     "assisted_left_punch": {
       "checkpoint": {
-        "iteration": 15500,
-        "updates": 6184,
-        "frames": 15872000,
-        "updated": 1798733769,
+        "iteration": 22000,
+        "updates": 8784,
+        "frames": 22528000,
+        "updated": 1798737557,
         "complete": false
       },
       "retired": false,
@@ -3215,6 +3865,550 @@
             "mean_peak_n": 59.8545612022156,
             "defender_falls": 0
           }
+        },
+        {
+          "iteration": 15500,
+          "sha256": "be9e9cae788939c026b4c3475995b52ff1e49ddb4fdafb18155949d12f09e1dc",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08553749138005678,
+              "peak_speed_ratio": 0.2730356952485818,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 7.082276420579726
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08979207286787703,
+              "peak_speed_ratio": 0.32825776010039287,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.896687690471257
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.6394882546774567,
+            "mean_peak_n": 71.3183584485029,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 16000,
+          "sha256": "abd7e3730e1ec07219be38bf3334b723a1e48c56c915043438def8f6a0b12b96",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08553185011420533,
+              "peak_speed_ratio": 0.2730356952485818,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 7.082276420579726
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09034917798302762,
+              "peak_speed_ratio": 0.37145422015981283,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.209384985176458
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.6008759010823697,
+            "mean_peak_n": 70.18310079063382,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 16500,
+          "sha256": "7494f4658884c67e43c2dfb98368af4e5bb7652a2683f5fb9cc9dc43ecbd6fdf",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08637282406633255,
+              "peak_speed_ratio": 0.4003376314357851,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.803566473555126
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09106517929704794,
+              "peak_speed_ratio": 0.3252505669507105,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.249166558575583
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.440446147660821,
+            "mean_peak_n": 71.92933523926276,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 17000,
+          "sha256": "dd70ac67d5a40c609fcc71373dd858240d18c4de86a6c1db1fcde71a8d79db60",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08554391539802052,
+              "peak_speed_ratio": 0.2730356952485818,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 7.082276420579726
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08655924928595547,
+              "peak_speed_ratio": 0.3136014514232586,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.3511190688370345
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.720079208102402,
+            "mean_peak_n": 80.53831201320666,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 17500,
+          "sha256": "e215d6e2d51a4f63212ff494a2961b76b27569cbac7cb2dc6f53bc0dee2cafae",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08655289150956008,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0888155783103572,
+              "peak_speed_ratio": 0.31802671679190897,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 6.22828409287991
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.4498987117766697,
+            "mean_peak_n": 128.8410827354316,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18000,
+          "sha256": "3f04af9dd61a128e82cb8304245832b12a571836e9e6cb98c27eaa047056b300",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08623258824171558,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08951252656194024,
+              "peak_speed_ratio": 0.3092102126575586,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 5.780851119995386
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.3757891463392473,
+            "mean_peak_n": 72.26858662880949,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18500,
+          "sha256": "7fd7d58e6f0e1faf54ce347d7434bcceef0f49080c0053176cdb0ea53888eaa4",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08621759683582843,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08986770434085334,
+              "peak_speed_ratio": 0.305555467955498,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.21,
+              "median_limb_ns": 5.901744785597619
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.3678516012812914,
+            "mean_peak_n": 96.41480578044623,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 19000,
+          "sha256": "ee7fc88648746aedb5cfeb150d7e84b2d211f805116262243e22780454ca75c6",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08625155881676465,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08991296238347313,
+              "peak_speed_ratio": 1.0595587196500311,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 3,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 4.994951200772106
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19500,
+          "sha256": "b404d871f4e0473875af2d11890bcba3bda831da983cdcba337b365df5de3401",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0862219806998673,
+              "peak_speed_ratio": 0.4003374116810604,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09070587313886919,
+              "peak_speed_ratio": 0.3329853573439908,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.21,
+              "median_limb_ns": 6.244417281273528
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.411333148019998,
+            "mean_peak_n": 65.59207224265951,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 20000,
+          "sha256": "22f2da875752933a2a9007095e0c21755533ca5ee2ee9abe4ef5913eae5477f5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08627541751053726,
+              "peak_speed_ratio": 0.4003374116810603,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08978432980442079,
+              "peak_speed_ratio": 1.0381415908885043,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 3,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 5.055247721922557
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20500,
+          "sha256": "b9c269825822a542a9b441712f6361a410f04945002c8f915dd41088c1282a94",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08627541755982687,
+              "peak_speed_ratio": 0.4003374116810603,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08941204758339755,
+              "peak_speed_ratio": 1.0600649645454352,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 3,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 5.057066611999456
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21000,
+          "sha256": "4efb8b66e295869f965c6d7bd512a1d0a1ef687782c807c128422006a3d39ed5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08627541768534942,
+              "peak_speed_ratio": 0.4003374116810603,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08911998309143586,
+              "peak_speed_ratio": 1.0376297863758914,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 3,
+              "median_touch_s": 1.2,
+              "median_limb_ns": 4.959551431735367
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21500,
+          "sha256": "8fa0a5dde1f0f77adf64629b6e11421728a082aef7f5cef0b9f95183159f49e1",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08620877418766944,
+              "peak_speed_ratio": 0.4003374116810603,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874314435583879
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08783420989140416,
+              "peak_speed_ratio": 0.32304090166576066,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.573471569672215
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 1.591439602496747,
+            "mean_peak_n": 90.07557604902047,
+            "defender_falls": 0
+          }
         }
       ],
       "selected": 3000,
@@ -3231,10 +4425,10 @@
     },
     "impact_right_punch": {
       "checkpoint": {
-        "iteration": 17000,
-        "updates": 6784,
-        "frames": 17408000,
-        "updated": 1798733867,
+        "iteration": 23500,
+        "updates": 9384,
+        "frames": 24064000,
+        "updated": 1798737438,
         "complete": false
       },
       "retired": false,
@@ -4355,6 +5549,487 @@
             }
           },
           "opponent": null
+        },
+        {
+          "iteration": 17000,
+          "sha256": "f7cb4a3329640d69618c477314080efd6cfecdfa292531d99a14ff07c673b316",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08234526056398837,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 5,
+              "reached": 1,
+              "returned": 1,
+              "settled": 3,
+              "mean_rmse": 0.1936656178091045,
+              "peak_speed_ratio": 0.6082732102056092,
+              "peak_limit_excess_rad": 0.025123842026373966,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 17500,
+          "sha256": "26076e44f79617d0d8730cf2f50f60434d962c990cfe071306a2ddc9d3c0f23a",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08228238229050873,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 1,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2539831474915483,
+              "peak_speed_ratio": 0.8228783273377897,
+              "peak_limit_excess_rad": 0.06077736578212434,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 18000,
+          "sha256": "733921a48d61de4015c66c3b927ab6bba5e8c81d7f05f28b0222405d4f1a0d63",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08235777892470658,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 3,
+              "upright": 5,
+              "reached": 6,
+              "returned": 0,
+              "settled": 5,
+              "mean_rmse": 0.1728192755623884,
+              "peak_speed_ratio": 0.5702373387254249,
+              "peak_limit_excess_rad": 0.005853686367138566,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19000,
+          "sha256": "1e1f6c491e30bc6fc9867e5bbef0fde077d787636f20312e9f2eb2596f35a04e",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.1418356874640557,
+              "peak_speed_ratio": 0.18398444354936314,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19500,
+          "sha256": "baa0dae928478617c16a1783543233f5f6c934c397359b72e9e35f0eee7592f8",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08225853466062363,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.399273405032626
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 2,
+              "mean_rmse": 0.25918573558091956,
+              "peak_speed_ratio": 0.7570965976132716,
+              "peak_limit_excess_rad": 0.013353157473203758,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20000,
+          "sha256": "13fe36dbe9b2677c7079cc6295cb6f74c64ce03b3aba66e1c215ad60bc82b7c7",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08215902757020761,
+              "peak_speed_ratio": 0.20729610887757927,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425756198506203
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 3,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2922786593299386,
+              "peak_speed_ratio": 0.760315828443298,
+              "peak_limit_excess_rad": 0.027047889116584956,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20500,
+          "sha256": "92f23008eea6b682ada445c8a31f8ecf7e16921d0f53da9cb316a6ca05b5101f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236226295718221,
+              "peak_speed_ratio": 0.19753197944919618,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 5,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1430543097432613,
+              "peak_speed_ratio": 0.19609301089548212,
+              "peak_limit_excess_rad": 0.0074740109104045604,
+              "pad_passes": 3,
+              "median_touch_s": 1.44,
+              "median_limb_ns": 2.0131213649980237
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21000,
+          "sha256": "76f0a5d025abfdbb75622bd65b3cb364209e934b8c02d96f799101fffc25b3ab",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08221741428686562,
+              "peak_speed_ratio": 0.19135989954791613,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 2,
+              "valid": 3,
+              "upright": 5,
+              "reached": 6,
+              "returned": 5,
+              "settled": 6,
+              "mean_rmse": 0.16415733026006604,
+              "peak_speed_ratio": 0.678573741433231,
+              "peak_limit_excess_rad": 0.010310055700891496,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21500,
+          "sha256": "d66c1258374571a6e536f9a08923172cc9144a70d2a00f2444d7892fdf02935b",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08185133475147344,
+              "peak_speed_ratio": 0.1458891176967135,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 3,
+              "valid": 3,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.15626948233956586,
+              "peak_speed_ratio": 0.27997944302653416,
+              "peak_limit_excess_rad": 0.008882284606459123,
+              "pad_passes": 1,
+              "median_touch_s": 1.38,
+              "median_limb_ns": 0.8753221910325624
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 22000,
+          "sha256": "5fcf0f091a2b1087e17ef6adf7331bb6eebbac54a2f9e26c51baefc6341fdf37",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08238791331183155,
+              "peak_speed_ratio": 0.1978838690998154,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 3,
+              "valid": 4,
+              "upright": 5,
+              "reached": 6,
+              "returned": 5,
+              "settled": 6,
+              "mean_rmse": 0.17424848467993517,
+              "peak_speed_ratio": 0.7890544684932911,
+              "peak_limit_excess_rad": 0.010575497418018331,
+              "pad_passes": 2,
+              "median_touch_s": 1.24,
+              "median_limb_ns": 2.314429681687148
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 22500,
+          "sha256": "620ba69e8ec91871e6a682e73e3f040a2f4495f369d0ff95c9b214646962147f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236962345483297,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 5,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.140475362684062,
+              "peak_speed_ratio": 0.2024345045071296,
+              "peak_limit_excess_rad": 0.010321991989498014,
+              "pad_passes": 3,
+              "median_touch_s": 1.44,
+              "median_limb_ns": 1.544576409570784
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 23000,
+          "sha256": "a78c36af29e8b677bac0f943777da6b76cd0e216bd785392466ea3d50b50f98a",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08237900616155715,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.421652201358638
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 5,
+              "valid": 5,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1415162917511973,
+              "peak_speed_ratio": 0.22945712438644494,
+              "peak_limit_excess_rad": 0.006817943442034902,
+              "pad_passes": 3,
+              "median_touch_s": 1.48,
+              "median_limb_ns": 2.3412583013365134
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 23500,
+          "sha256": "fc80d824282a9a0f1c91dbc5a6b2afaa1817c9cc06fa67f8c969b435f84ef3f2",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08235273238685821,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 4,
+              "valid": 4,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.15198745056997512,
+              "peak_speed_ratio": 0.23179369407498562,
+              "peak_limit_excess_rad": 0.007155629218926984,
+              "pad_passes": 2,
+              "median_touch_s": 1.24,
+              "median_limb_ns": 2.761359855457679
+            }
+          },
+          "opponent": null
         }
       ],
       "selected": null,
@@ -4364,10 +6039,10 @@
     },
     "assisted_right_punch": {
       "checkpoint": {
-        "iteration": 17000,
-        "updates": 6784,
-        "frames": 17408000,
-        "updated": 1798733867,
+        "iteration": 23500,
+        "updates": 9384,
+        "frames": 24064000,
+        "updated": 1798737438,
         "complete": false
       },
       "retired": false,
@@ -5823,15 +7498,631 @@
             "mean_peak_n": 32.4503241851117,
             "defender_falls": 0
           }
+        },
+        {
+          "iteration": 17000,
+          "sha256": "f7cb4a3329640d69618c477314080efd6cfecdfa292531d99a14ff07c673b316",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08613808401479661,
+              "peak_speed_ratio": 0.14513669162408124,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.071712770441247
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.6650146634205666,
+            "mean_peak_n": 35.23269421024086,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 17500,
+          "sha256": "26076e44f79617d0d8730cf2f50f60434d962c990cfe071306a2ddc9d3c0f23a",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08671800812477404,
+              "peak_speed_ratio": 0.14606928519053838,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.139719555873963
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.6804830251183832,
+            "mean_peak_n": 31.391787938167756,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18000,
+          "sha256": "733921a48d61de4015c66c3b927ab6bba5e8c81d7f05f28b0222405d4f1a0d63",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08239848692954298,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.392273452707592
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08763833275308963,
+              "peak_speed_ratio": 0.1866550199062395,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.23915485256159
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.6641448029951854,
+            "mean_peak_n": 31.58591985985338,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18500,
+          "sha256": "6dde158c5303480fa2400f837dc3c4d6504b28a970737455b80a3fde1b909ea6",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08240470808924656,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.4351548395368745
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08669663863086846,
+              "peak_speed_ratio": 0.14717431222615085,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.140236515772882
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.6598461394392575,
+            "mean_peak_n": 34.036981212995904,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 19000,
+          "sha256": "1e1f6c491e30bc6fc9867e5bbef0fde077d787636f20312e9f2eb2596f35a04e",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08899700968448576,
+              "peak_speed_ratio": 0.15050357802708078,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.446852869214999
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7134750803740632,
+            "mean_peak_n": 31.0892664500623,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 19500,
+          "sha256": "baa0dae928478617c16a1783543233f5f6c934c397359b72e9e35f0eee7592f8",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0823618953107658,
+              "peak_speed_ratio": 0.19753197944919618,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08931177885424268,
+              "peak_speed_ratio": 0.21203049663202642,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.4417435255558715
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7307290130038716,
+            "mean_peak_n": 26.808549373193113,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 20000,
+          "sha256": "13fe36dbe9b2677c7079cc6295cb6f74c64ce03b3aba66e1c215ad60bc82b7c7",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0824048277341245,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.422596565058996
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.09071259095095636,
+              "peak_speed_ratio": 0.500355056518252,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.532755932123432
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7380684105276396,
+            "mean_peak_n": 28.553037226111503,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 20500,
+          "sha256": "92f23008eea6b682ada445c8a31f8ecf7e16921d0f53da9cb316a6ca05b5101f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08825479056967966,
+              "peak_speed_ratio": 0.15749142348480538,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.478438647531747
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7337545451441683,
+            "mean_peak_n": 29.12938796763854,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 21000,
+          "sha256": "76f0a5d025abfdbb75622bd65b3cb364209e934b8c02d96f799101fffc25b3ab",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08231416786997788,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.41301639812621
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08807537430580303,
+              "peak_speed_ratio": 0.15855346341559348,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.395557341961641
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7207725015851857,
+            "mean_peak_n": 29.237193497749388,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 21500,
+          "sha256": "d66c1258374571a6e536f9a08923172cc9144a70d2a00f2444d7892fdf02935b",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0865303329291271,
+              "peak_speed_ratio": 0.17911407738887783,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.578723097822622
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7421309836232443,
+            "mean_peak_n": 33.80007175802668,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 22000,
+          "sha256": "5fcf0f091a2b1087e17ef6adf7331bb6eebbac54a2f9e26c51baefc6341fdf37",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08646622300639305,
+              "peak_speed_ratio": 0.18493478513069056,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.522741246608907
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7322522619147357,
+            "mean_peak_n": 32.14783888270403,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 22500,
+          "sha256": "620ba69e8ec91871e6a682e73e3f040a2f4495f369d0ff95c9b214646962147f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08236374970791888,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.425754449709698
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.0849626746031112,
+              "peak_speed_ratio": 0.22592158468260642,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.620336006926101
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7287367659019385,
+            "mean_peak_n": 30.137952522116887,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 23000,
+          "sha256": "a78c36af29e8b677bac0f943777da6b76cd0e216bd785392466ea3d50b50f98a",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08239848692954298,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.392273452707592
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08874560283990518,
+              "peak_speed_ratio": 0.1575177110396218,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.49655518679454
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7096408779285549,
+            "mean_peak_n": 32.79628285151248,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 23500,
+          "sha256": "fc80d824282a9a0f1c91dbc5a6b2afaa1817c9cc06fa67f8c969b435f84ef3f2",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08240306215842673,
+              "peak_speed_ratio": 0.19788386909952596,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.436249353140644
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08828136602176441,
+              "peak_speed_ratio": 0.1543275241049304,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.4,
+              "median_limb_ns": 5.5390899841952175
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 4,
+            "mean_forward_ns": 0.7147753784683686,
+            "mean_peak_n": 28.94968660222985,
+            "defender_falls": 0
+          }
         }
       ],
-      "selected": 2000,
+      "selected": 21500,
       "selected_opponent": {
         "trials": 12,
         "stable": 12,
         "hits": 4,
-        "mean_forward_ns": 0.7058249981034596,
-        "mean_peak_n": 37.42930934496386,
+        "mean_forward_ns": 0.7421309836232443,
+        "mean_peak_n": 33.80007175802668,
         "defender_falls": 0
       },
       "final": null,
@@ -5839,10 +8130,10 @@
     },
     "impact_right_kick": {
       "checkpoint": {
-        "iteration": 16000,
-        "updates": 6384,
-        "frames": 16384000,
-        "updated": 1798733879,
+        "iteration": 23000,
+        "updates": 9184,
+        "frames": 23552000,
+        "updated": 1798737608,
         "complete": false
       },
       "retired": false,
@@ -6956,6 +9247,524 @@
             }
           },
           "opponent": null
+        },
+        {
+          "iteration": 16000,
+          "sha256": "93c7a8476f991870d9d38efda2f16473ceb80438a0667a47784853290609e2a5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11669449660714008,
+              "peak_speed_ratio": 0.5928063172368591,
+              "peak_limit_excess_rad": 0.013987115744598766,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.082564838253234
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 1,
+              "reached": 6,
+              "returned": 0,
+              "settled": 5,
+              "mean_rmse": 0.2475313679968116,
+              "peak_speed_ratio": 1.049363890381708,
+              "peak_limit_excess_rad": 0.02527240116112961,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 16500,
+          "sha256": "b658b9f2abbc389e6de3c108f41440ea9273607ffb8972fa34444cfd93827842",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11693314110841611,
+              "peak_speed_ratio": 0.592268396983781,
+              "peak_limit_excess_rad": 0.017754781928791152,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.01721569267231
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 1,
+              "valid": 6,
+              "upright": 1,
+              "reached": 6,
+              "returned": 1,
+              "settled": 6,
+              "mean_rmse": 0.24816088882631424,
+              "peak_speed_ratio": 0.6453469878122814,
+              "peak_limit_excess_rad": 0.06963376292990286,
+              "pad_passes": 1,
+              "median_touch_s": 1.84,
+              "median_limb_ns": 11.8212874453042
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 17000,
+          "sha256": "70f449d9646cf4de67e83a45df529c01c5b8285dce0236dc2b10a2dc84e84242",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11648625566594757,
+              "peak_speed_ratio": 0.5929246238622723,
+              "peak_limit_excess_rad": 0.020512340722892153,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.967329689823725
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 4,
+              "mean_rmse": 0.30049818117886634,
+              "peak_speed_ratio": 1.576433955094962,
+              "peak_limit_excess_rad": 0.03258813075334699,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 17500,
+          "sha256": "d610ab81a1398310c9fe32b62f6926bef8a6820a4fd6143068624b7886db034b",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1161193363493106,
+              "peak_speed_ratio": 0.5926374086456363,
+              "peak_limit_excess_rad": 0.017946871239162332,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.080336184462617
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2745602986297133,
+              "peak_speed_ratio": 0.861244487865345,
+              "peak_limit_excess_rad": 0.03860624371153687,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 18000,
+          "sha256": "d1bb49face47e57da8a99cc37b9c169fa836b43f05ae9d3838d15a5b7e48c9d0",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11720743490803343,
+              "peak_speed_ratio": 0.5930568314317333,
+              "peak_limit_excess_rad": 0.021318760260932546,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.047805817998487
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 5,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 5,
+              "mean_rmse": 0.2866011171889912,
+              "peak_speed_ratio": 0.9454955510474458,
+              "peak_limit_excess_rad": 0.059877375320168014,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 18500,
+          "sha256": "e06cc2a06dd26e5670b0422e86a9d040ad46fa6253792aa62c2df815599f3630",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11703949923170946,
+              "peak_speed_ratio": 0.5928062228295246,
+              "peak_limit_excess_rad": 0.00916196172593925,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.366932147587093
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2682707428385854,
+              "peak_speed_ratio": 0.7515808231244105,
+              "peak_limit_excess_rad": 0.0291376987744153,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19000,
+          "sha256": "36647984ed522b5057b0cf54954361427d1a040bb5d0c217ffd8e66db0afa302",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11682344930020368,
+              "peak_speed_ratio": 0.5923093837242417,
+              "peak_limit_excess_rad": 0.02116011208488333,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.159150428179913
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.26691138245205853,
+              "peak_speed_ratio": 0.7422736855306414,
+              "peak_limit_excess_rad": 0.05995461347312403,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 19500,
+          "sha256": "bad1f2e8dd52c174797b5cf3489ea469e1a5241e9ba0949e5a1240f361b90686",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11653246631829219,
+              "peak_speed_ratio": 0.7136394362202585,
+              "peak_limit_excess_rad": 0.016358386655260626,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.580783671884568
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.26761972117870125,
+              "peak_speed_ratio": 0.7012449794256328,
+              "peak_limit_excess_rad": 0.042307204355733985,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20000,
+          "sha256": "22ace6fa7766560bb21414445a467a85b3e91af858fe12f7f04b7aecbb64b68f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11691733684486078,
+              "peak_speed_ratio": 0.5927398697185009,
+              "peak_limit_excess_rad": 0.012342763200403672,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.002173750289888
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 4,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.26747368172426844,
+              "peak_speed_ratio": 0.8162087178687305,
+              "peak_limit_excess_rad": 0.04759615572699483,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 20500,
+          "sha256": "dc0c67572bb8bbaa3e1b61d02ef88a8e41cedf117508803d1557bfaa16e42c34",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1160641265760593,
+              "peak_speed_ratio": 0.6257447449994243,
+              "peak_limit_excess_rad": 0.019088586336359792,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.793255887829403
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 5,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2725553254004823,
+              "peak_speed_ratio": 0.7492706278682879,
+              "peak_limit_excess_rad": 0.03508581495979579,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21000,
+          "sha256": "bac543a81de98129fa1fc8a5f6ac4f1087603a1206220d513dbb9769566490b1",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11726467324428451,
+              "peak_speed_ratio": 0.5928845344844768,
+              "peak_limit_excess_rad": 0.030191065633808578,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.50330275985773
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.2620978397851206,
+              "peak_speed_ratio": 0.98137997062124,
+              "peak_limit_excess_rad": 0.030039757128847766,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 21500,
+          "sha256": "ff1921e49db04c3eab48623590b46de4f517f16f7ea9f4d1d58173407e5ee657",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11671192943135135,
+              "peak_speed_ratio": 0.593056994373907,
+              "peak_limit_excess_rad": 0.015504148286423103,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.529627092427216
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 5,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.27959932752344135,
+              "peak_speed_ratio": 0.7986407738566373,
+              "peak_limit_excess_rad": 0.03531780683805408,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 22000,
+          "sha256": "9ba88f7f5272c377528637bbf9ae6e7504f8a93689ecbec17ca74b7ec8c9081c",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11710041705149389,
+              "peak_speed_ratio": 0.5927040730698699,
+              "peak_limit_excess_rad": 0.020622172507382797,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.184859870886086
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 5,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.26991550182879803,
+              "peak_speed_ratio": 0.800022613421605,
+              "peak_limit_excess_rad": 0.03693753453241666,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
+        },
+        {
+          "iteration": 22500,
+          "sha256": "b0041455f8e0ebd0b31c83a931cc811d1e73c82bdff41bafe4386c144954d315",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11501494033986633,
+              "peak_speed_ratio": 0.5931651811231515,
+              "peak_limit_excess_rad": 0.022246293776298665,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.199735265634324
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 6,
+              "upright": 0,
+              "reached": 6,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.27712883548731143,
+              "peak_speed_ratio": 0.8291261572181552,
+              "peak_limit_excess_rad": 0.0794691930642571,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          },
+          "opponent": null
         }
       ],
       "selected": null,
@@ -6965,10 +9774,10 @@
     },
     "assisted_right_kick": {
       "checkpoint": {
-        "iteration": 16000,
-        "updates": 6384,
-        "frames": 16384000,
-        "updated": 1798733879,
+        "iteration": 23000,
+        "updates": 9184,
+        "frames": 23552000,
+        "updated": 1798737608,
         "complete": false
       },
       "retired": false,
@@ -8322,6 +11131,622 @@
             "mean_peak_n": 216.29480424731992,
             "defender_falls": 0
           }
+        },
+        {
+          "iteration": 16000,
+          "sha256": "93c7a8476f991870d9d38efda2f16473ceb80438a0667a47784853290609e2a5",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11669909253884292,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.014195173428012076,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.94000688269535
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1130182925519374,
+              "peak_speed_ratio": 0.5710000674264968,
+              "peak_limit_excess_rad": 0.012910241839538206,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 15.313483426363065
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 11,
+            "mean_forward_ns": 3.57025101310481,
+            "mean_peak_n": 266.029445614585,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 16500,
+          "sha256": "b658b9f2abbc389e6de3c108f41440ea9273607ffb8972fa34444cfd93827842",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11682399416502431,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.013982562758221628,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.07145523599629
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11298182048768596,
+              "peak_speed_ratio": 0.5763993591756119,
+              "peak_limit_excess_rad": 0.028670469049472014,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 14.469131953309034
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 7,
+            "mean_forward_ns": 2.269934023917196,
+            "mean_peak_n": 144.92019438077043,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 17000,
+          "sha256": "70f449d9646cf4de67e83a45df529c01c5b8285dce0236dc2b10a2dc84e84242",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11641648222495854,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.025864047575157256,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.13990844232459
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1097985690713376,
+              "peak_speed_ratio": 0.5873516804378232,
+              "peak_limit_excess_rad": 0.01122997210850768,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 15.867497523767168
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 10,
+            "mean_forward_ns": 3.774487785532635,
+            "mean_peak_n": 240.88801614819147,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 17500,
+          "sha256": "d610ab81a1398310c9fe32b62f6926bef8a6820a4fd6143068624b7886db034b",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11723897462128607,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.010025366383192513,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.08692597526234
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.10997769296639465,
+              "peak_speed_ratio": 0.650594890831267,
+              "peak_limit_excess_rad": 0.020963435545367393,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.312508456697785
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 10,
+            "mean_forward_ns": 3.7148957989440525,
+            "mean_peak_n": 243.15871785623722,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18000,
+          "sha256": "d1bb49face47e57da8a99cc37b9c169fa836b43f05ae9d3838d15a5b7e48c9d0",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11689030409403622,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.02265483888006603,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.73645176263159
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11356273853063369,
+              "peak_speed_ratio": 0.6413564863475216,
+              "peak_limit_excess_rad": 0.019933146534971913,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 16.877309074310165
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 3.320415255874261,
+            "mean_peak_n": 185.97274045408963,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 18500,
+          "sha256": "e06cc2a06dd26e5670b0422e86a9d040ad46fa6253792aa62c2df815599f3630",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11659230022858051,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.01398711574459377,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.30398213605789
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11226184808004001,
+              "peak_speed_ratio": 0.59620890471668,
+              "peak_limit_excess_rad": 0.014993627316857494,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 16.836396876330724
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 9,
+            "mean_forward_ns": 3.9272118177760444,
+            "mean_peak_n": 228.9944697955574,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 19000,
+          "sha256": "36647984ed522b5057b0cf54954361427d1a040bb5d0c217ffd8e66db0afa302",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11659057788834122,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.018934893158275012,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 19.7113656837873
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11397745052372253,
+              "peak_speed_ratio": 0.5878222594369829,
+              "peak_limit_excess_rad": 0.03026822456449857,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.206909380272123
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 9,
+            "mean_forward_ns": 3.034127808064293,
+            "mean_peak_n": 230.2577547699384,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 19500,
+          "sha256": "bad1f2e8dd52c174797b5cf3489ea469e1a5241e9ba0949e5a1240f361b90686",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11666405749074703,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.013727028822350495,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.940625316260082
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11493958248807805,
+              "peak_speed_ratio": 0.8458277543259471,
+              "peak_limit_excess_rad": 0.014552659099622445,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.891884227040663
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 9,
+            "mean_forward_ns": 3.8238778739764605,
+            "mean_peak_n": 280.48104677239235,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 20000,
+          "sha256": "22ace6fa7766560bb21414445a467a85b3e91af858fe12f7f04b7aecbb64b68f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11620281811518059,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.026390962234243698,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.928698101388903
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11627514213553825,
+              "peak_speed_ratio": 0.7026872144180495,
+              "peak_limit_excess_rad": 0.01624439929741961,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.222842228056372
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 3.7207034544812356,
+            "mean_peak_n": 193.8096929175048,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 20500,
+          "sha256": "dc0c67572bb8bbaa3e1b61d02ef88a8e41cedf117508803d1557bfaa16e42c34",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11604090916304925,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.013727098738524457,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.956673798839716
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11525777717819281,
+              "peak_speed_ratio": 0.5958651117799306,
+              "peak_limit_excess_rad": 0.011135419664808022,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.268901889358848
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 9,
+            "mean_forward_ns": 3.802885212798643,
+            "mean_peak_n": 221.0834515836914,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 21000,
+          "sha256": "bac543a81de98129fa1fc8a5f6ac4f1087603a1206220d513dbb9769566490b1",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.1161748571175938,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.013790063878563352,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.956574839314484
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11412108238706736,
+              "peak_speed_ratio": 0.5710013535362485,
+              "peak_limit_excess_rad": 0.012473471346184206,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 16.13072707285066
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 8,
+            "mean_forward_ns": 3.3808025633294783,
+            "mean_peak_n": 176.86806112359886,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 21500,
+          "sha256": "ff1921e49db04c3eab48623590b46de4f517f16f7ea9f4d1d58173407e5ee657",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11726646791882611,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.01356962021091529,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.25514591059212
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11341810242282123,
+              "peak_speed_ratio": 0.6674424822424674,
+              "peak_limit_excess_rad": 0.006764984391603834,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 15.129133830358771
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 9,
+            "mean_forward_ns": 4.174785459798594,
+            "mean_peak_n": 226.905125370989,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 22000,
+          "sha256": "9ba88f7f5272c377528637bbf9ae6e7504f8a93689ecbec17ca74b7ec8c9081c",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11690316181116052,
+              "peak_speed_ratio": 0.7431164761683311,
+              "peak_limit_excess_rad": 0.009497416469308129,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.956603042512874
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11543006433126957,
+              "peak_speed_ratio": 0.587957018631731,
+              "peak_limit_excess_rad": 0.03316171729845574,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.612244493287612
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 7,
+            "mean_forward_ns": 3.4680486150889904,
+            "mean_peak_n": 172.41116684627568,
+            "defender_falls": 0
+          }
+        },
+        {
+          "iteration": 22500,
+          "sha256": "b0041455f8e0ebd0b31c83a931cc811d1e73c82bdff41bafe4386c144954d315",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11626449377492891,
+              "peak_speed_ratio": 0.592806222829539,
+              "peak_limit_excess_rad": 0.013987115744600431,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 18.017119727772844
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.11323450131355368,
+              "peak_speed_ratio": 0.5927907217103141,
+              "peak_limit_excess_rad": 0.018005107077768978,
+              "pad_passes": 4,
+              "median_touch_s": 1.78,
+              "median_limb_ns": 17.8681071604828
+            }
+          },
+          "opponent": {
+            "trials": 12,
+            "stable": 12,
+            "hits": 10,
+            "mean_forward_ns": 4.196390642980537,
+            "mean_peak_n": 308.3019619758308,
+            "defender_falls": 0
+          }
         }
       ],
       "selected": 5000,
@@ -8534,39 +11959,39 @@
   "selectors": {
     "selector": {
       "status": {
-        "step": 245,
-        "bouts": 3920,
+        "step": 356,
+        "bouts": 5696,
         "complete": false,
         "metrics": {
           "kl": 0.0,
-          "entropy": 0.06316398829221725,
-          "value_loss": 0.020503344014286995
+          "entropy": 0.03246840834617615,
+          "value_loss": 0.017009813338518143
         },
         "training": {
           "bouts": 16,
-          "wins": 5,
+          "wins": 6,
           "draws": 9,
-          "losses": 2,
-          "score": 0.59375,
+          "losses": 1,
+          "score": 0.65625,
           "fall_rate": 0.0,
           "points_per_bout": 1.1875,
-          "conceded_per_bout": 0.8125,
+          "conceded_per_bout": 0.625,
           "delivered": {
             "attempts": 64,
             "hits": 19,
-            "forward_ns_per_bout": 2.5053880363974614,
-            "forward_ns_per_attempt": 0.6263470090993654,
-            "mean_peak_n": 28.980083627028087
+            "forward_ns_per_bout": 2.175962369027819,
+            "forward_ns_per_attempt": 0.5439905922569548,
+            "mean_peak_n": 42.468048159445544
           },
           "received": {
             "attempts": 64,
-            "hits": 13,
-            "forward_ns_per_bout": 3.279067288071781,
-            "forward_ns_per_attempt": 0.8197668220179453,
-            "mean_peak_n": 50.71226985517542
+            "hits": 10,
+            "forward_ns_per_bout": 2.885501955619314,
+            "forward_ns_per_attempt": 0.7213754889048285,
+            "mean_peak_n": 50.27817979657886
           }
         },
-        "updated": 1798733867
+        "updated": 1798737647
       },
       "development": {
         "dev_000001": {
@@ -8839,30 +12264,165 @@
           "moves": {
             "left_punch": 56
           }
+        },
+        "dev_000250": {
+          "bouts": 14,
+          "wins": 12,
+          "draws": 2,
+          "losses": 0,
+          "score": 0.9285714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 2.0,
+          "conceded_per_bout": 0.7857142857142857,
+          "delivered": {
+            "attempts": 56,
+            "hits": 28,
+            "forward_ns_per_bout": 3.9166424664742006,
+            "forward_ns_per_attempt": 0.9791606166185501,
+            "mean_peak_n": 73.73558175899629
+          },
+          "received": {
+            "attempts": 54,
+            "hits": 11,
+            "forward_ns_per_bout": 3.026232198914503,
+            "forward_ns_per_attempt": 0.7845787182370934,
+            "mean_peak_n": 38.32824364822895
+          },
+          "moves": {
+            "left_punch": 56
+          }
+        },
+        "dev_000275": {
+          "bouts": 14,
+          "wins": 12,
+          "draws": 2,
+          "losses": 0,
+          "score": 0.9285714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 2.0,
+          "conceded_per_bout": 0.7857142857142857,
+          "delivered": {
+            "attempts": 56,
+            "hits": 28,
+            "forward_ns_per_bout": 3.9166424664742006,
+            "forward_ns_per_attempt": 0.9791606166185501,
+            "mean_peak_n": 73.73558175899629
+          },
+          "received": {
+            "attempts": 54,
+            "hits": 11,
+            "forward_ns_per_bout": 3.026232198914503,
+            "forward_ns_per_attempt": 0.7845787182370934,
+            "mean_peak_n": 38.32824364822895
+          },
+          "moves": {
+            "left_punch": 56
+          }
+        },
+        "dev_000300": {
+          "bouts": 14,
+          "wins": 12,
+          "draws": 2,
+          "losses": 0,
+          "score": 0.9285714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 2.0,
+          "conceded_per_bout": 0.7857142857142857,
+          "delivered": {
+            "attempts": 56,
+            "hits": 28,
+            "forward_ns_per_bout": 3.9166424664742006,
+            "forward_ns_per_attempt": 0.9791606166185501,
+            "mean_peak_n": 73.73558175899629
+          },
+          "received": {
+            "attempts": 54,
+            "hits": 11,
+            "forward_ns_per_bout": 3.026232198914503,
+            "forward_ns_per_attempt": 0.7845787182370934,
+            "mean_peak_n": 38.32824364822895
+          },
+          "moves": {
+            "left_punch": 56
+          }
+        },
+        "dev_000325": {
+          "bouts": 14,
+          "wins": 12,
+          "draws": 2,
+          "losses": 0,
+          "score": 0.9285714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 2.0,
+          "conceded_per_bout": 0.7857142857142857,
+          "delivered": {
+            "attempts": 56,
+            "hits": 28,
+            "forward_ns_per_bout": 3.9166424664742006,
+            "forward_ns_per_attempt": 0.9791606166185501,
+            "mean_peak_n": 73.73558175899629
+          },
+          "received": {
+            "attempts": 54,
+            "hits": 11,
+            "forward_ns_per_bout": 3.026232198914503,
+            "forward_ns_per_attempt": 0.7845787182370934,
+            "mean_peak_n": 38.32824364822895
+          },
+          "moves": {
+            "left_punch": 56
+          }
+        },
+        "dev_000350": {
+          "bouts": 14,
+          "wins": 12,
+          "draws": 2,
+          "losses": 0,
+          "score": 0.9285714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 2.0,
+          "conceded_per_bout": 0.7857142857142857,
+          "delivered": {
+            "attempts": 56,
+            "hits": 28,
+            "forward_ns_per_bout": 3.9166424664742006,
+            "forward_ns_per_attempt": 0.9791606166185501,
+            "mean_peak_n": 73.73558175899629
+          },
+          "received": {
+            "attempts": 54,
+            "hits": 11,
+            "forward_ns_per_bout": 3.026232198914503,
+            "forward_ns_per_attempt": 0.7845787182370934,
+            "mean_peak_n": 38.32824364822895
+          },
+          "moves": {
+            "left_punch": 56
+          }
         }
       }
     },
     "tempo_selector": {
       "status": {
-        "step": 452,
-        "bouts": 7232,
+        "step": 580,
+        "bouts": 9280,
         "complete": false,
         "metrics": {
-          "kl": 0.0,
-          "entropy": 0.006442994344979525,
-          "value_loss": 0.12194117158651352
+          "kl": 0.00042392598697915673,
+          "entropy": 0.00776494899764657,
+          "value_loss": 0.17182870209217072
         },
         "training": {
           "bouts": 16,
-          "wins": 6,
-          "draws": 10,
-          "losses": 0,
-          "score": 0.6875,
+          "wins": 8,
+          "draws": 7,
+          "losses": 1,
+          "score": 0.71875,
           "fall_rate": 0.0,
-          "points_per_bout": 1.0,
-          "conceded_per_bout": 0.0
+          "points_per_bout": 1.1875,
+          "conceded_per_bout": 0.1875
         },
-        "updated": 1798733877
+        "updated": 1798737655
       },
       "development": {
         "dev_000001": {
@@ -9112,44 +12672,109 @@
           "moves": {
             "left_punch": 84
           }
+        },
+        "dev_000475": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 6,
+          "losses": 0,
+          "score": 0.7857142857142857,
+          "fall_rate": 0.0,
+          "points_per_bout": 1.7857142857142858,
+          "conceded_per_bout": 0.35714285714285715,
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000500": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 6,
+          "losses": 0,
+          "score": 0.7857142857142857,
+          "fall_rate": 0.0,
+          "points_per_bout": 1.7857142857142858,
+          "conceded_per_bout": 0.35714285714285715,
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000525": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 6,
+          "losses": 0,
+          "score": 0.7857142857142857,
+          "fall_rate": 0.0,
+          "points_per_bout": 1.7857142857142858,
+          "conceded_per_bout": 0.35714285714285715,
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000550": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 6,
+          "losses": 0,
+          "score": 0.7857142857142857,
+          "fall_rate": 0.0,
+          "points_per_bout": 1.7857142857142858,
+          "conceded_per_bout": 0.35714285714285715,
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000575": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 6,
+          "losses": 0,
+          "score": 0.7857142857142857,
+          "fall_rate": 0.0,
+          "points_per_bout": 1.7857142857142858,
+          "conceded_per_bout": 0.35714285714285715,
+          "moves": {
+            "left_punch": 84
+          }
         }
       }
     },
     "impact_selector": {
       "status": {
-        "step": 283,
-        "bouts": 4528,
+        "step": 382,
+        "bouts": 6112,
         "complete": false,
         "metrics": {
           "kl": 0.0,
-          "entropy": 0.012638489715754986,
-          "value_loss": 0.008779165334999561
+          "entropy": 0.01398895401507616,
+          "value_loss": 0.009641134180128574
         },
         "training": {
           "bouts": 16,
           "wins": 5,
-          "draws": 9,
-          "losses": 2,
-          "score": 0.59375,
+          "draws": 10,
+          "losses": 1,
+          "score": 0.625,
           "fall_rate": 0.0,
-          "points_per_bout": 0.625,
-          "conceded_per_bout": 0.25,
+          "points_per_bout": 0.6875,
+          "conceded_per_bout": 0.3125,
           "delivered": {
             "attempts": 96,
-            "hits": 10,
-            "forward_ns_per_bout": 1.8732678166746715,
-            "forward_ns_per_attempt": 0.3122113027791119,
-            "mean_peak_n": 17.223953957268254
+            "hits": 11,
+            "forward_ns_per_bout": 1.8451353237735901,
+            "forward_ns_per_attempt": 0.307522553962265,
+            "mean_peak_n": 13.673673760503867
           },
           "received": {
-            "attempts": 80,
-            "hits": 4,
-            "forward_ns_per_bout": 1.438516193938066,
-            "forward_ns_per_attempt": 0.28770323878761317,
-            "mean_peak_n": 19.360568019483424
+            "attempts": 78,
+            "hits": 5,
+            "forward_ns_per_bout": 2.1503392886957666,
+            "forward_ns_per_attempt": 0.44109523870682393,
+            "mean_peak_n": 18.194208284631067
           }
         },
-        "updated": 1798733869
+        "updated": 1798737664
       },
       "development": {
         "dev_000001": {
@@ -9476,44 +13101,152 @@
           "moves": {
             "left_punch": 84
           }
+        },
+        "dev_000300": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 5,
+          "losses": 1,
+          "score": 0.75,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.8571428571428571,
+          "conceded_per_bout": 0.21428571428571427,
+          "delivered": {
+            "attempts": 84,
+            "hits": 12,
+            "forward_ns_per_bout": 2.0652665988872196,
+            "forward_ns_per_attempt": 0.3442110998145366,
+            "mean_peak_n": 19.478666165015312
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 3,
+            "forward_ns_per_bout": 0.6552080504780877,
+            "forward_ns_per_attempt": 0.13898352585898832,
+            "mean_peak_n": 6.208149735149405
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000325": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 5,
+          "losses": 1,
+          "score": 0.75,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.8571428571428571,
+          "conceded_per_bout": 0.21428571428571427,
+          "delivered": {
+            "attempts": 84,
+            "hits": 12,
+            "forward_ns_per_bout": 2.0652665988872196,
+            "forward_ns_per_attempt": 0.3442110998145366,
+            "mean_peak_n": 19.478666165015312
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 3,
+            "forward_ns_per_bout": 0.6552080504780877,
+            "forward_ns_per_attempt": 0.13898352585898832,
+            "mean_peak_n": 6.208149735149405
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000350": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 5,
+          "losses": 1,
+          "score": 0.75,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.8571428571428571,
+          "conceded_per_bout": 0.21428571428571427,
+          "delivered": {
+            "attempts": 84,
+            "hits": 12,
+            "forward_ns_per_bout": 2.0652665988872196,
+            "forward_ns_per_attempt": 0.3442110998145366,
+            "mean_peak_n": 19.478666165015312
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 3,
+            "forward_ns_per_bout": 0.6552080504780877,
+            "forward_ns_per_attempt": 0.13898352585898832,
+            "mean_peak_n": 6.208149735149405
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000375": {
+          "bouts": 14,
+          "wins": 8,
+          "draws": 5,
+          "losses": 1,
+          "score": 0.75,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.8571428571428571,
+          "conceded_per_bout": 0.21428571428571427,
+          "delivered": {
+            "attempts": 84,
+            "hits": 12,
+            "forward_ns_per_bout": 2.0652665988872196,
+            "forward_ns_per_attempt": 0.3442110998145366,
+            "mean_peak_n": 19.478666165015312
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 3,
+            "forward_ns_per_bout": 0.6552080504780877,
+            "forward_ns_per_attempt": 0.13898352585898832,
+            "mean_peak_n": 6.208149735149405
+          },
+          "moves": {
+            "left_punch": 84
+          }
         }
       }
     },
     "mirror_selector": {
       "status": {
-        "step": 157,
-        "bouts": 2512,
+        "step": 226,
+        "bouts": 3616,
         "complete": false,
         "metrics": {
           "kl": 0.0,
-          "entropy": 0.040935322642326355,
-          "value_loss": 0.016043609008193016
+          "entropy": 0.025433793663978577,
+          "value_loss": 0.01446475088596344
         },
         "training": {
           "bouts": 16,
-          "wins": 6,
+          "wins": 5,
           "draws": 9,
-          "losses": 1,
-          "score": 0.65625,
+          "losses": 2,
+          "score": 0.59375,
           "fall_rate": 0.0,
-          "points_per_bout": 0.625,
-          "conceded_per_bout": 0.25,
+          "points_per_bout": 0.5625,
+          "conceded_per_bout": 0.375,
           "delivered": {
             "attempts": 96,
-            "hits": 10,
-            "forward_ns_per_bout": 1.4857647841271526,
-            "forward_ns_per_attempt": 0.2476274640211921,
-            "mean_peak_n": 14.7924281846643
+            "hits": 9,
+            "forward_ns_per_bout": 1.4824889290759695,
+            "forward_ns_per_attempt": 0.24708148817932826,
+            "mean_peak_n": 17.463883896396414
           },
           "received": {
             "attempts": 80,
-            "hits": 4,
-            "forward_ns_per_bout": 2.1966308023213426,
-            "forward_ns_per_attempt": 0.43932616046426853,
-            "mean_peak_n": 21.533115167964628
+            "hits": 6,
+            "forward_ns_per_bout": 3.0900007850780615,
+            "forward_ns_per_attempt": 0.6180001570156123,
+            "mean_peak_n": 33.94014151237949
           }
         },
-        "updated": 1798733859
+        "updated": 1798737651
       },
       "development": {
         "dev_000001": {
@@ -9680,6 +13413,87 @@
           }
         },
         "dev_000150": {
+          "bouts": 14,
+          "wins": 6,
+          "draws": 7,
+          "losses": 1,
+          "score": 0.6785714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.5,
+          "conceded_per_bout": 0.07142857142857142,
+          "delivered": {
+            "attempts": 84,
+            "hits": 7,
+            "forward_ns_per_bout": 1.339842347174588,
+            "forward_ns_per_attempt": 0.2233070578624313,
+            "mean_peak_n": 12.179800051958154
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 1,
+            "forward_ns_per_bout": 0.5609742295998752,
+            "forward_ns_per_attempt": 0.11899453355148869,
+            "mean_peak_n": 4.226417297231576
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000175": {
+          "bouts": 14,
+          "wins": 6,
+          "draws": 7,
+          "losses": 1,
+          "score": 0.6785714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.5,
+          "conceded_per_bout": 0.07142857142857142,
+          "delivered": {
+            "attempts": 84,
+            "hits": 7,
+            "forward_ns_per_bout": 1.339842347174588,
+            "forward_ns_per_attempt": 0.2233070578624313,
+            "mean_peak_n": 12.179800051958154
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 1,
+            "forward_ns_per_bout": 0.5609742295998752,
+            "forward_ns_per_attempt": 0.11899453355148869,
+            "mean_peak_n": 4.226417297231576
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000200": {
+          "bouts": 14,
+          "wins": 6,
+          "draws": 7,
+          "losses": 1,
+          "score": 0.6785714285714286,
+          "fall_rate": 0.0,
+          "points_per_bout": 0.5,
+          "conceded_per_bout": 0.07142857142857142,
+          "delivered": {
+            "attempts": 84,
+            "hits": 7,
+            "forward_ns_per_bout": 1.339842347174588,
+            "forward_ns_per_attempt": 0.2233070578624313,
+            "mean_peak_n": 12.179800051958154
+          },
+          "received": {
+            "attempts": 66,
+            "hits": 1,
+            "forward_ns_per_bout": 0.5609742295998752,
+            "forward_ns_per_attempt": 0.11899453355148869,
+            "mean_peak_n": 4.226417297231576
+          },
+          "moves": {
+            "left_punch": 84
+          }
+        },
+        "dev_000225": {
           "bouts": 14,
           "wins": 6,
           "draws": 7,
