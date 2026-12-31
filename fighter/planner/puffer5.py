@@ -24,7 +24,7 @@ PARTS = ("weights", "momentum", "sampler", "counters", "carry")
 
 
 class Trainer:
-    def __init__(self, n, horizon=512, seed=419, epochs=16):
+    def __init__(self, n, horizon=512, seed=419, epochs=16, learning_rate=0.0001):
         if (
             n < 16
             or n & (n - 1)
@@ -37,6 +37,9 @@ class Trainer:
             raise ValueError(
                 "Require power-of-two worlds >=16 and horizon 4..512 within the trainer step budget"
             )
+        if not 0 < learning_rate <= 0.01:
+            raise ValueError("Invalid starting learning rate")
+        self.learning_rate = learning_rate
         if torch.cuda.current_device() != 0:
             raise ValueError("Select one GPU with CUDA_VISIBLE_DEVICES")
         self.lib = lib = C.CDLL(str(LIB))
@@ -51,6 +54,10 @@ class Trainer:
         self.p = lib.g1_create(
             bytes(UPSTREAM / "config/default.ini"), n, horizon, seed, epochs
         )
+        if learning_rate != 0.0001:
+            lib.g1_learning_rate.argtypes = [ptr, C.c_float]
+            if lib.g1_learning_rate(self.p, learning_rate):
+                raise RuntimeError("Cannot set PufferLib learning rate")
         self.epochs = epochs
         self.sizes = [lib.g1_state(self.p, j, None, 0, 0) for j in range(len(PARTS))]
         self.output = torch.empty((n, 34), device="cuda")
@@ -138,6 +145,7 @@ class Trainer:
             np.savez(
                 out,
                 revision=REVISION,
+                learning_rate=self.learning_rate,
                 actions=ACTIONS,
                 worlds=self.n,
                 horizon=self.horizon,
@@ -151,7 +159,8 @@ class Trainer:
     def load(self, path):
         with np.load(path, allow_pickle=False) as data:
             if (
-                int(data["epochs"]) != self.epochs
+                float(data.get("learning_rate", 0.0001)) != self.learning_rate
+                or int(data["epochs"]) != self.epochs
                 or str(data["revision"]) != REVISION
                 or tuple(data["actions"]) != ACTIONS
                 or (int(data["worlds"]), int(data["horizon"]), int(data["seed"]))

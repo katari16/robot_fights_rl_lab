@@ -127,7 +127,9 @@ class Integration(unittest.TestCase):
 
         with gpu(), tempfile.TemporaryDirectory() as output:
             n = 32
-            t = Trainer(n, 16)
+            with self.assertRaises(ValueError):
+                Trainer(n, 16, learning_rate=float("nan"))
+            t = Trainer(n, 16, learning_rate=0.003)
             a = Arena(n)
             m = Match(a)
             m.start(np.full(n, 0.56), np.arange(n))
@@ -232,6 +234,10 @@ class Integration(unittest.TestCase):
             batch()
             self.assertFalse(np.array_equal(before, t.state()["weights"]))
             t.save(path)
+            t.learning_rate = 0.0001
+            with self.assertRaises(ValueError):
+                t.load(path)
+            t.learning_rate = 0.003
             acts = batch()
             after = t.state()
             t.load(path)

@@ -42,6 +42,12 @@ extern "C" PuffeRL* g1_create(const char* config, int n, int horizon, int seed, 
     return p;
 }
 
+// Override only the starting rate of the native cosine schedule.
+extern "C" int g1_learning_rate(PuffeRL* p, float rate) {
+    p->hypers.lr = rate;
+    return cudaMemcpy(p->muon.lr, &rate, sizeof(rate), cudaMemcpyHostToDevice);
+}
+
 extern "C" int g1_forward(PuffeRL* p, int t, const float* obs, const float* reward,
         const float* done, const unsigned char* mask, float* actions, float* outputs,
         cudaStream_t caller) {

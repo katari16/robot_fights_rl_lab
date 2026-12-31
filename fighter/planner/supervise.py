@@ -53,8 +53,11 @@ def budget():
     )
 
 
-def next_job():
-    for key, extra in (("baseline", []), ("short", ["--round-ticks", "500"])):
+def next_job(queue="reference"):
+    runs = [("baseline", []), ("short", ["--round-ticks", "500"])]
+    if queue == "rate":
+        runs = [("rate", ["--learning-rate", "0.003"])]
+    for key, extra in runs:
         run = STORE / key
         if not (run / "step_000016.npz").exists():
             return (
@@ -73,6 +76,8 @@ def next_job():
                     ["--out", str(report), str(path)],
                     None,
                 )
+    if queue == "rate":
+        return None
     # Change only number of worlds for the throughput sweep. The first
     # rollout warms the device, the following two supply sustained samples.
     for n in (16, 32, 64, 128, 256, 512, 1024):
@@ -88,8 +93,7 @@ def next_job():
     return None
 
 
-def run(until):
-    status = STORE / "supervisor.json"
+def run(until, queue, status):
     old = json.loads(status.read_text()) if status.exists() else {}
     retries = old.get("retries", {})
 
@@ -113,7 +117,7 @@ def run(until):
             mark("observing", "baseline")
             time.sleep(30)
             continue
-        job = next_job()
+        job = next_job(queue)
         if job is None:
             mark("queue complete")
             return
@@ -165,7 +169,9 @@ def run(until):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--until", required=True, type=int, help="UTC Unix time")
+    parser.add_argument("--queue", choices=("reference", "rate"), default="reference")
     args = parser.parse_args()
-    with (STORE / "supervisor.lock").open("a") as lock:
+    base = STORE / ("supervisor" if args.queue == "reference" else "supervisor_rate")
+    with base.with_suffix(".lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        run(args.until)
+        run(args.until, args.queue, base.with_suffix(".json"))
