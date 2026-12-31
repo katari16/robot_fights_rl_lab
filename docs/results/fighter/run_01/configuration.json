@@ -1,0 +1,14 @@
+{
+  "code_commit": "0f547545",
+  "n_steps": 256,
+  "batch_size": 64,
+  "n_epochs": 5,
+  "gamma": 0.995,
+  "gae_lambda": 0.95,
+  "learning_rate": 0.0003,
+  "ent_coef": 0.015,
+  "seed": 42,
+  "scoring": "hand or foot/shin to torso/pelvis; one point per strike; threshold 10 N",
+  "hold_dt_s": 0.2,
+  "opponent_initial_fallback": "random"
+}

@@ -1,0 +1,123 @@
+{
+  "models": {
+    "nvidia/Kimodo-G1-RP-v1": "3020ad8c419c244e0429d360163730c63c4ed011"
+  },
+  "conditioning": "keyframes",
+  "keyframe_code_sha256": "fc212c268682d4adf7ad389869820e908db3011ebc81f0140c0f7dfc28aa2178",
+  "seed": 42,
+  "fps": 30,
+  "samples": 3,
+  "duration": 2.4,
+  "skills": {
+    "left_punch": {
+      "description": "A person stands in a boxing stance and throws one straight punch with the left hand, then returns both hands to guard while keeping their balance",
+      "duration": 2.4,
+      "constraint_guidance": 4.0,
+      "sparse_pose_projection": true,
+      "text_prompt_used": false,
+      "seed": 42,
+      "candidates": [
+        {
+          "file": "left_punch_00.npz",
+          "sha256": "5a95f2b9a498dd8b7e6ce48757fa3e36e1615c8d5ea6527592e60484c2f514c8"
+        },
+        {
+          "file": "left_punch_01.npz",
+          "sha256": "2aff944fa92b473c5b3358a694732b97d093fed53af8db452d04cf9eb67f41c3"
+        },
+        {
+          "file": "left_punch_02.npz",
+          "sha256": "5551d650dbc01f0edf38b9b6151c614407d488b01f34cb3fbf5bdbd4a9012cfc"
+        }
+      ]
+    },
+    "right_punch": {
+      "description": "A person stands in a boxing stance and throws one straight punch with the right hand, then returns both hands to guard while keeping their balance",
+      "duration": 2.4,
+      "constraint_guidance": 4.0,
+      "sparse_pose_projection": true,
+      "text_prompt_used": false,
+      "seed": 43,
+      "candidates": [
+        {
+          "file": "right_punch_00.npz",
+          "sha256": "221f5bc6bb7f36273d7756178821198b392871fac08faedf25a29281b0f4d0e9"
+        },
+        {
+          "file": "right_punch_01.npz",
+          "sha256": "00a2e832e5f27d0d858000c74fdc8bddd947c3821c08a06c3465c76e07e53a97"
+        },
+        {
+          "file": "right_punch_02.npz",
+          "sha256": "1c9ca933d6bb4172c50cd465f4c86a26848f4e8432ab1c3814c7d833513b8660"
+        }
+      ]
+    },
+    "right_kick": {
+      "description": "A person balances on the left leg, lifts the right knee and performs one controlled front kick with the right leg, then puts the right foot back on the ground and stands balanced",
+      "duration": 3.2,
+      "constraint_guidance": 4.0,
+      "sparse_pose_projection": true,
+      "text_prompt_used": false,
+      "seed": 44,
+      "candidates": [
+        {
+          "file": "right_kick_00.npz",
+          "sha256": "62e16d315ee5e2ca038ae1d0a2b40714cd4297c4bbbdf2a4de1c9047f5121a7d"
+        },
+        {
+          "file": "right_kick_01.npz",
+          "sha256": "db767fe1539b1165b32a7f045883c4fb656dbddeaea5c21bf81981e6291cd3fe"
+        },
+        {
+          "file": "right_kick_02.npz",
+          "sha256": "14b1bd73b5ef79c66b3ab453734149a90d141aab7ad4627056cec6010a0d27d4"
+        }
+      ]
+    },
+    "left_kick": {
+      "description": "A person balances on the right leg, lifts the left knee and performs one controlled front kick with the left leg, then puts the left foot back on the ground and stands balanced",
+      "duration": 3.2,
+      "constraint_guidance": 4.0,
+      "sparse_pose_projection": true,
+      "text_prompt_used": false,
+      "seed": 45,
+      "candidates": [
+        {
+          "file": "left_kick_00.npz",
+          "sha256": "3a533ea652cc67c6e99d6901c34dff260ba85b72adce9c37d17870a2c61796a5"
+        },
+        {
+          "file": "left_kick_01.npz",
+          "sha256": "288c94682bcb5f1789d5b44112446cde4da3292ab045be7da9c23d09a29e2fcf"
+        },
+        {
+          "file": "left_kick_02.npz",
+          "sha256": "1f96c696296b65a2d1a2714b0aa700c9d2104ee9ab507a618ed2f02ca32b1abf"
+        }
+      ]
+    },
+    "guard": {
+      "description": "A person stands still with feet apart and knees slightly bent, holding both fists in front of their chest in a defensive boxing guard",
+      "duration": 2.4,
+      "constraint_guidance": 4.0,
+      "sparse_pose_projection": true,
+      "text_prompt_used": false,
+      "seed": 46,
+      "candidates": [
+        {
+          "file": "guard_00.npz",
+          "sha256": "39119266e2a7ceb3f7b075bb4dfa19cb214c7061f2d1bc34dc7a86f590088190"
+        },
+        {
+          "file": "guard_01.npz",
+          "sha256": "fa7cb4752ff2d612c60d72f6294500dfeb545c610d2611841b1af10153b5546e"
+        },
+        {
+          "file": "guard_02.npz",
+          "sha256": "4548d574f359ccee9fcd532a0295577bb5c0c845b91bc7323e2b62d8524f0c49"
+        }
+      ]
+    }
+  }
+}

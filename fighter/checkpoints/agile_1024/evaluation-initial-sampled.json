@@ -1,0 +1,444 @@
+{
+  "decision_mode": "sampled",
+  "physics_backend": "mjlab",
+  "source_physics_backends": [
+    "mjlab"
+  ],
+  "robot_model": "boxing_agile",
+  "source_robot_models": [
+    "boxing_agile"
+  ],
+  "seeds": [
+    4001,
+    4002,
+    4003
+  ],
+  "seconds": 30.0,
+  "actions": [
+    "hold",
+    "guard",
+    "left_punch",
+    "right_punch",
+    "right_kick"
+  ],
+  "matches": [
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4001,
+      "side": 0,
+      "return": 0.0,
+      "choices": {
+        "hold": 1,
+        "guard": 0,
+        "left_punch": 2,
+        "right_punch": 4,
+        "right_kick": 2
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        1
+      ],
+      "outcome": 0,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 2,
+      "peak_contact_force_n": 433.47906494140625
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4001,
+      "side": 1,
+      "return": 7.0,
+      "choices": {
+        "hold": 1,
+        "guard": 1,
+        "left_punch": 2,
+        "right_punch": 3,
+        "right_kick": 2
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        3
+      ],
+      "outcome": 1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 4,
+      "peak_contact_force_n": 278.9405822753906
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4002,
+      "side": 0,
+      "return": 0.0,
+      "choices": {
+        "hold": 0,
+        "guard": 1,
+        "left_punch": 1,
+        "right_punch": 6,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        0
+      ],
+      "outcome": 0,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 0,
+      "peak_contact_force_n": 56.92951583862305
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4002,
+      "side": 1,
+      "return": 8.0,
+      "choices": {
+        "hold": 0,
+        "guard": 1,
+        "left_punch": 1,
+        "right_punch": 6,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        3
+      ],
+      "outcome": 1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 3,
+      "peak_contact_force_n": 155.0563507080078
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4003,
+      "side": 0,
+      "return": 0.0,
+      "choices": {
+        "hold": 3,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 7,
+        "right_kick": 1
+      },
+      "duration_s": 30.0,
+      "score": [
+        3,
+        3
+      ],
+      "outcome": 0,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 6,
+      "peak_contact_force_n": 599.5928344726562
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "random",
+      "seed": 4003,
+      "side": 1,
+      "return": -6.0,
+      "choices": {
+        "hold": 3,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 7,
+        "right_kick": 1
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        0
+      ],
+      "outcome": -1,
+      "opponent": "random",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 207.1961212158203
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4001,
+      "side": 0,
+      "return": -6.0,
+      "choices": {
+        "hold": 1,
+        "guard": 0,
+        "left_punch": 2,
+        "right_punch": 4,
+        "right_kick": 2
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        1
+      ],
+      "outcome": -1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 553.654296875
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4001,
+      "side": 1,
+      "return": 0.0,
+      "choices": {
+        "hold": 1,
+        "guard": 0,
+        "left_punch": 2,
+        "right_punch": 4,
+        "right_kick": 2
+      },
+      "duration_s": 30.0,
+      "score": [
+        2,
+        2
+      ],
+      "outcome": 0,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 4,
+      "peak_contact_force_n": 593.8119506835938
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4002,
+      "side": 0,
+      "return": 7.0,
+      "choices": {
+        "hold": 0,
+        "guard": 1,
+        "left_punch": 1,
+        "right_punch": 6,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        3,
+        1
+      ],
+      "outcome": 1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 4,
+      "peak_contact_force_n": 510.7120666503906
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4002,
+      "side": 1,
+      "return": 7.0,
+      "choices": {
+        "hold": 0,
+        "guard": 1,
+        "left_punch": 1,
+        "right_punch": 6,
+        "right_kick": 0
+      },
+      "duration_s": 30.0,
+      "score": [
+        1,
+        3
+      ],
+      "outcome": 1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 4,
+      "peak_contact_force_n": 587.705810546875
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4003,
+      "side": 0,
+      "return": 6.0,
+      "choices": {
+        "hold": 3,
+        "guard": 1,
+        "left_punch": 0,
+        "right_punch": 6,
+        "right_kick": 1
+      },
+      "duration_s": 30.0,
+      "score": [
+        2,
+        1
+      ],
+      "outcome": 1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 3,
+      "peak_contact_force_n": 320.9608154296875
+    },
+    {
+      "policy": "fighter/output/agile-puffer-01/initial.zip",
+      "rival": "scripted",
+      "seed": 4003,
+      "side": 1,
+      "return": 6.0,
+      "choices": {
+        "hold": 3,
+        "guard": 0,
+        "left_punch": 0,
+        "right_punch": 7,
+        "right_kick": 1
+      },
+      "duration_s": 30.0,
+      "score": [
+        0,
+        1
+      ],
+      "outcome": 1,
+      "opponent": "scripted",
+      "falls": [
+        false,
+        false
+      ],
+      "ring_out": [
+        false,
+        false
+      ],
+      "contacts": 1,
+      "peak_contact_force_n": 647.5142822265625
+    }
+  ],
+  "summary": {
+    "fighter/output/agile-puffer-01/initial.zip": {
+      "random": {
+        "wins": 2,
+        "draws": 3,
+        "losses": 1,
+        "mean_return": 1.5,
+        "mean_points_for": 1.6666666666666667,
+        "mean_points_against": 1.0,
+        "own_falls": 0,
+        "opponent_falls": 0,
+        "choices": {
+          "hold": 8,
+          "guard": 3,
+          "left_punch": 6,
+          "right_punch": 33,
+          "right_kick": 6
+        }
+      },
+      "scripted": {
+        "wins": 4,
+        "draws": 1,
+        "losses": 1,
+        "mean_return": 3.3333333333333335,
+        "mean_points_for": 1.8333333333333333,
+        "mean_points_against": 1.0,
+        "own_falls": 0,
+        "opponent_falls": 0,
+        "choices": {
+          "hold": 8,
+          "guard": 3,
+          "left_punch": 6,
+          "right_punch": 33,
+          "right_kick": 6
+        }
+      }
+    }
+  },
+  "collection": {
+    "seed_4001_workers": 1,
+    "seeds_4002_4003_workers": 2,
+    "recorded_seed": 4001,
+    "recorded_side": 0,
+    "extra_process_exit_code": 143,
+    "completion_note": "All eight extra matches and the Combined report were saved before exit 143; the cause of the final process signal was not established. All twelve merged matches were checked for both sides, expected seeds and complete duration."
+  }
+}

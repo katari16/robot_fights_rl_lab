@@ -8,6 +8,8 @@ This repository targets Unitree G1. League documentation, figures and examples l
 
 | Directory | Role | Upstream revision | Import tag |
 | --- | --- | --- | --- |
+| [giga-brain-wbc](../external/giga-brain-wbc) | Current G1 tracker, released checkpoints and evaluation runtime | [73d5860](https://github.com/open-gigaai/giga-brain-wbc/commit/73d58601fa7e6b9a3d72d06a40a1cf6088803314) | `upstream/giga-brain-wbc/73d5860` |
+| [kimodo](../external/kimodo) | Generate G1 motion candidates from poses or text | [e1c219c](https://github.com/nv-tlabs/kimodo/commit/e1c219c99b4b94ba48be1fb6a1cbc64ecee4c954) | `upstream/kimodo/e1c219c` |
 | [GR00T-WholeBodyControl](../external/GR00T-WholeBodyControl) | NVIDIA SONIC whole body control baseline and deployment | [1e1ec4f](https://github.com/NVlabs/GR00T-WholeBodyControl/commit/1e1ec4f5f27e6c3e03048f693bd7c60cce04afda) | `upstream/GR00T-WholeBodyControl/1e1ec4f` |
 | [supermimic_vibed](../external/supermimic_vibed) | Independent SuperMimic reproduction for training motion trackers | [0525a23](https://github.com/zita-ch/supermimic_vibed/commit/0525a23a2dcfa61f8543f98b84c075fe66d9d286) | `upstream/supermimic_vibed/0525a23` |
 | [unitree_rl_mjlab](../external/unitree_rl_mjlab) | Unitree G1 locomotion, motion tracking and deployment with mjlab | [1425b15](https://github.com/unitreerobotics/unitree_rl_mjlab/commit/1425b15f73bd4095f0df53709d7c389c3eb9e790) | `upstream/unitree_rl_mjlab/1425b15` |
@@ -21,7 +23,7 @@ This repository targets Unitree G1. League documentation, figures and examples l
 
 Each annotated tag points to the import baseline in this repository. Its message records the original repository and full upstream commit ID. Source files, licenses and notices are preserved at that baseline. Later edits belong to this repository's normal history.
 
-SONIC supplies the existing controller path. SuperMimic supplies an independent implementation to study and train a new tracker. The two Unitree training repositories provide alternative simulator workflows, while SDK2 connects deployment software to the robot. Keep their installation environments separate: Unitree mjlab pins mjlab 1.2.0, while mjswan's mjlab extra pins 1.6.0, and Isaac Lab has its own runtime. The shared Git repository does not make their checkpoints, dependencies or task commands interchangeable.
+GigaBrain supplies the current controller path. SONIC remains an archived alternative. SuperMimic supplies an independent implementation to study and train a new tracker. The two Unitree training repositories provide alternative simulator workflows, while SDK2 connects deployment software to the robot. Keep their installation environments separate: Unitree mjlab pins mjlab 1.2.0, while mjswan's mjlab extra pins 1.6.0, and Isaac Lab has its own runtime. The shared Git repository does not make their checkpoints, dependencies or task commands interchangeable.
 
 ## Unitree training and deployment
 
@@ -38,7 +40,7 @@ python scripts/rsl_rl/train.py --headless --task Unitree-G1-29dof-Velocity
 
 [mjswan](../external/mjswan) combines MuJoCo WebAssembly, ONNX Runtime and Three.js to run interactive simulations in the browser. Scenes can be shared as static websites, including through GitHub Pages. Use it to inspect robot motion, apply disturbances interactively and share exported policy demonstrations. See the [upstream demo](https://ttktjmt.github.io/mjswan/) and [setup instructions](https://github.com/ttktjmt/mjswan/blob/ad5dd61a13459849ca78d5be4f8c6337b895bab5/README.md#quick-start).
 
-For a G1 policy, bring the MuJoCo model, exported ONNX policy and matching observation and action logic into the viewer. The upstream [mjlab porting guide](https://mjswan.readthedocs.io/en/latest/skills/mjlab-to-mjswan/) is a starting point. The local [G1 arena demo](simulation.md) now uses this engine for two-robot reference playback. The editable source adds a validated `setPose` API for paused scenes without a policy. Learned policy integration still needs to be built and checked against its original simulator.
+For a G1 policy, bring the MuJoCo model, exported ONNX policy and matching observation and action logic into the viewer. The upstream [mjlab porting guide](https://mjswan.readthedocs.io/en/latest/skills/mjlab-to-mjswan/) is a starting point. The local [G1 arena demo](simulation.md) now uses this engine for two-robot reference playback. The editable source adds a validated `setPose` API for paused scenes without a policy. The [live fighter demo](fighter.md) now renders states from Python GigaBrain inference and shared MuJoCo physics. It does not duplicate that physics in WebAssembly.
 
 ## Video motion recovery
 

@@ -1,0 +1,22 @@
+{
+  "recorded_utc": "2026-12-06T22:14:09Z",
+  "status_at_registration": "League D complete; league E training. Final development and held-out comparisons have not started.",
+  "baseline": "league-a/candidate_00000.pt",
+  "development_candidates": [
+    "league-c/candidate_00250.pt",
+    "league-d/candidate_00400.pt",
+    "league-e/candidate_00050.pt",
+    "league-e/candidate_00150.pt"
+  ],
+  "development_seeds": [7101, 7102],
+  "development_environments_per_case": 128,
+  "selection": "Choose the highest bout score among candidates with fall-rate point estimate no more than 2 percentage points above baseline. If none qualify, choose the highest score for a diagnostic held-out comparison only. Selection does not constitute promotion.",
+  "held_out_seeds": [9101, 9102, 9103],
+  "held_out_environments_per_case": 256,
+  "opponents": ["release_ego", "release_opponent"],
+  "candidate_sides": [0, 1],
+  "steps": 2500,
+  "bout_selection": "First complete bout from each environment; reject censored comparisons.",
+  "promotion": "Both development and held-out comparisons must pass compare.py: score-difference 95% interval strictly above zero and fall-rate-increase 95% interval no higher than 2 percentage points. Keep the original baseline otherwise.",
+  "paper_parity": false
+}

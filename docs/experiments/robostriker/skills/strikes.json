@@ -1,0 +1,680 @@
+[
+  {
+    "evaluation": "development-skills-a",
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "method": "10000 paired bootstrap draws within seeds. Each starting-environment cluster retains both opponents/sides. Resample contact counts and completed-bout durations together, then compute pooled contacts per second.",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 512,
+        "seconds": 10283.44,
+        "hands": {
+          "left": {
+            "landed": 40,
+            "landed_per_second": 0.003889748955602405,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "right": {
+            "landed": 1663,
+            "landed_per_second": 0.16171631282916998,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+        "bouts": 512,
+        "seconds": 9685.580000000002,
+        "hands": {
+          "left": {
+            "landed": 42,
+            "landed_per_second": 0.004336343306234628,
+            "difference": 0.00044659435063222315,
+            "difference_95": [
+              -0.0012108363059407038,
+              0.0021870382831550763
+            ]
+          },
+          "right": {
+            "landed": 1554,
+            "landed_per_second": 0.16044470233068125,
+            "difference": -0.0012716104984887289,
+            "difference_95": [
+              -0.010927947275111784,
+              0.008415047121246083
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/mirrored-baseline/candidate_00000.pt",
+        "bouts": 512,
+        "seconds": 8642.339999999997,
+        "hands": {
+          "left": {
+            "landed": 1131,
+            "landed_per_second": 0.13086733454133956,
+            "difference": 0.12697758558573716,
+            "difference_95": [
+              0.118530709416964,
+              0.13580818972948658
+            ]
+          },
+          "right": {
+            "landed": 43,
+            "landed_per_second": 0.004975504319432007,
+            "difference": -0.15674080850973798,
+            "difference_95": [
+              -0.1684479484769122,
+              -0.14555565811998744
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-defence-a/candidate_00100.pt",
+        "bouts": 512,
+        "seconds": 9957.359999999999,
+        "hands": {
+          "left": {
+            "landed": 25,
+            "landed_per_second": 0.0025107056488868538,
+            "difference": -0.0013790433067155513,
+            "difference_95": [
+              -0.002915153475698827,
+              0.00016338042155980602
+            ]
+          },
+          "right": {
+            "landed": 1554,
+            "landed_per_second": 0.15606546313480685,
+            "difference": -0.005650849694363136,
+            "difference_95": [
+              -0.01689466220728777,
+              0.005377039437155879
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-left-a/candidate_00100.pt",
+        "bouts": 512,
+        "seconds": 9343.379999999997,
+        "hands": {
+          "left": {
+            "landed": 34,
+            "landed_per_second": 0.003638940083781245,
+            "difference": -0.0002508088718211599,
+            "difference_95": [
+              -0.0018811573168517077,
+              0.0014517756755887715
+            ]
+          },
+          "right": {
+            "landed": 1469,
+            "landed_per_second": 0.15722361714925437,
+            "difference": -0.004492695679915615,
+            "difference_95": [
+              -0.01564358601857022,
+              0.006397718000086545
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+        "bouts": 512,
+        "seconds": 9381.119999999999,
+        "hands": {
+          "left": {
+            "landed": 35,
+            "landed_per_second": 0.003730897803247374,
+            "difference": -0.00015885115235503115,
+            "difference_95": [
+              -0.0018274275666831546,
+              0.0014976653116484813
+            ]
+          },
+          "right": {
+            "landed": 1545,
+            "landed_per_second": 0.16469248874334835,
+            "difference": 0.0029761759141783695,
+            "difference_95": [
+              -0.007714708351299202,
+              0.013778534729955133
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "evaluation": "development-skills-final",
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "method": "10000 paired bootstrap draws within seeds. Each starting-environment cluster retains both opponents/sides. Resample contact counts and completed-bout durations together, then compute pooled contacts per second.",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 1024,
+        "seconds": 17075.439999999995,
+        "hands": {
+          "left": {
+            "landed": 66,
+            "landed_per_second": 0.0038652005453446597,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "right": {
+            "landed": 2857,
+            "landed_per_second": 0.16731633269772261,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/league-c/candidate_00250.pt",
+        "bouts": 1024,
+        "seconds": 18763.219999999994,
+        "hands": {
+          "left": {
+            "landed": 75,
+            "landed_per_second": 0.003997181720408332,
+            "difference": 0.0001319811750636721,
+            "difference_95": [
+              -0.0011458914105309153,
+              0.0013857802175157585
+            ]
+          },
+          "right": {
+            "landed": 3197,
+            "landed_per_second": 0.17038653280193916,
+            "difference": 0.003070200104216547,
+            "difference_95": [
+              -0.005429003910922716,
+              0.01138488300638808
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/mirrored-baseline/candidate_00000.pt",
+        "bouts": 1024,
+        "seconds": 17859.3,
+        "hands": {
+          "left": {
+            "landed": 2204,
+            "landed_per_second": 0.12340909218166446,
+            "difference": 0.1195438916363198,
+            "difference_95": [
+              0.11316485743728709,
+              0.12603784673460344
+            ]
+          },
+          "right": {
+            "landed": 88,
+            "landed_per_second": 0.004927404769503844,
+            "difference": -0.16238892792821877,
+            "difference_95": [
+              -0.1719835267195426,
+              -0.15310860374739335
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-defence-a/candidate_00100.pt",
+        "bouts": 1024,
+        "seconds": 17919.160000000007,
+        "hands": {
+          "left": {
+            "landed": 53,
+            "landed_per_second": 0.0029577279292109663,
+            "difference": -0.0009074726161336934,
+            "difference_95": [
+              -0.002173520734496466,
+              0.0003444320151519984
+            ]
+          },
+          "right": {
+            "landed": 2910,
+            "landed_per_second": 0.16239600516988514,
+            "difference": -0.00492032752783747,
+            "difference_95": [
+              -0.012865232665037666,
+              0.0027160311074375756
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-defence-a/candidate_00300.pt",
+        "bouts": 1024,
+        "seconds": 20334.859999999993,
+        "hands": {
+          "left": {
+            "landed": 67,
+            "landed_per_second": 0.003294834584550866,
+            "difference": -0.0005703659607937937,
+            "difference_95": [
+              -0.0017966292376224424,
+              0.0006297535479827028
+            ]
+          },
+          "right": {
+            "landed": 3250,
+            "landed_per_second": 0.15982406566851215,
+            "difference": -0.007492267029210464,
+            "difference_95": [
+              -0.015862112895048814,
+              0.0006485133185851777
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-left-a/candidate_00300.pt",
+        "bouts": 1024,
+        "seconds": 19467.49999999998,
+        "hands": {
+          "left": {
+            "landed": 68,
+            "landed_per_second": 0.0034930011557724443,
+            "difference": -0.00037219938957221534,
+            "difference_95": [
+              -0.001553717808322358,
+              0.0007481216079719251
+            ]
+          },
+          "right": {
+            "landed": 3143,
+            "landed_per_second": 0.1614485681263646,
+            "difference": -0.005867764571358014,
+            "difference_95": [
+              -0.014464475658687595,
+              0.0024630125878432967
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+        "bouts": 1024,
+        "seconds": 18622.78,
+        "hands": {
+          "left": {
+            "landed": 71,
+            "landed_per_second": 0.003812534970611262,
+            "difference": -5.266557473339751e-05,
+            "difference_95": [
+              -0.0012990512750676024,
+              0.0011977472100979968
+            ]
+          },
+          "right": {
+            "landed": 3097,
+            "landed_per_second": 0.16630170146455042,
+            "difference": -0.0010146312331721918,
+            "difference_95": [
+              -0.010330876053480775,
+              0.00808508398360638
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00300.pt",
+        "bouts": 1024,
+        "seconds": 18189.620000000003,
+        "hands": {
+          "left": {
+            "landed": 76,
+            "landed_per_second": 0.00417820713131995,
+            "difference": 0.00031300658597529065,
+            "difference_95": [
+              -0.0010618192982667584,
+              0.0016860393569243033
+            ]
+          },
+          "right": {
+            "landed": 3169,
+            "landed_per_second": 0.17422024209411738,
+            "difference": 0.006903909396394764,
+            "difference_95": [
+              -0.0021713067974968997,
+              0.015959179987690673
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "evaluation": "development-options-a",
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "method": "10000 paired bootstrap draws within seeds. Each starting-environment cluster retains both opponents/sides. Resample contact counts and completed-bout durations together, then compute pooled contacts per second.",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 1024,
+        "seconds": 19165.080000000016,
+        "hands": {
+          "left": {
+            "landed": 69,
+            "landed_per_second": 0.0036002980420640008,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "right": {
+            "landed": 3201,
+            "landed_per_second": 0.16702252221227343,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/mirrored-baseline/candidate_00000.pt",
+        "bouts": 1024,
+        "seconds": 16555.400000000005,
+        "hands": {
+          "left": {
+            "landed": 2058,
+            "landed_per_second": 0.12430989284463072,
+            "difference": 0.12070959480256671,
+            "difference_95": [
+              0.11346674318941234,
+              0.12824884502016162
+            ]
+          },
+          "right": {
+            "landed": 76,
+            "landed_per_second": 0.004590647160443117,
+            "difference": -0.16243187505183032,
+            "difference_95": [
+              -0.17159271085627376,
+              -0.15374407492449427
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-a/candidate_00025.pt",
+        "bouts": 1024,
+        "seconds": 19574.979999999996,
+        "hands": {
+          "left": {
+            "landed": 68,
+            "landed_per_second": 0.0034738221954760625,
+            "difference": -0.00012647584658793823,
+            "difference_95": [
+              -0.0013869935551113501,
+              0.0010892611094124036
+            ]
+          },
+          "right": {
+            "landed": 3195,
+            "landed_per_second": 0.16321855756685325,
+            "difference": -0.0038039646454201825,
+            "difference_95": [
+              -0.012688787650934936,
+              0.004907271130733007
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-b/candidate_00008.pt",
+        "bouts": 1024,
+        "seconds": 18915.120000000003,
+        "hands": {
+          "left": {
+            "landed": 80,
+            "landed_per_second": 0.004229420696247235,
+            "difference": 0.0006291226541832338,
+            "difference_95": [
+              -0.0005894635488267754,
+              0.0018534665264528028
+            ]
+          },
+          "right": {
+            "landed": 3029,
+            "landed_per_second": 0.16013644111166092,
+            "difference": -0.006886081100612507,
+            "difference_95": [
+              -0.015278711387633679,
+              0.0015745293204358429
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-b/candidate_00016.pt",
+        "bouts": 1024,
+        "seconds": 19264.42,
+        "hands": {
+          "left": {
+            "landed": 76,
+            "landed_per_second": 0.003945096711969528,
+            "difference": 0.0003447986699055272,
+            "difference_95": [
+              -0.0009117310348740379,
+              0.0015674666809333065
+            ]
+          },
+          "right": {
+            "landed": 3095,
+            "landed_per_second": 0.16065887267823273,
+            "difference": -0.0063636495340406996,
+            "difference_95": [
+              -0.014513155522082424,
+              0.001359266642692599
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-b/candidate_00024.pt",
+        "bouts": 1024,
+        "seconds": 18328.439999999995,
+        "hands": {
+          "left": {
+            "landed": 50,
+            "landed_per_second": 0.002728000855501069,
+            "difference": -0.000872297186562932,
+            "difference_95": [
+              -0.002043832396728518,
+              0.00025997175490693683
+            ]
+          },
+          "right": {
+            "landed": 2998,
+            "landed_per_second": 0.1635709312958441,
+            "difference": -0.0034515909164293257,
+            "difference_95": [
+              -0.011900244013075878,
+              0.0053770690220455945
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+        "bouts": 1024,
+        "seconds": 19235.499999999993,
+        "hands": {
+          "left": {
+            "landed": 93,
+            "landed_per_second": 0.0048348106365834025,
+            "difference": 0.0012345125945194017,
+            "difference_95": [
+              -5.642106683196586e-05,
+              0.0025692693969245083
+            ]
+          },
+          "right": {
+            "landed": 3235,
+            "landed_per_second": 0.16817862805749792,
+            "difference": 0.0011561058452244921,
+            "difference_95": [
+              -0.006659453616704994,
+              0.00926512680551088
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-defence-a/candidate_00100.pt",
+        "bouts": 1024,
+        "seconds": 19900.279999999995,
+        "hands": {
+          "left": {
+            "landed": 68,
+            "landed_per_second": 0.003417037348218217,
+            "difference": -0.00018326069384578397,
+            "difference_95": [
+              -0.0014348146141555137,
+              0.0010522255045492836
+            ]
+          },
+          "right": {
+            "landed": 3223,
+            "landed_per_second": 0.1619575201956958,
+            "difference": -0.005065002016577641,
+            "difference_95": [
+              -0.01353044390934602,
+              0.0035293994496891916
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+        "bouts": 1024,
+        "seconds": 19728.9,
+        "hands": {
+          "left": {
+            "landed": 82,
+            "landed_per_second": 0.004156339177551713,
+            "difference": 0.0005560411354877124,
+            "difference_95": [
+              -0.0006266377032290896,
+              0.00174938173750563
+            ]
+          },
+          "right": {
+            "landed": 3326,
+            "landed_per_second": 0.16858517200654877,
+            "difference": 0.0015626497942753392,
+            "difference_95": [
+              -0.006809867398156192,
+              0.009817976736629555
+            ]
+          }
+        }
+      }
+    ]
+  },
+  {
+    "evaluation": "held-out-options-a",
+    "baseline": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "method": "10000 paired bootstrap draws within seeds. Each starting-environment cluster retains both opponents/sides. Resample contact counts and completed-bout durations together, then compute pooled contacts per second.",
+    "candidates": [
+      {
+        "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+        "bouts": 3072,
+        "seconds": 55298.760000000024,
+        "hands": {
+          "left": {
+            "landed": 206,
+            "landed_per_second": 0.003725219155004559,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          },
+          "right": {
+            "landed": 9051,
+            "landed_per_second": 0.16367455617449642,
+            "difference": 0.0,
+            "difference_95": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+        "bouts": 3072,
+        "seconds": 56489.99999999995,
+        "hands": {
+          "left": {
+            "landed": 218,
+            "landed_per_second": 0.0038590901044432678,
+            "difference": 0.00013387094943870855,
+            "difference_95": [
+              -0.0005748820728689324,
+              0.0008670483946248717
+            ]
+          },
+          "right": {
+            "landed": 8985,
+            "landed_per_second": 0.1590546999468934,
+            "difference": -0.004619856227603025,
+            "difference_95": [
+              -0.009652231355141839,
+              0.00039339926546536774
+            ]
+          }
+        }
+      },
+      {
+        "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+        "bouts": 3072,
+        "seconds": 55535.96000000001,
+        "hands": {
+          "left": {
+            "landed": 198,
+            "landed_per_second": 0.0035652575376386754,
+            "difference": -0.0001599616173658838,
+            "difference_95": [
+              -0.0008741425259043482,
+              0.0005585215237821106
+            ]
+          },
+          "right": {
+            "landed": 9116,
+            "landed_per_second": 0.16414589754098063,
+            "difference": 0.0004713413664842181,
+            "difference_95": [
+              -0.004365437073247055,
+              0.005358270959652393
+            ]
+          }
+        }
+      }
+    ]
+  }
+]

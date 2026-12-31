@@ -1,0 +1,13 @@
+# Training entry config: select an experiment and configure Hydra output paths.
+# Shared experiment parameters live in exp/tracking.yaml.
+defaults:
+  - exp: tracking
+  - _self_
+
+hydra:
+  run:
+    dir: ${save_dir}
+  sweep:
+    dir: ${save_dir}
+  job:
+    chdir: false

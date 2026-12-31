@@ -1,0 +1,14 @@
+# Default training data manifest. Paths are relative to the working directory.
+# Run from the repository root and set these paths to your prepared data.
+# Add other manifests in this directory and select one with WBC_DATASETS.
+- name: flat
+  weight: 0.8
+  motion_file: data/data_flat
+  motion_exclude_file: data/data_exclude/exclude_flat.json
+- name: terrain
+  weight: 0.2
+  motion_file: data/data_terrain/dataset
+  motion_terrain_exclude_file: data/data_exclude/exclude_terrain.json
+  terrain_types_root: data/data_terrain/terrain_types
+  motion_terrain_root: data/data_terrain/terrain
+  terrain_probabilities: {box: 0.56, chair: 0.36, edge_pad: 0.001, obstacle: 0.004, stairs: 0.05, table: 0.01, uneven_terrain: 0.01, wall: 0.005}

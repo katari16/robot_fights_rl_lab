@@ -6,9 +6,15 @@ logs/
 .env
 .env.*
 *.pt
+!fighter/checkpoints/robostriker/*.pt
 *.onnx
+!fighter/checkpoints/eval/student.onnx
 .pytest_cache/
 simulation/output/
 simulation/data/
 training/data/
 training/output/
+fighter/output/
+fighter/models/
+fighter/skills/generated/
+external/RoboStriker-Preview/

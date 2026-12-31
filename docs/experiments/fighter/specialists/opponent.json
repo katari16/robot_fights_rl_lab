@@ -1,0 +1,2513 @@
+{
+  "objective": "opponent_impulse_v1",
+  "league": {
+    "schema": "g1-duel-state-v1",
+    "width": 218,
+    "actions": [
+      "hold",
+      "guard",
+      "left_punch",
+      "right_punch",
+      "right_kick"
+    ],
+    "robot_model": "boxing_agile",
+    "skills_sha256": {
+      "guard": "1a18889cafdffe6a80cb1b25b0479a0367d39490f92ceb440e8e9b1c54ec8403",
+      "left_punch": "bfa98c6b94cf7dc65a7cbca36e5550e3ede23b276aa1ed37279955ade061f927",
+      "right_punch": "54fc6567dc7524e2d60a3960fe16830b1e51f40eb437aa9e303ab6573debd3c9",
+      "right_kick": "248b62ce9081b2b450d6ec82cb2c4d8bf101677a91fb2578a4df806dfb603d1c"
+    }
+  },
+  "skills": {
+    "left_punch": {
+      "1.00": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 8,
+          "mean_forward_ns": 1.665849617768661,
+          "mean_peak_n": 68.66019276765202,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18054848007291222,
+            "saturation": 5.945303210463734e-05,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.254999999999974,
+            "contact_ms": 95.00000000000001,
+            "peak_n": 106.62043195606967,
+            "forward_ns": 3.6433242943486097,
+            "impulse_ns": [
+              3.646975785212419,
+              -1.2699067791440615,
+              -1.1705758129280746
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18076305683679286,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.254999999999974,
+            "contact_ms": 95.00000000000001,
+            "peak_n": 96.30079808392266,
+            "forward_ns": 3.2701867518158934,
+            "impulse_ns": [
+              -3.2735210015528957,
+              1.3221085823803642,
+              -1.1311180999653918
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.22172564014707705,
+            "saturation": 0.004042806183115338,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.2449999999999743,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 125.92514844061346,
+            "forward_ns": 2.673284760766567,
+            "impulse_ns": [
+              2.6703225623510645,
+              -1.0317197583051994,
+              -0.91740254057916
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.211631566773004,
+            "saturation": 0.004340071343638526,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.2449999999999743,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 122.16483036394244,
+            "forward_ns": 2.901844713123528,
+            "impulse_ns": [
+              -2.8986935567173178,
+              1.2037357927629666,
+              -0.9978670372806284
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1811890761511445,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.2899999999999734,
+            "contact_ms": 85.0,
+            "peak_n": 109.1148904481225,
+            "forward_ns": 2.139127295170785,
+            "impulse_ns": [
+              2.1378487697710695,
+              -0.9309604714013224,
+              -0.9432791762296067
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18018511153103464,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.2899999999999734,
+            "contact_ms": 85.0,
+            "peak_n": 118.99615380389615,
+            "forward_ns": 2.335554606874663,
+            "impulse_ns": [
+              -2.333770762970552,
+              1.0001554667977632,
+              -0.9579398086217275
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.23817261050235577,
+            "saturation": 0.002437574316290131,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.3199999999999728,
+            "contact_ms": 45.0,
+            "peak_n": 52.40332388788689,
+            "forward_ns": 0.9276984078485693,
+            "impulse_ns": [
+              0.9256755405043633,
+              -0.3785152163532768,
+              -0.39113179472956483
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.21188620284102327,
+            "saturation": 0.003983353151010702,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.299999999999973,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 92.39673622737048,
+            "forward_ns": 2.0991745832753166,
+            "impulse_ns": [
+              -2.0914839186799044,
+              0.5633343676855894,
+              -0.665691333063459
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1811450799024948,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18111617679410133,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.23706357312619483,
+            "saturation": 0.0034780023781212847,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2694691835022515,
+            "saturation": 0.00356718192627824,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.30": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 8,
+          "mean_forward_ns": 1.564968134565925,
+          "mean_peak_n": 69.41029029834634,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.21266445197238465,
+            "saturation": 0.0003269916765755053,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9549999999999803,
+            "contact_ms": 54.99999999999999,
+            "peak_n": 219.30116853141965,
+            "forward_ns": 4.758875294149502,
+            "impulse_ns": [
+              4.767959594070353,
+              -0.9306115599440001,
+              -0.09809721264485645
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19877737240870016,
+            "saturation": 0.00011890606420927467,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9549999999999803,
+            "contact_ms": 95.00000000000001,
+            "peak_n": 128.0862645627873,
+            "forward_ns": 4.028497979466355,
+            "impulse_ns": [
+              -4.043731070840038,
+              1.555421555660951,
+              -0.9673567522059169
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2838289913630245,
+            "saturation": 0.0023483947681331753,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.1349999999999767,
+            "contact_ms": 75.0,
+            "peak_n": 42.913549570170645,
+            "forward_ns": 1.5649723758253957,
+            "impulse_ns": [
+              1.5632656115971124,
+              -0.11027062845188872,
+              0.39429537469267395
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2844805211319003,
+            "saturation": 0.0019322235434007134,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.124999999999977,
+            "contact_ms": 85.0,
+            "peak_n": 67.52984692949782,
+            "forward_ns": 1.882172115761919,
+            "impulse_ns": [
+              -1.8794801362091664,
+              0.27998628371922124,
+              0.35736361031639874
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19345501918224448,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9849999999999797,
+            "contact_ms": 85.0,
+            "peak_n": 151.6511038034836,
+            "forward_ns": 2.9001120448693674,
+            "impulse_ns": [
+              2.90797673813995,
+              -1.2626755594153471,
+              -0.8539305943504252
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1923032114856845,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9899999999999796,
+            "contact_ms": 85.0,
+            "peak_n": 179.05777924798383,
+            "forward_ns": 3.233026902418675,
+            "impulse_ns": [
+              -3.2397140257507258,
+              1.2532706914155485,
+              -0.7766436935557092
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2525397783147275,
+            "saturation": 0.0009512485136741974,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.25661090948024334,
+            "saturation": 0.0016646848989298453,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19340112988437885,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.114999999999977,
+            "contact_ms": 30.000000000000004,
+            "peak_n": 21.695926074555747,
+            "forward_ns": 0.17887369921420135,
+            "impulse_ns": [
+              0.1779886275488883,
+              -0.0497417196371135,
+              0.031124589091345415
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19363419563295586,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.1099999999999772,
+            "contact_ms": 25.0,
+            "peak_n": 22.6878448602577,
+            "forward_ns": 0.23308720308568676,
+            "impulse_ns": [
+              -0.2321201170317034,
+              0.057184735562100256,
+              0.03437976124741385
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.23478098948493176,
+            "saturation": 0.0018430439952437576,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.3542510614079755,
+            "saturation": 0.0023186682520808565,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.50": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 12,
+          "mean_forward_ns": 2.602544526857831,
+          "mean_peak_n": 123.19535325743288,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19568146923765709,
+            "saturation": 0.000267538644470868,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.824999999999983,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 162.62820523467235,
+            "forward_ns": 4.643431495415989,
+            "impulse_ns": [
+              4.6625572632445165,
+              -1.6291986171607744,
+              -0.8192092426568186
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19620626923407233,
+            "saturation": 0.00020808561236623066,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.824999999999983,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 159.26575061210298,
+            "forward_ns": 4.431209459806435,
+            "impulse_ns": [
+              -4.4502770387793875,
+              1.579719765980631,
+              -0.8582091702530434
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2132892605664505,
+            "saturation": 0.000713436385255648,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.829999999999983,
+            "contact_ms": 85.0,
+            "peak_n": 186.84109193136652,
+            "forward_ns": 4.8462126248610105,
+            "impulse_ns": [
+              4.91550866315545,
+              -2.2308606475793944,
+              -0.6666737591665107
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.20092126823026338,
+            "saturation": 0.0008323424494649228,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.8349999999999829,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 224.2465489176186,
+            "forward_ns": 5.079496718986641,
+            "impulse_ns": [
+              -5.133597856301001,
+              1.7343278786349674,
+              -0.5223236888394028
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19614129713344963,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.8549999999999824,
+            "contact_ms": 85.0,
+            "peak_n": 189.09927442691307,
+            "forward_ns": 3.4160022102928433,
+            "impulse_ns": [
+              3.42902090517168,
+              -1.3664876636695624,
+              -0.6950433553534522
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19431264932717401,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.8549999999999824,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 176.8146367215422,
+            "forward_ns": 3.4992222915648887,
+            "impulse_ns": [
+              -3.513127528083558,
+              1.3894242137939787,
+              -0.7950635341544666
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.22278993788089207,
+            "saturation": 0.00133769322235434,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.8849999999999818,
+            "contact_ms": 59.99999999999999,
+            "peak_n": 94.73152827408279,
+            "forward_ns": 1.469423632438236,
+            "impulse_ns": [
+              1.4745409433068177,
+              -0.6203284298448357,
+              -0.33060932627575573
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.30669069260390464,
+            "saturation": 0.0016944114149821641,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.8849999999999818,
+            "contact_ms": 54.99999999999999,
+            "peak_n": 103.6265938215773,
+            "forward_ns": 1.4637937143237778,
+            "impulse_ns": [
+              -1.4685368175436821,
+              0.610922240138356,
+              -0.26283591813654966
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19699584081606808,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9399999999999806,
+            "contact_ms": 20.0,
+            "peak_n": 64.9007515517504,
+            "forward_ns": 0.9629885888518265,
+            "impulse_ns": [
+              0.9619773113752617,
+              -0.1296626700190708,
+              0.024564082274025716
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19775964520669667,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9399999999999806,
+            "contact_ms": 20.0,
+            "peak_n": 60.41907161262548,
+            "forward_ns": 0.9394081834473461,
+            "impulse_ns": [
+              -0.9382537979954919,
+              0.14962921011526714,
+              0.033764275103553454
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19459993640103876,
+            "saturation": 0.0012485136741973838,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9549999999999803,
+            "contact_ms": 20.0,
+            "peak_n": 26.608063216348825,
+            "forward_ns": 0.2390697211799679,
+            "impulse_ns": [
+              0.23815230313599106,
+              -0.11692978038567219,
+              -0.021628349234600316
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19670522402581336,
+            "saturation": 0.0012782401902497026,
+            "limit_excess_rad": 0.0,
+            "skill": "left_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.9499999999999804,
+            "contact_ms": 20.0,
+            "peak_n": 29.16272276859422,
+            "forward_ns": 0.2402756811250155,
+            "impulse_ns": [
+              -0.23978092451170063,
+              0.11876716261678655,
+              -0.0474429687599721
+            ]
+          }
+        ]
+      }
+    },
+    "right_punch": {
+      "1.00": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 4,
+          "mean_forward_ns": 0.6729934876848679,
+          "mean_peak_n": 23.059194057391167,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.14196560225773747,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.44499999999997,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 80.84312412170294,
+            "forward_ns": 2.876220075202633,
+            "impulse_ns": [
+              2.8876416377996423,
+              0.5853380650287342,
+              -0.02107245320267133
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.14235610146571262,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.44499999999997,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 81.26598019230126,
+            "forward_ns": 2.8491138904331925,
+            "impulse_ns": [
+              -2.859223157174337,
+              -0.5060259573291916,
+              -0.019424633285428615
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.3316108733569326,
+            "saturation": 0.0014565992865636147,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.3584282183210423,
+            "saturation": 0.0013674197384066589,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1427320870462763,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.5249999999999684,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 59.65316386494865,
+            "forward_ns": 1.1931574633222,
+            "impulse_ns": [
+              1.203500653262403,
+              0.5886905207388824,
+              -0.6177334258638625
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.14282555682873999,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.5249999999999684,
+            "contact_ms": 90.00000000000001,
+            "peak_n": 54.948060509741175,
+            "forward_ns": 1.157430423260389,
+            "impulse_ns": [
+              -1.1673730822946005,
+              -0.5930038375530078,
+              -0.5930343375528977
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2576103884417485,
+            "saturation": 0.0012782401902497029,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.22861060495300575,
+            "saturation": 0.001694411414982164,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.14577562953289674,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.14589127493134413,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18741133553301045,
+            "saturation": 0.0007431629013079666,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16791782658393134,
+            "saturation": 0.0007728894173602852,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.30": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 4,
+          "mean_forward_ns": 0.6952332327896844,
+          "mean_peak_n": 33.7967694513799,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16476792591780365,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.1099999999999772,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 96.60105374117519,
+            "forward_ns": 2.7657033442813455,
+            "impulse_ns": [
+              2.7763695175631553,
+              1.0419438641066803,
+              -0.06787395276406355
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1649583799196256,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.114999999999977,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 105.68552559774952,
+            "forward_ns": 2.8954943627638965,
+            "impulse_ns": [
+              -2.9068498695148315,
+              -1.069598037359563,
+              -0.03496605099757235
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.25897924489134844,
+            "saturation": 0.001070154577883472,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.20204465234245847,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16589436232796761,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.169999999999976,
+            "contact_ms": 80.0,
+            "peak_n": 128.19262050910498,
+            "forward_ns": 1.437999697263962,
+            "impulse_ns": [
+              1.4453256519804634,
+              0.631896672899079,
+              -0.1772173919886526
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16552047603655187,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.169999999999976,
+            "contact_ms": 64.99999999999999,
+            "peak_n": 75.08203356852917,
+            "forward_ns": 1.2436013891670095,
+            "impulse_ns": [
+              -1.251039416152837,
+              -0.6961507220734096,
+              -0.26510385734519887
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2868228689558083,
+            "saturation": 0.0010107015457788348,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.22088552531889705,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16587732835674246,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.16582893438196386,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.2210100430182432,
+            "saturation": 2.972651605231867e-05,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.18763049164945617,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.50": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 4,
+          "mean_forward_ns": 0.6243822257903584,
+          "mean_peak_n": 31.505299023954944,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17654244646712616,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.96499999999998,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 110.81787866193186,
+            "forward_ns": 2.691218151345351,
+            "impulse_ns": [
+              2.6971013968016706,
+              1.2478464482714813,
+              0.02091759150467408
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17653428522050202,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 1.96999999999998,
+            "contact_ms": 85.0,
+            "peak_n": 114.5892814688049,
+            "forward_ns": 2.4290504402768165,
+            "impulse_ns": [
+              -2.435956547893146,
+              -1.4512405261935677,
+              0.21024978655737536
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.20471111413602472,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.1809317959974487,
+            "saturation": 0.0006242568370986919,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17690657597244694,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.0149999999999793,
+            "contact_ms": 54.99999999999999,
+            "peak_n": 68.67026672355621,
+            "forward_ns": 1.1618238923516264,
+            "impulse_ns": [
+              1.1656622732381214,
+              0.7730613634780813,
+              -0.1129930954811748
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17695673794182462,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.0149999999999793,
+            "contact_ms": 49.99999999999999,
+            "peak_n": 83.98616143316633,
+            "forward_ns": 1.210494225510507,
+            "impulse_ns": [
+              -1.2142547644693567,
+              -0.7681266412181997,
+              -0.10310138859579775
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.19765153270014688,
+            "saturation": 0.0005053507728894173,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.20502783113869033,
+            "saturation": 0.000535077288941736,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17698534061539875,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17688341351420678,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17493182072684338,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.17718021117256266,
+            "saturation": 0.0,
+            "limit_excess_rad": 0.0,
+            "skill": "right_punch",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    },
+    "right_kick": {
+      "1.00": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 11,
+          "mean_forward_ns": 4.957981732988218,
+          "mean_peak_n": 360.1052677772412,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5994747855349903,
+            "saturation": 0.002051129607609988,
+            "limit_excess_rad": 0.011543660193915117,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.974999999999959,
+            "contact_ms": 100.00000000000001,
+            "peak_n": 98.1423108502412,
+            "forward_ns": 2.6948229374691977,
+            "impulse_ns": [
+              2.7961110558762194,
+              0.3064180279304971,
+              1.3790033498289898
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5401777165538417,
+            "saturation": 0.0027348394768133178,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.0399999999999574,
+            "contact_ms": 30.000000000000004,
+            "peak_n": 230.393669751677,
+            "forward_ns": 3.0507620934689235,
+            "impulse_ns": [
+              -3.1555056189227306,
+              -0.1828366890237646,
+              0.769707444034293
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.8248812565564343,
+            "saturation": 0.003240190249702735,
+            "limit_excess_rad": 0.012852987679886518,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.054999999999957,
+            "contact_ms": 30.000000000000004,
+            "peak_n": 235.69182224967142,
+            "forward_ns": 3.103282045616352,
+            "impulse_ns": [
+              3.1801986924268486,
+              0.542193642053928,
+              0.22911519501122588
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6046567577515222,
+            "saturation": 0.003269916765755053,
+            "limit_excess_rad": 0.009861496557849958,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.154999999999955,
+            "contact_ms": 20.0,
+            "peak_n": 162.54251853140227,
+            "forward_ns": 1.9078168248792136,
+            "impulse_ns": [
+              -1.90743067962427,
+              -0.30523625135815696,
+              -0.3948529064881635
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5283819404736241,
+            "saturation": 0.004310344827586207,
+            "limit_excess_rad": 0.0073420459508075075,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.2249999999999535,
+            "contact_ms": 45.0,
+            "peak_n": 473.84532935342133,
+            "forward_ns": 7.378830112679394,
+            "impulse_ns": [
+              7.056908150411445,
+              -2.211252359148525,
+              3.640567450508996
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5768193322243043,
+            "saturation": 0.005142687277051129,
+            "limit_excess_rad": 0.010177257897824254,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.189999999999954,
+            "contact_ms": 54.99999999999999,
+            "peak_n": 765.8391098858743,
+            "forward_ns": 12.627582090582424,
+            "impulse_ns": [
+              -12.212244896409487,
+              3.2588033006804618,
+              4.9329134005414295
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6199478222611725,
+            "saturation": 0.0045481569560047565,
+            "limit_excess_rad": 0.007915251348757701,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.4049999999999496,
+            "contact_ms": 10.0,
+            "peak_n": 187.20866770221915,
+            "forward_ns": 1.4702869248531767,
+            "impulse_ns": [
+              1.534705882726148,
+              0.4394328067941592,
+              -0.4724744283492582
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5827324833767721,
+            "saturation": 0.0025564803804994057,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.2249999999999535,
+            "contact_ms": 15.0,
+            "peak_n": 315.56547221886734,
+            "forward_ns": 3.1590072816080284,
+            "impulse_ns": [
+              -3.3671087838085487,
+              -0.4940371525915609,
+              -1.0735116403236062
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5798468489211542,
+            "saturation": 0.0035671819262782403,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.3199999999999514,
+            "contact_ms": 40.0,
+            "peak_n": 591.1128899757476,
+            "forward_ns": 10.228924264805675,
+            "impulse_ns": [
+              10.358901581056607,
+              -0.6375574261623025,
+              -6.709130862607924
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.7106009913399064,
+            "saturation": 0.0022294887039239,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.3599999999999506,
+            "contact_ms": 54.99999999999999,
+            "peak_n": 424.21342096600677,
+            "forward_ns": 8.157118664049467,
+            "impulse_ns": [
+              -8.092623802470095,
+              1.2011464731266368,
+              -8.336467026371382
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5429429132229795,
+            "saturation": 0.00356718192627824,
+            "limit_excess_rad": 0.0075746420240746515,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 3.4099999999999495,
+            "contact_ms": 10.0,
+            "peak_n": 836.7080018417656,
+            "forward_ns": 5.717347555846766,
+            "impulse_ns": [
+              5.933684035913826,
+              0.13981886798789908,
+              -3.720683648460577
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5321965176620773,
+            "saturation": 0.0024375743162901304,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.30": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 5,
+          "mean_forward_ns": 0.9883931424572577,
+          "mean_peak_n": 98.93477518290155,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.7342872689095598,
+            "saturation": 0.002259215219976219,
+            "limit_excess_rad": 0.006532862679706375,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.4699999999999696,
+            "contact_ms": 45.0,
+            "peak_n": 209.10656109004665,
+            "forward_ns": 3.0306405271444983,
+            "impulse_ns": [
+              3.0815362208810875,
+              0.11314626682407943,
+              0.6871061785225204
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6163720956576587,
+            "saturation": 0.0024673008323424493,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.5249999999999684,
+            "contact_ms": 10.0,
+            "peak_n": 77.99512348147343,
+            "forward_ns": 0.5814885044900391,
+            "impulse_ns": [
+              -0.6105055579201654,
+              -0.1460514898335172,
+              -0.052019380898835094
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6826527066595787,
+            "saturation": 0.0009512485136741974,
+            "limit_excess_rad": 0.013019403363514814,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.6149999999999665,
+            "contact_ms": 45.0,
+            "peak_n": 201.44042440490722,
+            "forward_ns": 3.9580960027449787,
+            "impulse_ns": [
+              3.968868318998828,
+              -0.645279047268717,
+              0.8010579816802885
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6676550902444127,
+            "saturation": 0.0003864447086801427,
+            "limit_excess_rad": 0.007825559260113135,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6132567297027581,
+            "saturation": 0.004696789536266351,
+            "limit_excess_rad": 0.013938905250588218,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.8049999999999624,
+            "contact_ms": 10.0,
+            "peak_n": 471.50820075291443,
+            "forward_ns": 2.8453978022194932,
+            "impulse_ns": [
+              2.9826753305434646,
+              0.5933086441170797,
+              -2.1772045080123767
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6498253117072241,
+            "saturation": 0.0024970273483947676,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.8099999999999623,
+            "contact_ms": 10.0,
+            "peak_n": 227.1669924654768,
+            "forward_ns": 1.4450948728880835,
+            "impulse_ns": [
+              -1.4793188621757807,
+              -0.06879065644252656,
+              -0.9167854698482614
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6612229107943418,
+            "saturation": 0.0016052318668252081,
+            "limit_excess_rad": 0.007404254483924511,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6565608840366591,
+            "saturation": 0.0032699167657550534,
+            "limit_excess_rad": 0.012258772507664328,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.629011301364173,
+            "saturation": 0.003953626634958383,
+            "limit_excess_rad": 0.003124062729930932,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6445543196773712,
+            "saturation": 0.0025564803804994057,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.5997061045965089,
+            "saturation": 0.003596908442330559,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6194339304148248,
+            "saturation": 0.003240190249702735,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "1.50": {
+        "summary": {
+          "trials": 12,
+          "stable": 12,
+          "hits": 3,
+          "mean_forward_ns": 0.7501626698062838,
+          "mean_peak_n": 76.3416575790882,
+          "defender_falls": 0
+        },
+        "matches": [
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.7929656707781477,
+            "saturation": 0.0017241379310344827,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.299999999999973,
+            "contact_ms": 40.0,
+            "peak_n": 242.39170513194873,
+            "forward_ns": 3.8129842444469015,
+            "impulse_ns": [
+              3.8987508485725537,
+              0.47965445338348367,
+              0.12679407916216492
+            ]
+          },
+          {
+            "seed": 1750000000,
+            "gap_m": 0.55,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6409954414459749,
+            "saturation": 0.002080856123662307,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.3299999999999725,
+            "contact_ms": 15.0,
+            "peak_n": 137.1934413459577,
+            "forward_ns": 1.4218341496024292,
+            "impulse_ns": [
+              -1.4835906934617353,
+              -0.4176320847114085,
+              -0.22199615567896247
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.675363776328959,
+            "saturation": 0.0016944114149821641,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000001,
+            "gap_m": 0.55,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6728666183994725,
+            "saturation": 0.0013971462544589775,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6299924404726258,
+            "saturation": 0.001991676575505351,
+            "limit_excess_rad": 0.007160504930979639,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000002,
+            "gap_m": 0.6,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6791988206021553,
+            "saturation": 0.002199762187871581,
+            "limit_excess_rad": 0.0018803589328535986,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": 2.589999999999967,
+            "contact_ms": 15.0,
+            "peak_n": 536.5147444711521,
+            "forward_ns": 3.7671336436260754,
+            "impulse_ns": [
+              -3.8821038109090398,
+              -1.1335925392633905,
+              -4.1041641239420095
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6777892784097965,
+            "saturation": 0.002407847800237812,
+            "limit_excess_rad": 0.007744942928269549,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000003,
+            "gap_m": 0.6,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6463833093250965,
+            "saturation": 0.004548156956004756,
+            "limit_excess_rad": 0.00911957005526709,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6548599770261803,
+            "saturation": 0.003448275862068965,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000004,
+            "gap_m": 0.65,
+            "stance": "hold",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6590249047424958,
+            "saturation": 0.0032401902497027346,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 0,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6296763402059761,
+            "saturation": 0.0029131985731272294,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "seed": 1750000005,
+            "gap_m": 0.65,
+            "stance": "guard",
+            "side": 1,
+            "stable": true,
+            "defender_upright": true,
+            "speed_ratio": 0.6389765873342828,
+            "saturation": 0.0027348394768133173,
+            "limit_excess_rad": 0.0,
+            "skill": "right_kick",
+            "start_s": 1.0000000000000007,
+            "first_s": null,
+            "contact_ms": 0.0,
+            "peak_n": 0.0,
+            "forward_ns": 0.0,
+            "impulse_ns": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

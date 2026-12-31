@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>G1 controller evaluation · RSL</title>
+  <link rel="icon" href="rsl.svg">
+  <link rel="stylesheet" href="eval.css">
+</head>
+<body>
+<header>
+  <img src="rsl.svg" width="56" alt="RSL">
+  <h1>G1 controller evaluation</h1>
+  <span class="tag" id="backend">Connecting</span>
+  <a class="header-link" href="contract.json" download>Observation contract ↗</a>
+</header>
+<main>
+ <section class="primary">
+  <section class="stage">
+    <div id="viewport"></div>
+    <div id="loading" role="status">Loading the G1 arena…</div>
+    <div class="overlay">
+      <span class="lane clean">Clean</span>
+      <span class="lane pushed" id="pushCaption">Push test</span>
+    </div>
+    <div id="pulse" hidden></div>
+    <div class="viewport-controls">
+      <span id="viewTitle">Unitree G1 · Mode 15</span>
+      <select id="camera" aria-label="Camera"><option value="front">Front</option><option value="angle">Corner</option><option value="top">Overhead</option></select>
+    </div>
+  </section>
+  <div id="playback">
+    <button id="play" disabled>Play</button>
+    <div class="seek"><span id="range"></span><input type="range" min="0" max="1" value="0" id="scrub" aria-label="Replay frame" disabled></div>
+    <span id="clock">0.00 / 0.00 s</span>
+    <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
+  </div>
+  <section id="results" class="panel">
+    <div class="line"><h2>Trial results</h2><a id="download" hidden download>Download JSON ↓</a></div>
+    <p id="empty">Run a skill to compare the same controller with and without a torso push.</p>
+    <div id="report" hidden>
+      <div class="line meta"><span id="who"></span><select id="trial" aria-label="Select trial"></select></div>
+      <button id="reuse" type="button" class="link">Load this controller into the form</button>
+      <p id="details"></p>
+      <table><thead><tr><th>Measurement</th><th class="clean">Clean</th><th class="pushed">Push test</th></tr></thead><tbody id="metrics"></tbody></table>
+      <div id="curve"><span>Pelvis tilt</span><small id="maxTilt"></small></div>
+      <svg id="graph" role="img" aria-label="Pelvis tilt in degrees for both runs over time" viewBox="0 0 600 78" preserveAspectRatio="none"></svg>
+    </div>
+  </section>
+ </section>
+ <aside>
+  <form id="form">
+   <h2>Submit a controller</h2>
+   <label for="username">Username</label>
+   <input id="username" autocomplete="username" required pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,31}" maxlength="32" placeholder="Your name" spellcheck="false">
+   <label for="file">ONNX checkpoint</label>
+   <label class="drop" id="drop">
+    <input id="file" type="file" accept=".onnx">
+    <span id="uploadTitle">Choose a file or drop it here</span>
+    <small id="fileInfo">One ONNX file · up to 64 MiB</small>
+   </label>
+   <div class="examples"><span>Try a sample</span> <button type="button" class="link" id="baseline" disabled>GigaBrain</button> <button type="button" class="link" id="student">Student</button></div>
+   <details><summary>Controller format</summary>
+    <p>At 50 Hz the model receives 93 robot values and 444 motion values in <code>obs [1,537]</code>. Return <code>action [1,29]</code>. Use float32. Optional memory resets each trial.</p>
+    <p><a download href="contract.json">Joint order and scaling</a> · <a download href="student.onnx">Student ONNX</a><span id="modelLink" hidden> · <a download href="gigabrain.onnx">GigaBrain ONNX</a> · <a href="GigaBrain-LICENSE.txt">License</a></span></p>
+   </details>
+   <div class="line subsection"><h2>Test settings</h2><span id="duration">0.20 s push</span></div>
+   <div id="skills" role="group" aria-label="Skill">
+    <button type="button" data-skill="hold">Stand</button>
+    <button type="button" data-skill="guard">Guard</button>
+    <button type="button" data-skill="left_punch">Left punch</button>
+    <button type="button" data-skill="right_punch">Right punch</button>
+    <button type="button" data-skill="right_kick">Right kick</button>
+    <button type="button" data-skill="suite">Full suite</button>
+   </div>
+   <fieldset id="settings">
+    <div class="line"><label for="force">Torso force</label><output id="forceValue" for="force">80 N</output></div>
+    <input id="force" type="range" min="0" max="250" step="5" value="80">
+    <div class="selects">
+      <label>Direction<select id="direction"><option value="right">Robot right</option><option value="left">Robot left</option><option value="forward">Forward</option><option value="backward">Backward</option></select></label>
+      <label>Push time<select id="phase"><option value="entry">Entry</option><option value="extension" selected>Extension</option><option value="return">Return</option></select></label>
+    </div>
+    <label class="repeats">Repetitions<select id="repeats"><option value="1">1 trial</option><option value="3">3 trials</option><option value="5">5 trials</option><option value="10">10 trials</option></select></label>
+   </fieldset>
+   <p id="suite" hidden>Five skills, each tested with an 80 N push to the robot’s right and backward. Each trial includes a clean comparison.</p>
+   <button id="run" type="submit">Run evaluation</button>
+   <progress id="progress" max="1" value="0" hidden></progress>
+   <div id="message" aria-live="polite"></div>
+  </form>
+  <section id="historyBox">
+   <div class="line"><h2>Recent runs</h2><button class="link" id="refresh" type="button">Refresh</button></div>
+   <div id="history"></div>
+  </section>
+  <small class="note">Runs are shared on this server. Usernames are labels. Simulation only.</small>
+ </aside>
+</main>
+<script type="module" src="eval.js"></script>
+</body></html>

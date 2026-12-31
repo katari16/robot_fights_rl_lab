@@ -1,0 +1,111 @@
+{
+  "status": "experimental simulation checkpoint",
+  "sha256": "fd6949b1acbb912ec6c1d0ce0e190128dbfe71c41c4d804fbc96cf236a0c2a7d",
+  "source": "fighter/output/robostriker/options-b/candidate_00032.pt",
+  "kind": "Categorical selector with embedded frozen skill actors; use fighter/robostriker/run.py",
+  "skill_names": [
+    "baseline",
+    "left_contact",
+    "right_contact",
+    "defence"
+  ],
+  "strategy_control_steps": 50135040,
+  "strategy_decisions": 5013504,
+  "development": {
+    "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+    "bouts": 1024,
+    "score": 0.52587890625,
+    "fall_rate": 0.2861328125,
+    "starting_condition_clusters": 256,
+    "seeds": 2,
+    "score_difference": 0.00048828125,
+    "score_difference_95": [
+      -0.03173828125,
+      0.03369140625
+    ],
+    "fall_difference_95": [
+      -0.01953125,
+      0.056640625
+    ],
+    "passes_statistical_gate": false
+  },
+  "independent": {
+    "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+    "bouts": 3072,
+    "score": 0.5148111979166666,
+    "fall_rate": 0.2903645833333333,
+    "starting_condition_clusters": 768,
+    "seeds": 3,
+    "score_difference": 0.013346354166666666,
+    "score_difference_95": [
+      -0.004720052083333333,
+      0.03125
+    ],
+    "fall_difference_95": [
+      -0.013997395833333334,
+      0.027994791666666668
+    ],
+    "passes_statistical_gate": false
+  },
+  "independent_baseline": {
+    "checkpoint": "fighter/output/robostriker/league-a/candidate_00000.pt",
+    "bouts": 3072,
+    "score": 0.50146484375,
+    "fall_rate": 0.2835286458333333,
+    "starting_condition_clusters": 768,
+    "seeds": 3,
+    "score_difference": 0.0,
+    "score_difference_95": [
+      0.0,
+      0.0
+    ],
+    "fall_difference_95": [
+      0.0,
+      0.0
+    ],
+    "passes_statistical_gate": false
+  },
+  "passes_both_release_comparisons": false,
+  "paper_parity": false,
+  "replay_seed": 7101,
+  "robot": "Released RoboStriker boxing G1; original actuators and imported collisions",
+  "independent_constant": {
+    "checkpoint": "fighter/output/robostriker/skill-right-b/candidate_00100.pt",
+    "bouts": 3072,
+    "score": 0.5042317708333334,
+    "fall_rate": 0.2926432291666667,
+    "starting_condition_clusters": 768,
+    "seeds": 3,
+    "score_difference": 0.0027669270833333335,
+    "score_difference_95": [
+      -0.015787760416666668,
+      0.021484375
+    ],
+    "fall_difference_95": [
+      -0.013346354166666666,
+      0.031575520833333336
+    ],
+    "passes_statistical_gate": false
+  },
+  "independent_constant_comparison": {
+    "checkpoint": "fighter/output/robostriker/options-b/candidate_00032.pt",
+    "bouts": 3072,
+    "score": 0.5148111979166666,
+    "fall_rate": 0.2903645833333333,
+    "starting_condition_clusters": 768,
+    "seeds": 3,
+    "score_difference": 0.010579427083333334,
+    "score_difference_95": [
+      -0.0078125,
+      0.029134114583333332
+    ],
+    "fall_difference_95": [
+      -0.023763020833333332,
+      0.019856770833333332
+    ],
+    "passes_statistical_gate": false
+  },
+  "passes_constant_control_gate": false,
+  "total_selector_experiment_control_steps": 50135040,
+  "specialist_experiment_control_steps": 88473600
+}

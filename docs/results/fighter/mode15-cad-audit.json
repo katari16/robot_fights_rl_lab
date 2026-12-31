@@ -1,0 +1,273 @@
+{
+  "source": {
+    "repository": "unitreerobotics/unitree_ros",
+    "revision": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+    "machine_type": 15,
+    "urdf": {
+      "path": "robots/g1_description/g1_29dof_mode_15.urdf",
+      "git_blob_sha1": "a56cce2952fc2a8b1ab6293af0992bc2a2c6bba5"
+    },
+    "meshes": {
+      "pelvis_ver0529.STL": "7632b836327adb40b07ec9e043128fb16a83cf46",
+      "left_hip_pitch_link.STL": "5b751c767ecf03b29c707b19f1faf5367e8d33d2",
+      "left_hip_roll_link.STL": "778437ffe61731915fa4cb7cf2390e9cbe738c43",
+      "left_hip_yaw_link.STL": "383093ab96ed3a099ab79f5d6ed144fc0b7067a9",
+      "left_knee_link.STL": "f2e98e54e8f1980eb62ad25c7a838044c23bbadf",
+      "left_ankle_pitch_link.STL": "69de8490184afc698f633e34bb74e65351bd4689",
+      "left_ankle_roll_link.STL": "8864e9f98103190883d1ba027aba5469925f2bca",
+      "right_hip_pitch_link.STL": "998a0a0f5c248b217cf82c5088d6d365d9654ecd",
+      "right_hip_roll_link.STL": "47b2eebdd36c7289679eebb9583c65a15514e194",
+      "right_hip_yaw_link.STL": "371856427c7cc31ae7463c83f00ef6652c72d672",
+      "right_knee_link.STL": "76d21a3d81e4e34520c5d6b3f28d7e43c1874364",
+      "right_ankle_pitch_link.STL": "e77d8a2fe1e5d56fac049833d254d6ffa4f6b350",
+      "right_ankle_roll_link.STL": "d4261dd7ccf39dd9c54cad37c1982f1d50e6fccc",
+      "waist_yaw_link_rev_1_0.STL": "0fabb63d37627cb77f64c5d2a46cf25d4acc66fc",
+      "waist_roll_link_rev_1_0.STL": "a64f330c592582dc31cdf38f4d08cfff06681c5f",
+      "torso_link_rev_1_0.STL": "8a759a709750ad97e1f372db0ebbff246daedcc1",
+      "logo_link.STL": "e9792098504b64b359fbffa983373e5e6fa1b50a",
+      "head_link.STL": "2ee5fba15de3ccd4c31774bc7a66de7aeefab770",
+      "left_shoulder_pitch_link.STL": "e698311fb12d3f22f018b668c40dab667c39b8d3",
+      "left_shoulder_roll_link.STL": "80bca84aca41137f8270fb35e263dcc5d9658e43",
+      "left_shoulder_yaw_link.STL": "281e699055ffafe094f52a440547eb4b64f83bfa",
+      "left_elbow_link.STL": "1a96d99ba469960173129084ab6dd3bf8a732a71",
+      "left_wrist_roll_link_5010.STL": "6e246bc744f4d9c42d86cecab4076e4d6063087c",
+      "left_wrist_pitch_link_5010.STL": "15acf5f54deb880a1a7efce20a3e6ca5b90d64e9",
+      "left_wrist_yaw_link_5010.STL": "c3adcf4cc9be9639b8c0c777f1b3f0f3e4f319b5",
+      "left_rubber_hand.STL": "c44830f1fd519ee28750cad04d7d0adb209c265f",
+      "right_shoulder_pitch_link.STL": "3f5b4ed47ade68e83f617ef3fd65cb810e9b0e07",
+      "right_shoulder_roll_link.STL": "179d61753d48b3a55165b81ded2c14e84deb81c2",
+      "right_shoulder_yaw_link.STL": "2ba6076a8853edac5e3e17cffd2c256318e88d92",
+      "right_elbow_link.STL": "f259e3812efb9985d6463c04d3e8a4b53793a699",
+      "right_wrist_roll_link_5010.STL": "34e010219dd9acde2af7022ecb65430a1f435370",
+      "right_wrist_pitch_link_5010.STL": "35133de542b6598810702103f65564a02732b79d",
+      "right_wrist_yaw_link_5010.STL": "cd059e7169cca4f075188961052e0075328dd1f0",
+      "right_rubber_hand.STL": "0aacffbb8168f0bb588f8cba3f37f9e2c6e0421a"
+    }
+  },
+  "shells": {
+    "pelvis_ver0529.STL": {
+      "cad_vertices": 17564,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.004053598229364026,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_hip_pitch_link.STL": {
+      "cad_vertices": 1811,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003665882486684032,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_hip_roll_link.STL": {
+      "cad_vertices": 1925,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.0036931169890445092,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_hip_yaw_link.STL": {
+      "cad_vertices": 2987,
+      "contact_vertices": 316,
+      "contact_triangles": 628,
+      "max_sampled_support_excess_m": 0.004561934023601215,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_knee_link.STL": {
+      "cad_vertices": 8558,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003820204314074184,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_ankle_pitch_link.STL": {
+      "cad_vertices": 714,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.001525459904169052,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_ankle_roll_link.STL": {
+      "cad_vertices": 6543,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.00491694741138916,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_hip_pitch_link.STL": {
+      "cad_vertices": 1807,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003488717416874079,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_hip_roll_link.STL": {
+      "cad_vertices": 1930,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.0037177375520383088,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "right_hip_yaw_link.STL": {
+      "cad_vertices": 2987,
+      "contact_vertices": 316,
+      "contact_triangles": 628,
+      "max_sampled_support_excess_m": 0.0037241090837762045,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "right_knee_link.STL": {
+      "cad_vertices": 8532,
+      "contact_vertices": 316,
+      "contact_triangles": 628,
+      "max_sampled_support_excess_m": 0.003469284192969553,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "right_ankle_pitch_link.STL": {
+      "cad_vertices": 714,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.0015273192044216698,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_ankle_roll_link.STL": {
+      "cad_vertices": 6547,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003399931604285547,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "waist_yaw_link_rev_1_0.STL": {
+      "cad_vertices": 6100,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004377116374374775,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "waist_roll_link_rev_1_0.STL": {
+      "cad_vertices": 858,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.0010880484445923901,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "torso_link_rev_1_0.STL": {
+      "cad_vertices": 25663,
+      "contact_vertices": 348,
+      "contact_triangles": 692,
+      "max_sampled_support_excess_m": 0.004722016170466359,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "logo_link.STL": {
+      "cad_vertices": 2462,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003397539098965452,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "head_link.STL": {
+      "cad_vertices": 9327,
+      "contact_vertices": 316,
+      "contact_triangles": 628,
+      "max_sampled_support_excess_m": 0.004206261371361639,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_shoulder_pitch_link.STL": {
+      "cad_vertices": 1770,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.0036524538673186197,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_shoulder_roll_link.STL": {
+      "cad_vertices": 4004,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.00463301886409713,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "left_shoulder_yaw_link.STL": {
+      "cad_vertices": 2493,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.004371143937033264,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_elbow_link.STL": {
+      "cad_vertices": 905,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004235358824376181,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_wrist_roll_link_5010.STL": {
+      "cad_vertices": 9014,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.002193685787663227,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_wrist_pitch_link_5010.STL": {
+      "cad_vertices": 918,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.002704479656493841,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "left_wrist_yaw_link_5010.STL": {
+      "cad_vertices": 6847,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.002646863958495213,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_shoulder_pitch_link.STL": {
+      "cad_vertices": 1770,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004860899111125874,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_shoulder_roll_link.STL": {
+      "cad_vertices": 4020,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004453279978136243,
+      "max_cad_halfspace_violation_m": -1.0000000000287557e-07
+    },
+    "right_shoulder_yaw_link.STL": {
+      "cad_vertices": 2501,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.003323401966839397,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_elbow_link.STL": {
+      "cad_vertices": 889,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004106464664706851,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_wrist_roll_link_5010.STL": {
+      "cad_vertices": 9014,
+      "contact_vertices": 284,
+      "contact_triangles": 564,
+      "max_sampled_support_excess_m": 0.002288544146369441,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_wrist_pitch_link_5010.STL": {
+      "cad_vertices": 918,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.004323289805904067,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    },
+    "right_wrist_yaw_link_5010.STL": {
+      "cad_vertices": 6847,
+      "contact_vertices": 252,
+      "contact_triangles": 500,
+      "max_sampled_support_excess_m": 0.0027657760448077696,
+      "max_cad_halfspace_violation_m": -9.999999999940612e-08
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "skill_decisions": 1024,
+  "elapsed_seconds": 1428.1893334388733,
+  "completed_training_matches": 118,
+  "training_outcomes": {
+    "0": 47,
+    "-1": 33,
+    "1": 38
+  },
+  "own_falls": 0,
+  "opponents": {
+    "fighter/output/run_02/round_00.zip": 16,
+    "random": 31,
+    "fixed:left_punch": 13,
+    "fixed:right_punch": 16,
+    "fixed:right_kick": 15,
+    "fighter/output/mjlab_01/round_01.zip": 15,
+    "fighter/output/agile-puffer-01/round_00.zip": 7,
+    "fighter/output/agile-puffer-01/round_01.zip": 4,
+    "fighter/output/agile-puffer-01/round_02.zip": 1
+  },
+  "native_global_step": 1024,
+  "native_weights_match_final_zip": true,
+  "adam_steps": [
+    16
+  ],
+  "process_exit_code": 143,
+  "completion_status": "All four checkpoints, final native weights, Adam state and completion manifest saved before exit 143. The final signal cause was not established; the later graceful worker-close implementation and exported native continuation were tested separately with exit 0.",
+  "evaluation_note": "These match counts describe the training population, not evaluation."
+}

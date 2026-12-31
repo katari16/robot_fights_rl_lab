@@ -1,0 +1,1084 @@
+# @package _global_
+num_gpus: 1
+max_retries: 1
+seed: 0
+codebase_version: 1.0
+headless: true
+num_envs: 3072
+auto_load_latest: false
+checkpoint: null
+project_name: GigaBrainWBC
+experiment_name: ${exp_base}
+base_dir: logs_rl
+timestamp: ${now:%Y%m%d_%H%M%S}
+experiment_dir: ${base_dir}/${project_name}/${experiment_name}-${timestamp}
+save_dir: ${experiment_dir}/.hydra
+force_flat_terrain: false
+use_wandb: false
+log_task_name: TEST
+multi_gpu: false
+global_rank: 0
+sim_type: isaacsim
+env_spacing: 20
+output_dir: ${experiment_dir}/output
+eval_overrides:
+  headless: false
+  num_envs: 1
+  auto_load_latest: false
+  use_wandb: false
+algo:
+  trl:
+    dataset_name: dummy
+    output_dir: ./trl
+    learning_rate: ${algo.config.actor_learning_rate}
+    num_total_batches: ${algo.config.num_learning_iterations}
+    total_episodes: null
+    num_ppo_epochs: ${algo.config.num_learning_epochs}
+    num_mini_batches: ${algo.config.num_mini_batches}
+    per_device_train_batch_size: null
+    gradient_accumulation_steps: 1
+    report_to: none
+    gamma: ${algo.config.gamma}
+    lam: ${algo.config.lam}
+    vf_coef: ${algo.config.value_loss_coef}
+    max_grad_norm: ${algo.config.max_grad_norm}
+    lr_scheduler_type: constant
+    save_strategy: 'no'
+    disable_tqdm: true
+  config:
+    critic:
+      _target_: giga_brain_wbc.learning.modules.actor_critic_modules.Critic
+      running_mean_std: true
+      backbone:
+        _target_: giga_brain_wbc.learning.modules.base_module.BaseModule
+        process_output_dim: true
+        module_config_dict:
+          type: MLP
+          input_dim:
+          - critic_obs
+          output_dim:
+          - 1
+          layer_config:
+            type: MLP
+            hidden_dims:
+            - 2048
+            - 2048
+            - 1024
+            - 1024
+            - 512
+            - 512
+            activation: SiLU
+    actor:
+      backbone:
+        quantizer:
+          _target_: vector_quantize_pytorch.FSQ
+        encoders:
+          g1_anchor:
+            inputs:
+            - masked_joint_pos_multi_future
+            - masked_root_rot_robot_multi_future
+            - masked_root_pos_ref_multi_future
+            - masked_root_pos_robot_multi_future
+            - tracking_ref_gravity_multi_future
+            input_mask:
+              selector: masked_mask_type
+              max_visible_type:
+                masked_joint_pos_multi_future: 3
+                masked_root_rot_robot_multi_future: 2
+                masked_root_pos_ref_multi_future: 1
+                masked_root_pos_robot_multi_future: 0
+                tracking_ref_gravity_multi_future: 2
+            params:
+              _target_: giga_brain_wbc.learning.modules.base_module.BaseModule
+              input_dim: null
+              output_dim: null
+              num_input_temporal_dims: ${manager_env.commands.motion.g1_anchor_num_future_frames}
+              num_output_temporal_dims: ${algo.config.actor.backbone.max_num_tokens}
+              module_config_dict:
+                layer_config:
+                  type: MLP
+                  hidden_dims:
+                  - 2048
+                  - 1024
+                  - 512
+                  - 512
+                  activation: SiLU
+        decoders:
+          g1_dyn:
+            inputs:
+            - proprioception
+            - token_flattened
+            outputs:
+            - action
+            - s_pred
+            - z_gmm
+            output_dims:
+              # null = derive from the policy observation layout (all terms except
+              # the previous action), so it tracks body_lin_acc being on/off.
+              s_pred: null
+              z_gmm: 516
+            primary_output_features:
+            - action
+            independent_output_features:
+            - action
+            - s_pred
+            - z_gmm
+            has_temporal_dim: false
+            params:
+              _target_: giga_brain_wbc.learning.modules.transformer_decoder.TransformerActionDecoder
+              input_dim: null
+              output_dim: null
+              primary_output_dim: null
+              output_head_dims: null
+              d_model: 256
+              num_heads: 4
+              num_layers: 6
+              ffn_dim: 1024
+              window_size: 32
+              dropout: 0.0
+              attention_dropout: 0.0
+              rope_base: 10000.0
+              rope_max_seq_len: 1048576
+              rope_reset_margin: 1024
+          g1_kin:
+            inputs:
+            - token
+            outputs:
+            - masked_joint_pos_multi_future
+            - masked_root_rot_robot_multi_future
+            - masked_root_pos_ref_multi_future
+            - masked_root_pos_robot_multi_future
+            - tracking_ref_gravity_multi_future
+            has_temporal_dim: true
+            params:
+              _target_: giga_brain_wbc.learning.modules.base_module.BaseModule
+              input_dim: null
+              output_dim: null
+              num_input_temporal_dims: ${algo.config.actor.backbone.max_num_tokens}
+              num_output_temporal_dims: ${manager_env.commands.motion.g1_anchor_num_future_frames}
+              module_config_dict:
+                layer_config:
+                  type: MLP
+                  hidden_dims:
+                  - 2048
+                  - 1024
+                  - 512
+                  - 512
+                  activation: SiLU
+        _target_: giga_brain_wbc.learning.modules.universal_token_modules.UniversalTokenModule
+        num_future_frames: ${manager_env.commands.motion.g1_anchor_num_future_frames}
+        proprioception_features:
+        - actor_obs
+        num_fsq_levels: 32
+        fsq_level_list: 32
+        max_num_tokens: 2
+        reencode_g1_anchor: true
+        aux_loss_func:
+          tracking_reconstruction:
+            _target_: giga_brain_wbc.learning.losses.token_losses.G1AnchorReconLoss
+            loss_type: mse
+            target_key: tracking_clean_target
+            # ``block_mean``: every g1_kin semantic block contributes its own mean
+            # squared error, weighted by lambda_b:
+            #     L = sum_b lambda_b * MSE_b / sum_b lambda_b
+            # with MSE_b = mean over that block's dimensions and valid frames.
+            # This keeps each block's gradient scale 2*lambda_b/(n_b*sum(lambda)),
+            # independent of the other blocks -- a *global* weighted mean cannot do
+            # that: pushing the millimetre-scale translation blocks to a
+            # "fair" share needs weights in the thousands, which then dominate
+            # sum(w) and shrink every other block's gradient (measured: the joint
+            # block would lose ~5.6x of its learning signal, and for s_pred the
+            # 64-d state block ~200x).  With block_mean lambda is a small relative
+            # importance and nothing is starved.
+            #
+            # Measured raw element-wise MSE shares (110 motion clips = 35 869
+            # frames / 7 eval rollouts = 3 998 frames):
+            #   joint 69.4/62.2 % | rot6 20.3/21.2 % | gravity 10.2/10.6 %
+            #   pos_ref 0.035/0.21 % | pos_robot 0.026/5.77 %
+            # lambda=1 would make the translation blocks ~0.2 % of the loss value;
+            # lambda=3 gives their 30-dimensional blocks ~29x the per-dimension
+            # gradient of the 290-dimensional joint block, which is what actually
+            # makes them learn (the loss-value share stays small on purpose).
+            reduction: block_mean
+            block_weights:
+              masked_joint_pos_multi_future: 1.0
+              masked_root_rot_robot_multi_future: 1.0
+              tracking_ref_gravity_multi_future: 1.0
+              masked_root_pos_ref_multi_future: 3.0
+              masked_root_pos_robot_multi_future: 3.0
+            # Guard rail: `reduction: mean` + `block_weights: {}` recovers the
+            # historical unweighted MSE bit-identically.
+          reencoded_g1_anchor_latent:
+            _target_: giga_brain_wbc.learning.losses.token_losses.ReencodedG1AnchorLatentLoss
+            loss_type: mse
+          s_pred:
+            _target_: giga_brain_wbc.learning.losses.token_losses.SPredLoss
+            decoder_name: g1_dyn
+            prediction_key: s_pred
+            # null = use the term-resolved state indices from the backbone;
+            # set an int only to force the legacy "first N dims" behaviour.
+            target_dim: null
+            # Same block-mean form as above, one block per policy term plus the
+            # root-pose groups. Raw element-wise shares of the state block:
+            #   motion: joint_vel 75.4 % | joint_pos 20.8 % | ang_vel 1.6 % |
+            #           gravity 2.2 %
+            #   rollout: joint_vel 92.2 % | joint_pos 4.3 % | ang_vel 1.9 % |
+            #           gravity 1.6 %
+            # lambda=1 for joint_vel therefore leaves it ~90 % of the *gradient*
+            # budget of the 29-d block; joint_pos gets 2 so the two 29-d blocks are
+            # comparable, and the 3-d blocks (which are naturally ~10x stronger per
+            # dimension under block_mean) stay at 1.
+            reduction: block_mean
+            term_weights:
+              base_ang_vel: 1.0
+              joint_pos: 2.0
+              joint_vel: 1.0
+              gravity_dir: 1.0
+            # Weights of the appended t+1 root-pose delta (only used when the
+            # s_pred head has the root-pose extension enabled via
+            # manager_env.config.s_pred_root_pose). The position delta is
+            # millimetre-scale (~12.7 mm rms per 50 Hz step), so lambda=3 gives the
+            # 3-d position block the same per-dimension gradient as a 1.0-weighted
+            # 3-d block and ~29x the per-dimension gradient of each joint-velocity
+            # channel -- enough to learn it without the huge (and starvation-prone)
+            # weights a share-target would require.
+            root_pose_weights:
+              position: 3.0
+              rotation: 1.0
+          z_gmm_nll:
+            _target_: giga_brain_wbc.learning.losses.token_losses.ZGmmNllLoss
+            decoder_name: g1_dyn
+            prediction_key: z_gmm
+            num_components: 4
+            z_dim: 64
+            min_log_sigma: -3.0
+            max_log_sigma: 10.0
+        aux_loss_coef:
+          tracking_reconstruction: 0.01
+          reencoded_g1_anchor_latent: 1.0
+          s_pred: 0.02
+          z_gmm_nll: 0.005
+      _target_: giga_brain_wbc.learning.modules.actor_critic_modules.Actor
+      running_mean_std: false
+      input_obs_dict: true
+      has_aux_loss: true
+      max_rollout_history: ${algo.config.actor.backbone.decoders.g1_dyn.params.window_size}
+    num_learning_epochs: 5
+    num_mini_batches: 4
+    clip_param: 0.2
+    gamma: 0.99
+    lam: 0.95
+    value_loss_coef: 1.0
+    entropy_coef: 0.01
+    actor_learning_rate: 2.0e-05
+    critic_learning_rate: 0.001
+    max_grad_norm: 0.1
+    use_clipped_value_loss: true
+    schedule: adaptive
+    desired_kl: 0.01
+    adaptive_lr_min: 1.0e-05
+    adaptive_lr_max: 0.0002
+    use_padding_mask: false
+    ppo_shuffle_every_epoch: true
+    sync_advantage_normalization: true
+    empty_cache_every_n_ppo_epoch: -1
+    debug_timing: false
+    debug_timing_sync_cuda: true
+    debug_timing_ddp_comm_hook: true
+    num_steps_per_env: 24
+    save_interval: 500
+    eval_frequency: 500
+    load_optimizer: true
+    # Warm-start from a checkpoint whose architecture changed slightly (e.g. the
+    # s_pred head width after the observation layout change): parameters whose
+    # shape differs are re-initialized instead of failing the strict load.
+    load_ignore_mismatched_shapes: false
+    # Optional parameter-name prefixes to always re-initialize on load, e.g.
+    # [actor_module.decoders.g1_dyn.auxiliary_head]
+    load_skip_prefixes: []
+    init_noise_std: 0.05
+    num_learning_iterations: 30000
+    init_at_random_ep_len: true
+    global_rank: 0
+    world_size: 1
+    burn_in_frames: ${eval:${algo.config.actor.backbone.decoders.g1_dyn.params.window_size}
+      - 1}
+    use_clampped_std: true
+    std_clamp_min: 0.001
+    std_clamp_max: 0.5
+  _recursive_: false
+callbacks:
+  model_save:
+    _target_: giga_brain_wbc.learning.callbacks.model_save_callback.ModelSaveCallback
+    save_dir: ${experiment_dir}
+    save_frequency: 2000
+    max_disk_usage: 14.8
+  wandb:
+    _target_: giga_brain_wbc.learning.callbacks.wandb_callback.WandbCallback
+  im_resample:
+    _target_: giga_brain_wbc.learning.callbacks.im_resample_callback.ImResampleCallback
+    motion_resample_frequency: 250
+trainer:
+  _target_: giga_brain_wbc.learning.trainer.ppo_trainer_aux_loss.TRLAuxLossPPOTrainer
+wandb_mode: online
+wandb:
+  wandb_project: GigaBrainWBC
+  wandb_tags: online
+  wandb_group: null
+  wandb_id: null
+  wandb_entity: null
+  wandb_dir: ${oc.env:WBC_OUTPUT_ROOT,.}/wandb
+manager_env:
+  commands:
+    motion:
+      _target_: giga_brain_wbc.envs.mdp.commands.TrackingCommandCfg
+      asset_name: robot
+      motion_lib_cfg:
+        override_num_motions_to_load: 1024
+        motion_datasets: null
+        motion_datasets_file: ${oc.env:WBC_DATASETS,giga_brain_wbc/config/dataset/dataset.yaml}
+        asset:
+          assetRoot: giga_brain_wbc/assets/g1/mjcf/
+          assetFileName: g1_29dof_rev_1_0.xml
+          urdfFileName: ''
+        extend_config: []
+        target_fps: 50
+        multi_thread: true
+        filter_motion_keys: null
+        motion_exclude_file: null
+        motion_terrain_exclude_file: null
+        terrain_type_sampling:
+          enable: false
+          terrain_types_root: ${oc.env:WBC_DATA_ROOT,data}/data_terrain/terrain_types
+          require_annotation: true
+          probabilities: {}
+        adaptive_sampling:
+          enable: true
+          bin_size: 50
+          sequence_length_agnostic: true
+          init_num_failures: 1
+          uniform_sampling_rate: 0.9
+          pre_failure_sample_window: 200
+          use_failure_rate_decay: false
+          decay_gamma: 0.8
+          adp_samp_failure_rate_max_over_mean: 200
+        upper_body_augment_prefixes:
+        - '2025'
+        - balance
+      resampling_time_range:
+      - 1000000000.0
+      - 1000000000.0
+      debug_vis: true
+      dt_future_ref_frames: 0.1
+      num_future_frames: 10
+      pose_range:
+        x:
+        - -0.05
+        - 0.05
+        y:
+        - -0.05
+        - 0.05
+        z:
+        - -0.01
+        - 0.01
+        roll:
+        - -0.1
+        - 0.1
+        pitch:
+        - -0.1
+        - 0.1
+        yaw:
+        - -0.2
+        - 0.2
+      velocity_range:
+        x:
+        - -0.5
+        - 0.5
+        y:
+        - -0.5
+        - 0.5
+        z:
+        - -0.2
+        - 0.2
+        roll:
+        - -0.52
+        - 0.52
+        pitch:
+        - -0.52
+        - 0.52
+        yaw:
+        - -0.78
+        - 0.78
+      joint_position_range:
+      - -0.1
+      - 0.1
+      joint_velocity_range:
+      - 0
+      - 0
+      anchor_body: pelvis
+      vr_3point_body:
+      - left_wrist_yaw_link
+      - right_wrist_yaw_link
+      - torso_link
+      vr_3point_body_offset:
+      - - 0.18
+        - -0.025
+        - 0.0
+      - - 0.18
+        - 0.025
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.35
+      reward_point_body:
+      - torso_link
+      - left_wrist_yaw_link
+      - right_wrist_yaw_link
+      g1_anchor_num_future_frames: 10
+      g1_anchor_dt_future_ref_frames: 0.02
+      reward_point_body_offset:
+      - - 0.0
+        - 0.0
+        - 0.5
+      - - 0.0
+        - 0.0
+        - 0.0
+      - - 0.0
+        - 0.0
+        - 0.0
+      body_names:
+      - pelvis
+      - left_hip_roll_link
+      - left_knee_link
+      - left_ankle_roll_link
+      - right_hip_roll_link
+      - right_knee_link
+      - right_ankle_roll_link
+      - torso_link
+      - left_shoulder_roll_link
+      - left_elbow_link
+      - left_wrist_yaw_link
+      - right_shoulder_roll_link
+      - right_elbow_link
+      - right_wrist_yaw_link
+      tracking_termination_exemption_probability: 0.2
+      masked_mask_enabled: true
+      masked_num_mask_types: 2
+      masked_mask_probs:
+      - 1.0
+      - 2.0
+      freeze_motion_sampling_on_episode_reset: false
+      terrain_reset_randomization:
+        pose_range:
+          x:
+          - -0.05
+          - 0.05
+          y:
+          - -0.05
+          - 0.05
+          z:
+          - -0.01
+          - 0.01
+          roll:
+          - -0.1
+          - 0.1
+          pitch:
+          - -0.1
+          - 0.1
+          yaw:
+          - -0.2
+          - 0.2
+        velocity_range:
+          x:
+          - -0.05
+          - 0.05
+          y:
+          - -0.05
+          - 0.05
+          z:
+          - -0.02
+          - 0.02
+          roll:
+          - -0.052
+          - 0.052
+          pitch:
+          - -0.052
+          - 0.052
+          yaw:
+          - -0.078
+          - 0.078
+        joint_position_range:
+        - -0.01
+        - 0.01
+        joint_velocity_range:
+        - 0.0
+        - 0.0
+      cat_upper_body_poses: true
+      cat_upper_body_poses_prob: 0.5
+      freeze_frame_aug: true
+    _target_: giga_brain_wbc.envs.mdp.commands.CommandsCfg
+  actions:
+    joint_pos:
+      _target_: isaaclab.envs.mdp.actions.JointPositionActionCfg
+      asset_name: robot
+      joint_names:
+      - .*
+      use_default_offset: true
+    _target_: giga_brain_wbc.envs.mdp.actions.ActionsCfg
+  observations:
+    policy:
+      # Default policy observation (93 dims): base_ang_vel(3) + joint_pos(29)
+      # + joint_vel(29) + last_action(29) + gravity_dir(3).
+      # `body_lin_acc` is intentionally omitted by default (equivalent to always
+      # passing `~manager_env.observations.policy.body_lin_acc`). Re-enable it with
+      # `+manager_env.observations.policy.body_lin_acc={...}` (96 dims / 160 decoder
+      # input); deployment then needs observations_body_lin_acc.yaml.
+      gravity_dir:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:gravity_dir
+        params:
+          command_name: motion
+        history_length: 1
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      base_ang_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:base_ang_vel
+        history_length: 1
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.2
+          n_max: 0.2
+      joint_pos:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_pos_rel
+        history_length: 1
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.01
+          n_max: 0.01
+      joint_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_vel_rel
+        history_length: 1
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.5
+          n_max: 0.5
+      actions:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:last_action
+        history_length: 1
+      _target_: giga_brain_wbc.envs.mdp.observations.PolicyCfg
+      enable_corruption: true
+      concatenate_terms: true
+    critic:
+      g1_anchor_command_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:g1_anchor_command_multi_future
+        params:
+          command_name: motion
+      g1_anchor_root_pos_dif_l_mf:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:g1_anchor_root_pos_dif_l_mf
+        params:
+          command_name: motion
+      g1_anchor_root_rot_dif_l_mf:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:g1_anchor_root_rot_dif_l_mf
+        params:
+          command_name: motion
+      body_pos:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:robot_body_pos_b
+        params:
+          command_name: motion
+      body_ori:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:robot_body_ori_b
+        params:
+          command_name: motion
+      base_lin_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:base_lin_vel
+        history_length: ${critic_prop_history_length}
+      base_ang_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:base_ang_vel
+        history_length: ${critic_prop_history_length}
+      joint_pos:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_pos_rel
+        history_length: ${critic_prop_history_length}
+      joint_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_vel_rel
+        history_length: ${critic_prop_history_length}
+      actions:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:last_action
+        history_length: ${critic_actions_history_length}
+      gravity_dir:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:gravity_dir
+        params:
+          command_name: motion
+        history_length: ${critic_prop_history_length}
+      _target_: giga_brain_wbc.envs.mdp.observations.PrivilegedCfg
+    tokenizer:
+      masked_joint_pos_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:masked_joint_pos_multi_future
+        params:
+          command_name: motion
+          non_flatten: true
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      masked_root_rot_robot_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:masked_root_rot_robot_multi_future
+        params:
+          command_name: motion
+          non_flatten: true
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      masked_root_pos_ref_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:masked_root_pos_ref_multi_future
+        params:
+          command_name: motion
+          non_flatten: true
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      masked_root_pos_robot_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:masked_root_pos_robot_multi_future
+        params:
+          command_name: motion
+          non_flatten: true
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      tracking_ref_gravity_multi_future:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:tracking_ref_gravity_multi_future
+        params:
+          command_name: motion
+          non_flatten: true
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.05
+          n_max: 0.05
+      tracking_clean_target:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:tracking_clean_target
+        params:
+          command_name: motion
+      masked_mask_type:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:masked_mask_type
+        params:
+          command_name: motion
+      _target_: giga_brain_wbc.envs.mdp.observations.TokenizerCfg
+      enable_corruption: true
+      concatenate_terms: false
+    aux:
+      # Training-only auxiliary observations. They reach the auxiliary losses
+      # through the policy input dict but are NOT part of `policy`/`critic`, so
+      # the actor input width, the 444-d encoder input and the 157-d decoder
+      # input stay unchanged. `concatenate_terms: false` keeps the per-term names
+      # so losses can locate their slice by name instead of a hard-coded offset.
+      #
+      # Noise-free copies of the next-state policy terms: same function and
+      # params as `policy.<term>`, but this group has `enable_corruption: false`
+      # and no per-term noise. They are the s_pred regression TARGET; using the
+      # corrupted policy observation as a label would inject noise into the
+      # next-state supervision while the root-pose part is already clean.
+      base_ang_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:base_ang_vel
+      body_lin_acc:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:body_lin_acc
+      joint_pos:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_pos_rel
+      joint_vel:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:joint_vel_rel
+      gravity_dir:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:gravity_dir
+        params:
+          command_name: motion
+      robot_root_pose_w:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:robot_root_pose_w
+        params:
+          command_name: motion
+      _target_: giga_brain_wbc.envs.mdp.observations.AuxCfg
+      enable_corruption: false
+      concatenate_terms: false
+    _target_: giga_brain_wbc.envs.mdp.observations.ObservationsCfg
+  rewards:
+    tracking_anchor_pos:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_anchor_pos_error
+      weight: 1.0
+      params:
+        command_name: motion
+        std: 0.3
+    tracking_anchor_ori:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_anchor_ori_error
+      weight: 0.5
+      params:
+        command_name: motion
+        std: 0.4
+    tracking_relative_body_pos:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_relative_body_pos_error
+      weight: 1.0
+      params:
+        command_name: motion
+        std: 0.3
+    tracking_relative_body_ori:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_relative_body_ori_error
+      weight: 1.0
+      params:
+        command_name: motion
+        std: 0.4
+    tracking_body_linvel:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_body_linvel_error
+      weight: 1.0
+      params:
+        command_name: motion
+        std: 1.0
+    tracking_body_angvel:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_body_angvel_error
+      weight: 1.0
+      params:
+        command_name: motion
+        std: 3.14
+    action_rate_l2:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:action_rate_l2
+      weight: -0.1
+    joint_limit:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:joint_pos_limits
+      weight: -10.0
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          joint_names:
+          - .*
+    undesired_contacts:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:undesired_contacts
+      weight: -0.1
+      params:
+        sensor_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: contact_forces
+          body_names:
+          - ^(?!left_ankle_roll_link$)(?!right_ankle_roll_link$)(?!left_wrist_yaw_link$)(?!right_wrist_yaw_link$)(?!left_elbow_link$)(?!right_elbow_link$).+$
+        threshold: 1.0
+    anti_shake_ang_vel:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:anti_shake_ang_vel_l2
+      weight: -0.005
+      params:
+        command_name: motion
+        threshold: 1.5
+        body_names:
+        - left_wrist_yaw_link
+        - right_wrist_yaw_link
+        - head_link
+    tracking_vr_5point_local:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_local_vr_5point_error
+      weight: 2.0
+      params:
+        command_name: motion
+        std: 0.1
+    feet_acc:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:joint_acc_l2
+      weight: -2.5e-06
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          joint_names:
+          - .*ankle.*
+    tracking_local_vr_2wrists_ori:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_local_vr_2wrists_ori_error
+      weight: 2.0
+      params:
+        command_name: motion
+        std: 0.3
+        body_names:
+        - left_wrist_yaw_link
+        - right_wrist_yaw_link
+    tracking_local_vr_feet:
+      _target_: isaaclab.managers.RewardTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_local_vr_5point_error
+      weight: 0.5
+      params:
+        command_name: motion
+        std: 0.15
+        reward_point_body:
+        - left_ankle_roll_link
+        - right_ankle_roll_link
+        reward_point_body_offset:
+        - - 0.0
+          - 0.0
+          - 0.0
+        - - 0.0
+          - 0.0
+          - 0.0
+    _target_: giga_brain_wbc.envs.mdp.rewards.RewardsCfg
+  terminations:
+    anchor_pos:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:exceeded_anchor_height
+      params:
+        command_name: motion
+        threshold: 0.15
+        threshold_adaptive: true
+        down_threshold: 0.75
+        root_height_threshold: 0.5
+    anchor_pos_full:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:exceeded_anchor_pos_full
+      params:
+        command_name: motion
+        threshold: 0.8
+    anchor_ori_full:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:exceeded_anchor_ori
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+        command_name: motion
+        threshold: 0.2
+    ee_body_pos:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:exceeded_body_height
+      params:
+        command_name: motion
+        threshold: 0.15
+        threshold_adaptive: true
+        down_threshold: 0.75
+        root_height_threshold: 0.5
+        body_names:
+        - left_ankle_roll_link
+        - right_ankle_roll_link
+        - left_wrist_yaw_link
+        - right_wrist_yaw_link
+    time_out:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:tracking_time_out
+      time_out: true
+      params:
+        command_name: motion
+    foot_pos_xyz:
+      _target_: isaaclab.managers.TerminationTermCfg
+      func: giga_brain_wbc.envs.mdp:exceeded_body_pos
+      params:
+        command_name: motion
+        threshold: 0.2
+        body_names:
+        - left_ankle_roll_link
+        - right_ankle_roll_link
+    _target_: giga_brain_wbc.envs.mdp.terminations.TerminationsCfg
+  events:
+    physics_material:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:randomize_rigid_body_material
+      mode: startup
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          body_names: .*
+        static_friction_range:
+        - 0.3
+        - 1.6
+        dynamic_friction_range:
+        - 0.3
+        - 1.2
+        restitution_range:
+        - 0.0
+        - 0.5
+        num_buckets: 64
+    add_joint_default_pos:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:randomize_joint_default_pos
+      mode: startup
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          joint_names:
+          - .*
+        pos_distribution_params:
+        - -0.01
+        - 0.01
+        operation: add
+    base_com:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:randomize_rigid_body_com
+      mode: startup
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          body_names: torso_link
+        com_range:
+          x:
+          - -0.025
+          - 0.025
+          y:
+          - -0.05
+          - 0.05
+          z:
+          - -0.05
+          - 0.05
+    push_robot:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:push_by_setting_velocity_motion_terrain
+      mode: interval
+      interval_range_s:
+      - 4.0
+      - 6.0
+      params:
+        velocity_range: ${manager_env.commands.motion.velocity_range}
+        terrain_velocity_range: ${manager_env.commands.motion.terrain_reset_randomization.velocity_range}
+        command_name: motion
+    randomize_rigid_body_mass:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:randomize_rigid_body_mass
+      mode: startup
+      params:
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          body_names: .*wrist_yaw.*|torso_link
+        mass_distribution_params:
+        - 0.8
+        - 2.5
+        operation: scale
+    external_force_wrists_head:
+      _target_: isaaclab.managers.EventTermCfg
+      func: isaaclab.envs.mdp:apply_external_force_torque
+      mode: interval
+      interval_range_s:
+      - 2.0
+      - 5.0
+      params:
+        force_range:
+        - -5.0
+        - 5.0
+        torque_range:
+        - -0.3
+        - 0.3
+        asset_cfg:
+          _target_: isaaclab.managers.SceneEntityCfg
+          name: robot
+          body_names:
+          - torso_link
+          - left_wrist_yaw_link
+          - right_wrist_yaw_link
+    masked_encoder_mask:
+      _target_: isaaclab.managers.EventTermCfg
+      func: giga_brain_wbc.envs.mdp:resample_masked_encoder_mask
+      mode: interval
+      interval_range_s:
+      - 2.0
+      - 5.0
+      is_global_time: false
+      params:
+        command_name: motion
+    _target_: giga_brain_wbc.envs.mdp.events.EventCfg
+  curriculum:
+    _target_: giga_brain_wbc.envs.mdp.curriculum.CurriculumCfg
+  recorders:
+    _target_: giga_brain_wbc.envs.mdp.recorders.RecordersCfg
+  _target_: giga_brain_wbc.envs.tracking.ModularTrackingEnvCfg
+  config:
+    num_envs: ${num_envs}
+    env_spacing: 2.0
+    decimation: 4
+    episode_length_s: 10.0
+    sim_dt: 0.005
+    viewer_eye:
+    - 4.5
+    - 0.0
+    - 6.0
+    viewer_lookat:
+    - 0.0
+    - 0.0
+    - 2.0
+    render_results: false
+    save_rendering_dir: ${experiment_dir}/renderings_training
+    experiment_dir: ${experiment_dir}
+    terrain_type: trimesh
+    table_offset: null
+    eval_camera_offset:
+    - 2
+    - 2
+    - 1
+    meta_action_dim: null
+    needs_policy_atm: true
+    obs:
+      obs_dict: {}
+      obs_dims: {}
+      group_obs_dims: {}
+      group_obs_names: {}
+    action_clip_value: 20.0
+    robot:
+      type: g1
+      algo_obs_dim_dict: {}
+    # Training-side switch for the extended s_pred head (next-frame robot root
+    # pose delta: 3-d position + 6-d rotation, appended after the 64 state dims
+    # => s_pred width 73). It only affects the auxiliary prediction head and its
+    # loss: the policy/critic input, the 444-d encoder input and the 157-d
+    # decoder input are unchanged, and the exported ONNX contract for the
+    # existing heads is unaffected. The target comes from the non-policy `aux`
+    # observation group above. Set to false to train with a 64-d s_pred head
+    # (e.g. to resume a pre-change checkpoint with a strict load).
+    s_pred_root_pose: true
+    rewards:
+      num_critics: 1
+    train_only_events:
+    - push_robot
+    - external_force_wrists_head
+    - compliance_force_push
+    - masked_encoder_mask
+    motion_terrain_enabled: false
+    motion_terrain_collision_filter_mode: none
+    motion_terrain_root: ${oc.env:WBC_DATA_ROOT,data}/data_terrain/terrain
+use_manager_env: true
+exp_base: ${hydra:runtime.choices.exp}
+exp_var: tracking
+actor_prop_history_length: 1
+actor_actions_history_length: 1
+critic_prop_history_length: 10
+critic_actions_history_length: 10

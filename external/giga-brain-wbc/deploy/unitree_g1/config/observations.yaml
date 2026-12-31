@@ -1,0 +1,36 @@
+# G1 policy observations and reference encoder.
+# Default layout matches the default training config:
+# Decoder input: 157 = 3 + 29 + 29 + 29 + 3 + 64.
+
+observations:
+  - name: "base_angular_velocity"
+    enabled: true
+  - name: "body_linear_acceleration"
+    enabled: false
+  - name: "body_joint_positions"
+    enabled: true
+  - name: "body_joint_velocities"
+    enabled: true
+  - name: "last_actions"
+    enabled: true
+  - name: "gravity_dir"
+    enabled: true
+  - name: "token_state"
+    enabled: true
+
+encoder:
+  dimension: 64
+  use_fp16: false
+  encoder_observations:
+    - name: "encoder_mode_4"
+      enabled: true
+    - name: "masked_joint_pos_10frame_step1"
+      enabled: true
+    - name: "masked_root_rot_robot_10frame_step1"
+      enabled: true
+    - name: "masked_root_pos_ref_10frame_step1"
+      enabled: true
+    - name: "masked_root_pos_robot_10frame_step1"
+      enabled: true
+    - name: "tracking_ref_gravity_10frame_step1"
+      enabled: true

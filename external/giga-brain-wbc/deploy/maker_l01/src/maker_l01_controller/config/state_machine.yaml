@@ -1,0 +1,67 @@
+# System-level configuration. Each Mod provides states, events, speed profiles,
+# and graph routes through its mod.yaml file.
+initial_state: com.maker.basic_actions/zero_torque
+
+# Additional Mod roots. Built-in Mods are discovered from the installed package.
+mod_paths: []
+
+# Shared logging identity and subprocess output limits. Level scopes use
+# longest-prefix matching.
+logging:
+  default_level: info
+  levels: {}
+  subprocess:
+    max_line_bytes: 16384
+    max_lines_per_sec: 200
+
+# Control runtime shared by all platform adapters.
+control_runtime:
+  period_sec: 0.02
+  compute_budget_sec: 0.005
+  deadline_tolerance_sec: 0.001
+
+  maintenance_hz: 5.0
+  maintenance_guard_sec: 0.005
+  statistics_interval_sec: 60.0
+  deadline_warning_interval_sec: 1.0
+
+  # Validated scheduling parameters for physical-robot deployment.
+  python_switch_interval_sec: 0.001
+  # Sleep first, then spin for the final 200 microseconds before release.
+  # Set to -1 to disable spin waiting.
+  spin_wait_us: 200
+  cpu_affinity: control
+  realtime_priority: 50
+
+graph:
+  validate: true
+
+default_transition: instant
+
+# Shared transition profiles. Mods may add namespaced profiles in mod.yaml.
+transition_profiles:
+  instant:
+    type: instant
+
+  soft_switch:
+    type: hold
+    duration: 0.02
+
+  first_frame_switch:
+    type: sequence
+    steps:
+      - type: hold
+        duration: 0.02
+      - type: entry_gain_ramp
+        duration: 1.0
+        kp_from: zero
+        kd_from: target
+
+  dual_running_blend:
+    type: running_blend
+    duration: 0.3
+    curve: smoothstep
+    sample_from: true
+    sample_to: true
+    advance_from: true
+    advance_to: true

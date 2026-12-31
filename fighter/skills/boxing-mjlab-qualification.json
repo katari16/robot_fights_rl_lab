@@ -1,0 +1,383 @@
+{
+  "robot_model": "boxing",
+  "physics_backend": "mjlab",
+  "controller": "GigaBrain-WBC-0.5",
+  "skills": {
+    "guard": [
+      {
+        "seed": 0,
+        "push_n": 0.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.07303703963527813,
+        "peak_joint_speed_rad_s": 5.377537250518799,
+        "peak_speed_ratio": 0.14533884460861618,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.5296520778111049,
+        "final_tilt_rad": [
+          0.020276095811068522,
+          0.020276827764886676
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.0231077671051025,
+          1.0289419889450073,
+          0.03756029158830643,
+          0.037197887897491455
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 314,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.07323634066774377,
+        "peak_joint_speed_rad_s": 5.6212639808654785,
+        "peak_speed_ratio": 0.15192605353690483,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.45787740434919083,
+        "final_tilt_rad": [
+          0.02045780103663418,
+          0.020510819218502455
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.023110270500183,
+          1.0318827629089355,
+          0.03755483776330948,
+          0.03850134462118149
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 2718,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.0765249421960384,
+        "peak_joint_speed_rad_s": 5.526505470275879,
+        "peak_speed_ratio": 0.16978077888488768,
+        "effort_saturation_fraction": 0.0002077274615704196,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.018913029475475983,
+          0.020711829659915925
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.0231084823608398,
+          1.030475378036499,
+          0.07162235677242279,
+          0.07194837182760239
+        ],
+        "hardware_validated": false
+      }
+    ],
+    "left_punch": [
+      {
+        "seed": 0,
+        "push_n": 0.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.0783992292231354,
+        "peak_joint_speed_rad_s": 6.7894158363342285,
+        "peak_speed_ratio": 0.1834977253063305,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.5621292114257812,
+        "final_tilt_rad": [
+          0.01951029763236523,
+          0.019513079263731442
+        ],
+        "minimum_root_height_m": 0.7557388544082642,
+        "maximum_limb_height_m": [
+          1.1176127195358276,
+          1.0572752952575684,
+          0.036003872752189636,
+          0.0366501621901989
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 314,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.08300108351545687,
+        "peak_joint_speed_rad_s": 6.789482116699219,
+        "peak_speed_ratio": 0.18349951666754646,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.5486158098493303,
+        "final_tilt_rad": [
+          0.021218257766085137,
+          0.022692911776708836
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.117612600326538,
+          1.0572751760482788,
+          0.037641093134880066,
+          0.04064372926950455
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 2718,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.08344936506458357,
+        "peak_joint_speed_rad_s": 6.986845016479492,
+        "peak_speed_ratio": 0.23289483388264973,
+        "effort_saturation_fraction": 0.0002769699487605595,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.02131942097132991,
+          0.0225041990438125
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.117612600326538,
+          1.0572752952575684,
+          0.08400600403547287,
+          0.07519730180501938
+        ],
+        "hardware_validated": false
+      }
+    ],
+    "right_kick": [
+      {
+        "seed": 0,
+        "push_n": 0.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.1046454107193703,
+        "peak_joint_speed_rad_s": 12.523953437805176,
+        "peak_speed_ratio": 0.5433900356292725,
+        "effort_saturation_fraction": 0.0036988426202123857,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.018881322404659864,
+          0.01888128523159348
+        ],
+        "minimum_root_height_m": 0.754905641078949,
+        "maximum_limb_height_m": [
+          1.0689122676849365,
+          1.0941638946533203,
+          0.08223939687013626,
+          0.5183135271072388
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 314,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.10658181586072087,
+        "peak_joint_speed_rad_s": 12.523852348327637,
+        "peak_speed_ratio": 0.5433886051177979,
+        "effort_saturation_fraction": 0.0034602076124567475,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.025481987399997456,
+          0.023210576260520407
+        ],
+        "minimum_root_height_m": 0.7274793982505798,
+        "maximum_limb_height_m": [
+          1.0685302019119263,
+          1.0960502624511719,
+          0.07278989255428314,
+          0.5183133482933044
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 2718,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.10747161899635017,
+        "peak_joint_speed_rad_s": 12.522639274597168,
+        "peak_speed_ratio": 0.5433779716491699,
+        "effort_saturation_fraction": 0.003997136379906933,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.016832696402322926,
+          0.023013220170417837
+        ],
+        "minimum_root_height_m": 0.7213423848152161,
+        "maximum_limb_height_m": [
+          1.0704878568649292,
+          1.0935518741607666,
+          0.08594168722629547,
+          0.5183113217353821
+        ],
+        "hardware_validated": false
+      }
+    ],
+    "right_punch": [
+      {
+        "seed": 0,
+        "push_n": 0.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.07500074907398699,
+        "peak_joint_speed_rad_s": 5.47413444519043,
+        "peak_speed_ratio": 0.14794957959974134,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.5665648869105748,
+        "final_tilt_rad": [
+          0.020122442199385755,
+          0.020122894592745782
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.03529691696167,
+          1.0903023481369019,
+          0.03866373002529144,
+          0.036349523812532425
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 314,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.0766097559086755,
+        "peak_joint_speed_rad_s": 5.474029064178467,
+        "peak_speed_ratio": 0.1479467314642829,
+        "effort_saturation_fraction": 0.0,
+        "peak_effective_effort_ratio": 0.5280103410993303,
+        "final_tilt_rad": [
+          0.020301747552690375,
+          0.021677764589001145
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.035293698310852,
+          1.090302586555481,
+          0.037665754556655884,
+          0.03784395754337311
+        ],
+        "hardware_validated": false
+      },
+      {
+        "seed": 2718,
+        "push_n": 40.0,
+        "push_duration_s": 0.2,
+        "completed_both": true,
+        "semantic_pass_both": true,
+        "simulation_pass": true,
+        "joint_rmse_rad": 0.07792226386032172,
+        "peak_joint_speed_rad_s": 5.474945068359375,
+        "peak_speed_ratio": 0.15696243047714234,
+        "effort_saturation_fraction": 0.0004154549231408392,
+        "peak_effective_effort_ratio": 1.0,
+        "final_tilt_rad": [
+          0.020021050536087253,
+          0.020900425848183038
+        ],
+        "minimum_root_height_m": 0.7557387948036194,
+        "maximum_limb_height_m": [
+          1.0352941751480103,
+          1.0903000831604004,
+          0.06926791369915009,
+          0.07235807180404663
+        ],
+        "hardware_validated": false
+      }
+    ]
+  },
+  "contact_trials": {
+    "left_punch": [
+      {
+        "separation_m": 0.55,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 65.82530975341797
+      },
+      {
+        "separation_m": 0.65,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 47.81623840332031
+      }
+    ],
+    "right_kick": [
+      {
+        "separation_m": 0.55,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 282.9042663574219
+      },
+      {
+        "separation_m": 0.65,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 1031.809814453125
+      }
+    ],
+    "right_punch": [
+      {
+        "separation_m": 0.55,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 30.53671646118164
+      },
+      {
+        "separation_m": 0.65,
+        "scored": true,
+        "attacker_upright": true,
+        "peak_contact_force_n": 28.898263931274414
+      }
+    ]
+  },
+  "promoted": {
+    "guard": "guard",
+    "left_punch": "left_punch",
+    "right_kick": "right_kick",
+    "right_punch": "right_punch"
+  },
+  "admitted": {
+    "guard": {
+      "candidate": "guard",
+      "sha256": "1a18889cafdffe6a80cb1b25b0479a0367d39490f92ceb440e8e9b1c54ec8403"
+    },
+    "left_punch": {
+      "candidate": "left_punch",
+      "sha256": "bfa98c6b94cf7dc65a7cbca36e5550e3ede23b276aa1ed37279955ade061f927"
+    },
+    "right_kick": {
+      "candidate": "right_kick",
+      "sha256": "248b62ce9081b2b450d6ec82cb2c4d8bf101677a91fb2578a4df806dfb603d1c"
+    },
+    "right_punch": {
+      "candidate": "right_punch",
+      "sha256": "54fc6567dc7524e2d60a3960fe16830b1e51f40eb437aa9e303ab6573debd3c9"
+    }
+  }
+}

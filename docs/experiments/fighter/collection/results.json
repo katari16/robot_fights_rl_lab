@@ -1,0 +1,62 @@
+{
+  "controller_video": {
+    "fps": 30,
+    "segments": [
+      {
+        "skill": "guard_livestream",
+        "first_state": 240,
+        "number_of_states": 260
+      },
+      {
+        "skill": "left_punch",
+        "first_state": 721,
+        "number_of_states": 260
+      },
+      {
+        "skill": "right_punch",
+        "first_state": 1249,
+        "number_of_states": 260
+      },
+      {
+        "skill": "right_kick",
+        "first_state": 1706,
+        "number_of_states": 260
+      }
+    ],
+    "source_trajectory": "episode/trajectory.npz",
+    "note": "Four 5.2-second excerpts; displayed clock restarts for each excerpt."
+  },
+  "guard_video": {
+    "seeds": [
+      0,
+      314
+    ],
+    "source": "fighter/output/livestream-qualification/mjlab",
+    "note": "Whole measured trials, 50 Hz source resampled to 30 Hz display."
+  },
+  "validation": {
+    "python_tests": 43,
+    "passed": 40,
+    "skipped_cuda_tests": 3,
+    "separate_physics_trials": {
+      "cpu": 3,
+      "mjlab": 3
+    },
+    "browser": "browser-check.json",
+    "human_export_episodes": 0,
+    "scripted_export_decisions": 4
+  },
+  "files_sha256": {
+    "browser-check.json": "78d7f599b44a9103ac964ecd709c91ff0c122015d4698d04d3ae3fa6e4c5bad0",
+    "controller.mp4": "bba9041a045a266d97e27c6ed6429ef64b43ec057b6b10e8a19f8943bac783ae",
+    "guard.mp4": "4fe82c520994e6358afcaf31165cf5b0cf27464106d1d64e30eb03c656e14478",
+    "episode/trajectory.npz": "ae8cd66fff257b33cb09a0598fa42bc2546d598aa5470af9b6b2647247a688f3",
+    "episode/metadata.json": "60d8b910f9a2ef49213e6e20adefbf629a81a566d8a4e74617d81dca5fbdfaa1",
+    "episode/summary.json": "978411422f4b66e0824709102c18859bc81ecbb0b0429bdb32ba322c06430298",
+    "episode/events.jsonl": "4dbf79cdcc6a463691ff6e40dbab04d0267c9fb5ccb1b808f614967d78ae01e9",
+    "references/guard-mjlab-qualification.json": "40c5393c9a0b555375ffcd7a0a13c944ef44968a5d0ca40b532f21571017ad8a",
+    "references/guard-fit.json": "f1bb5a2a2c9ab43ec5864839472cae167b2381d3905404dcb34c846fd545f9e1",
+    "references/guard-cpu-qualification.json": "1f01ccbd70d6617beed635c3b3944a855783136cd4f8ad3b50026389478750dd",
+    "references/rek1_guard.json": "c886fb9c92d329bdab7e618ffa55d17719df92ac32e55cc23353522cff3e5268"
+  }
+}

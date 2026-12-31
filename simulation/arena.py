@@ -102,7 +102,7 @@ def foot_bottom(model, data, index: int) -> float:
     )
 
 
-def make_spec(logo: Path = DEFAULT_LOGO) -> mujoco.MjSpec:
+def make_spec(logo: Path = DEFAULT_LOGO, *, include_robots: bool = True) -> mujoco.MjSpec:
     source = ET.parse(G1_XML).getroot()
     root = ET.Element("mujoco", model="RSL rectangular G1 arena")
     ET.SubElement(root, "compiler", angle="radian", autolimits="true")
@@ -241,7 +241,7 @@ def make_spec(logo: Path = DEFAULT_LOGO) -> mujoco.MjSpec:
             )
     contact = ET.SubElement(root, "contact")
     actuator = ET.SubElement(root, "actuator")
-    for index, (x, y, yaw) in enumerate(SPAWNS):
+    for index, (x, y, yaw) in enumerate(SPAWNS if include_robots else ()):
         prefix = f"g1_{index}/"
         body = deepcopy(source.find("worldbody/body"))
         for elem in list(body):
@@ -297,6 +297,8 @@ def make_spec(logo: Path = DEFAULT_LOGO) -> mujoco.MjSpec:
     spec = mujoco.MjSpec.from_string(
         ET.tostring(root, encoding="unicode"), assets=assets
     )
+    if not include_robots:
+        return spec
     model = spec.compile()
     qpos = model.qpos0.copy()
     defaults = {

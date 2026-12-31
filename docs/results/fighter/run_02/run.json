@@ -1,0 +1,53 @@
+{
+  "config": {
+    "n_steps": 1024,
+    "batch_size": 64,
+    "n_epochs": 10,
+    "gamma": 0.995,
+    "gae_lambda": 0.995,
+    "learning_rate": 0.001,
+    "ent_coef": 0.02
+  },
+  "resume": "fighter/output/run_01/round_01.zip",
+  "anchors": [
+    "fighter/output/run_01/round_00.zip",
+    "fighter/output/run_01/round_01.zip"
+  ],
+  "match_clock": "terminal",
+  "seed": 42,
+  "actions": [
+    "hold",
+    "guard",
+    "left_punch",
+    "right_punch",
+    "right_kick"
+  ],
+  "rounds": 4,
+  "steps_per_round": 8192,
+  "decision_dt": 0.2,
+  "initial_separation_m": [
+    0.55,
+    0.75
+  ],
+  "episode_seconds": 30.0,
+  "controller": "frozen GigaBrain-WBC-0.5",
+  "opponent_mixture": {
+    "hold": 0.2,
+    "random": 0.3,
+    "historical": 0.5
+  },
+  "snapshots": [
+    "round_00.zip"
+  ],
+  "training_started": 1796579867.260098,
+  "skills_sha256": {
+    "guard": "1a18889cafdffe6a80cb1b25b0479a0367d39490f92ceb440e8e9b1c54ec8403",
+    "left_punch": "bfa98c6b94cf7dc65a7cbca36e5550e3ede23b276aa1ed37279955ade061f927",
+    "right_punch": "54fc6567dc7524e2d60a3960fe16830b1e51f40eb437aa9e303ab6573debd3c9",
+    "right_kick": "248b62ce9081b2b450d6ec82cb2c4d8bf101677a91fb2578a4df806dfb603d1c"
+  },
+  "timesteps": 16384,
+  "new_timesteps": 8192,
+  "elapsed_seconds": 386.2951985981781,
+  "stop_reason": "Switched training to the requested boxing-glove model after the first saved continuation round"
+}

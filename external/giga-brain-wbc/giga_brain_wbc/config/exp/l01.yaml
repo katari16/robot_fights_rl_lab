@@ -1,0 +1,173 @@
+# @package _global_
+# G1 networks, PPO, rewards and losses; only L01 embodiment boundaries differ.
+defaults:
+  - tracking
+  - _self_
+
+project_name: GigaBrainWBC_L01
+exp_var: l01
+# G1-compatible checkpoint for a new run, or an L01 checkpoint with resume=true.
+# Set checkpoint=null explicitly to train from scratch.
+checkpoint: ???
+resume: false
+
+manager_env:
+  config:
+    robot:
+      type: l01
+  actions:
+    joint_pos:
+      # Isaac Lab resolves these names in policy order and scatters the scaled
+      # targets back to physical joints. last_action therefore stays semantic.
+      preserve_order: true
+      joint_names:
+        - l_hip_y_joint
+        - r_hip_y_joint
+        - waist_z_joint
+        - l_hip_x_joint
+        - r_hip_x_joint
+        - waist_x_joint
+        - l_hip_z_joint
+        - r_hip_z_joint
+        - waist_y_joint
+        - l_knee_y_joint
+        - r_knee_y_joint
+        - l_shoulder_y_joint
+        - r_shoulder_y_joint
+        - l_ankle_y_joint
+        - r_ankle_y_joint
+        - l_shoulder_x_joint
+        - r_shoulder_x_joint
+        - l_ankle_x_joint
+        - r_ankle_x_joint
+        - l_shoulder_z_joint
+        - r_shoulder_z_joint
+        - l_elbow_y_joint
+        - r_elbow_y_joint
+        - l_wrist_x_joint
+        - r_wrist_x_joint
+        - l_wrist_y_joint
+        - r_wrist_y_joint
+        - l_wrist_z_joint
+        - r_wrist_z_joint
+  commands:
+    motion:
+      max_num_load_motions: 256
+      anchor_body: waist_z_link
+      physical_root_body: torso_link
+      policy_joint_names: ${manager_env.actions.joint_pos.joint_names}
+      lower_body_joint_names: [l_hip_y_joint, l_hip_x_joint, l_hip_z_joint, l_knee_y_joint, l_ankle_y_joint, l_ankle_x_joint, r_hip_y_joint, r_hip_x_joint, r_hip_z_joint, r_knee_y_joint, r_ankle_y_joint, r_ankle_x_joint]
+      # Match G1 critic body semantics; the tracking anchor is first.
+      body_names:
+        - waist_z_link
+        - l_hip_x_link
+        - l_knee_y_link
+        - l_ankle_x_link
+        - r_hip_x_link
+        - r_knee_y_link
+        - r_ankle_x_link
+        - torso_link
+        - l_shoulder_x_link
+        - l_elbow_y_link
+        - l_wrist_z_link
+        - r_shoulder_x_link
+        - r_elbow_y_link
+        - r_wrist_z_link
+      vr_3point_body: [l_wrist_z_link, r_wrist_z_link, torso_link]
+      vr_3point_body_offset: [[0.0, 0.0, 0.0], [0.0, 0.0, 0.0], [0.0, 0.0, 0.35]]
+      reward_point_body: [torso_link, l_wrist_z_link, r_wrist_z_link]
+      feet_body_names: [l_ankle_x_link, r_ankle_x_link]
+      waist_joints: [waist_z_joint, waist_x_joint, waist_y_joint]
+      left_eef_deps: [l_shoulder_y_joint, l_shoulder_x_joint, l_shoulder_z_joint, l_elbow_y_joint, l_wrist_x_joint, l_wrist_y_joint, l_wrist_z_joint]
+      right_eef_deps: [r_shoulder_y_joint, r_shoulder_x_joint, r_shoulder_z_joint, r_elbow_y_joint, r_wrist_x_joint, r_wrist_y_joint, r_wrist_z_joint]
+      # G1's montage assumes a pelvis-root tree; L01 has a chest-root tree.
+      cat_upper_body_poses: false
+      debug_vis: false
+      motion_lib_cfg:
+        robot_type: l01
+        # Let max_num_load_motions control L01 batches unless explicitly overridden.
+        override_num_motions_to_load: null
+        motion_file: ${oc.env:WBC_DATA_ROOT,data}/l01_motions/robot/l01-export
+        # Do not accidentally use WBC_DATASETS, which normally contains G1 data.
+        motion_datasets_file: ${oc.env:L01_DATASETS,null}
+        asset:
+          assetRoot: giga_brain_wbc/assets/l01/xml/
+          assetFileName: l01.xml
+          urdfFileName: ''
+        left_foot_body_idx: [9]
+        right_foot_body_idx: [15]
+        multi_thread: false
+  observations:
+    policy:
+      # L01 keeps the body linear acceleration term: its deployed checkpoint
+      # (and deploy/maker_l01's pinned 160-dim ONNX pair) was trained with it.
+      # G1 dropped the term by default, L01 intentionally keeps 96 dims.
+      body_lin_acc:
+        _target_: isaaclab.managers.ObservationTermCfg
+        func: giga_brain_wbc.envs.mdp:body_lin_acc
+        history_length: 1
+        noise:
+          _target_: isaaclab.utils.noise.AdditiveUniformNoiseCfg
+          n_min: -0.5
+          n_max: 0.5
+      joint_pos:
+        params:
+          asset_cfg:
+            _target_: isaaclab.managers.SceneEntityCfg
+            name: robot
+            joint_names: ${manager_env.actions.joint_pos.joint_names}
+            preserve_order: true
+      joint_vel:
+        params:
+          asset_cfg: ${manager_env.observations.policy.joint_pos.params.asset_cfg}
+    aux:
+      # The clean next-state target must use the same joint order as the policy
+      # observation (L01 keeps the action joint order), otherwise the s_pred
+      # label would be permuted relative to the policy input.
+      joint_pos:
+        params:
+          asset_cfg: ${manager_env.observations.policy.joint_pos.params.asset_cfg}
+      joint_vel:
+        params:
+          asset_cfg: ${manager_env.observations.policy.joint_pos.params.asset_cfg}
+    critic:
+      joint_pos:
+        params:
+          asset_cfg: ${manager_env.observations.policy.joint_pos.params.asset_cfg}
+      joint_vel:
+        params:
+          asset_cfg: ${manager_env.observations.policy.joint_pos.params.asset_cfg}
+  rewards:
+    undesired_contacts:
+      params:
+        sensor_cfg:
+          body_names: ['^(?!l_ankle_x_link$)(?!r_ankle_x_link$)(?!l_wrist_z_link$)(?!r_wrist_z_link$)(?!l_elbow_y_link$)(?!r_elbow_y_link$).+$']
+    anti_shake_ang_vel:
+      params:
+        body_names: [l_wrist_z_link, r_wrist_z_link, torso_link]
+    feet_acc:
+      params:
+        asset_cfg:
+          joint_names: ['.*ankle.*']
+    tracking_local_vr_2wrists_ori:
+      params:
+        body_names: [l_wrist_z_link, r_wrist_z_link]
+    tracking_local_vr_feet:
+      params:
+        reward_point_body: [l_ankle_x_link, r_ankle_x_link]
+  terminations:
+    ee_body_pos:
+      params:
+        body_names: [l_ankle_x_link, r_ankle_x_link, l_wrist_z_link, r_wrist_z_link]
+    foot_pos_xyz:
+      params:
+        body_names: [l_ankle_x_link, r_ankle_x_link]
+  events:
+    randomize_rigid_body_mass:
+      params:
+        asset_cfg:
+          body_names: '.*wrist_z.*|torso_link'
+    external_force_wrists_head:
+      params:
+        asset_cfg:
+          body_names: [torso_link, l_wrist_z_link, r_wrist_z_link]
