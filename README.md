@@ -10,6 +10,8 @@ Both G1s use timing update 2300. Each sees the other robot from its own position
 
 [Whole body control under contact](docs/g1_contact.md) · [Watch the balance comparison](docs/experiments/fighter/league-contact.mp4)
 
+[G1 contact specialists](docs/g1_specialists.md) · [Watch the first PPO bout with faster references](docs/experiments/fighter/specialists/bout-1.mp4) · [Live training results](https://github.com/katari16/robot_fights_rl_lab/tree/specialist-results)
+
 [Evaluate a G1 controller](docs/controller_eval.md) · [ONNX input and output format](fighter/checkpoints/eval/contract.json) · [Example checkpoint](fighter/checkpoints/eval/student.onnx)
 
 [![Trained G1 skill selector in contact physics](docs/experiments/robostriker/skills/04-selector-final.gif)](docs/experiments/robostriker/skills/04-selector-final.mp4)

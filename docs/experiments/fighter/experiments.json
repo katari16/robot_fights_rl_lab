@@ -216,6 +216,38 @@
       "stage": "MuJoCo · Matched training comparison",
       "title": "Testing the effect of contact during training",
       "note": "We repeated all 736 training trials with the pads out of reach. That controller passed 150 of 192 loaded trials and reduced peak tilt to 9.08°. The contact trained controller passed one more trial. The difference is uncertain. All 41 of its failures exceeded the displacement limit."
+    },
+    {
+      "stage": "31 December 2026 · Reference speed",
+      "title": "Punch timing",
+      "note": "We changed the timestamps in the motion reference and ran the same GigaBrain weights. At 1.5× both punches passed all six checks each. Median glove contact moved from 1.19 to 0.77 seconds on the left and from 1.40 to 0.92 on the right.",
+      "video": "specialists/right_punch.mp4",
+      "poster": "specialists/right_punch.jpg",
+      "caption": "Right punch, seed 1710001000. Both videos play at real time. Each robot starts with the same motor delays and disturbance."
+    },
+    {
+      "stage": "31 December 2026 · Spring pad",
+      "title": "Kick timing",
+      "note": "At 1.5× the kick missed its reach threshold in one of six trials. At 1.3× it passed all six and landed 0.42 seconds earlier. The median foot impulse fell from 18.18 to 13.16 N s.",
+      "video": "specialists/right_kick.mp4",
+      "poster": "specialists/right_kick.jpg",
+      "caption": "Right kick, seed 1710002000. Each timing median uses the four successful pad trials. The other two trials use an unloaded movement."
+    },
+    {
+      "stage": "31 December 2026 · SuperMimic",
+      "title": "First controller handoff",
+      "note": "The first training attempts produced invalid gradients at zero pad rotation error. We fixed the rotation calculation. After six optimizer updates, the diagnostic policy still fell in all six trials. GigaBrain recovered each time. The policy stayed out of the league.",
+      "video": "specialists/early-transfer.mp4",
+      "poster": "specialists/early-transfer.jpg",
+      "caption": "Early diagnostic run with 256 environments, iteration 55. The head touches the pad first. Only the requested glove counts."
+    },
+    {
+      "stage": "31 December 2026 · PPO update 1",
+      "title": "Skill selection with faster references",
+      "note": "PPO trained on 16 simulated bouts with the faster GigaBrain motions. The first fixed evaluation yielded seven draws and seven losses. The policy stayed upright, but repeated the same right punch after its opening kick.",
+      "video": "specialists/bout-1.mp4",
+      "poster": "specialists/bout-1.jpg",
+      "caption": "Selected 2 to 2 draw against the scripted opponent, seed 1740000002. Red runs PPO. Both robots use GigaBrain. The SuperMimic experiment is separate."
     }
   ]
 }
