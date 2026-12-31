@@ -1,0 +1,299 @@
+"""Train an independent G1 tracking policy in the pinned SuperMimic object branch."""
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import time
+
+import numpy as np
+from scipy.spatial.transform import Rotation, Slerp
+
+from fighter.specialists import REVISION, ROOT, SKILLS, STORE, UPSTREAM, run_name
+
+# Joint targets are only used to construct references. Training advances physics.
+PAD = (0.075, 0.19, 0.15)
+RATE = 50
+STEPS = 320_000
+
+
+def reference(skill, tempo):
+    source = ROOT / "fighter/skills" / (skill + ".npz")
+    sha = hashlib.sha256(source.read_bytes()).hexdigest()
+    report = json.loads((source.parent / "qualification.json").read_text())
+    if sha != report["admitted"][skill]["sha256"]:
+        raise ValueError("Reference has changed since qualification")
+    with np.load(source, allow_pickle=False) as f:
+        q = f["qpos"].astype(float)
+        if f["fps"].item() != RATE or q.shape[1] != 36 or not np.isfinite(q).all():
+            raise ValueError("Invalid source clip")
+    if not np.allclose(q[0], q[-1], atol=1e-5) or not 1 <= tempo <= 1.6:
+        raise ValueError("The clip needs a nominal entry and exit")
+    t = np.arange(len(q))
+    at = np.linspace(0, len(q) - 1, round((len(q) - 1) / tempo) + 1)
+    out = np.stack([np.interp(at, t, x) for x in q.T], axis=1)
+    out[:, 3:7] = Slerp(t, Rotation.from_quat(q[:, [4, 5, 6, 3]]))(at).as_quat()[
+        :, [3, 0, 1, 2]
+    ]
+    return out, sha
+
+
+def pad_spec():
+    import mujoco
+    from supermimic.envs import box
+
+    spec = mujoco.MjSpec()
+    # A neutrally buoyant pad with viscous damping retains the upstream 13D
+    # free object state. It has no positional servo or scripted motion.
+    body = spec.worldbody.add_body(name=box.BOX_BODY, gravcomp=1.0)
+    body.add_joint(name="box_joint", type=mujoco.mjtJoint.mjJNT_FREE, damping=1.8)
+    body.add_geom(
+        name=box.BOX_GEOM,
+        type=mujoco.mjtGeom.mjGEOM_BOX,
+        size=PAD,
+        mass=box.BOX_NOMINAL_MASS,
+        friction=(0.8, 0.005, 0.0001),
+        condim=3,
+        priority=1,
+        contype=1,
+        conaffinity=1,
+        solref=[0.025, 1.0],
+    )
+    return spec
+
+
+def prepare(skill, tempo, destination):
+    from supermimic.data.motion_convert import (
+        G1_JOINT_NAMES,
+        forward_kinematics,
+        load_g1_model,
+        resample_motion,
+    )
+    from supermimic.envs.box import CONTACT_POINTS
+
+    q, sha = reference(skill, tempo)
+    limits = json.loads((ROOT / "fighter/mode15_limits.json").read_text())["joints"]
+    velocity = np.array([limits[name]["velocity"] for name in G1_JOINT_NAMES])
+    motion = resample_motion(q[:, np.r_[0:3, 4:7, 3, 7:36]], RATE, RATE)
+    ratio = float(np.max(abs(motion.joint_vel) / velocity))
+    if ratio > 1.0:
+        raise ValueError("Reference exceeds the mode 15 joint speed screen")
+    bodies = forward_kinematics(load_g1_model(), motion)
+    link, offset = CONTACT_POINTS[(0, 1, 3)[SKILLS.index(skill)]]
+    i = bodies.body_names.index(link)
+    tip = bodies.pos_w[:, i] + Rotation.from_quat(
+        bodies.quat_w[:, i][:, [1, 2, 3, 0]]
+    ).apply(offset)
+    peak = int(tip[:, 0].argmax())
+    center = tip[peak].copy()
+    center[0] += PAD[0] - 0.05
+    # A goal for modest displacement, never a command to the physical object.
+    u = np.clip((np.arange(len(q)) - peak + 9) / 16, 0, 1)
+    goal = np.tile(center, (len(q), 1))
+    goal[:, 0] += 0.16 * u * u * (3 - 2 * u)
+    destination.mkdir(parents=True, exist_ok=True)
+    data = {
+        "fps": np.array([RATE]),
+        "joint_names": np.array(G1_JOINT_NAMES),
+        "body_names": np.array(bodies.body_names),
+    }
+    fields = {
+        "joint_pos": motion.joint_pos,
+        "joint_vel": motion.joint_vel,
+        "body_pos_w": bodies.pos_w,
+        "body_quat_w": bodies.quat_w,
+        "body_lin_vel_w": bodies.lin_vel_w,
+        "body_ang_vel_w": bodies.ang_vel_w,
+        "object_pos_w": goal,
+        "object_quat_w": np.tile([1, 0, 0, 0], (len(q), 1)),
+        "object_lin_vel_w": np.gradient(goal, 1 / RATE, axis=0),
+        "object_ang_vel_w": np.zeros_like(goal),
+    }
+    np.savez(
+        destination / (skill + ".npz"),
+        **data,
+        **{k: v.astype(np.float32) for k, v in fields.items()},
+    )
+    return {
+        "name": skill,
+        "sha256": sha,
+        "tempo": tempo,
+        "frames": len(q),
+        "peak": peak,
+        "speed_ratio": ratio,
+        "center": center.tolist(),
+        "pad": list(PAD),
+        "upstream": REVISION,
+    }
+
+
+def atomic_json(path, value):
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
+    tmp.replace(path)
+
+
+def train(skill, tempo, workers, steps, interval, hours, entry=False, eager=False):
+    import torch
+    from supermimic.config import TrainConfig
+    from supermimic.envs import box
+    from supermimic.training.loop import Trainer
+
+    if (
+        subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=UPSTREAM, text=True
+        ).strip()
+        != REVISION
+    ):
+        raise ValueError("Expected the pinned upstream revision")
+    if not torch.cuda.is_available():
+        raise RuntimeError("CUDA is unavailable")
+    run = STORE / run_name(skill, entry)
+    clips = run / "clips"
+    info = prepare(skill, tempo, clips)
+    info.update(workers=workers, steps=steps, protocol=1)
+    if entry:
+        from fighter.specialists.stances import install
+
+        bank = STORE / "stances.npy"
+        info["entry_bank"] = hashlib.sha256(bank.read_bytes()).hexdigest()
+        install(bank)
+    if eager:
+        info["eager"] = True
+    spec = run / "reference.json"
+    if spec.exists() and json.loads(spec.read_text()) != info:
+        raise ValueError("Incompatible reference or training configuration")
+    atomic_json(spec, info)
+    print("G1 training", info, torch.cuda.get_device_name(0), flush=True)
+    box.get_box_spec = pad_spec
+    cfg = TrainConfig()
+    cfg.run_name = run.name
+    cfg.log_root = STORE
+    cfg.seed = 57 + SKILLS.index(skill)
+    cfg.data.npz_dir = clips
+    cfg.env.num_envs = workers
+    cfg.env.box = True
+    cfg.env.anchor_obs = True
+    cfg.env.anchor_ori_only = True
+    cfg.env.policy_box_obs = False
+    cfg.env.box_term_start_step = 0
+    cfg.env.sampling_mode = "uniform"
+    cfg.env.replay_capacity = 256
+    cfg.wm_trainer.batch_size = 512
+    cfg.wm_trainer.batches_per_update = 5
+    cfg.policy_trainer.batch_size = 1024
+    if eager:
+        cfg.wm_trainer.compile = cfg.policy_trainer.compile = None
+    cfg.world_model.hidden = (1024, 1024, 1024)
+    cfg.policy.encoder_hidden = (512, 512, 256)
+    cfg.policy.decoder_hidden = (512, 512, 256)
+    cfg.schedule.total_iterations = steps
+    cfg.schedule.checkpoint_interval = interval
+    cfg.schedule.log_interval = 50
+    cfg.schedule.max_hours = hours
+    checkpoint = run / "ckpt_latest.pt"
+    for path in (checkpoint, run / "ckpt_previous.pt"):
+        if path.is_file():
+            cfg.resume = path
+            break
+
+    class Session(Trainer):
+        def act(self, obs):
+            if self.iteration % 50 == 0 and (
+                (STORE / "STOP").exists()
+                or (STORE.parent / "state_league/STOP").exists()
+            ):
+                self.save()
+                raise SystemExit("Paused at user request")
+            return super().act(obs)
+
+        def save(self, name="ckpt_latest.pt"):
+            # Publish one atomic restart point and keep the previous one.
+            if name != "ckpt_latest.pt":
+                return
+            super().save("ckpt_next.pt")
+            if checkpoint.exists():
+                os.replace(checkpoint, run / "ckpt_previous.pt")
+            os.replace(run / "ckpt_next.pt", checkpoint)
+            export(self, run, info)
+            atomic_json(
+                run / "progress.json",
+                {
+                    "iteration": self.iteration,
+                    "updates": self.num_updates,
+                    "frames": self.iteration * workers,
+                    "updated": int(time.time()),
+                    "complete": self.iteration >= steps,
+                },
+            )
+            print("Saved", skill, self.iteration, flush=True)
+
+    Session(cfg).run()
+
+
+def export(trainer, run, info):
+    """Export a non-pickled inference snapshot plus a direct policy parity vector."""
+    import torch
+
+    robot = trainer.env.scene["robot"]
+    term = trainer.env.action_manager.get_term("joint_pos")
+    names = list(robot.joint_names)
+    if list(term.target_names) != names:
+        raise ValueError("Unexpected action order")
+    q0 = robot.data.default_joint_pos[0].detach()
+    scale = (
+        term._scale[0]
+        if torch.is_tensor(term._scale)
+        else torch.full_like(q0, term._scale)
+    )
+    lib = trainer.lib
+    with torch.no_grad():
+        frames = torch.arange(lib.num_frames, device=trainer.device)
+        goals = lib.goal_window(frames, 10)
+        obs = torch.linspace(-0.4, 0.4, 930, device=trainer.device)[None]
+        anchor = torch.tensor([[1.0, 0.0, 0.0, 1.0, 0.0, 0.0]], device=trainer.device)
+        result = trainer.policy(obs, torch.cat([goals[:1], anchor], dim=-1))
+        values = {
+            **trainer.policy.state_dict(),
+            "q0": q0,
+            "action_scale": scale,
+            "goals": goals,
+            "test_obs": obs,
+            "test_action": result,
+        }
+        arrays = {k: t.detach().cpu().numpy() for k, t in values.items()}
+    with np.load(run / "clips" / (info["name"] + ".npz"), allow_pickle=False) as clip:
+        if names != clip["joint_names"].tolist():
+            raise ValueError("Incompatible specialist joint order")
+        arrays["torso"] = clip["body_quat_w"][
+            :, clip["body_names"].tolist().index("torso_link")
+        ]
+    if not all(np.isfinite(v).all() for v in arrays.values()):
+        raise FloatingPointError("Invalid actor snapshot")
+    temp = run / "actor.tmp"
+    with temp.open("wb") as file:
+        np.savez(
+            file,
+            **arrays,
+            joints=names,
+            iteration=trainer.iteration,
+            reference=json.dumps(info),
+        )
+    os.replace(temp, run / "actor.npz")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("skill", choices=SKILLS)
+    p.add_argument("--tempo", type=float, default=1.30)
+    p.add_argument("--workers", type=int, default=1024)
+    p.add_argument("--steps", type=int, default=STEPS)
+    p.add_argument("--interval", type=int, default=1000)
+    p.add_argument("--hours", type=float, default=24.0)
+    p.add_argument("--entry", action="store_true")
+    p.add_argument(
+        "--eager", action="store_true", help="Disable Torch compilation for diagnostics"
+    )
+    args = p.parse_args()
+    train(**vars(args))
