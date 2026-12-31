@@ -31,15 +31,15 @@ Selection requires six pad and unloaded passes plus stable returns against a sec
 | Experiment | Training steps saved | Tested step | Passes | Upright | Selected step | N·s per attempt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | left_punch (retired) | 1000 | 1000 | 0 | 0 |  |  |
-| right_punch | 5000 | 5000 | 0 | 0 |  |  |
+| right_punch | 9000 | 9000 | 0 | 6 |  |  |
 | right_kick (retired) |  |  |  |  |  |  |
 | entry_left_punch (retired) | 1500 | 1500 | 0 | 0 |  |  |
-| impact_left_punch | 2000 | 2000 | 0 | 0 |  |  |
-| assisted_left_punch | 2000 | 1500 | 6 | 6 | 1500 | 1.52 |
-| impact_right_punch | 2500 | 2000 | 0 | 0 |  |  |
-| assisted_right_punch | 2500 | 2000 | 6 | 6 | 2000 | 0.71 |
-| impact_right_kick | 2000 | 2000 | 0 | 0 |  |  |
-| assisted_right_kick | 2000 | 2000 | 6 | 6 | 1000 | 5.59 |
+| impact_left_punch | 9000 | 8500 | 0 | 0 |  |  |
+| assisted_left_punch | 9000 | 8000 | 6 | 6 | 3000 | 1.87 |
+| impact_right_punch | 9500 | 9500 | 0 | 1 |  |  |
+| assisted_right_punch | 9500 | 9500 | 6 | 6 | 2000 | 0.71 |
+| impact_right_kick | 9000 | 9000 | 0 | 0 |  |  |
+| assisted_right_kick | 9000 | 8500 | 6 | 6 | 5000 | 7.15 |
 
 ## GigaBrain timing tests
 
@@ -58,10 +58,10 @@ Medians include successful pad trials only. Time starts at the skill request.
 
 Development uses 14 fixed bouts at each checkpoint. The score counts each draw as half a win. Training bouts include self play and use separate seeds.
 
-**selector**  464 training bouts. Development score 92.9% at step 25. Per bout the policy delivered 3.92 N·s and received 3.03 N·s. Its 28 hits in 56 attempts averaged 0.98 N·s per attempt. The policy chose 56 × left punch. A fixed move can reproduce this behavior on these starts.
+**selector**  2,128 training bouts. Development score 92.9% at step 125. Per bout the policy delivered 3.92 N·s and received 3.03 N·s. Its 28 hits in 56 attempts averaged 0.98 N·s per attempt. The policy chose 56 × left punch. A fixed move can reproduce this behavior on these starts.
 
-**tempo_selector**  3,504 training bouts. Development score 78.6% at step 200. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
+**tempo_selector**  5,296 training bouts. Development score 78.6% at step 325. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
 
-**impact_selector**  608 training bouts. Development score 75.0% at step 25. Per bout the policy delivered 2.07 N·s and received 0.66 N·s. Its 12 hits in 84 attempts averaged 0.34 N·s per attempt. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
+**impact_selector**  2,656 training bouts. Development score 75.0% at step 150. Per bout the policy delivered 2.07 N·s and received 0.66 N·s. Its 12 hits in 84 attempts averaged 0.34 N·s per attempt. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
 
-**mirror_selector**  224 training bouts. Development score 39.3% at step 1. Per bout the policy delivered 2.69 N·s and received 2.94 N·s. Its 10 hits in 70 attempts averaged 0.54 N·s per attempt. The policy chose 56 × right punch, 14 × right kick.
+**mirror_selector**  1,312 training bouts. Development score 7.1% at step 75. Per bout the policy delivered 0.00 N·s and received 10.44 N·s. Its 0 hits in 0 attempts averaged 0.00 N·s per attempt. The policy chose 1050 × hold. A fixed move can reproduce this behavior on these starts.
