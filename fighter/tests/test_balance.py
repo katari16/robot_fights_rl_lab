@@ -99,6 +99,23 @@ class PhysicalContactTests(unittest.TestCase):
 
 
 class LearningTests(unittest.TestCase):
+    def test_bad_training_pair_is_replaced_together_and_retries_are_bounded(self):
+        task = balance.tasks(12, ZERO, 16)[1][0]
+        case, pair, flip = task
+        with patch.object(
+            balance, "play", side_effect=[FloatingPointError(), [1, 2]]
+        ) as play:
+            self.assertEqual(balance.training_pair(task), ([1, 2], 1))
+            retry, params, order = play.call_args.args[0]
+            self.assertIs(params, pair)
+            self.assertEqual(order, flip)
+            self.assertEqual(retry.seed, case.seed + 256)
+            self.assertEqual((retry.skill, retry.mode), (case.skill, case.mode))
+        with patch.object(balance, "play", side_effect=FloatingPointError()) as play:
+            with self.assertRaises(FloatingPointError):
+                balance.training_pair(task)
+            self.assertEqual(play.call_count, 3)
+
     def test_disjoint_cases_and_paired_perturbations(self):
         noise, jobs = balance.tasks(12, ZERO, 16)
         self.assertEqual(len(jobs), len(noise))

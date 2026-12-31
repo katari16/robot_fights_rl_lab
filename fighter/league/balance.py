@@ -38,6 +38,25 @@ def play(task):
     return values[::-1] if flip else values
 
 
+def training_pair(task):
+    """Replace a numerically invalid pair together. Evaluations remain strict."""
+    case, pair, flip = task
+    for attempt in range(3):
+        trial = (
+            case
+            if not attempt
+            else scenario(
+                case.seed + 256 * attempt, case.skill, case.direction, mode=case.mode
+            )
+        )
+        try:
+            return play((trial, pair, flip)), attempt
+        except FloatingPointError:
+            print("Discarding invalid training pair", asdict(trial), flush=True)
+            if attempt == 2:
+                raise
+
+
 def tasks(step, center, population):
     # Antithetic policy search. Both copies see the same load and motor delays.
     rng = np.random.default_rng(TRAIN + step)
@@ -270,6 +289,7 @@ def train(workers=16, population=16, batches=None):
                 raise ValueError("Balance experiment or population changed")
             step, active, best = row["step"], row["active_seconds"], row["best"]
             weights, momentum = np.array(row["weights"]), np.array(row["momentum"])
+        discarded = row.get("discarded_pairs", 0) if step else 0
         end = step + batches if batches is not None else None
         _world = BalanceWorld()
         print("Balance training from batch", step, flush=True)
@@ -287,7 +307,11 @@ def train(workers=16, population=16, batches=None):
                     return
                 start = time.monotonic()
                 noise, jobs = tasks(step, weights, population)
-                rows = pool.map_async(play, jobs, chunksize=1).get(timeout=1200)
+                batch = pool.map_async(training_pair, jobs, chunksize=1).get(
+                    timeout=1200
+                )
+                rows = [r for r, _ in batch]
+                discarded += sum(n for _, n in batch)
                 weights, momentum = update(weights, momentum, noise, rows, step)
                 step += 1
                 active += time.monotonic() - start
@@ -306,6 +330,7 @@ def train(workers=16, population=16, batches=None):
                     step, weights, momentum, best, active, population, spec
                 )
                 row["recent"] = summarize([r for pair in rows for r in pair])
+                row["discarded_pairs"] = discarded
                 write_json(status, row)
                 print(step, row["trials"], "trials", row["recent"], flush=True)
 
