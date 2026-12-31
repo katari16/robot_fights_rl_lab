@@ -1,12 +1,16 @@
 # Robot fights RL lab
 
-[Native G1 training](docs/native5.md) · [Physical experiment diary](docs/experiments/fighter/native5/index.html) · [First rollout](docs/experiments/fighter/native5/random.mp4)
+[Shared policy training](docs/native5.md#shared-policy-boxing) · [Experiment diary](docs/experiments/fighter/native5/index.html) · [Measured checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/selfplay_clean)
 
-[![Matched right punch from 0.65 m, standing and after a short step](docs/experiments/fighter/native5/approach_repeat.jpg)](docs/experiments/fighter/native5/approach_repeat.mp4)
+[![Red and blue G1s boxing under the same policy](docs/experiments/fighter/native5/selfplay_clean_16.jpg)](docs/experiments/fighter/native5/selfplay_clean_16.mp4)
 
-[Watch the footwork test](docs/experiments/fighter/native5/approach_repeat.mp4). From 0.65 m, the red G1 missed all 16 right punches against a guard when it stayed in place. A short step brought it within reach on all 16 attempts. This clip shows a controlled skill test.
+[Watch the full round](docs/experiments/fighter/native5/selfplay_clean_16.mp4) · [Watch the final checkpoint](docs/experiments/fighter/native5/selfplay_clean_32.mp4) · [Review the hand and footwork test](docs/experiments/fighter/native5/approach_repeat.mp4)
 
-Two G1s run under GigaBrain control in each of 512 MuJoCo Warp arenas. In [matched trials](docs/native5.md#supermimic-punches), SuperMimic corrections increased mean forward impulse by 26% on the [left punch](docs/experiments/fighter/native5/left_punch.mp4) and 37% on the [right punch](docs/experiments/fighter/native5/right_punch.mp4). Both returned to a stable stance in all 96 trials per arm.
+Both simulated G1s use the same PufferLib 5 policy. Each sees the fight from its own position and samples a move independently. In the first video, red starts 11 punches and blue starts seven. Three legal contacts transfer enough forward impulse to score. Red wins 2 to 1.
+
+After 3,328 self play rounds, the final sampled policy won 23, lost 17 and drew eight against fixed opponents. Both robots attacked repeatedly in all 16 sampled matches against themselves. Always choosing the most likely move still left both robots guarding outside reach in some rounds. The [training notes](docs/native5.md#shared-policy-boxing) show the decisions, complete results and limitations.
+
+The earlier scripted benchmark runs two G1s under GigaBrain control in each of 512 MuJoCo Warp arenas. In [matched trials](docs/native5.md#supermimic-punches), SuperMimic corrections increased mean forward impulse by 26% on the [left punch](docs/experiments/fighter/native5/left_punch.mp4) and 37% on the [right punch](docs/experiments/fighter/native5/right_punch.mp4). Both returned to a stable stance in all 96 trials per arm.
 
 The [first PufferLib 5 policy](docs/experiments/fighter/native5/baseline_step_000016.mp4) never attacked in 128 short tests. A [higher learning rate](docs/experiments/fighter/native5/rate_step_000016.mp4) led to 143 strike attempts and three wins. A fixed right jab still wins more often. The older playable policy remains available below.
 

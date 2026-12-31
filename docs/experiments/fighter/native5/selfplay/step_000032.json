@@ -1,0 +1,552 @@
+{
+  "checkpoint": "step_000032.npz",
+  "sha256": "9b06756561d5737d5d92183c9efae3e391a64e3de1f2de49af12e58fe34dab19",
+  "schema": "guard_v3",
+  "ticks": 600,
+  "panel": "boxing_dev_v1",
+  "referee": "legal_touch",
+  "punch_adapters": [
+    "7b683ac6a2dd139a478edb3cdee42407e0323394d001cbb6a8f243e9323a2e21",
+    "ac376e6fe62d5085c0ca360e0de917eda2fe8c8cfdd19abd03f2d0066bb68a04"
+  ],
+  "footwork": "range_step_v1",
+  "seed_groups": 8,
+  "lines": [
+    [
+      "sample",
+      "sample"
+    ],
+    [
+      "greedy",
+      "greedy"
+    ],
+    [
+      "sample",
+      "left"
+    ],
+    [
+      "sample",
+      "right"
+    ],
+    [
+      "sample",
+      "double"
+    ],
+    [
+      "greedy",
+      "left"
+    ],
+    [
+      "greedy",
+      "right"
+    ],
+    [
+      "greedy",
+      "double"
+    ],
+    [
+      "left",
+      "left"
+    ],
+    [
+      "left",
+      "right"
+    ],
+    [
+      "left",
+      "double"
+    ],
+    [
+      "right",
+      "left"
+    ],
+    [
+      "right",
+      "right"
+    ],
+    [
+      "right",
+      "double"
+    ],
+    [
+      "double",
+      "left"
+    ],
+    [
+      "double",
+      "right"
+    ],
+    [
+      "double",
+      "double"
+    ]
+  ],
+  "mirrors": {
+    "sample": {
+      "bouts": 16,
+      "wins": 8,
+      "losses": 5,
+      "draws": 3,
+      "match_score": 0.59375,
+      "points": [
+        2.125,
+        2.0625
+      ],
+      "attempts": [
+        6.5625,
+        6.6875
+      ],
+      "impulse_ns": [
+        5.465316421352327,
+        6.57845372473821
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 16,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.6663367748260498
+    },
+    "greedy": {
+      "bouts": 16,
+      "wins": 1,
+      "losses": 1,
+      "draws": 14,
+      "match_score": 0.5,
+      "points": [
+        0.9375,
+        1.0
+      ],
+      "attempts": [
+        3.5,
+        3.5
+      ],
+      "impulse_ns": [
+        1.7755354642868042,
+        1.9705220758914948
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 6,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.666577160358429
+    }
+  },
+  "controls": {
+    "sample": {
+      "bouts": 48,
+      "wins": 20,
+      "losses": 22,
+      "draws": 6,
+      "match_score": 0.4791666666666667,
+      "points": [
+        1.5416666666666667,
+        1.875
+      ],
+      "attempts": [
+        6.9375,
+        9.854166666666666
+      ],
+      "impulse_ns": [
+        4.143585062896212,
+        5.277351651340723
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 48,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.666669487953186
+    },
+    "greedy": {
+      "bouts": 48,
+      "wins": 21,
+      "losses": 9,
+      "draws": 18,
+      "match_score": 0.625,
+      "points": [
+        1.8125,
+        1.0208333333333333
+      ],
+      "attempts": [
+        10.958333333333334,
+        8.666666666666666
+      ],
+      "impulse_ns": [
+        5.041907486816247,
+        2.554101137444377
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 48,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.666724681854248
+    },
+    "left": {
+      "bouts": 48,
+      "wins": 7,
+      "losses": 21,
+      "draws": 20,
+      "match_score": 0.35416666666666663,
+      "points": [
+        0.9583333333333334,
+        1.625
+      ],
+      "attempts": [
+        10.229166666666666,
+        10.104166666666666
+      ],
+      "impulse_ns": [
+        2.225166736791531,
+        4.159093372523785
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 48,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.6666797399520874
+    },
+    "right": {
+      "bouts": 48,
+      "wins": 20,
+      "losses": 8,
+      "draws": 20,
+      "match_score": 0.625,
+      "points": [
+        2.125,
+        1.625
+      ],
+      "attempts": [
+        9.104166666666666,
+        10.104166666666666
+      ],
+      "impulse_ns": [
+        5.6901828696330385,
+        3.7624303040405116
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 48,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.666839063167572
+    },
+    "double": {
+      "bouts": 48,
+      "wins": 14,
+      "losses": 13,
+      "draws": 21,
+      "match_score": 0.5104166666666666,
+      "points": [
+        1.8958333333333333,
+        1.4375
+      ],
+      "attempts": [
+        10.520833333333334,
+        10.0625
+      ],
+      "impulse_ns": [
+        3.771538676073154,
+        2.6142537631094456
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 48,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.666748583316803
+    }
+  },
+  "examples": {
+    "sample": {
+      "world": 0,
+      "seed": 7093686,
+      "score": [
+        2,
+        1
+      ],
+      "left": [
+        2,
+        3
+      ],
+      "right": [
+        4,
+        4
+      ],
+      "ticks": 600
+    },
+    "greedy": {
+      "world": 2,
+      "seed": 7093686,
+      "score": [
+        0,
+        0
+      ],
+      "left": [
+        0,
+        0
+      ],
+      "right": [
+        0,
+        0
+      ],
+      "ticks": 600
+    }
+  },
+  "actions": {
+    "sample": [
+      28310,
+      0,
+      70,
+      1,
+      0,
+      0,
+      7,
+      33,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      62,
+      0,
+      0,
+      89,
+      0,
+      0,
+      0,
+      94,
+      0,
+      0,
+      0,
+      134
+    ],
+    "greedy": [
+      28337,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      271,
+      0,
+      0,
+      0,
+      192
+    ],
+    "left": [
+      28230,
+      0,
+      52,
+      0,
+      0,
+      0,
+      8,
+      19,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      491,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "right": [
+      28267,
+      0,
+      68,
+      0,
+      0,
+      0,
+      4,
+      24,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      437,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "double": [
+      28464,
+      0,
+      46,
+      0,
+      0,
+      0,
+      1,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      273,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "paired": {
+    "sample": {
+      "left": {
+        "delta": 0.125,
+        "interval95": [
+          -0.020833333333333336,
+          0.26041666666666663
+        ]
+      },
+      "right": {
+        "delta": -0.14583333333333331,
+        "interval95": [
+          -0.35416666666666663,
+          0.09374999999999999
+        ]
+      },
+      "double": {
+        "delta": -0.031249999999999993,
+        "interval95": [
+          -0.16666666666666666,
+          0.09375
+        ]
+      }
+    },
+    "greedy": {
+      "left": {
+        "delta": 0.2708333333333333,
+        "interval95": [
+          0.125,
+          0.38567708333332956
+        ]
+      },
+      "right": {
+        "delta": 0.0,
+        "interval95": [
+          -0.20833333333333331,
+          0.2708333333333333
+        ]
+      },
+      "double": {
+        "delta": 0.11458333333333334,
+        "interval95": [
+          -0.020833333333333336,
+          0.25
+        ]
+      }
+    }
+  }
+}

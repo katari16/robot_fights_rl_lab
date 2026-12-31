@@ -2,28 +2,101 @@
 
 [Experiment diary](experiments/fighter/native5/index.html) · [Initial rollout](experiments/fighter/native5/random.mp4) · [Previous league](state_league.md) · [Contact specialists](g1_specialists.md)
 
-Can a state policy learn to time an attack and return to range? Compare a frozen player with three simple policies that always request the same strike. Give all four players the same starts, delay draws, opponents and clock. The script used during training is only one of those opponents.
+## Shared policy boxing
+
+[Watch update 16](experiments/fighter/native5/selfplay_clean_16.mp4) · [Watch update 32](experiments/fighter/native5/selfplay_clean_32.mp4) · [Download the inference checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/2bb1cf9af5641a69b303beea7f840d0577472b9c/selfplay_clean)
+
+The old front page showed one punch because the test ended after a single skill. The planner also had a timing problem. The original references occupied 2.66 and 3.06 seconds, including long stretches with the arms down. The first scripted benchmark taught the greedy agent to guard and step without attacking.
+
+Both G1s now start in guard, settle for one second and box for 12 seconds. The [scheduler](../fighter/planner/boxing.py) keeps the original timing through extension and retraction, blends back to guard and releases the next decision after 0.90 s on the left or 1.00 s on the right. The policy can choose either hand, a committed left then right combination, footwork or guard. Each hand has to earn its own point. This experiment isolates boxing. Kicks remain in the earlier benchmark.
 
 ```mermaid
 flowchart TD
-    G[Two mode 15 G1s in the RSL arena] --> O[223 measured state features and 33 legal action flags]
-    O --> P[PufferLib 5 MinGRU at 50 Hz]
-    O --> D[Scripted opponent]
-    P --> S[Shared skill scheduler]
-    D --> S
-    S --> W[Frozen GigaBrain control and separate attention caches]
-    W --> M[Delayed AGILE motors at 500 Hz]
-    W --> A[Optional SuperMimic correction for the active arm]
-    A --> M
-    M --> G
-    G --> R[Legal contacts and confirmed falls]
-    R --> B[GPU rollouts and native PPO with Muon]
+    G[Two G1s in one MuJoCo Warp arena] --> R[Red state and legal moves]
+    G --> B[Blue state and legal moves]
+    R --> P[One PufferLib 5 MinGRU with separate memory per G1]
     B --> P
-    B --> C[Frozen checkpoints]
-    C --> E[Paired development bouts and measured replays]
+    P --> S[Independent commands and recovery at 50 Hz]
+    S --> W[Frozen GigaBrain control and SuperMimic arm corrections]
+    W --> M[Delayed AGILE motors and contacts at 500 Hz]
+    M --> G
+    M --> F[Referee checks the hand, target and forward impulse]
+    F --> L[Native PPO and Muon update from both players]
+    L --> P
+    P --> E[Frozen policy against itself and three fixed opponents]
 ```
 
-## First result
+One training run uses 256 arenas, 512 player observations per tick and 32 updates of 256 ticks. Each robot sees 223 state features from its own position and a mask over 33 possible commands. Nine commands are available in boxing. Both players use the same weights throughout a rollout. Each has a separate recurrent state, action sample and GigaBrain history. The left then right combination is one decision and two recorded punch starts.
+
+The first [touch run](experiments/fighter/native5/selfplay/progress.jsonl) counted an active glove crossing 10 N on a legal body target. In [one round](experiments/fighter/native5/selfplay_4.mp4), a touch scored even though the net forward impulse was negative. We kept that run and changed the referee. The glove must now transfer at least 1 N·s toward the opponent over the full 100 ms after first contact. The rule discards incomplete windows at the bell. It is an experimental scoring choice for simulation.
+
+Each policy receives 0.15 times the change in its point margin, plus 0.6 for a win or minus 0.6 for a loss. A confirmed fall or ring exit takes priority over points. Draws have zero terminal reward. Neither starting a punch nor holding contact earns a point.
+
+### Results against fixed opponents
+
+The [impulse run](experiments/fighter/native5/selfplay_clean/progress.jsonl) finished 3,328 complete rounds, 789 draws and no falls or ring exits. Its 4,194,304 player transitions took 779 measured seconds. Both players contribute training samples, so this corresponds to 2,097,152 arena steps. The number of wins by red against blue only describes the split between seats.
+
+We froze the policy and tested each decision method against a repeated left jab, right jab and combination. Each opponent can turn and approach. The 48 bouts use eight development starts in both seats against all three opponents. Each draw counts as half a win for match score. The last two columns come from 16 separate bouts against the same checkpoint.
+
+| Update | Decision method | Wins | Losses | Draws | Match score | Both threw at least two | Mean punches combined |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [0](experiments/fighter/native5/selfplay_clean/step_000000.json) | Sampled | 22 | 23 | 3 | 49.0% | 16/16 | 11.13 |
+| [16](experiments/fighter/native5/selfplay_clean/step_000016.json) | Sampled | 19 | 21 | 8 | 47.9% | 16/16 | 13.63 |
+| [32](experiments/fighter/native5/selfplay_clean/step_000032.json) | Sampled | 23 | 17 | 8 | 56.3% | 16/16 | 14.81 |
+| 0 | Greedy | 0 | 30 | 18 | 18.8% | 0/16 | 0.00 |
+| 16 | Greedy | 23 | 7 | 18 | 66.7% | 6/16 | 7.00 |
+| 32 | Greedy | 20 | 5 | 23 | 65.6% | 6/16 | 7.00 |
+
+Sampling already produced exchanges before training. The final sampled policy scored 56.25% against 55.21% for the strongest fixed control. The paired 95% interval for that difference runs from −13.5 to +16.7 percentage points. There is no clear winner yet. Greedy selection performed better against scripts, but two greedy players repeatedly guarded from outside reach in five of eight starting positions.
+
+Each video is one continuous physics trace closest to the median total score for its checkpoint. The first video shows update 16 because both robots scored. Red started 11 punches and blue seven. Their cumulative signed forward impulses were 6.67 and 5.71 N·s. The [action log](experiments/fighter/native5/selfplay_clean/step_000016.npz) counts both hands. The [replay](experiments/fighter/native5/selfplay_clean/step_000016_sample.npz) contains measured poses, points, active skills and impulse at 50 Hz. Update 32 finished 2 to 0 with nine and six punches.
+
+### Right hand and approach
+
+The [first](experiments/fighter/native5/guard1.json) and [second](experiments/fighter/native5/guard2.json) stances blocked every left jab. The [third](experiments/fighter/native5/boxing_check.json) let both hands score. All 48 combinations recovered. Mirroring the [entire left reference](experiments/fighter/native5/boxing_mirror.json) cut mean right impulse from 0.44 to 0.12 N·s in the stationary test. We rejected that variant.
+
+We then [refitted](../fighter/planner/guard_fit.py) the phase and bounded output correction of the existing SuperMimic actor from guard. Four generations of 24 settings used 12 starts each. We compared the selected correction with the original on [144 new paired starts](experiments/fighter/native5/guard_fit.json), varying distance, angle, motor delay and defence. Both versions passed all recovery checks. Clean hits increased from 63 to 76. The paired 95% interval for the increase was 4.9 to 13.9 percentage points. Mean forward impulse changed from 2.19 to 2.23 N·s, with an interval of −0.08 to +0.16 N·s for the change. The improvement in accuracy is clearer than the change in impulse.
+
+The [fixed stance retest](experiments/fighter/native5/boxing_fitted.json) recorded 16 right touches in 48 starts, up from 12, and 0.91 N·s per attempt. It uses three set distances without angle variation. The wider paired screen above is the better estimate for varied starts. The refitted policy and the approach experiment are separate follow ups. Neither change is present in the two videos above.
+
+The approach experiment credits a robot once per round for moving at least 4 cm along its starting line toward its opponent and reaching 0.68 m while upright. Both must start more than 0.72 m apart. This adds 0.06 during training only. The referee, frozen tests and match results stay the same.
+
+### Run a bout
+
+Follow [Reproduce](#reproduce) through the physics checks and [fetch the actor](#reproduce-the-punch-comparisons) through its digest check. The original scripted training and adapter search are optional. To evaluate the saved boxing policy from the repository root, run the following in Bash.
+
+```bash
+py=fighter/.venv/bin/python
+s=fighter/output/planner
+ref=2bb1cf9af5641a69b303beea7f840d0577472b9c
+mkdir -p "$s/export"
+git fetch origin native5-results
+for suffix in npz json; do
+  git show "$ref:selfplay_clean/step_000016.$suffix" > "$s/export/step_000016.$suffix"
+done
+$py -m fighter.planner.box_check
+$py -m fighter.planner.spar --out "$s/dev_export" "$s/export/step_000016.npz"
+MUJOCO_GL=egl $py -m fighter.planner.spar_video "$s/dev_export/step_000016.json" --out "$s/export.mp4"
+```
+
+To replay the exact recorded bout without resimulating, use the saved trace and matching export. A fresh GPU run can vary slightly even with the same opening.
+
+```bash
+D=docs/experiments/fighter/native5
+MUJOCO_GL=egl $py -m fighter.planner.spar_video "$D/selfplay_clean/step_000016.json" --checkpoint "$s/export/step_000016.npz" --out "$s/recorded.mp4"
+```
+
+To train from scratch, the supervisor resumes an existing run, checks resource limits, evaluates updates 0, 16 and 32, then renders a full round. Use a fresh output directory for a fresh experiment. The example uses a three hour local deadline. Create `fighter/output/planner/STOP` to stop the queues.
+
+```bash
+export MUJOCO_GL=egl
+$py -m fighter.planner.supervise --queue selfplay_clean --until "$(($(date +%s) + 10800))"
+$py -m fighter.planner.report
+```
+
+The `selfplay` queue uses the original touch rule. The `selfplay_entry` queue changes only the training reward relative to `selfplay_clean`. For `selfplay_fitted`, run `$py -m fighter.planner.box_check --fitted` first. The published correction is checked against the actor reports and the independent trials. To repeat the search without replacing it, run `$py -m fighter.planner.guard_fit`.
+
+## First scripted benchmark
 
 [Initial policy](experiments/fighter/native5/baseline_step_000000.mp4) · [Update 16](experiments/fighter/native5/baseline_step_000016.mp4) · [Configuration](experiments/fighter/native5/baseline.json) · [Training log](experiments/fighter/native5/baseline.jsonl)
 
@@ -161,7 +234,7 @@ The [build](../fighter/planner/build.py) verifies the upstream digests. The old 
 
 [Archived inference weights](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/baseline) are paired with the measured report and digests. The [publisher](../fighter/planner/publish.py) verifies the training checkpoint against its evaluation, then exports only inference weights and compatibility metadata to a separate results branch. Use a fresh output directory when evaluating an export.
 
-## Physical contract
+## Scripted benchmark contract
 
 One learner step is one arena at 50 Hz. The other G1 is scripted. Each 20 ms command advances ten 2 ms substeps. The 200 Hz comparison uses four 5 ms substeps. The policy gains and limits stay fixed. Group delays of 0, 5, 10, 15 and 20 ms become 0, 6, 10, 16 and 20 ms by rounding up. The arms retain zero delay. The 100 ms impulse window spans 50 or 20 substeps respectively.
 

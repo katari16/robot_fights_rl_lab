@@ -116,6 +116,97 @@ def videos(store=STORE):
                 target.replace(output)
 
 
+def boxing_results(store, output):
+    """Report each referee separately. A mirrored outcome is an activity check."""
+    panels = []
+    videos = []
+    for key, title in (
+        ("selfplay", "Legal touch"),
+        ("selfplay_clean", "Forward impulse"),
+        ("selfplay_fitted", "Refitted right jab"),
+        ("selfplay_entry", "First approach"),
+    ):
+        rows = rollouts(store / key)
+        if not rows:
+            continue
+        training = [
+            sum(int(r["outcome"][label]) for r in rows)
+            for label in ("wins", "losses", "draws", "own_losses", "other_losses")
+        ]
+        rounds = sum(training[:3])
+        panels.append(
+            f"<h3>{title}</h3><p>Update {rows[-1]['epoch']} · {rows[-1]['steps']:,} player transitions · {rounds:,} training rounds · {training[2]:,} draws · {sum(training[3:]):,} falls or exits</p>"
+        )
+        measurements = sorted((store / ("dev_" + key)).glob("step_*.json"))
+        if not measurements:
+            continue
+        panels.append(
+            "<div><table><tr><th>Update</th><th>Choices</th><th>Both repeat</th><th>Punches per bout</th><th>Wins / losses / draws</th><th>Match score</th><th>Best fixed</th></tr>"
+        )
+        for path in measurements:
+            panel = json.loads(path.read_text())
+            if panel["panel"] != "boxing_dev_v1":
+                raise ValueError("Mixed evaluation panels")
+            step = int(path.stem[5:])
+            fixed = max(
+                panel["controls"][hand]["match_score"]
+                for hand in ("left", "right", "double")
+            )
+            stem = f"{key}_{step}"
+            video = output.parent / (stem + ".mp4")
+            if video.is_file() and video.with_suffix(".jpg").is_file():
+                videos.append((title, step, stem, panel["examples"]["sample"]))
+            for mode, label in (("sample", "Sampled"), ("greedy", "Greedy")):
+                mirror = panel["mirrors"][mode]
+                rival = panel["controls"][mode]
+                panels.append(
+                    f"<tr><td>{step}</td><td>{label}</td><td>{mirror['both_repeat']} / {mirror['bouts']}</td>"
+                    f"<td>{sum(mirror['attempts']):.2f}</td><td>{rival['wins']} / {rival['losses']} / {rival['draws']}</td>"
+                    f"<td>{rival['match_score']:.1%}</td><td>{fixed:.1%}</td></tr>"
+                )
+        panels.append("</table></div>")
+    if not panels:
+        return ""
+    intro = [
+        "<h2>Shared policy boxing</h2><p>One recurrent policy learns from both G1s. Each robot has its own view, memory and action sample. A left or right jab returns to guard. A combination commits to both hands. The match result and point difference drive learning.</p>"
+    ]
+    if videos:
+        title, step, stem, ex = next(
+            (v for v in videos if v[2] == "selfplay_clean_16"), videos[-1]
+        )
+        punches = [a + b for a, b in zip(ex["left"], ex["right"], strict=True)]
+        intro.append(
+            f'<video controls muted playsinline preload="metadata" poster="{stem}.jpg" src="{stem}.mp4"></video>'
+            f"<p>{title} · Update {step} · {ex['ticks'] / 50:g} seconds at real speed. Red threw {punches[0]} punches and blue threw {punches[1]}. Final score {ex['score'][0]} to {ex['score'][1]}. This sampled bout is closest to the median total score for its checkpoint.</p>"
+        )
+        links = [
+            f'<a href="{name}.mp4">{label}, update {i}</a>'
+            for label, i, name, _ in videos
+            if name != stem
+        ]
+        if links:
+            intro.append(
+                "<p>Other rounds &nbsp; " + " &nbsp; · &nbsp; ".join(links) + "</p>"
+            )
+    intro.append(
+        "<p>The first rule credited a touch even when the net forward impulse was negative. The second requires at least 1 N·s over 100 ms. Scores across the two rules measure different things.</p>"
+        "<p>In self play, both repeat when each robot starts at least two punches. Punches per bout counts both robots. Wins, losses and draws come from 48 separate bouts against three fixed opponents. Draws count half. Eight seeds are too few to establish a small advantage.</p>"
+    )
+    fit = output.parent / "guard_fit.json"
+    if not fit.is_file():
+        fit = store / "guard_fit/paired.json"
+    if fit.is_file():
+        result = json.loads(fit.read_text())
+        base, tuned = result["groups"]
+        low, high = result["interval95"]["impulse_ns"]
+        panels.append(
+            f"<h3>Right jab from guard</h3><p>Across {base['n']} paired starts, the new correction landed {tuned['hits']} clean punches. The original landed {base['hits']}. "
+            f"Mean signed impulse changed from {base['impulse_ns']:.2f} to {tuned['impulse_ns']:.2f} N·s. "
+            f"The 95% interval for the change spans {low:+.2f} to {high:+.2f} N·s. The evidence supports improved accuracy. An increase in impulse remains uncertain.</p>"
+        )
+    return "".join(intro + panels)
+
+
 def render(store=STORE, output=None):
     output = output or store / "index.html"
     parts = [
@@ -132,9 +223,10 @@ def render(store=STORE, output=None):
     </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 31 December 2026</small><h1>G1 physical training</h1>
     <p>Can a recurrent policy beat repeated strikes? Both G1s use frozen GigaBrain control in the same MuJoCo Warp arena. Native PufferLib 5 selects commands at 50 Hz. Each decision advances ten physics steps.</p>"""
     ]
+    parts.append(boxing_results(store, output))
     if (output.parent / "random.mp4").exists():
         parts.append(
-            '<video controls muted playsinline preload="metadata" src="random.mp4"></video><p>Arena zero during the first rollout. The untrained policy samples actions. Neither G1 scores in these 10.24 seconds.</p>'
+            '<h2>Initial scripted benchmark</h2><video controls muted playsinline preload="metadata" src="random.mp4"></video><p>Arena zero during the first rollout. The untrained policy samples actions. Neither G1 scores in these 10.24 seconds.</p>'
         )
     if (store / "mirrored/right_punch/paired.json").exists():
         parts.append(
