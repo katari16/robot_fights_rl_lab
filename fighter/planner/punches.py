@@ -38,6 +38,7 @@ class Punch:
             raise ValueError(
                 "Punch lacks stable paired improvement in peak and impulse"
             )
+        self.candidates = None
         self.skill = CLIPS.index(name)
         self.n = 2 * arena.n
         self.length = int(arena.tracker.length[self.skill])
@@ -76,9 +77,18 @@ class Punch:
         active = (tr.skill == self.skill) & (tr.frame > 0) & (tr.frame <= self.length)
         t = (tr.frame - 1).clamp(0, self.length - 1)
         torso = self.torso[:, self.ids].reshape(self.n, 3, 3)
-        delta = actor.step(arena.q, arena.v, torso, self.frame[t], active & (t == 0))
+        if self.candidates is None:
+            frame, bias, blend = self.frame[t], self.bias[t], self.blend[t, None]
+        else:
+            group, frames, biases, blends = self.candidates
+            frame, bias, blend = (
+                frames[group, t],
+                biases[group, t],
+                blends[group, t, None],
+            )
+        delta = actor.step(arena.q, arena.v, torso, frame, active & (t == 0))
         correction = delta[:, actor.limb] / self.limit
-        correction[:, :4] += self.bias[t]
+        correction[:, :4] += bias
         delta[:, actor.limb] = correction.clamp(-1, 1) * self.limit
-        proposed = actor.assist(arena.targets, delta, self.blend[t, None])
+        proposed = actor.assist(arena.targets, delta, blend)
         arena.targets.copy_(torch.where(active[:, None], proposed, arena.targets))

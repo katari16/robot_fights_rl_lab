@@ -54,7 +54,13 @@ def budget():
 
 
 def next_job(queue="reference"):
-    if queue in {"selfplay", "selfplay_low", "selfplay_clean"}:
+    if queue in {
+        "selfplay",
+        "selfplay_low",
+        "selfplay_clean",
+        "selfplay_fitted",
+        "selfplay_entry",
+    }:
         run = STORE / queue
         lr = "0.0003" if queue == "selfplay_low" else "0.001"
         if not (run / "step_000032.npz").exists():
@@ -73,7 +79,14 @@ def next_job(queue="reference"):
                     "--round-ticks",
                     "600",
                     "--self-play",
-                    *(["--clean"] if queue == "selfplay_clean" else []),
+                    *(
+                        ["--clean"]
+                        if queue
+                        in ("selfplay_clean", "selfplay_fitted", "selfplay_entry")
+                        else []
+                    ),
+                    *(["--fitted"] if queue == "selfplay_fitted" else []),
+                    *(["--entry-bonus"] if queue == "selfplay_entry" else []),
                     "--record",
                     "--learning-rate",
                     lr,
@@ -234,6 +247,8 @@ if __name__ == "__main__":
             "selfplay",
             "selfplay_low",
             "selfplay_clean",
+            "selfplay_fitted",
+            "selfplay_entry",
         ),
         default="reference",
     )

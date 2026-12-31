@@ -85,6 +85,10 @@ def train(args):
         "reward": "normalized_points_falls_v1",
         "opponent": "approach_v1",
     }
+    if args.entry_bonus and not args.clean:
+        raise ValueError("--entry-bonus requires --clean")
+    if args.fitted and not args.clean:
+        raise ValueError("--fitted requires --clean")
     if args.clean and not args.self_play:
         raise ValueError("--clean requires --self-play")
     players = 2 if args.self_play else 1
@@ -92,9 +96,12 @@ def train(args):
         from .boxing import (
             ACTIONS_BOX,
             CLEAN,
+            FIT,
+            FITTED,
             PUNCHES,
             VERSION,
             Boxing,
+            EntryBonus,
             checked_arena,
             opening,
         )
@@ -109,9 +116,9 @@ def train(args):
         args.range_step = True
         config.update(
             enabled=list(ACTIONS_BOX),
-            schema=VERSION,
+            schema=FITTED if args.fitted else VERSION,
             opponent="shared_self_play",
-            reward="match_margin_v1",
+            reward="match_entry_v1" if args.entry_bonus else "match_margin_v1",
             agents=2 * n,
         )
     if args.range_step:
@@ -119,7 +126,9 @@ def train(args):
     if args.punch:
         from .punches import contract
 
-        config["punch_adapters"] = contract(args.punch)
+        config["punch_adapters"] = contract(
+            (*args.punch, FIT) if args.fitted else args.punch
+        )
     if args.learning_rate != 0.0001:
         config["learning_rate"] = args.learning_rate
     if args.round_ticks != 6000:
@@ -131,7 +140,7 @@ def train(args):
     atomic_json(out / "config.json", config)
     t = Trainer(n * players, h, args.seed, args.epochs, args.learning_rate)
     if args.self_play:
-        a = checked_arena(n)
+        a = checked_arena(n, config["schema"])
         m = Boxing(a, round_ticks=args.round_ticks, clean=args.clean)
     else:
         a = Arena(n, punches=args.punch, range_step=args.range_step)
@@ -142,6 +151,7 @@ def train(args):
     else:
         t.save(out / "step_000000.npz")
     m.start(*(opening if args.self_play else initial)(n, args.seed + t.epoch))
+    entry = EntryBonus(a.q[:, :2], a.sides) if args.entry_bonus else None
     pool = Starts(m)
     print("start", config, "resume", t.epoch, machine(), flush=True)
     # Force graph compilation and JIT before starting the timer.
@@ -161,6 +171,7 @@ def train(args):
             points = torch.zeros(2, device="cuda")
             rew = torch.zeros(1, device="cuda")
             trace = []
+            bonus = torch.zeros((), device="cuda") if entry is not None else None
             for row in range(h):
                 obs, mask, dummy = m.observe()
                 # Adjacent GPU lanes are two independent recurrent players in one world.
@@ -175,6 +186,10 @@ def train(args):
                 decisions[row] = act
                 if args.self_play:
                     m.advance(act, mask)
+                    if entry is not None:
+                        b = entry.step(a.q[:, :2], a.upright(), m.terminal.bool())
+                        m.reward.add_(b)
+                        bonus.add_(b.sum())
                 else:
                     dummy[::2] = act
                     m.advance(dummy, mask)
@@ -236,6 +251,8 @@ def train(args):
                 **metrics,
                 **machine(),
             )
+            if entry is not None:
+                record["range_entries"] = round(bonus.item() / 0.06)
             log.write(json.dumps(record, allow_nan=False) + "\n")
             log.flush()
             atomic_json(out / "latest.json", record)
@@ -271,6 +288,16 @@ def main():
     parser.add_argument("--seed", type=int, default=419)
     parser.add_argument("--run", type=Path, default=STORE / "baseline")
     parser.add_argument("--self-play", action="store_true")
+    parser.add_argument(
+        "--entry-bonus",
+        action="store_true",
+        help="Credit a single measured approach per round during training",
+    )
+    parser.add_argument(
+        "--fitted",
+        action="store_true",
+        help="Use the guard-specific right hand correction",
+    )
     parser.add_argument(
         "--clean", action="store_true", help="Require 1 N s forward impulse over 100 ms"
     )

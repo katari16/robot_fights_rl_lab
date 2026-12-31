@@ -17,11 +17,45 @@ COMBO = 28
 JABS = (21, 24)
 ACTIONS_BOX = (0, 2, 3, 6, 7, *JABS, COMBO, 32)
 VERSION = "guard_v3"
+MIRRORED = "guard_v4_mirrored"
+FITTED = "guard_v5_refit"
+FIT = DATA / "guard_fit.json"
 CLEAN = "complete_impulse_1ns"
 TOUCH = "legal_touch"
 
 
-def prepare(tr, punches):
+def fitted_hand(punches):
+    import json
+
+    from .guard_fit import tables
+    from .punches import contract
+
+    refit = json.loads(FIT.read_text())
+    base, candidate = refit["groups"]
+    if (
+        refit["version"] != VERSION
+        or refit["adapters"] != contract(PUNCHES)
+        or base["parameters"]
+        != json.loads(PUNCHES[1].read_text())["groups"][1]["parameters"]
+        or candidate["n"] != base["n"]
+        or candidate["n"] < 144
+        or candidate["passed"] != candidate["n"]
+        or candidate["hits"] <= base["hits"]
+        or refit["interval95"]["clean_hit_rate"][0] <= 0
+    ):
+        raise ValueError("Unverified guard fit")
+    p = next(p for p in punches if p.skill == 3)
+    frame, bias, blend = tables(
+        p.actor, np.array([base["parameters"], candidate["parameters"]])
+    )
+    for values, original in zip(
+        (frame, bias, blend), (p.frame, p.bias, p.blend), strict=True
+    ):
+        torch.testing.assert_close(values[0], original)
+        original.copy_(values[1])
+
+
+def prepare(tr, punches, *, mirror_right=False, fitted=False):
     """Build the guard references before graph capture. Keep original table indices."""
     if sorted(p.skill for p in punches) != [2, 3]:
         raise ValueError("Both verified punch adapters required")
@@ -58,6 +92,36 @@ def prepare(tr, punches):
             punch.bias = punch.bias[entry:exit_]
             punch.blend = punch.blend[entry:exit_] * blend[entry:exit_]
 
+    if fitted:
+        fitted_hand(punches)
+    if mirror_right:
+        mirror_hand(tr, punches)
+
+
+def mirror_hand(tr, punches):
+    """Match both the reference and the learned correction in the left hand frame."""
+    left, right = sorted(punches, key=lambda p: p.skill)
+    if (
+        not right.actor.mirror
+        or left.actor.mirror
+        or left.actor.digest != right.actor.digest
+    ):
+        raise ValueError("Both hands must use the same validated residual policy")
+    reflection = right.actor.reflect
+    length = left.length
+    if length > right.length:
+        raise ValueError("Insufficient space for the mirrored clip")
+    src = slice(int(tr.offset[2]), int(tr.offset[2]) + length)
+    dst = slice(int(tr.offset[3]), int(tr.offset[3]) + length)
+    raw = tr.joints[src][:, torch.argsort(tr.to_policy)]
+    tr.joints[dst] = reflection.joints(raw)[:, tr.to_policy]
+    tr.pos[dst] = tr.pos[src] * reflection.vector
+    tr.rot[dst] = tr.rot[src] * reflection.vector[:, None] * reflection.vector
+    # The right actor already reflects its input and output. Phase and biases
+    # therefore transfer in the actor's canonical left-arm frame.
+    tr.length[3] = right.length = length
+    right.frame, right.bias, right.blend = left.frame, left.bias, left.blend
+
 
 def opening(n, seed):
     rng = np.random.default_rng(seed)
@@ -81,6 +145,29 @@ def choices(mask, gap, bearing, pending):
     valid[:, 21] = valid[:, 24] = valid[:, COMBO] = ready & near
     valid[:, 32] = ready
     return valid
+
+
+class EntryBonus:
+    """Training only. Once per robot per round, credit a measured move into reach."""
+
+    def __init__(self, xy, sides):
+        self.origin = xy.clone()
+        self.sides = sides
+        rel = xy[sides] - xy
+        distance = rel.norm(dim=1)
+        self.axis = rel / distance[:, None].clamp_min(1e-6)
+        self.outside = distance > 0.72
+        self.available = self.outside.clone()
+
+    def step(self, xy, upright, terminal):
+        # Starts restores each arena to exactly its settled opening at round end.
+        advance = ((xy - self.origin) * self.axis).sum(1)
+        in_range = (xy[self.sides] - xy).norm(dim=1) <= 0.68
+        earned = self.available & upright & ~terminal & in_range & (advance >= 0.04)
+        self.available.copy_(
+            torch.where(terminal, self.outside, self.available & ~earned)
+        )
+        return 0.06 * earned.float()
 
 
 class Boxing(Match):
@@ -144,15 +231,21 @@ def match_reward(delta, lost, score, finished):
     return (0.15 * margin + 0.6 * result * finished[:, None]).flatten()
 
 
-def checked_arena(n):
+def checked_arena(n, version=VERSION):
     import json
 
     from . import STORE
     from .arena import Arena
     from .punches import contract
 
-    report = json.loads((STORE / "boxing_check.json").read_text())
-    if report["version"] != VERSION or report["adapters"] != contract(PUNCHES):
+    if version not in (VERSION, FITTED):
+        raise ValueError("Unknown boxing reference")
+    fitted = version == FITTED
+    name = "boxing_fitted.json" if fitted else "boxing_check.json"
+    report = json.loads((STORE / name).read_text())
+    if report["version"] != version or report["adapters"] != contract(
+        (*PUNCHES, FIT) if fitted else PUNCHES
+    ):
         raise ValueError("Validate this exact boxing configuration before use")
     for key in ("left", "right", "double"):
         group = report["groups"][key]
@@ -166,4 +259,4 @@ def checked_arena(n):
             )
         ):
             raise ValueError(f"{key} failed admission")
-    return Arena(n, punches=PUNCHES, range_step=True, boxing=True)
+    return Arena(n, punches=PUNCHES, range_step=True, boxing=True, fitted=fitted)

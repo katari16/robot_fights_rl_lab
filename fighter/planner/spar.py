@@ -12,7 +12,7 @@ from fighter.specialists.train import atomic_json
 
 from . import ACTIONS, CLIPS, STORE
 from .arena import gpu
-from .boxing import CLEAN, COMBO, TOUCH, VERSION, Boxing, checked_arena
+from .boxing import CLEAN, COMBO, FITTED, TOUCH, VERSION, Boxing, checked_arena
 from .evaluate import weights
 from .puffer5 import Trainer
 
@@ -80,7 +80,7 @@ def configuration(path):
     with np.load(path, allow_pickle=False) as data:
         if (
             str(data["source_sha256"]) != archive["measurement"]["sha256"]
-            or str(data["schema"]) != VERSION
+            or str(data["schema"]) != archive["configuration"]["schema"]
         ):
             raise ValueError("Unmatched source training run")
     return archive["configuration"]
@@ -89,7 +89,7 @@ def configuration(path):
 def evaluate(t, a, path, out):
     config = configuration(path)
     if (
-        config["schema"] != VERSION
+        config["schema"] not in (VERSION, FITTED)
         or config["punch_adapters"] != a.punch_hashes
         or config["opponent"] != "shared_self_play"
         or config["round_ticks"] != TICKS
@@ -192,7 +192,7 @@ def evaluate(t, a, path, out):
     report = {
         "checkpoint": path.name,
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-        "schema": VERSION,
+        "schema": config["schema"],
         "ticks": TICKS,
         "panel": "boxing_dev_v1",
         "referee": referee,
@@ -274,7 +274,10 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args()
     with gpu():
-        a = checked_arena(512)
+        configs = [configuration(path) for path in args.checkpoints]
+        if len({c["schema"] for c in configs}) != 1:
+            raise ValueError("Compare one boxing reference at a time")
+        a = checked_arena(512, configs[0]["schema"])
         t = Trainer(2 * a.n)
         initial = t.state()
         for path in args.checkpoints:

@@ -16,7 +16,13 @@ BRANCH = "native5-results"
 REPORTS = STORE / "reports"
 
 
-BOXING = ("selfplay", "selfplay_low", "selfplay_clean")
+BOXING = (
+    "selfplay",
+    "selfplay_low",
+    "selfplay_clean",
+    "selfplay_fitted",
+    "selfplay_entry",
+)
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
 
@@ -31,21 +37,29 @@ def archive(run: str, step: int, folder: Path, store=STORE):
     config = json.loads((source.parent / "config.json").read_text())
     schema = SCHEMA
     if run in BOXING:
-        from .boxing import ACTIONS_BOX, CLEAN, PUNCHES, TOUCH, VERSION
+        from .boxing import ACTIONS_BOX, CLEAN, FIT, FITTED, PUNCHES, TOUCH, VERSION
         from .punches import contract
 
-        schema = VERSION
+        fitted = run == "selfplay_fitted"
+        schema = FITTED if fitted else VERSION
         if (
             config["opponent"] != "shared_self_play"
             or tuple(config["enabled"]) != ACTIONS_BOX
             or config["round_ticks"] != 600
-            or config["punch_adapters"] != contract(PUNCHES)
+            or config["reward"]
+            != ("match_entry_v1" if run == "selfplay_entry" else "match_margin_v1")
+            or config["punch_adapters"]
+            != contract((*PUNCHES, FIT) if fitted else PUNCHES)
             or config["footwork"] != "range_step_v1"
             or report["panel"] != "boxing_dev_v1"
             or report["schema"] != schema
             or report.get("referee", TOUCH) != config.get("referee", TOUCH)
             or config.get("referee", TOUCH)
-            != (CLEAN if run == "selfplay_clean" else TOUCH)
+            != (
+                CLEAN
+                if fitted or run in ("selfplay_clean", "selfplay_entry")
+                else TOUCH
+            )
         ):
             raise ValueError("Unmatched boxing configuration")
         # The first touch panels predate explicit adapter fields.

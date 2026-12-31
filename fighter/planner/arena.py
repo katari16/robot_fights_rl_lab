@@ -45,7 +45,17 @@ def role(name):
 
 
 class Arena:
-    def __init__(self, n, hz=500, punches=(), *, range_step=False, boxing=False):
+    def __init__(
+        self,
+        n,
+        hz=500,
+        punches=(),
+        *,
+        range_step=False,
+        boxing=False,
+        mirror_right=False,
+        fitted=False,
+    ):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
         self.substeps = hz // 50
@@ -151,10 +161,18 @@ class Arena:
                 raise ValueError("Duplicate specialist for a single skill")
             self.punch_hashes = contract(punches)
         self.boxing = boxing
+        if (mirror_right and fitted) or ((mirror_right or fitted) and not boxing):
+            raise ValueError("Choose only one boxing reference variant")
         if boxing:
             from .boxing import prepare
 
-            prepare(self.tracker, self.punches)
+            prepare(
+                self.tracker, self.punches, mirror_right=mirror_right, fitted=fitted
+            )
+            if fitted:
+                from .boxing import FIT
+
+                self.punch_hashes.extend(contract([FIT]))
         self.reset(np.full(n, 0.7), np.arange(n))
         for _ in range(3):
             self._control()

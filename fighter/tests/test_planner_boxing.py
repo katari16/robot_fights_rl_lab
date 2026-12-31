@@ -41,6 +41,42 @@ class BoxingRules(unittest.TestCase):
         with self.assertRaises(ValueError):
             check_points(points, impulse, starts)
 
+    def test_approach_is_personal_once_and_only_when_stable(self):
+        from fighter.planner.boxing import EntryBonus
+
+        xy = torch.tensor([[0.0, 0.0], [0.8, 0.0], [0.0, 0.0], [0.57, 0.0]])
+        entry = EntryBonus(xy, torch.arange(4) ^ 1)
+        up = torch.ones(4, dtype=torch.bool)
+        end = ~up
+        xy[0, 0] = 0.15
+        xy[2, 0] = 0.1
+        self.assertFalse(entry.step(xy, ~up, end).any())
+        torch.testing.assert_close(
+            entry.step(xy, up, end), torch.tensor([0.06, 0.0, 0.0, 0.0])
+        )
+        self.assertFalse(entry.step(xy, up, end).any())
+        self.assertFalse(entry.step(xy, up, ~end).any())
+        self.assertGreater(entry.step(xy, up, end)[0], 0)
+
+    def test_paired_qualification(self):
+        import json
+
+        from fighter.planner.boxing import DATA, FIT, PUNCHES, VERSION
+        from fighter.planner.punches import contract
+
+        result = json.loads(FIT.read_text())
+        self.assertEqual(result["adapters"], contract(PUNCHES))
+        self.assertEqual(result["version"], VERSION)
+        with np.load(DATA / "guard_trials.npz", allow_pickle=False) as data:
+            metrics = data["metrics"]
+        for x, row in zip(metrics, result["groups"], strict=True):
+            self.assertEqual(x.shape, (144, 7))
+            self.assertEqual(row["hits"], x[:, 0].sum())
+            self.assertEqual(row["passed"], (x[:, 3:5] == 1).all(1).sum())
+            self.assertAlmostEqual(row["impulse_ns"], float(x[:, 1].mean()), places=5)
+        self.assertGreater(result["interval95"]["clean_hit_rate"][0], 0)
+        self.assertLess(result["interval95"]["impulse_ns"][0], 0)
+
     def test_scoring_is_symmetric(self):
         points = torch.tensor([1.0, 0.0, 0.0, 2.0, 3.0, 1.0, 0.0, 0.0])
         delta = torch.tensor([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0])

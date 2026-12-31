@@ -9,12 +9,19 @@ from fighter.specialists.train import atomic_json
 
 from . import STORE
 from .arena import Arena, gpu
-from .boxing import COMBO, PUNCHES, VERSION, Boxing
+from .boxing import COMBO, FITTED, MIRRORED, PUNCHES, VERSION, Boxing
 
 
-def validate(out):
+def validate(out, mirror_right=False, fitted=False):
     n = 144
-    a = Arena(n, punches=PUNCHES, range_step=True, boxing=True)
+    a = Arena(
+        n,
+        punches=PUNCHES,
+        range_step=True,
+        boxing=True,
+        mirror_right=mirror_right,
+        fitted=fitted,
+    )
     m = Boxing(a)
     case = np.arange(n)
     seeds = 7218000 + case // 6
@@ -98,12 +105,24 @@ def validate(out):
         }
         print(name, groups[name])
     atomic_json(
-        out, dict(version=VERSION, adapters=a.punch_hashes, groups=groups, **safety)
+        out,
+        dict(
+            version=FITTED if fitted else MIRRORED if mirror_right else VERSION,
+            adapters=a.punch_hashes,
+            groups=groups,
+            **safety,
+        ),
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--name", default="boxing_check")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--mirror-right", action="store_true")
+    group.add_argument("--fitted", action="store_true")
+    args = parser.parse_args()
     with gpu():
-        validate(STORE / (parser.parse_args().name + ".json"))
+        name = "boxing_mirror.json" if args.mirror_right else "boxing_check.json"
+        if args.fitted:
+            name = "boxing_fitted.json"
+        validate(STORE / name, args.mirror_right, args.fitted)

@@ -47,7 +47,26 @@ def verify(panel, name, checkpoint=None):
         or root.parent / root.name.removeprefix("dev_") / report["checkpoint"]
     )
     if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != report["sha256"]:
-        raise ValueError("Unmatched checkpoint")
+        # Archived inference files omit the optimizer. Check both the export hash
+        # and the training source recorded inside the archive.
+        from .spar import configuration
+
+        if not checkpoint.with_suffix(".json").exists():
+            raise ValueError("Unmatched checkpoint")
+        configuration(checkpoint)
+        with np.load(checkpoint, allow_pickle=False) as data:
+            if (
+                "source_sha256" not in data
+                or str(data["source_sha256"]) != report["sha256"]
+            ):
+                raise ValueError("Unmatched checkpoint")
+        meta = json.loads(checkpoint.with_suffix(".json").read_text())
+        if (
+            meta["measurement"]["examples"][name] != example
+            or meta["inference_sha256"]
+            != hashlib.sha256(checkpoint.read_bytes()).hexdigest()
+        ):
+            raise ValueError("Unmatched measurement")
     i = example["world"]
     with np.load(panel.with_suffix(".npz"), allow_pickle=False) as data:
         if (
