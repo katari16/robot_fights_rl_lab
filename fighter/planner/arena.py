@@ -1,0 +1,339 @@
+"""Two G1s per Warp world, one shared stream for physics, motors and tracking."""
+
+from contextlib import contextmanager
+
+import mujoco
+import mujoco_warp as mw
+import numpy as np
+import torch
+import warp as wp
+
+from fighter.actuators import AgileMotors
+from fighter.model import build_spec, nominal
+from fighter.specialists.impact import LIMBS, TARGETS
+
+from . import CLIPS
+from .native import Kernels
+from .tracker import Tracker, heading, rotation
+
+
+@contextmanager
+def gpu():
+    wp.config.quiet = True
+    wp.init()
+    stream = wp.Stream("cuda:0")
+    with (
+        wp.ScopedDevice("cuda:0"),
+        wp.ScopedStream(stream),
+        torch.cuda.stream(wp.stream_to_torch(stream)),
+        torch.inference_mode(),
+    ):
+        yield
+
+
+def role(name):
+    for side, sign in enumerate((1, -1)):
+        prefix = f"g1_{side}/"
+        if name.startswith(prefix):
+            part = name[len(prefix) :]
+            if part.startswith(TARGETS):
+                return sign
+            for key, parts in LIMBS.items():
+                if part.startswith(parts):
+                    return sign * CLIPS.index(key)
+    return 0
+
+
+class Arena:
+    def __init__(self, n, hz=500):
+        if hz not in (200, 500):
+            raise ValueError("Use 200 or 500 Hz")
+        self.substeps = hz // 50
+        self.n = n
+        self.model = model = build_spec("boxing_agile").compile()
+        model.opt.integrator = mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+        model.opt.ccd_iterations = 100
+        if (model.nq, model.nv, model.nu, model.opt.timestep, model.opt.cone) != (
+            72,
+            70,
+            58,
+            0.005,
+            1,
+        ):
+            raise ValueError("Require the two mode 15 G1s with 5 ms elliptic contacts")
+        model.opt.timestep = 1.0 / hz
+        self.motor = AgileMotors(model)
+        if not np.array_equal(
+            self.motor.qids, np.arange(72).reshape(2, 36)[:, 7:].flatten()
+        ) or not np.array_equal(
+            self.motor.vids, np.arange(70).reshape(2, 35)[:, 6:].flatten()
+        ):
+            raise ValueError("Motor order changed")
+        self.tracker = Tracker(2 * n, "cuda")
+        self.k = Kernels()
+        self.m = mw.put_model(model)
+        self.d = d = mw.make_data(model, nworld=n, nconmax=192, njmax=768)
+        self.q = wp.to_torch(d.qpos).view(-1, 36)
+        self.v = wp.to_torch(d.qvel).view(-1, 35)
+        self.ctrl = wp.to_torch(d.ctrl)
+        self.geom = wp.to_torch(d.geom_xpos)
+        self.codes = torch.tensor(
+            [role(model.geom(i).name) for i in range(model.ngeom)],
+            device="cuda",
+            dtype=torch.int32,
+        )
+        self.landmarks = torch.tensor(
+            [
+                [
+                    model.geom(f"g1_{side}/{part}").id
+                    for part in (
+                        "left_hand_collision",
+                        "right_hand_collision",
+                        "right_foot_collision_cad",
+                    )
+                ]
+                for side in range(2)
+            ],
+            device="cuda",
+        )
+        self.params = torch.tensor(
+            np.stack(
+                [
+                    getattr(self.motor, x)[:29]
+                    for x in ("kp", "kd", "effort", "speed", "saturation")
+                ]
+            ),
+            device="cuda",
+            dtype=torch.float32,
+        )
+        self.delay = torch.zeros((n, 58), device="cuda", dtype=torch.int32)
+        self.tick = torch.zeros(1, device="cuda", dtype=torch.int32)
+        self.bounds = torch.tensor(
+            model.jnt_range[model.actuator_trnid[:29, 0]],
+            device="cuda",
+            dtype=torch.float32,
+        )
+        self.safety = torch.zeros(2 * n, 5, device="cuda")
+        self.history = torch.zeros((2 * self.substeps, 2 * n, 29), device="cuda")
+        self.targets = torch.empty_like(self.history[0])
+        self.active = torch.zeros(2 * n, device="cuda", dtype=torch.bool)
+        self.samples = torch.zeros(2 * n, 4, device="cuda")
+        self.lane = torch.zeros(2 * n, 13, device="cuda")
+        self.eye = torch.eye(len(CLIPS), device="cuda")
+        self.sides = torch.arange(2 * n, device="cuda") ^ 1
+        self.done = torch.zeros(n, device="cuda", dtype=torch.bool)
+        self.lost = torch.zeros(2 * n, device="cuda", dtype=torch.bool)
+        self.score = torch.zeros(2 * n, 3, device="cuda")
+        c = d.contact
+        self.contact_args = [
+            wp.to_torch(x)
+            for x in (
+                d.nacon,
+                c.worldid,
+                c.geom,
+                c.dim,
+                c.efc_address,
+                c.frame,
+                d.efc.force,
+            )
+        ]
+        self.nefc = wp.to_torch(d.nefc)
+        self.reset(np.full(n, 0.7), np.arange(n))
+        for _ in range(3):
+            self._control()
+            self._physics()
+        torch.cuda.synchronize()
+        self.controller = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(self.controller, stream=torch.cuda.current_stream()):
+            self._control()
+        with wp.ScopedCapture() as capture:
+            self._physics()
+        self.physics = capture.graph
+
+    def reset(self, gaps, seeds, yaw=0.0):
+        if len(gaps) != self.n or len(seeds) != self.n:
+            raise ValueError("One start per world")
+        mw.reset_data(self.m, self.d)
+        pos = np.tile(nominal(), (self.n, 2, 1))
+        pos[:, :, 0] = np.asarray(gaps)[:, None] * np.array([-0.5, 0.5])
+        angle = np.broadcast_to(yaw, (self.n,))[:, None] + np.array([0, np.pi])
+        pos[:, :, 3] = np.cos(angle * 0.5)
+        pos[:, :, 4:6] = 0
+        pos[:, :, 6] = np.sin(angle * 0.5)
+        self.q.copy_(torch.as_tensor(pos.reshape(-1, 36)))
+        delays = np.empty((self.n, 58), np.int32)
+        for i, seed in enumerate(seeds):
+            self.motor.reset(int(seed))
+            delays[i] = self.motor.delay
+        self.delay.copy_(torch.from_numpy((delays * self.substeps + 3) // 4))
+        self.history.zero_()
+        self.active.zero_()
+        self.samples.zero_()
+        self.tick.zero_()
+        self.safety.zero_()
+        self.lane.zero_()
+        self.lane[:, 3] = -1.0
+        self.lane[:, 11:] = 1.0
+        self.lost.zero_()
+        self.done.zero_()
+        self.score.zero_()
+        self.tracker.reset()
+        self.tracker.start(self.q, self.tracker.skill, torch.ones_like(self.active))
+        mw.forward(self.m, self.d)
+        self.previous = self.geom[:, self.landmarks].clone()
+
+    def _control(self):
+        self.targets.copy_(self.tracker.step(self.q, self.v))
+        self.active.copy_(self.tracker.busy())
+
+    def _physics(self):
+        d = self.d
+        self.k.launch(
+            "motors",
+            58 * self.n,
+            self.q,
+            self.v,
+            self.targets,
+            self.delay,
+            self.params,
+            self.history,
+            self.tick,
+            self.ctrl,
+            58 * self.n,
+            len(self.history),
+        )
+        mw.step(self.m, d)
+        self.samples.zero_()
+        self.k.launch(
+            "contacts",
+            d.naconmax,
+            *self.contact_args,
+            self.codes,
+            self.tracker.skill,
+            self.samples,
+            d.naconmax,
+            self.contact_args[4].size(1),
+            d.njmax,
+        )
+        self.k.launch(
+            "measure",
+            2 * self.n,
+            self.q,
+            self.v,
+            self.samples,
+            self.active,
+            self.lane,
+            self.contact_args[0],
+            self.nefc,
+            self.ctrl,
+            self.params,
+            self.tick,
+            d.naconmax,
+            d.njmax,
+            2 * self.n,
+            self.substeps,
+            self.bounds,
+            self.safety,
+        )
+
+    def step(self, frames):
+        for _ in range(frames):
+            self.controller.replay()
+            for _ in range(self.substeps):
+                wp.capture_launch(self.physics)
+
+    def upright(self):
+        return (self.q[:, 2] > 0.55) & (1 - 2 * self.q[:, 4:6].square().sum(1) > 0.7)
+
+    def ready(self):
+        return self.upright() & ~self.tracker.busy() & ~self.done.repeat_interleave(2)
+
+    def command(self, actions):
+        accept = self.ready()
+        self.lane[:, 3].masked_fill_(accept, -1.0)
+        self.lane[:, 6].masked_fill_(accept, 0.0)
+        self.tracker.start(self.q, actions, accept)
+        return accept
+
+    def diagnostic_score(self, final):
+        """Freeze results on the first loss. Credit only legal, measured contacts."""
+        live = ~self.done.repeat_interleave(2)
+        loss = (
+            (self.lane[:, 10] >= 75)
+            | (self.q[:, 0].abs() > 2.2)
+            | (self.q[:, 1].abs() > 1.5)
+        )
+        self.lost.logical_or_(live & loss)
+        self.score.copy_(
+            torch.where(live[:, None], self.lane[:, [0, 1, 7]], self.score)
+        )
+        self.done.logical_or_(loss.view(-1, 2).any(1) | final)
+        diff = self.score - self.score[self.sides]
+        result = torch.where(
+            self.lost.view(-1, 2).any(1).repeat_interleave(2),
+            self.lost[self.sides].float() - self.lost.float(),
+            diff[:, 0].sign(),
+        )
+        reward = (
+            diff[:, 0] + 0.5 * diff[:, 2] + 5 * result * self.done.repeat_interleave(2)
+        )
+        return reward, result
+
+    def check(self):
+        status = torch.stack(
+            (
+                self.lane[:, 9].max(),
+                self.lane[:, 8].max(),
+                (~torch.isfinite(self.lane)).any().float(),
+                self.tick[0].float(),
+            )
+        )
+        invalid, effort, bad, tick = status.tolist()
+        if invalid or bad or effort > 1.00001:
+            raise FloatingPointError(
+                f"Invalid physics, constraint overflow or torque violation {status}"
+            )
+        return {"max_effort_ratio": effort, "physics_ticks": int(tick)}
+
+    def diagnostic_state(self, remaining):
+        """Prototype state for offline diagnostics. Match.observe owns the policy contract."""
+        q, v, tr = self.q, self.v, self.tracker
+        axes = heading(q[:, 3:7])
+        rot = rotation(q[:, 3:7])
+        tips = self.geom[:, self.landmarks].reshape(2 * self.n, 3, 3)
+        tips = tips - q[:, None, :3]
+        phase = (tr.frame / tr.length[tr.skill]).clamp_max(1)
+        ready = self.ready()
+
+        def local(a):
+            return (a[:, None, :] @ axes).squeeze(1)
+
+        def block(i):
+            pos = local(q[i, :3] - q[:, :3])
+            return torch.cat(
+                (
+                    pos[:, :2],
+                    q[i, 2:3],
+                    local(rot[i, :, 0])[:, :2],
+                    rot[i, 2, :2],
+                    local(v[i, :3]),
+                    v[i, 3:6] * 0.2,
+                    (tips[i] @ axes).flatten(1),
+                    self.eye[tr.skill[i]],
+                    phase[i, None],
+                    ready[i, None],
+                    self.score[i, :1] * 0.25,
+                ),
+                1,
+            )
+
+        gap = (q[:, :2] - q[self.sides, :2]).norm(dim=1, keepdim=True)
+        return torch.cat(
+            (
+                block(slice(None)),
+                block(self.sides),
+                gap,
+                torch.full_like(gap, remaining),
+            ),
+            1,
+        )
