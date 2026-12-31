@@ -248,6 +248,51 @@
       "video": "specialists/bout-1.mp4",
       "poster": "specialists/bout-1.jpg",
       "caption": "Selected 2 to 2 draw against the scripted opponent, seed 1740000002. Red runs PPO. Both robots use GigaBrain. The SuperMimic experiment is separate."
+    },
+    {
+      "stage": "31 December 2026 · MuJoCo",
+      "title": "Force on a second G1",
+      "note": "We measured the force on the defending robot every 5 ms. In this example both kicks peak near 473 N. One stays in contact for 45 ms and delivers 7.38 N·s forward. The other delivers 2.85 N·s in 10 ms.",
+      "video": "specialists/kick-impact.mp4",
+      "poster": "specialists/kick-impact.jpg",
+      "caption": "Selected trial at 0.60 m, seed 1750000002. The original kick on the right delivered the most impulse per attempt across the 12 development starts."
+    },
+    {
+      "stage": "31 December 2026 · Right punch",
+      "title": "Contact against a guard",
+      "note": "The original right punch missed every guarded start in development. We reflected the left punch across the robot’s midline. With both right punches at the same playback rate, the new motion reached four of the six guarded starts.",
+      "video": "specialists/punch-impact.mp4",
+      "poster": "specialists/punch-impact.jpg",
+      "caption": "Selected guarded start at 0.60 m, seed 1750000003. The 328 N peak on the right lasted only briefly."
+    },
+    {
+      "stage": "31 December 2026 · Paired trials",
+      "title": "Force when both punches land",
+      "note": "With fresh motor delays the mirrored punch landed 20 times in 24 attempts. The original landed eight. On the eight shared hits the mean peak rose from 107 to 151 N and mean forward impulse rose from 2.12 to 3.46 N·s.",
+      "video": "specialists/punch-paired.mp4",
+      "poster": "specialists/punch-paired.jpg",
+      "caption": "Illustrative development start at 0.60 m, seed 1750000002. The averages above come from a separate set of paired trials."
+    },
+    {
+      "stage": "31 December 2026 · SuperMimic",
+      "title": "Assisted kick evaluation",
+      "note": "GigaBrain maintained stance while SuperMimic adjusted the kicking leg. At step 1,000 this raised development impulse from 4.96 to 5.59 N·s per attempt. Fresh trials gave 4.78 for the original and 4.76 for the assisted kick. We kept the original as the reference."
+    },
+    {
+      "stage": "31 December 2026 · PPO update 25",
+      "title": "PPO with the original references",
+      "note": "After 400 training bouts, PPO won eight, drew five and lost one on the 14 development starts. It delivered 2.07 N·s per bout and received 0.66. All 84 choices were left punches.",
+      "video": "specialists/impact-25.mp4",
+      "poster": "specialists/impact-25.jpg",
+      "caption": "Blue runs PPO against a fixed right punch, seed 1740000005. This 4 to 2 win had the highest delivered impulse on the panel."
+    },
+    {
+      "stage": "31 December 2026 · PPO update 25",
+      "title": "Points and impulse",
+      "note": "Using assisted skills on both sides, PPO won twelve and drew two. It chose 56 left punches. In the example below, red wins on points but receives 7.87 N·s and delivers 4.93 N·s. The live report now shows both measures and the actions chosen.",
+      "video": "specialists/assisted-25.mp4",
+      "poster": "specialists/assisted-25.jpg",
+      "caption": "Red runs PPO against the reference policy, seed 1740000000. Each robot uses the same three assisted checkpoints from iteration 500."
     }
   ]
 }

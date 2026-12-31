@@ -1,12 +1,37 @@
 # G1 contact specialists
 
-[![First PPO evaluation against a scripted opponent](experiments/fighter/specialists/bout-1.jpg)](experiments/fighter/specialists/bout-1.mp4)
+[![Both right punches land on the second G1. The overlay shows peak force and forward impulse.](experiments/fighter/specialists/punch-paired.jpg)](experiments/fighter/specialists/punch-paired.mp4)
 
-[Watch the bout](experiments/fighter/specialists/bout-1.mp4) · [Training results](https://github.com/katari16/robot_fights_rl_lab/tree/specialist-results) · [Experiment diary](experiments/fighter/index.html) · [Source](../fighter/specialists)
+[Both punches land](experiments/fighter/specialists/punch-paired.mp4) · [Punch against a guard](experiments/fighter/specialists/punch-impact.mp4) · [Kick comparison](experiments/fighter/specialists/kick-impact.mp4) · [Live results](https://github.com/katari16/robot_fights_rl_lab/tree/specialist-results) · [Experiment diary](experiments/fighter/index.html)
 
-The first question was whether the G1 could reach the pad sooner while staying upright. We tried a change that requires no new weights. We shortened the references, kept the GigaBrain control loop at 50 Hz and ran the same physical tests again. Both punches arrived earlier. The kick exposed a tradeoff between time to contact and the impulse transferred to the pad.
+## Force on a second G1
 
-## Results on 31 December 2026
+In the [kick replay](experiments/fighter/specialists/kick-impact.mp4) the two kicks peak at 472 and 474 N. One makes contact for 10 ms and the other for 45 ms. The second transfers 7.38 N·s forward compared with 2.85 N·s for the first. Peak force alone misses that difference.
+
+We [measure the force on the defender](../fighter/specialists/impact.py) at every 5 ms physics step. The first scoring contact opens a 100 ms window. We sum the world space force vectors from the requested glove, shin or foot against legal target surfaces. Peak force is the largest magnitude of that sum. Forward impulse integrates the component along the horizontal line between the robots at first contact. The window limits credit for prolonged pushing. A miss contributes zero.
+
+These are MuJoCo contact estimates. Solver settings, contact geometry and the 5 ms time step affect peaks. The ground and the defender's controller also act on the robot, so contact impulse alone cannot predict a fall or the change in its velocity. No hardware was tested.
+
+## Paired trials on 31 December 2026
+
+The [first 108 attempts](experiments/fighter/specialists/opponent.json) covered three motions at three playback rates. The right punch failed to reach a guarding opponent. We [mirrored the left punch](../fighter/specialists/mirror.py) by swapping limbs and reflecting the root, roll and yaw. We checked joint positions and velocities and repeated the [pad and opponent trials](experiments/fighter/specialists/mirror.json). Both right punches used the same 1.3× playback rate.
+
+We then froze those two punches and compared the original kick with the [assisted kick at step 1,000](experiments/fighter/specialists/assisted-kick-1000.json). Each version ran against the same GigaBrain defender at 0.55, 0.60 and 0.65 m, with a neutral stance or a guard, both starting sides and two fresh motor delay seeds per condition.
+
+| Motion | Legal hits | Mean peak per attempt | Forward impulse per attempt |
+| --- | ---: | ---: | ---: |
+| Original right punch | 8/24 | 35.6 N | 0.71 N·s |
+| Mirrored right punch | 20/24 | 133.6 N | 2.12 N·s |
+| Original right kick | 22/24 | 367.6 N | 4.78 N·s |
+| Assisted right kick | 24/24 | 315.4 N | 4.76 N·s |
+
+**How much changed when both punches landed?** On the eight shared hits the mean peak rose from 107 to 151 N and forward impulse from 2.12 to 3.46 N·s. The mirrored punch also landed on twelve more starts. GigaBrain tracked both references. The change came from the motion, without retraining the tracker.
+
+The assisted kick had looked promising on the development panel, with 5.59 N·s per attempt against 4.96. That gain disappeared on the fresh starts. On the 22 shared hits, the original kick averaged 401 N and 5.22 N·s against 322 N and 4.97 N·s for the assisted kick. We kept the original as the reference.
+
+Both robots stayed upright in all 96 runs. The [paired records](experiments/fighter/specialists/replication-1000.json) include every miss. The [resampling calculation](../fighter/specialists/validation.py) keeps both starting sides together. With only two seeds per condition the intervals describe limited variation. The videos show individual development trials. The final evaluation uses separate seeds.
+
+## Earlier timing experiment
 
 Each row compares the original reference with the speed chosen for the first PPO run. Each pair starts in two lanes with the same disturbance, motor delays and pad properties. Times and normal impulses are medians over four successful pad trials. The pass count includes two unloaded trials.
 
@@ -18,23 +43,25 @@ Each row compares the original reference with the speed chosen for the first PPO
 
 [Watch the punch comparison](experiments/fighter/specialists/right_punch.mp4) · [Watch the kick comparison](experiments/fighter/specialists/right_kick.mp4)
 
-At [1.5× the kick](experiments/fighter/specialists/right_kick_1.50.json) missed the reach threshold on one start. We kept 1.3×. The slower punch tests are available for the [left](experiments/fighter/specialists/left_punch_1.30.json) and [right](experiments/fighter/specialists/right_punch_1.30.json) hands. This small panel guides development. It cannot establish performance on hardware.
+At [1.5× the kick](experiments/fighter/specialists/right_kick_1.50.json) missed the reach threshold on one start. We used 1.3× for the timing comparison. Against a second G1 that kick averaged 0.99 N·s per attempt. The original averaged 4.96 N·s. The other pad tests cover the [left](experiments/fighter/specialists/left_punch_1.30.json) and [right](experiments/fighter/specialists/right_punch_1.30.json) hands.
 
-PPO update 1 played [14 fixed bouts](experiments/fighter/specialists/bout-1.json) after 16 training bouts. It drew seven and lost seven, with zero falls. In the 2 to 2 draw above it opened with a kick and repeated the right punch four times. Timing alone left a clear problem for the selector.
+PPO update 1 played [14 fixed bouts](experiments/fighter/specialists/bout-1.json) after 16 training bouts. It drew seven and lost seven, with zero falls. In this [2 to 2 draw](experiments/fighter/specialists/bout-1.mp4) it opened with a kick and repeated the right punch four times.
 
 ## How a specialist takes control
 
 ```mermaid
 flowchart TD
     S[Privileged simulation state] --> P[PPO skill selector]
-    P -->|Hold or guard| G[GigaBrain]
-    P -->|Selected punch or kick| H[SuperMimic specialist]
+    P -->|Stance or reference tracking| G[GigaBrain]
+    P -->|Optional punch or kick correction| H[SuperMimic specialist]
     R[Motion reference] --> H
+    R --> G
     G --> B[Blend joint targets at 50 Hz]
     H --> B
     B --> A[Delayed G1 actuators]
     A --> W[MuJoCo at 200 Hz]
     W <-->|Contact| D[Spring pad or second robot]
+    W -->|Delivered and received impulse| P
     W --> S
     W -->|Robot observations| G
     W -->|Robot observations| H
@@ -43,7 +70,9 @@ flowchart TD
 
 [SuperMimic’s object branch](https://github.com/lamb97/supermimic_humanoid/tree/4a85658c95390ba90b3b9a9564a25352b24199ab) trains a separate actor, critic and dynamics model for each movement. The [training code](../fighter/specialists/train.py) uses 1,024 parallel mjlab environments per job. A free pad has mass, gravity compensation and damping. Its reference moves 16 cm, but only the simulator moves the pad during a rollout. Random reference starts include the corresponding initial object state. The actor sees robot history, a motion window and relative torso orientation. The dynamics model and critic can use object information during training.
 
-Three runs start from randomized frames of the 1.3× references. A fourth left punch run mixes in [224 GigaBrain stance samples](../fighter/specialists/stances.py) collected under small disturbances. It assigns one third of each reset batch, rounded down, to stance starts. This run uses eager Torch execution. Compare the same number of updates across runs.
+Early experiments used randomized frames of the 1.3× references and a separate run with [224 GigaBrain stance samples](../fighter/specialists/stances.py). Several runs produced nonfinite actions. The three new runs use the original references and [bounded joint corrections](../fighter/specialists/residual.py). The training reward includes a small estimate of pad momentum gain near the requested limb, corrected for damping. Only measured robot contacts count in the opponent tests.
+
+At iteration 500 the full specialist took over all joints and failed all 18 pad and unloaded tests. We evaluated the same three checkpoints with GigaBrain tracking the motion and applied 35% of the learned correction to the requested limb. This experimental blend passed [18 of 18 checks](experiments/fighter/specialists/handoffs.json) and stayed stable in 36 of 36 opponent trials. Each pair of evaluations shares one GPU trainer.
 
 During a [handoff](../fighter/specialists/controller.py), GigaBrain continues processing the robot state. The specialist takes control over ten ticks. Near the end of the clip, twelve consecutive stable ticks allow control to return over ten ticks. Excessive tilt, low pelvis height or a timeout triggers an abort. A recovered fall still fails. No handoff resets the physics, motor delay buffer or GigaBrain cache.
 
@@ -55,9 +84,22 @@ The [paired evaluation](../fighter/specialists/evaluate.py) integrates normal co
 
 The first diagnostic run exposed an undefined gradient when the pad matched the reference orientation exactly. We corrected the rotation calculation and tested both quaternion signs. After six optimizer updates the [early policy](experiments/fighter/specialists/early-transfer.json) failed all six trials. [Watch the failed handoff](experiments/fighter/specialists/early-transfer.mp4). The head touched the pad before the robot fell. GigaBrain recovered.
 
-The supervisor retains the first snapshot and every improvement that passes all six trials. It ranks successful candidates by contact time, then tracking error. A separate panel of 24 trials per selected run opens once training finishes. Impulse is a measured diagnostic. A large impact cannot compensate for a failed trial.
+The supervisor retains the first snapshot and each qualifying improvement. A candidate needs four pad passes, two unloaded passes and stable returns in all twelve opponent trials. We rank by mean forward impulse per attempt, breaking ties by hit count and tracking error. Each selected specialist gets 24 separate pad and unloaded trials and 24 opponent trials after training.
 
-The [selector](../fighter/specialists/selector.py) freezes three passing snapshots before training in its own arena. The timing comparison starts independently with GigaBrain. Each PPO update uses 16 bouts of 15 seconds, including side swaps and self play. The 218 simulation inputs, five actions and referee come from the [existing league](state_league.md). The new runs have separate weights and scores. Development checks use seven opponents on both starting sides at update 1 and every 25 updates.
+The [PPO selector](../fighter/specialists/selector.py) uses the [league's](state_league.md) 218 simulation inputs, five actions and referee. Three experiments freeze different skills for both players. One uses GigaBrain references selected by impulse, one substitutes the mirrored right punch, and one uses the three qualifying assisted checkpoints from iteration 500. The earlier timing experiment runs separately.
+
+Each strike earns `tanh(max(0, forward impulse) / 5)`. We subtract the opponent's equivalent reward, include the match outcome and penalize falling or leaving the ring. The bounded reward limits the influence of a single large impulse. Each update uses 16 bouts of up to 15 seconds with side swaps and self play. We check seven opponents on both starting sides at update 1 and every 25 updates. All three new selectors were winless at update 1. A better punch still needs a policy that chooses when to use it.
+
+## PPO after 400 training bouts
+
+| Library | Wins | Draws | Losses | Forward impulse delivered per bout | Received per bout |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [GigaBrain references selected by impulse](experiments/fighter/specialists/impact-25.json) | 8 | 5 | 1 | 2.07 N·s | 0.66 N·s |
+| [Assisted specialists](experiments/fighter/specialists/assisted-25.json) | 12 | 2 | 0 | 3.92 N·s | 3.03 N·s |
+
+Both selectors chose the left punch every time on the 14 development bouts. Each opponent used the same skill library as its challenger, so changing libraries also changed the opposition. These results tell us how a repeated left punch performed in each setting. They do not establish an advantage from state dependent decisions.
+
+In the [assisted replay](experiments/fighter/specialists/assisted-25.mp4), red won 3 to 2 on points while receiving 7.87 N·s and delivering 4.93 N·s. In the [GigaBrain replay](experiments/fighter/specialists/impact-25.mp4), blue won 4 to 2 and delivered 9.18 N·s. Both videos show cumulative forward impulse and the highest recorded peak for each player.
 
 ## Reproduce the experiment
 
@@ -72,15 +114,21 @@ git -C "$s/upstream" checkout --detach FETCH_HEAD
 uv sync --project "$s/upstream" --frozen --no-dev
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 py=fighter/.venv/bin/python
-"$py" -m fighter.specialists.stances
 for skill in left_punch right_punch right_kick
 do
   "$py" -m fighter.specialists.tempo "$skill"
+  mkdir -p "$s/$skill"
+  touch "$s/$skill/retired"
 done
-touch "$s/entry.enabled" "$s/selector.enabled" "$s/tempo_selector.enabled"
+"$py" -m fighter.specialists.impact
+"$py" -m fighter.specialists.mirror
+touch "$s/impact.enabled" "$s/assisted.enabled" "$s/selector.enabled"
+touch "$s/impact_selector.enabled" "$s/mirror_selector.enabled"
 "$py" -m fighter.specialists.manage start
 "$py" -m fighter.specialists.manage status
 ```
+
+Use a fresh output directory for this recipe. The `retired` files skip the three earlier unbounded training runs. To include the earlier timing control, create `$s/tempo_selector.enabled`. The two opponent benchmarks run on CPU. Reduce `--workers` on smaller machines.
 
 The initial start fixes a 72 hour deadline. Each trainer stops at 320,000 iterations or the deadline, whichever comes first. The per user cron checks every three minutes, starts new evaluations when snapshots arrive and allows three launches without checkpoint progress. If a trainer is silent for 45 minutes it checks the process identity and age before interrupting it. Only the original personal repository has publication enabled. Publication sends aggregate results and checkpoint identifiers. Raw training state stays local.
 
@@ -91,9 +139,21 @@ Create `fighter/output/specialist/STOP` to pause. The shared league STOP file al
 The renderer reruns the recorded simulation and checks the measurements before writing video. These commands use the local run files.
 
 ```bash
-export MUJOCO_GL=egl
-fighter/.venv/bin/python -m fighter.specialists.replay right_punch /tmp/punch.mp4 --tempo 1.5 --cases 0
-fighter/.venv/bin/python -m fighter.specialists.bout 1 /tmp/bout.mp4 --tempo --match 4
+export MUJOCO_GL=egl OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py=fighter/.venv/bin/python
+"$py" -m fighter.specialists.impact_replay /tmp/punch.mp4 --punch --both-land
+"$py" -m fighter.specialists.impact_replay /tmp/guard.mp4 --punch
+"$py" -m fighter.specialists.impact_replay /tmp/kick.mp4
+"$py" -m fighter.specialists.bout 1 /tmp/bout.mp4 --mirror --match 4
+"$py" -m fighter.specialists.bout 25 /tmp/assisted-bout.mp4 --match 0
+"$py" -m fighter.specialists.bout 25 /tmp/impact-bout.mp4 --impact --match 11
 ```
 
-Omit `--tempo` to replay a qualified specialist or its selector once those weights exist. Use `--entry` on the left punch replay for the stance experiment. All results here are simulated.
+The first three replays use the local benchmark JSON files. The bout needs the saved PPO weights for the selected update. Use `--impact` for the original reference library selected by impulse, `--tempo` for the timing control, or omit the flag for the frozen specialists.
+
+The following commands require the local assisted kick snapshot at step 1,000. The paired check writes its results once and refuses to overwrite an existing report. A fresh training run can select a different snapshot.
+
+```bash
+"$py" -m fighter.specialists.replay right_kick /tmp/assisted.mp4 --assisted --step 1000 --cases 0
+"$py" -m fighter.specialists.validation
+```
