@@ -6,9 +6,9 @@ The three main learners use frozen GigaBrain controllers in contact physics. Eac
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 22.01 | 65,376 | 1,317,043 |
-| doubleq | 22.01 | 63,396 | 673,690 |
-| paired | 21.81 | 63,216 | 847,286 |
+| ppo | 22.19 | 65,628 | 1,323,620 |
+| doubleq | 22.19 | 63,684 | 676,971 |
+| paired | 21.98 | 63,468 | 855,043 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -16,7 +16,49 @@ Each dot shows a tested checkpoint on the same 144 development bouts. Lines conn
 
 ## Whole body control under contact
 
-A separate controller has trained on 704 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
+A separate controller has trained on 2,528 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
+
+### Development comparison at update 40
+
+Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
+
+| Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |
+|:---|---:|---:|---:|
+| Incoming pad | 60 / 80 | 60 / 80 | 80 / 80 |
+| Spring pad | 48 / 48 | 48 / 48 | 48 / 48 |
+| Unloaded | 18 / 20 | 20 / 20 | 0 / 0 |
+
+Across both pad tests, the pass rate changed by +0.0 percentage points. The paired 95% interval was -5.5 to +6.2 points. [Cases and weights](balance_dev.json).
+
+Mean peak tilt changed from 9.39° to 8.53°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
+
+[Update 23](balance_best.json) passed the development checks.
+
+### Fresh starts comparison at update 23
+
+Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
+
+| Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |
+|:---|---:|---:|---:|
+| Incoming pad | 78 / 120 | 79 / 120 | 120 / 120 |
+| Spring pad | 72 / 72 | 72 / 72 | 72 / 72 |
+| Unloaded | 30 / 30 | 30 / 30 | 0 / 0 |
+
+Across both pad tests, the pass rate changed by +0.5 percentage points. The paired 95% interval was -3.1 to +4.2 points. [Cases and weights](balance_replication.json).
+
+Mean peak tilt changed from 10.38° to 8.88°. The G1 settled in 191 of 192 loaded trials with GigaBrain and 190 with the correction.
+
+### Effect of contact during training
+
+We repeated 23 updates with the pads parked. On the same fresh starts, the controller trained with contact passed 151 of 192 loaded trials. The one trained without contact passed 150. The paired 95% interval for the difference was -2.6 to +3.6 percentage points.
+
+[Unloaded training results](balance_ablation.json) · [Original development checkpoint](balance_replication_source.json)
+
+### Contact with another G1
+
+On 90 short exchanges per controller, GigaBrain made contact, completed the movement, stayed upright and settled 84 times. Update 23 did so 84 times. The paired 95% interval for the difference was +0.0 to +0.0 percentage points.
+
+Both sides followed fixed skill requests. This test has no match scoring. [Individual exchanges](balance_transfer.json).
 
 ## Step timing in MuJoCo
 
@@ -35,9 +77,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 67,200 bouts and 33,600 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 67,392 bouts and 33,696 matched choices. Both robots can step during self play.
 
-At update 2700, the candidate scored 70.83% across 120 development bouts. The original selector scored 59.17%. The paired 95% interval for the difference was +2.50 to +21.25 percentage points.
+At update 2800, the candidate scored 81.25% across 120 development bouts. The original selector scored 62.50%. The paired 95% interval for the difference was +10.00 to +26.67 percentage points.
 
 The retained timing policy is [update 2300](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -60,7 +102,7 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 6,960 bouts and 1,696 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 7,200 bouts and 1,752 matched choices. Its opening policy stays frozen at update 2300.
 
 At update 200, the challenger scored 68.75% and the frozen opening scored 65.42% in development.
 Retained [update 100](followup.npz).
@@ -80,22 +122,22 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 38 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 39 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_001492 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| hold then left_punch then hold then hold | 1 | 31 | 0 | 51.6% |
+| left_punch then left_punch then hold then hold then hold | 1 | 31 | 0 | 51.6% |
+| left_punch then hold then hold then left_punch then hold | 0 | 32 | 0 | 50.0% |
 | left_punch then hold then hold then hold | 0 | 32 | 0 | 50.0% |
-| left_punch then hold | 0 | 32 | 0 | 50.0% |
-| left_punch then right_punch then right_kick | 4 | 6 | 22 | 21.9% |
+| guard then right_punch | 0 | 19 | 13 | 29.7% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_001799 | 40.4% | standard |
-| doubleq | doubleq/step_001742 | 43.7% | standard |
+| ppo | ppo/step_001816 | 39.6% | standard |
+| doubleq | doubleq/step_001761 | 47.9% | standard |
 | paired | paired/step_001749 | 47.2% | standard |
 
 ## Response to kicks
