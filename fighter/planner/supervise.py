@@ -54,6 +54,32 @@ def budget():
 
 
 def next_job(queue="reference"):
+    if queue in {"selfplay", "selfplay_low"}:
+        run = STORE / queue
+        lr = "0.001" if queue == "selfplay" else "0.0003"
+        if not (run / "step_000032.npz").exists():
+            return (
+                queue,
+                "train",
+                [
+                    "--run",
+                    str(run),
+                    "--worlds",
+                    "256",
+                    "--epochs",
+                    "32",
+                    "--horizon",
+                    "256",
+                    "--round-ticks",
+                    "600",
+                    "--self-play",
+                    "--record",
+                    "--learning-rate",
+                    lr,
+                ],
+                run / "progress.jsonl",
+            )
+        return None
     runs = [("baseline", []), ("short", ["--round-ticks", "500"])]
     if queue == "rate":
         runs = [("rate", ["--learning-rate", "0.003"])]
@@ -183,7 +209,14 @@ if __name__ == "__main__":
     parser.add_argument("--until", required=True, type=int, help="UTC Unix time")
     parser.add_argument(
         "--queue",
-        choices=("reference", "rate", "punches", "footwork"),
+        choices=(
+            "reference",
+            "rate",
+            "punches",
+            "footwork",
+            "selfplay",
+            "selfplay_low",
+        ),
         default="reference",
     )
     args = parser.parse_args()

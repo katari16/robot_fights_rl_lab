@@ -85,6 +85,30 @@ def train(args):
         "reward": "normalized_points_falls_v1",
         "opponent": "approach_v1",
     }
+    players = 2 if args.self_play else 1
+    if args.self_play:
+        from .boxing import (
+            ACTIONS_BOX,
+            PUNCHES,
+            VERSION,
+            Boxing,
+            checked_arena,
+            opening,
+        )
+
+        if args.punch or args.range_step:
+            raise ValueError(
+                "The boxing variant already includes the verified punches and footwork"
+            )
+        args.punch = PUNCHES
+        args.range_step = True
+        config.update(
+            enabled=list(ACTIONS_BOX),
+            schema=VERSION,
+            opponent="shared_self_play",
+            reward="match_margin_v1",
+            agents=2 * n,
+        )
     if args.range_step:
         config["footwork"] = "range_step_v1"
     if args.punch:
@@ -100,15 +124,19 @@ def train(args):
     ) != config:
         raise ValueError("Use a new run for a changed configuration")
     atomic_json(out / "config.json", config)
-    t = Trainer(n, h, args.seed, args.epochs, args.learning_rate)
-    a = Arena(n, punches=args.punch, range_step=args.range_step)
-    m = Match(a, actions, round_ticks=args.round_ticks)
+    t = Trainer(n * players, h, args.seed, args.epochs, args.learning_rate)
+    if args.self_play:
+        a = checked_arena(n)
+        m = Boxing(a, round_ticks=args.round_ticks)
+    else:
+        a = Arena(n, punches=args.punch, range_step=args.range_step)
+        m = Match(a, actions, round_ticks=args.round_ticks)
     files = sorted(out.glob("step_*.npz"))
     if files:
         t.load(files[-1])
     else:
         t.save(out / "step_000000.npz")
-    m.start(*initial(n, args.seed + t.epoch))
+    m.start(*(opening if args.self_play else initial)(n, args.seed + t.epoch))
     pool = Starts(m)
     print("start", config, "resume", t.epoch, machine(), flush=True)
     # Force graph compilation and JIT before starting the timer.
@@ -123,23 +151,28 @@ def train(args):
                 raise RuntimeError("Low resources")
             clock = time.monotonic()
             cpu = time.process_time()
-            decisions = torch.zeros((h, n), device="cuda", dtype=torch.long)
+            decisions = torch.zeros((h, n * players), device="cuda", dtype=torch.long)
             totals = pool.totals.clone()
             points = torch.zeros(2, device="cuda")
             rew = torch.zeros(1, device="cuda")
             trace = []
             for row in range(h):
                 obs, mask, dummy = m.observe()
+                # Adjacent GPU lanes are two independent recurrent players in one world.
+                seats = slice(None) if args.self_play else slice(None, None, 2)
                 act, _ = t.forward(
                     row,
-                    obs[::2].contiguous(),
-                    m.reward[::2].contiguous(),
-                    m.terminal[::2].contiguous(),
-                    mask[::2].byte().contiguous(),
+                    obs[seats].contiguous(),
+                    m.reward[seats].contiguous(),
+                    m.terminal[seats].contiguous(),
+                    mask[seats].byte().contiguous(),
                 )
-                dummy[::2] = act
                 decisions[row] = act
-                m.advance(dummy, mask)
+                if args.self_play:
+                    m.advance(act, mask)
+                else:
+                    dummy[::2] = act
+                    m.advance(dummy, mask)
                 points.add_(m.delta.view(n, 2).sum(0))
                 rew.add_(m.reward[::2].sum())
                 if args.record and t.epoch == 0:
@@ -163,13 +196,13 @@ def train(args):
             probs = np.array(counts[1:], float) / max(1, sum(counts[1:]))
             record = dict(
                 epoch=t.epoch,
-                steps=t.epoch * n * h,
+                steps=t.epoch * n * h * players,
                 unix=time.time(),
                 wall_s=elapsed,
                 rollout_s=rollout,
                 update_s=update,
                 host_core_pct=100 * (time.process_time() - cpu) / elapsed,
-                learner_sps=n * h / elapsed,
+                learner_sps=n * h * players / elapsed,
                 physics_world_steps_s=10 * n * h / elapsed,
                 aggregate_sim_s_per_s=n * h / 50 / elapsed,
                 completed_rounds_h=sum(completed[:3]) * 3600 / elapsed,
@@ -219,7 +252,9 @@ def train(args):
                     active=np.array(CLIPS)[arr[:, 74:].astype(int)],
                     fps=[50.0],
                     robot_model="boxing_agile",
-                    label="Initial random policy vs approach script",
+                    label="Initial self play"
+                    if args.self_play
+                    else "Initial random policy vs approach script",
                 )
 
 
@@ -230,6 +265,7 @@ def main():
     parser.add_argument("--epochs", type=int, default=16)
     parser.add_argument("--seed", type=int, default=419)
     parser.add_argument("--run", type=Path, default=STORE / "baseline")
+    parser.add_argument("--self-play", action="store_true")
     parser.add_argument("--record", action="store_true")
     parser.add_argument("--learning-rate", type=float, default=0.0001)
     parser.add_argument("--range-step", action="store_true")

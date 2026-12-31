@@ -1,0 +1,102 @@
+"""Checks for two live policy seats and the immutable boxing development panel."""
+
+import os
+import unittest
+
+import numpy as np
+import torch
+
+from fighter.planner.boxing import COMBO, Boxing, checked_arena, choices, match_reward
+from fighter.planner.spar import LINES, fixed, outcomes, schedule
+
+
+class BoxingRules(unittest.TestCase):
+    def test_scoring_is_symmetric(self):
+        points = torch.tensor([1.0, 0.0, 0.0, 2.0, 3.0, 1.0, 0.0, 0.0])
+        delta = torch.tensor([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0])
+        lost = torch.tensor([False, False, False, False, True, False, True, True])
+        terminal = torch.tensor([False, True, True, True])
+        reward = match_reward(delta, lost, points, terminal)
+        torch.testing.assert_close(reward[::2], torch.tensor([0.15, -0.75, -0.6, 0.0]))
+        torch.testing.assert_close(reward[::2], -reward[1::2])
+        result = outcomes(points.numpy().reshape(-1, 2), lost.numpy().reshape(-1, 2))
+        np.testing.assert_array_equal(result, [1, -1, -1, 0])
+
+    def test_masks_and_fixed(self):
+        mask = torch.ones(5, 33, dtype=torch.bool)
+        mask[-1, 1:] = False
+        mask[:2, 2] = False
+        valid = choices(
+            mask,
+            torch.tensor([0.55, 0.55, 0.95, 0.8, 0.55]),
+            torch.tensor([0.0, 0.0, 0.0, 1.0, 0.0]),
+            torch.tensor([False, True, False, False, False]),
+        )
+        self.assertTrue(valid[0, COMBO])
+        self.assertEqual(valid[1].sum().item(), 1)
+        self.assertEqual(valid[-1].sum().item(), 1)
+        self.assertEqual(
+            fixed(valid, torch.full((5,), COMBO)).tolist(), [COMBO, 0, 2, 6, 0]
+        )
+
+    def test_balanced_panel(self):
+        gaps, seeds, yaw, side, line = schedule()
+        self.assertEqual(len(seeds), 2 * 8 * len(LINES))
+        for seed in set(seeds):
+            take = seeds == seed
+            self.assertEqual(len(set(yaw[take])), 1)
+            self.assertEqual(len(set(gaps[take])), 1)
+            self.assertEqual(
+                len(set(zip(line[take], side[take], strict=True))), 2 * len(LINES)
+            )
+
+    @unittest.skipUnless(
+        os.getenv("G1_BOX_TEST") == "1",
+        "Needs GPU, measured boxing check and compiled native trainer",
+    )
+    def test_double_and_independent_reset(self):
+        from fighter.planner.arena import gpu
+        from fighter.planner.puffer5 import Trainer
+        from fighter.planner.reset import Starts
+
+        with gpu():
+            n = 16
+            a = checked_arena(n)
+            m = Boxing(a)
+            m.start(np.full(n, 0.56), np.arange(n))
+            pool = Starts(m)
+            actions = torch.zeros(n * 2, dtype=torch.long, device="cuda")
+            actions[::2] = COMBO
+            m.advance(actions, m.observe()[1])
+            self.assertTrue((m.started[::2] == 21).all())
+            self.assertTrue(m.pending[::2].all())
+            self.assertFalse(m.pending[1::2].any())
+            self.assertTrue((m.observe()[1][::2].sum(1) == 1).all())
+            m.elapsed[:2] = 599
+            actions.zero_()
+            m.advance(actions, m.observe()[1])
+            self.assertTrue(a.done[0])
+            pool.recycle()
+            self.assertFalse(m.pending[0])
+            self.assertTrue(m.pending[2])
+            self.assertTrue((m.terminal[:2] == 1).all())
+            for _ in range(44):
+                m.advance(actions, m.observe()[1])
+            self.assertFalse(m.pending.any())
+            self.assertEqual(m.started[0].item(), 0)
+            self.assertTrue((m.started[2::2] == 24).all())
+            self.assertFalse(m.errors.any())
+            # Both sides of the very same world contribute to one native PPO update.
+            t = Trainer(2 * n, 16)
+            before = t.state()["weights"]
+            for i in range(16):
+                obs, mask, _ = m.observe()
+                act, _ = t.forward(i, obs, m.reward, m.terminal, mask.byte())
+                self.assertEqual(act.shape, (2 * n,))
+                m.advance(act, mask)
+                torch.testing.assert_close(m.reward[::2], -m.reward[1::2])
+                pool.recycle()
+            t.update()
+            self.assertFalse(np.array_equal(before, t.state()["weights"]))
+            self.assertFalse(m.errors.any())
+            a.check()
