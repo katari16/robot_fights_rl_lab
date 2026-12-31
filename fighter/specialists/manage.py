@@ -18,6 +18,12 @@ from fighter.specialists.train import atomic_json
 TRAIN = UPSTREAM / ".venv/bin/python"
 MODULE = "fighter.specialists."
 WINDOW = 72 * 3600
+SELECTORS = {
+    "selector": [],
+    "tempo_selector": ["--tempo"],
+    "impact_selector": ["--impact"],
+    "mirror_selector": ["--mirror", "--workers", "4"],
+}
 
 
 def experiments():
@@ -30,6 +36,22 @@ def experiments():
             ["--entry", "--eager", "--interval", "250"],
             ["--entry"],
         )
+    if (STORE / "impact.enabled").is_file():
+        for skill in SKILLS:
+            yield (
+                run_name(skill, impact=True),
+                skill,
+                ["--impact", "--tempo", "1.0", "--interval", "500"],
+                ["--impact"],
+            )
+            if (STORE / "assisted.enabled").is_file():
+                yield "assisted_" + skill, skill, None, ["--assisted"]
+
+
+def training_run(name, skill):
+    return STORE / (
+        run_name(skill, impact=True) if name.startswith("assisted_") else name
+    )
 
 
 def read(path):
@@ -113,15 +135,36 @@ def check():
     state = read(STORE / "attempts.json")
     for skill, motion, train_args, eval_args in experiments():
         run = STORE / skill
-        progress = read(run / "progress.json")
+        source = training_run(skill, motion)
+        progress = read(source / "progress.json")
         step = progress.get("iteration", 0)
         attempts = state.setdefault(skill, {})
         if attempts.get("step") != step:
             attempts.update(step=step, starts=0, tests=0)
         seconds = until - now
-        if session("sm-" + skill):
+        # A world loads several GB of assets. Serialize comparisons of the
+        # same movement, including its assisted and unassisted transfers.
+        evaluation = [
+            "timeout",
+            "25m",
+            "flock",
+            STORE / (motion + ".eval.lock"),
+            *environment(),
+            PYTHON,
+            "-m",
+            MODULE + "evaluate",
+            motion,
+            *eval_args,
+        ]
+        if train_args is not None and session("sm-" + skill):
             recover(skill, now, motion, train_args)
-        elif not progress.get("complete") and seconds > 600 and attempts["starts"] < 3:
+        elif (
+            train_args is not None
+            and not progress.get("complete")
+            and seconds > 600
+            and attempts["starts"] < 3
+            and not (run / "retired").exists()
+        ):
             launch(
                 skill,
                 [
@@ -140,27 +183,18 @@ def check():
         if (
             step > latest.get("iteration", 0)
             and attempts["tests"] < 3
-            and (run / "actor.npz").exists()
+            and (source / "actor.npz").exists()
             and not session("sm-test-" + skill)
         ):
             launch(
                 "test-" + skill,
-                [
-                    "timeout",
-                    "25m",
-                    *environment(),
-                    PYTHON,
-                    "-m",
-                    MODULE + "evaluate",
-                    motion,
-                    *eval_args,
-                ],
+                evaluation,
             )
             attempts["tests"] += 1
         print(skill, step, attempts, "tested", latest.get("iteration"), flush=True)
         if (
             (seconds <= 0 or progress.get("complete"))
-            and not session("sm-" + skill)
+            and not session("sm-" + source.name)
             and step == latest.get("iteration")
             and (run / "best.json").exists()
             and not (run / "final.json").exists()
@@ -169,25 +203,25 @@ def check():
         ):
             launch(
                 "final-" + skill,
-                [
-                    "timeout",
-                    "25m",
-                    *environment(),
-                    PYTHON,
-                    "-m",
-                    MODULE + "evaluate",
-                    motion,
-                    *eval_args,
-                    "--final",
-                ],
+                [*evaluation, "--final"],
             )
             (run / "final.started").touch()
-    for label in ("selector", "tempo_selector"):
+    for label, args in SELECTORS.items():
         if not (STORE / (label + ".enabled")).exists() or until - now <= 900:
             continue
-        from fighter.specialists.selector import candidates, tempo_manifest
+        from fighter.specialists.selector import (
+            candidates,
+            impact_manifest,
+            mirror_manifest,
+            tempo_manifest,
+        )
 
-        tempo = label == "tempo_selector"
+        ready = {
+            "selector": candidates,
+            "tempo_selector": tempo_manifest,
+            "impact_selector": impact_manifest,
+            "mirror_selector": mirror_manifest,
+        }[label]
         selector = STORE / label
         progress = read(selector / "status.json")
         attempts = state.setdefault(label, {})
@@ -198,10 +232,7 @@ def check():
             not session("sm-" + label)
             and not progress.get("complete")
             and attempts["starts"] < 3
-            and (
-                (selector / "manifest.json").exists()
-                or (tempo_manifest() if tempo else candidates())
-            )
+            and ((selector / "manifest.json").exists() or ready())
         ):
             launch(
                 label,
@@ -210,7 +241,7 @@ def check():
                     PYTHON,
                     "-m",
                     MODULE + "selector",
-                    *(["--tempo"] if tempo else []),
+                    *args,
                 ],
             )
             attempts["starts"] += 1
@@ -271,12 +302,16 @@ def main():
                 session("sm-cron"),
                 read(STORE / "window.json"),
             )
-            for k, *_ in experiments():
+            for k, motion, *_ in experiments():
+                source = training_run(k, motion)
                 print(
-                    k, "running", session("sm-" + k), read(STORE / k / "progress.json")
+                    k,
+                    "running",
+                    session("sm-" + source.name),
+                    read(source / "progress.json"),
                 )
                 print("latest", read(STORE / k / "latest.json").get("summary"))
-            for label in ("selector", "tempo_selector"):
+            for label in SELECTORS:
                 print(label, read(STORE / label / "status.json") or "waiting")
         elif args.command == "start":
             start()

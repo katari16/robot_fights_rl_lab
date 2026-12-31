@@ -22,6 +22,7 @@ def video(run, report, output, indices):
     if hashlib.sha256(raw).hexdigest() != report["sha256"]:
         raise ValueError("Wrong actor for this evaluation")
     actor = Actor(io.BytesIO(raw))
+    actor.support = report.get("support")
     comparison(report, output, indices, f"SuperMimic   /   {actor.iteration:,}", actor)
 
 
@@ -56,17 +57,21 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("skill", choices=SKILLS)
     p.add_argument("--entry", action="store_true")
+    p.add_argument("--impact", action="store_true")
+    p.add_argument("--assisted", action="store_true")
     p.add_argument("--tempo", type=float, help="Replay a GigaBrain timing comparison")
     p.add_argument("output", type=Path)
     p.add_argument("--step", type=int, help="A preserved development checkpoint")
     p.add_argument("--cases", type=int, nargs="+", default=[0, 2])
     args = p.parse_args()
-    run = STORE / run_name(args.skill, args.entry)
+    run = STORE / run_name(args.skill, args.entry, args.impact)
+    if args.assisted:
+        run = STORE / ("assisted_" + args.skill)
     path = run / ("best.json" if args.step is None else f"dev/{args.step:07d}.json")
     if args.tempo is None:
         video(run, json.loads(path.read_text()), args.output, args.cases)
     else:
-        if args.step is not None or args.entry:
+        if args.step is not None or args.entry or args.impact or args.assisted:
             p.error("Choose either a tempo or a specialist")
         path = STORE / "tempo" / f"{args.skill}_{args.tempo:.2f}.json"
         comparison(

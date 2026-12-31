@@ -85,7 +85,7 @@ def render(
             img = Image.new("RGB", (width, h + 148), "#0d1420")
             draw = ImageDraw.Draw(img)
             for i, trace in enumerate(traces):
-                pose, score, skills = trace[min(tick, len(trace) - 1)]
+                pose, score, skills, *details = trace[min(tick, len(trace) - 1)]
                 x = i * w
                 data.qpos[:] = pose
                 mujoco.mj_forward(model, data)
@@ -95,7 +95,9 @@ def render(
                 draw.text((x + 24, 14), names[i], font=title, fill="#f3f6fa")
                 draw.text(
                     (x + 24, 48),
-                    "Both robots   /   Unitree G1   /   MuJoCo"
+                    details[0]
+                    if details
+                    else "Both robots   /   Unitree G1   /   MuJoCo"
                     if single
                     else "Red gloves   /   Unitree G1   /   MuJoCo",
                     font=small,
