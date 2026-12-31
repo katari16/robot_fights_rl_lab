@@ -54,9 +54,9 @@ def budget():
 
 
 def next_job(queue="reference"):
-    if queue in {"selfplay", "selfplay_low"}:
+    if queue in {"selfplay", "selfplay_low", "selfplay_clean"}:
         run = STORE / queue
-        lr = "0.001" if queue == "selfplay" else "0.0003"
+        lr = "0.0003" if queue == "selfplay_low" else "0.001"
         if not (run / "step_000032.npz").exists():
             return (
                 queue,
@@ -73,11 +73,28 @@ def next_job(queue="reference"):
                     "--round-ticks",
                     "600",
                     "--self-play",
+                    *(["--clean"] if queue == "selfplay_clean" else []),
                     "--record",
                     "--learning-rate",
                     lr,
                 ],
                 run / "progress.jsonl",
+            )
+        panel = STORE / ("dev_" + queue)
+        missing = [
+            str(run / f"step_{step:06}.npz")
+            for step in (32, 0, 16)
+            if not (panel / f"step_{step:06}.json").exists()
+        ]
+        if missing:
+            return f"eval_{queue}", "spar", ["--out", str(panel), *missing], None
+        movie = STORE / f"{queue}_32.mp4"
+        if not movie.exists():
+            return (
+                f"movie_{queue}",
+                "spar_video",
+                [str(panel / "step_000032.json"), "--out", str(movie)],
+                None,
             )
         return None
     runs = [("baseline", []), ("short", ["--round-ticks", "500"])]
@@ -216,6 +233,7 @@ if __name__ == "__main__":
             "footwork",
             "selfplay",
             "selfplay_low",
+            "selfplay_clean",
         ),
         default="reference",
     )

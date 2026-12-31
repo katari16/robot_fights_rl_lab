@@ -12,11 +12,11 @@ from fighter.specialists.train import atomic_json
 
 from . import ACTIONS, CLIPS, STORE
 from .arena import gpu
-from .boxing import COMBO, VERSION, Boxing, checked_arena
+from .boxing import CLEAN, COMBO, TOUCH, VERSION, Boxing, checked_arena
 from .evaluate import weights
 from .puffer5 import Trainer
 
-# 16 worlds per seed and seat. The first pair are same-checkpoint matches.
+# 17 worlds per seed and seat. The first pair are same-checkpoint matches.
 LINES = (("sample", "sample"), ("greedy", "greedy")) + tuple(
     (name, rival)
     for name in ("sample", "greedy", "left", "right", "double")
@@ -71,17 +71,36 @@ def summarize(index, stats):
     }
 
 
+def configuration(path):
+    if path.with_name("config.json").exists():
+        return json.loads(path.with_name("config.json").read_text())
+    archive = json.loads(path.with_suffix(".json").read_text())
+    if hashlib.sha256(path.read_bytes()).hexdigest() != archive["inference_sha256"]:
+        raise ValueError("Unmatched inference export")
+    with np.load(path, allow_pickle=False) as data:
+        if (
+            str(data["source_sha256"]) != archive["measurement"]["sha256"]
+            or str(data["schema"]) != VERSION
+        ):
+            raise ValueError("Unmatched source training run")
+    return archive["configuration"]
+
+
 def evaluate(t, a, path, out):
-    config = json.loads(path.with_name("config.json").read_text())
+    config = configuration(path)
     if (
         config["schema"] != VERSION
         or config["punch_adapters"] != a.punch_hashes
         or config["opponent"] != "shared_self_play"
         or config["round_ticks"] != TICKS
+        or config["footwork"] != "range_step_v1"
     ):
         raise ValueError("Incompatible boxing run")
     weights(t, path)
-    m = Boxing(a, TICKS)
+    referee = config.get("referee", TOUCH)
+    if referee not in (TOUCH, CLEAN):
+        raise ValueError("Unknown boxing referee")
+    m = Boxing(a, TICKS, clean=referee == CLEAN)
     gaps, seeds, yaw, side, line = schedule()
     count = len(gaps)
     # PufferLib requires a power of two. Discard padding from every statistic.
@@ -176,6 +195,9 @@ def evaluate(t, a, path, out):
         "schema": VERSION,
         "ticks": TICKS,
         "panel": "boxing_dev_v1",
+        "referee": referee,
+        "punch_adapters": config["punch_adapters"],
+        "footwork": config["footwork"],
         "seed_groups": len(np.unique(seeds)),
         "lines": LINES,
         "mirrors": {},

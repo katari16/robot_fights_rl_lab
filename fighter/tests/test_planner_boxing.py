@@ -11,6 +11,36 @@ from fighter.planner.spar import LINES, fixed, outcomes, schedule
 
 
 class BoxingRules(unittest.TestCase):
+    def test_require_complete_forward_impulse_once(self):
+        from fighter.planner.task import confirmed_contact
+
+        previous = torch.tensor([-1, 28, 47, 45, 50, 44, 49])
+        age = torch.tensor([-1, 38, 50, 50, 50, 50, 50])
+        impulse = torch.tensor([0.0, 3.2, -0.5, 0.99, 2.4, 1.0, 5.3])
+        self.assertEqual(
+            confirmed_contact(previous, age, impulse, 50).tolist(),
+            [False, False, False, False, False, True, True],
+        )
+
+    def test_video_points_require_a_new_strike(self):
+        from fighter.planner.spar_video import check_points
+
+        starts = np.zeros((20, 2), dtype=int)
+        starts[0, 0] = 21
+        starts[10, 0] = 24
+        points = np.zeros_like(starts)
+        points[5:, 0] = 1
+        impulse = points * 4.0
+        check_points(points, impulse, starts)
+        points[16:, 0] = 2
+        with self.assertRaises(ValueError):
+            check_points(points, impulse, starts)
+        impulse[16:, 0] += 1.15
+        check_points(points, impulse, starts)
+        starts[10, 0] = 0
+        with self.assertRaises(ValueError):
+            check_points(points, impulse, starts)
+
     def test_scoring_is_symmetric(self):
         points = torch.tensor([1.0, 0.0, 0.0, 2.0, 3.0, 1.0, 0.0, 0.0])
         delta = torch.tensor([1.0, 0.0, 0.0, 1.0, 0.0, 0.0, 1.0, 1.0])
@@ -62,7 +92,7 @@ class BoxingRules(unittest.TestCase):
         with gpu():
             n = 16
             a = checked_arena(n)
-            m = Boxing(a)
+            m = Boxing(a, clean=True)
             m.start(np.full(n, 0.56), np.arange(n))
             pool = Starts(m)
             actions = torch.zeros(n * 2, dtype=torch.long, device="cuda")

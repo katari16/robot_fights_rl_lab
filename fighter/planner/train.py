@@ -85,10 +85,13 @@ def train(args):
         "reward": "normalized_points_falls_v1",
         "opponent": "approach_v1",
     }
+    if args.clean and not args.self_play:
+        raise ValueError("--clean requires --self-play")
     players = 2 if args.self_play else 1
     if args.self_play:
         from .boxing import (
             ACTIONS_BOX,
+            CLEAN,
             PUNCHES,
             VERSION,
             Boxing,
@@ -100,6 +103,8 @@ def train(args):
             raise ValueError(
                 "The boxing variant already includes the verified punches and footwork"
             )
+        if args.clean:
+            config["referee"] = CLEAN
         args.punch = PUNCHES
         args.range_step = True
         config.update(
@@ -127,7 +132,7 @@ def train(args):
     t = Trainer(n * players, h, args.seed, args.epochs, args.learning_rate)
     if args.self_play:
         a = checked_arena(n)
-        m = Boxing(a, round_ticks=args.round_ticks)
+        m = Boxing(a, round_ticks=args.round_ticks, clean=args.clean)
     else:
         a = Arena(n, punches=args.punch, range_step=args.range_step)
         m = Match(a, actions, round_ticks=args.round_ticks)
@@ -266,6 +271,9 @@ def main():
     parser.add_argument("--seed", type=int, default=419)
     parser.add_argument("--run", type=Path, default=STORE / "baseline")
     parser.add_argument("--self-play", action="store_true")
+    parser.add_argument(
+        "--clean", action="store_true", help="Require 1 N s forward impulse over 100 ms"
+    )
     parser.add_argument("--record", action="store_true")
     parser.add_argument("--learning-rate", type=float, default=0.0001)
     parser.add_argument("--range-step", action="store_true")

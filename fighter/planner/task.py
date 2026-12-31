@@ -29,7 +29,14 @@ def select_dummy(distance, bearing, cycle, mask):
     return torch.where(valid, target, mask[:, 1].long())
 
 
+def confirmed_contact(previous_age, age, impulse, window):
+    """Award once, only after the full signed forward impulse is known."""
+    return (previous_age < window) & (age >= window) & (impulse >= 1.0)
+
+
 class Match:
+    clean = False
+
     def __init__(self, a, enabled=None, round_ticks=TICKS):
         if not 250 <= round_ticks <= TICKS:
             raise ValueError("Round outside 5 to 120 seconds")
@@ -191,6 +198,8 @@ class Match:
         a.tracker.start(a.q, choices, accept)
         before = a.lane[:, 1].clone()
         a.previous.copy_(a.geom[:, a.landmarks])
+        if self.clean:
+            previous_age = a.lane[:, 3].clone()
         a.step(1)
         self.elapsed += 1
         live = ~a.done.repeat_interleave(2)
@@ -200,7 +209,12 @@ class Match:
         self.fallen.copy_(low)
         self.recent.mul_(0.94).add_((a.lane[:, 1] - before) / 5)
         a.lost.logical_or_(live & (out | low))
-        a.score.copy_(torch.where(live[:, None], a.lane[:, [0, 1, 7]], a.score))
+        scored = a.lane[:, [0, 1, 7]]
+        if self.clean:
+            scored[:, 0] = a.score[:, 0] + confirmed_contact(
+                previous_age, a.lane[:, 3], a.lane[:, 6], 5 * a.substeps
+            )
+        a.score.copy_(torch.where(live[:, None], scored, a.score))
         self.delta.copy_(a.score[:, 0] - self.previous_points)
         self.previous_points.copy_(a.score[:, 0])
         self.reward = normalized_points_falls_v1(

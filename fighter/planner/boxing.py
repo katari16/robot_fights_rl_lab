@@ -17,6 +17,8 @@ COMBO = 28
 JABS = (21, 24)
 ACTIONS_BOX = (0, 2, 3, 6, 7, *JABS, COMBO, 32)
 VERSION = "guard_v3"
+CLEAN = "complete_impulse_1ns"
+TOUCH = "legal_touch"
 
 
 def prepare(tr, punches):
@@ -84,7 +86,8 @@ def choices(mask, gap, bearing, pending):
 class Boxing(Match):
     """Two independent decision streams. Pending follows only a legal double jab."""
 
-    def __init__(self, a, round_ticks=600):
+    def __init__(self, a, round_ticks=600, *, clean=False):
+        self.clean = clean
         super().__init__(a, round_ticks=round_ticks)
         if not a.boxing:
             raise ValueError("Boxing reference required")

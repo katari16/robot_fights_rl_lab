@@ -16,22 +16,48 @@ BRANCH = "native5-results"
 REPORTS = STORE / "reports"
 
 
+BOXING = ("selfplay", "selfplay_low", "selfplay_clean")
+REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
+
+
 def archive(run: str, step: int, folder: Path, store=STORE):
-    if run not in {"baseline", "short", "rate", "punches", "footwork"} or step not in (
-        0,
-        16,
+    if run not in BOXING + REFERENCE or step not in (
+        (0, 16, 32) if run in BOXING else (0, 16)
     ):
-        raise ValueError("Only measured initial and final checkpoints are eligible")
+        raise ValueError("Only measured checkpoints at designated updates are eligible")
     label = f"step_{step:06}"
     report = json.loads((store / f"dev_{run}" / f"{label}.json").read_text())
     source = store / run / f"{label}.npz"
     config = json.loads((source.parent / "config.json").read_text())
+    schema = SCHEMA
+    if run in BOXING:
+        from .boxing import ACTIONS_BOX, CLEAN, PUNCHES, TOUCH, VERSION
+        from .punches import contract
+
+        schema = VERSION
+        if (
+            config["opponent"] != "shared_self_play"
+            or tuple(config["enabled"]) != ACTIONS_BOX
+            or config["round_ticks"] != 600
+            or config["punch_adapters"] != contract(PUNCHES)
+            or config["footwork"] != "range_step_v1"
+            or report["panel"] != "boxing_dev_v1"
+            or report["schema"] != schema
+            or report.get("referee", TOUCH) != config.get("referee", TOUCH)
+            or config.get("referee", TOUCH)
+            != (CLEAN if run == "selfplay_clean" else TOUCH)
+        ):
+            raise ValueError("Unmatched boxing configuration")
+        # The first touch panels predate explicit adapter fields.
+        if run == "selfplay" and step in (0, 16):
+            report.setdefault("punch_adapters", config["punch_adapters"])
+            report.setdefault("footwork", config["footwork"])
     if (
         report["checkpoint"] != source.name
         or hashlib.sha256(source.read_bytes()).hexdigest() != report["sha256"]
         or config.get("punch_adapters", []) != report.get("punch_adapters", [])
         or config.get("footwork") != report.get("footwork")
-        or config["schema"] != SCHEMA
+        or config["schema"] != schema
         or config["puffer"] != REVISION
     ):
         raise ValueError("Unmatched measurement or configuration")
@@ -60,7 +86,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         np.savez_compressed(
             path,
             revision=REVISION,
-            schema=SCHEMA,
+            schema=schema,
             actions=ACTIONS,
             weights=weights,
             source_sha256=report["sha256"],
@@ -137,7 +163,9 @@ def publish(run, step):
         "snapshots. Publication does not imply promotion.\n\n"
         "Use the [native trainer and setup](https://github.com/katari16/"
         "robot_fights_rl_lab/blob/feat/g1-native5/docs/native5.md) and pass a "
-        "verified file to `fighter.planner.evaluate`. The archive excludes optimizer "
+        "verified file to `fighter.planner.spar` for shared policy boxing or "
+        "`fighter.planner.evaluate` for the earlier scripted benchmark. Keep the "
+        "matching JSON beside the weights. The archive excludes optimizer "
         "state, simulator state and third party controller weights.\n\n"
         "The actors directory contains the project trained SuperMimic residual used "
         "by the two punch adapters. See the [contact results and commands](https://github.com/"
@@ -167,8 +195,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "run",
-        choices=["baseline", "short", "rate", "punches", "footwork", "specialist"],
+        choices=(*REFERENCE, *BOXING, "specialist"),
     )
-    parser.add_argument("--step", type=int, default=16, choices=[0, 16])
+    parser.add_argument("--step", type=int, default=16, choices=[0, 16, 32])
     args = parser.parse_args()
     publish(args.run, args.step)

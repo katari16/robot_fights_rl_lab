@@ -12,13 +12,40 @@ from fighter.league.replay import render
 from fighter.model import build_spec
 
 from . import STORE
+from .boxing import CLEAN
 
 
-def verify(panel, name):
+def check_points(points, impulse, starts):
+    """Independently account for signed impulse since each actual hand start."""
+    index = np.maximum.accumulate(
+        np.where(np.isin(starts, (21, 24)), np.arange(len(starts))[:, None], -1),
+        axis=0,
+    )
+    prev = np.vstack((np.zeros((1, 2)), impulse[:-1]))
+    current = impulse - np.take_along_axis(prev, index.clip(min=0), axis=0)
+    events = np.diff(points, axis=0, prepend=np.zeros((1, 2)))
+    if not np.isfinite(impulse).all() or not np.isin(events, (0, 1)).all():
+        raise ValueError("Invalid impulse or points")
+    for seat in (0, 1):
+        times = np.flatnonzero(events[:, seat])
+        hands = index[times, seat]
+        if (
+            len(set(hands)) != len(times)
+            or (hands < 0).any()
+            or (times - hands < 4).any()
+            or (current[times, seat] < 1.0 - 1e-4).any()
+        ):
+            raise ValueError("Unconfirmed scoring contact")
+
+
+def verify(panel, name, checkpoint=None):
     report = json.loads(panel.read_text())
     example = report["examples"][name]
     root = panel.parent
-    checkpoint = root.parent / root.name.removeprefix("dev_") / report["checkpoint"]
+    checkpoint = (
+        checkpoint
+        or root.parent / root.name.removeprefix("dev_") / report["checkpoint"]
+    )
     if hashlib.sha256(checkpoint.read_bytes()).hexdigest() != report["sha256"]:
         raise ValueError("Unmatched checkpoint")
     i = example["world"]
@@ -49,6 +76,8 @@ def verify(panel, name):
         n = np.cumsum((starts == 21) | (starts == 24), axis=0)
         if (points > n).any() or (np.diff(points, axis=0) < 0).any():
             raise ValueError("Invalid contact count")
+        if report.get("referee") == CLEAN:
+            check_points(points, impulse, starts)
         trace = []
         for t in range(len(q)):
             details = f"Punches   {n[t, 0]} / {n[t, 1]}       Forward impulse   {impulse[t, 0]:.1f} / {impulse[t, 1]:.1f} N·s"
@@ -56,26 +85,29 @@ def verify(panel, name):
     return trace, example
 
 
-def movie(panel, name, output):
-    trace, example = verify(panel, name)
+def movie(panel, name, output, checkpoint=None):
+    trace, example = verify(panel, name, checkpoint)
     first = np.flatnonzero([sum(row[1]) for row in trace])
     poster = min(
         int(first[0] * 0.6) + 1 if len(first) else 60, round(len(trace) * 0.6) - 1
     )
     label = "Sampled" if name == "sample" else "Greedy"
+    temp = output.with_name(output.stem + ".render.mp4")
     render(
         build_spec("boxing_agile").compile(),
         [trace],
         [f"G1 self play    /    {label}    /    Update {int(panel.stem[5:])}"],
         "same policy",
         example["seed"],
-        output,
+        temp,
         poster_frame=poster,
         panel="Matched bout",
     )
-    with io.get_reader(str(output)) as reader:
+    with io.get_reader(str(temp)) as reader:
         if reader.count_frames() != round(len(trace) * 0.6):
             raise ValueError("Incomplete rendered bout")
+    temp.with_suffix(".jpg").replace(output.with_suffix(".jpg"))
+    temp.replace(output)
     print(output, example)
 
 
@@ -84,5 +116,8 @@ if __name__ == "__main__":
     parser.add_argument("panel", type=Path)
     parser.add_argument("--out", type=Path, default=STORE / "selfplay.mp4")
     parser.add_argument("--mode", choices=("sample", "greedy"), default="sample")
+    parser.add_argument(
+        "--checkpoint", type=Path, help="Override the local training path"
+    )
     args = parser.parse_args()
-    movie(args.panel, args.mode, args.out)
+    movie(args.panel, args.mode, args.out, args.checkpoint)
