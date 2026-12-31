@@ -11,7 +11,7 @@ Each evaluation includes four spring pad trials and two unloaded trials. A selec
 | left_punch |  |  |  |  |  |
 | right_punch |  |  |  |  |  |
 | right_kick |  |  |  |  |  |
-| entry_left_punch |  |  |  |  |  |
+| entry_left_punch | 250 | 250 | 0 | 0 |  |
 
 ## GigaBrain timing tests
 
@@ -30,6 +30,6 @@ Medians include successful pad trials only. Time starts at the skill request.
 
 Development uses 14 fixed bouts at each checkpoint. The score counts each draw as half a win. Training bouts include self play and use separate seeds.
 
-**tempo_selector**  128 training bouts. Development score 25.0% at step 1.
+**tempo_selector**  256 training bouts. Development score 25.0% at step 1.
 
 **selector**  Waiting for a completed evaluation.

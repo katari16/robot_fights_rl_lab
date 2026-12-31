@@ -19,8 +19,51 @@
       "final": null
     },
     "entry_left_punch": {
-      "checkpoint": {},
-      "history": [],
+      "checkpoint": {
+        "iteration": 250,
+        "updates": 84,
+        "frames": 256000,
+        "updated": 1798720944,
+        "complete": false
+      },
+      "history": [
+        {
+          "iteration": 250,
+          "sha256": "1e14df00b9e3051af4d057b283c97da90c8093bbfa6f7b6b51ca2220b4258a8f",
+          "summary": {
+            "base": {
+              "trials": 6,
+              "passed": 6,
+              "valid": 6,
+              "upright": 6,
+              "reached": 6,
+              "returned": 6,
+              "settled": 6,
+              "mean_rmse": 0.08622755000630195,
+              "peak_speed_ratio": 0.40060304682595504,
+              "peak_limit_excess_rad": 0.0,
+              "pad_passes": 4,
+              "median_touch_s": 1.19,
+              "median_limb_ns": 6.874361156013305
+            },
+            "actor": {
+              "trials": 6,
+              "passed": 0,
+              "valid": 2,
+              "upright": 0,
+              "reached": 0,
+              "returned": 0,
+              "settled": 6,
+              "mean_rmse": 0.38519392230264554,
+              "peak_speed_ratio": 1.050005235905595,
+              "peak_limit_excess_rad": 0.07079701687757922,
+              "pad_passes": 0,
+              "median_touch_s": null,
+              "median_limb_ns": null
+            }
+          }
+        }
+      ],
       "selected": null,
       "final": null
     }
@@ -222,25 +265,25 @@
   "selectors": {
     "tempo_selector": {
       "status": {
-        "step": 8,
-        "bouts": 128,
+        "step": 16,
+        "bouts": 256,
         "complete": false,
         "metrics": {
-          "kl": 0.010380696505308151,
-          "entropy": 0.9451642632484436,
-          "value_loss": 0.4223238229751587
+          "kl": 0.004973993636667728,
+          "entropy": 1.012601613998413,
+          "value_loss": 0.16126233339309692
         },
         "training": {
           "bouts": 16,
-          "wins": 6,
+          "wins": 9,
           "draws": 7,
-          "losses": 3,
-          "score": 0.59375,
+          "losses": 0,
+          "score": 0.78125,
           "fall_rate": 0.0,
-          "points_per_bout": 1.125,
-          "conceded_per_bout": 0.5625
+          "points_per_bout": 1.375,
+          "conceded_per_bout": 0.4375
         },
-        "updated": 1798720811
+        "updated": 1798721008
       },
       "development": {
         "dev_000001": {
