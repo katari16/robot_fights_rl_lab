@@ -19,9 +19,10 @@ class World:
         device="cuda:0",
         robot_contacts=True,
         controller_factory=None,
+        scene=None,
     ):
         self.robot_model = robot_model
-        self.spec = build_spec(robot_model).copy()
+        self.spec = (build_spec(robot_model) if scene is None else scene).copy()
         self.model = self.spec.compile()
         self.motors = None
         if robot_model == "boxing_agile":
@@ -150,15 +151,14 @@ class World:
                     for limb in limbs
                 )
                 target = any(
-                    n.startswith(f"g1_{1 - i}/torso_collision")
-                    or n.startswith(f"g1_{1 - i}/pelvis_collision")
-                    or (
-                        self.robot_model in ("boxing_cad", "boxing_agile")
-                        and n.startswith(
-                            (
-                                f"g1_{1 - i}/head_link_collision_cad",
-                                f"g1_{1 - i}/logo_link_collision_cad",
-                            )
+                    n.startswith(
+                        (f"g1_{1 - i}/torso_collision", f"g1_{1 - i}/pelvis_collision")
+                    )
+                    or self.robot_model in ("boxing_cad", "boxing_agile")
+                    and n.startswith(
+                        (
+                            f"g1_{1 - i}/head_link_collision_cad",
+                            f"g1_{1 - i}/logo_link_collision_cad",
                         )
                     )
                     for n in names
