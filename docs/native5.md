@@ -75,6 +75,42 @@ At [update 16](experiments/fighter/native5/combat33_revised/step_000016.json), t
 
 The referee awards one point once a legal strike transfers at least 1 N·s. The standard reward gives the same credit to any scoring hit. A separate `combat33_impact` run keeps the revised motions, seed, start distribution and referee. It adds 0.015 per N·s above the threshold, capped at 0.075 per scoring strike. We subtract the opponent's credit and pay once, when the 100 ms contact window closes. Misses, repeated contact and unconfirmed hits earn no bonus. We still evaluate wins under the original point rules.
 
+At update 32 the [revised policy](experiments/fighter/native5/combat33_revised/step_000032.json) won 32, lost 22 and drew 10 against the four fixed opponents. With [impulse credit](experiments/fighter/native5/combat33_impact/step_000032.json) it won 38, lost 15 and drew 11. The greedy score rose from 57.8% to 68.0%. The original remained ahead at 78.1%. Impulse given fell from 8.08 to 7.15 N·s per round, while impulse received fell from 7.80 to 6.17 N·s. This reward did not produce stronger average contact.
+
+In sampled self play, one of 16 revised bouts and two of 16 impulse bouts crossed the joint tolerance, versus eight for the original. Neither greedy policy kicked. Compare the [revised round](experiments/fighter/native5/combat33_revised_mixed_32.mp4) with the [impulse round](experiments/fighter/native5/combat33_impact_mixed_32.mp4). Both were selected for variety.
+
+### Repeated skill experiments
+
+[Left hook trials](experiments/fighter/native5/left_hook_4.mp4) · [Selected midpoint bout](experiments/fighter/native5/skill_loop/000004/mixed_16.mp4) · [Recent measurements](https://github.com/katari16/robot_fights_rl_lab/blob/native5-results/skill_review.json)
+
+We changed one motion at a time. Each cycle compared 15 variations and the current motion on 32 starts each. We ranked recovery first, then points and net impulse. We repeated the most promising variation on 96 fresh starts with both seats, matched motor delays, distances and headings. The second G1 held position, guarded, jabbed or hooked with varied timing. A flag means either G1 crossed a joint limit by at least 0.02 radians. Each arrow shows the current motion followed by the candidate.
+
+| Trial | Hits in 192 | Mean impulse given | Joint flags | Decision |
+| --- | ---: | ---: | ---: | --- |
+| [Left front kick](experiments/fighter/native5/skill_loop/000001/confirm.json) | 58 → 58 | 1.66 → 1.55 N·s | 14 → 17 | Reject |
+| [Right hook](experiments/fighter/native5/skill_loop/000002/confirm.json) | 54 → 76 | 1.17 → 1.83 N·s | 0 → 0 | Reject after combinations |
+| [Right knee](experiments/fighter/native5/skill_loop/000003/confirm.json) | 24 → 21 | 0.34 → 0.26 N·s | 47 → 51 | Reject |
+| [Left hook](experiments/fighter/native5/skill_loop/000004/confirm.json) | 79 → 85 | 2.31 → 2.71 N·s | 0 → 0 | Train separately |
+
+The [right hook](experiments/fighter/native5/right_hook_2.mp4) looked promising during exchanges. In the [full screen](experiments/fighter/native5/skill_loop/000002/admission.json) it scored eight times from guard versus 12 previously, and the six punch sequence lost two hits. The unchanged right knee also exceeded the joint tolerance in one trial. The [knee diagnostic](experiments/fighter/native5/skill_loop/knee_diagnostic/confirm.json) showed frequent crossings at the supporting ankle and the opponent’s wrist. The [next sweep](experiments/fighter/native5/skill_loop/knee_support/screen.json) shifted roll between the supporting ankle and hip. It selected the same unsuccessful candidate. Repeated contact solves vary slightly.
+
+The longer left hook gained 0.40 N·s on average, including misses. A paired bootstrap over the 96 seat pairs gave a 95% interval of +0.13 to +0.69 N·s. This is a per trial interval in a continuing search. All [33 commands](experiments/fighter/native5/skill_loop/000004/admission.json) passed the physical screen. The double hook landed 21 of 32 component strikes versus 16, and the six punch sequence landed 20 of 96 versus 18. Both examples start from guard. The separate policy run keeps the revised start distribution and reward.
+
+At [update 16](experiments/fighter/native5/skill_loop/000004/step_000016.json), the new policy scored 63.3% greedy and 40.6% sampled against fixed opponents. The previous revised run scored 61.7% and 35.2%. In 16 sampled mirror bouts it started 110 hooks and 11 leg strikes without a joint flag. Its greedy choices still repeated right hooks.
+
+### Local supervisor
+
+Run after [setup](#reproduce) and [punch actor setup](#reproduce-the-punch-comparisons). The worker rotates through both hooks, three kicks and the right knee. The next local sweep can explore near a rejected motion. Only a confirmed candidate with all 33 commands qualified and no loss of clean hits in the affected combinations can start a separate training run. Old checkpoints keep their exact references.
+
+```bash
+tmux new-session -d -s g1-native5-skills -c "$PWD" 'exec bash fighter/planner/run_skills.sh'
+cat fighter/output/planner/skill_loop/status.json
+```
+
+The scheduler waits five minutes after a cycle. It checks memory and disk space, locks the worker, resumes interrupted stages, bounds worker time and records repeated failures. Training saves each update. The fixed opponent evaluation and a verified replay follow update 32. The most recent twelve cycles appear in `fighter/output/planner/skill_loop/index.html`. Use `touch fighter/output/planner/skill_loop/STOP` to pause. Remove that file to resume. The global planner stop flag takes precedence. A host restart requires launching the scheduler again.
+
+Publishing is opt in. On the personal results checkout, the `PUBLISH_REVIEW` flag in the loop directory enables hourly summaries on the existing `native5-results` branch. The separate chat review can read those summaries when the local filesystem is unavailable. It cannot restart a machine it cannot reach.
+
 ### The 33 commands
 
 The IDs follow the published [PufferLib category table](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/g1_semantic_action_table.c) and [motion routes](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native_motion_routes.c). The [G1 references and scheduler](../fighter/planner/repertoire.py) are independent. Timing, observations, weights and scoring are specific to this simulator. The new checkpoint contract is `rsl.g1.combat33.v1`. Earlier checkpoints keep their original interpretation of slots 18 and 32.
