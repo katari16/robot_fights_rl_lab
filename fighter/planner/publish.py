@@ -30,15 +30,26 @@ BOXING = (
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
 
-def archive(run: str, step: int, folder: Path, store=STORE):
+def archive(run: str, step: int, folder: Path, store=STORE, *, trial=None):
     checkpoints = (0, 16, 32) if run in BOXING else (0, 16)
     if run == "combat33_revised":
         checkpoints = (*checkpoints, 4)
     if run not in BOXING + REFERENCE or step not in checkpoints:
         raise ValueError("Only measured checkpoints at designated updates are eligible")
     label = f"step_{step:06}"
-    report = json.loads((store / f"dev_{run}" / f"{label}.json").read_text())
-    source = store / run / f"{label}.npz"
+    if trial is None:
+        panel_dir = store / f"dev_{run}"
+        checkpoint_dir = store / run
+        destination = folder / run
+    else:
+        if run != "combat33_revised" or trial <= 0 or step not in (16, 32):
+            raise ValueError("Skill archives require a measured revised policy")
+        work = store / "skill_loop" / f"{trial:06d}"
+        panel_dir = work / "dev_policy"
+        checkpoint_dir = work / "policy"
+        destination = folder / "skill_loop" / f"{trial:06d}"
+    report = json.loads((panel_dir / f"{label}.json").read_text())
+    source = checkpoint_dir / f"{label}.npz"
     config = json.loads((source.parent / "config.json").read_text())
     schema = SCHEMA
     registry = ACTIONS
@@ -67,6 +78,12 @@ def archive(run: str, step: int, folder: Path, store=STORE):
                     store / ("combat_revised.json" if revised else "combat_check.json")
                 ).read_text()
             )
+            if config.get("skill_trial") != trial:
+                raise ValueError("Wrong skill trial")
+            if trial is not None:
+                from .skill_search import validated_motion
+
+                _, screen = validated_motion(trial, screen)
             allowed = tuple(admitted(screen))
             schema = COMBAT
             panel = "combat_dev_v2"
@@ -128,7 +145,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         weights = data["weights"]
         if weights.dtype != np.uint8 or not np.isfinite(weights.view(np.float32)).all():
             raise ValueError("Invalid parameters")
-    path = folder / run / source.name
+    path = destination / source.name
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         with np.load(path, allow_pickle=False) as archived:
@@ -190,7 +207,9 @@ def archive_specialist(folder):
     return [name]
 
 
-def publish(run, step):
+def publish(run, step, trial=None):
+    if trial is not None and run != "combat33_revised":
+        raise ValueError("Skill trial requires combat33_revised")
     verify_remote()
     REPORTS.mkdir(exist_ok=True, parents=True)
 
@@ -210,7 +229,7 @@ def publish(run, step):
     files = (
         archive_specialist(REPORTS)
         if run == "specialist"
-        else archive(run, step, REPORTS)
+        else archive(run, step, REPORTS, trial=trial)
     )
     (REPORTS / "README.md").write_text(
         "# Native G1 checkpoints\n\n"
@@ -239,6 +258,8 @@ def publish(run, step):
             "-m",
             "Archive the validated SuperMimic punch actor"
             if run == "specialist"
+            else f"Archive measured skill trial {trial} at update {step}"
+            if trial is not None
             else f"Archive measured {run} G1 policy at update {step}",
             "--",
             *files,
@@ -254,5 +275,6 @@ if __name__ == "__main__":
         choices=(*REFERENCE, *BOXING, "specialist"),
     )
     parser.add_argument("--step", type=int, default=16, choices=[0, 4, 16, 32])
+    parser.add_argument("--skill-trial", type=int)
     args = parser.parse_args()
-    publish(args.run, args.step)
+    publish(args.run, args.step, args.skill_trial)

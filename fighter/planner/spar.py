@@ -397,9 +397,15 @@ def main():
             raise ValueError("Compare one boxing reference at a time")
         if configs[0]["schema"] == COMBAT:
             versions = {c.get("revised", False) for c in configs}
-            if len(versions) != 1:
+            trials = {c.get("skill_trial") for c in configs}
+            if len(versions) != 1 or len(trials) != 1:
                 raise ValueError("Compare one motion set at a time")
-            a, enabled = checked_combat(512, revised=versions.pop())
+            a, enabled = checked_combat(
+                512,
+                revised=versions.pop(),
+                trial=trials.pop(),
+                expected_digest=configs[0]["motion_sha256"],
+            )
             a.screened = enabled
         else:
             a = checked_arena(512, configs[0]["schema"])

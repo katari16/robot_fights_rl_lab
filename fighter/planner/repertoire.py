@@ -251,6 +251,7 @@ HOOKS = {
     "left_hook": (0.533, 1.118, 1.16, 0.231, -1.385, -0.069, 0.757, 0.165, 37),
     "right_hook": (0.484, 1.015, 0.921, 0.551, -1.026, -0.845, 0.701, 0.136, 32),
 }
+REVISED_RIGHT_HOOK = (0.622, 1.12, 0.83, 0.43, -1.11, -0.97, 0.72, 0.131, 35)
 LEGS = {
     "left_front_kick": (-0.097, -0.19, -0.116, -0.329, -0.242, 1.234, 10),
     "left_side_kick": (0.294, 0.44, -0.126, -0.32, 0.016, 1.237, 13),
@@ -319,7 +320,7 @@ def references(guard, *, revised=False):
             result["left_side_kick"], (0.0796, -0.0772, 0.0465, -0.0421, 0.066, 1.0324)
         )
         result["right_hook"] = reflect(
-            swing(base, (0.622, 1.12, 0.83, 0.43, -1.11, -0.97, 0.72, 0.131), frames=35)
+            swing(base, REVISED_RIGHT_HOOK[:-1], frames=REVISED_RIGHT_HOOK[-1])
         )
     result["right_uppercut"] = reflect(result["left_uppercut"])
     result["left_body_hook"] = swing(base, kind="body")
@@ -589,7 +590,7 @@ def close_opening(n, seed):
     return gap, delays, yaw
 
 
-def checked_combat(n, *, revised=False):
+def checked_combat(n, *, revised=False, trial=None, expected_digest=None):
     import json
 
     from . import STORE
@@ -597,8 +598,17 @@ def checked_combat(n, *, revised=False):
 
     path = STORE / ("combat_revised.json" if revised else "combat_check.json")
     report = json.loads((path if path.exists() else DATA / path.name).read_text())
+    candidates = None
+    if trial is not None:
+        from .skill_search import validated_motion
+
+        if not revised:
+            raise ValueError("Skill trials need the revised base")
+        candidates, report = validated_motion(
+            trial, report, expected_digest=expected_digest
+        )
     enabled = admitted(report)
-    a = arena(n, revised=revised)
+    a = arena(n, candidates=candidates, revised=revised)
     if (
         a.repertoire.digest != report["motion_sha256"]
         or a.punch_hashes != report["adapters"]

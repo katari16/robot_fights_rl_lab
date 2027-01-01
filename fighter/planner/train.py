@@ -75,6 +75,8 @@ def train(args):
         raise ValueError(
             "--impact requires combat and cannot be combined with entry credit"
         )
+    if args.skill_trial and not args.revised:
+        raise ValueError("--skill-trial requires --revised and --combat")
     if args.revised and not args.combat:
         raise ValueError("--revised requires --combat")
     if args.close_starts and not args.combat:
@@ -146,7 +148,9 @@ def train(args):
             config["reward"] = "match_impact_v1"
         if args.revised:
             config["revised"] = True
-        a, enabled = checked_combat(n, revised=args.revised)
+        if args.skill_trial:
+            config["skill_trial"] = args.skill_trial
+        a, enabled = checked_combat(n, revised=args.revised, trial=args.skill_trial)
         config.update(enabled=enabled, schema=COMBAT, motion_sha256=a.repertoire.digest)
     if args.range_step:
         config["footwork"] = "range_step_v1"
@@ -321,6 +325,9 @@ def train(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--skill-trial", type=int, help="Admitted local skill search cycle"
+    )
     parser.add_argument("--worlds", type=int, default=512)
     parser.add_argument("--horizon", type=int, default=512)
     parser.add_argument("--epochs", type=int, default=16)
