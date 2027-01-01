@@ -43,11 +43,11 @@ def heading(q):
     return torch.atan2(2 * (w * z + x * y), 1 - 2 * (z * z + y * y))
 
 
-def qualify(ids, repeats, out):
+def qualify(ids, repeats, out, *, candidates=None, travel=False, revised=False):
     if repeats < 2 or repeats % 2 or not ids or not all(0 <= i < 33 for i in ids):
         raise ValueError("Both seats required")
     action, side, gaps, seeds = grid(ids, repeats)
-    a = arena(len(action))
+    a = arena(len(action), candidates, travel=travel, revised=revised)
     m = Combat(a)
     m.start(gaps, seeds)
     own = torch.as_tensor(2 * np.arange(len(action)) + side, device=m.device)
@@ -179,6 +179,8 @@ def qualify(ids, repeats, out):
         out,
         {
             "schema": VERSION,
+            **({"revised": True} if revised else {}),
+            **({"target_margin": True} if travel else {}),
             "hz": 500,
             "trace_sha256": hashlib.sha256(
                 out.with_suffix(".npz").read_bytes()
@@ -196,7 +198,23 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--ids", type=int, nargs="+", default=list(range(33)))
     p.add_argument("--repeats", type=int, default=16)
-    p.add_argument("--out", type=str, default="combat_check")
+    p.add_argument("--out", type=str)
+    options = p.add_mutually_exclusive_group()
+    options.add_argument("--target-margin", action="store_true")
+    options.add_argument("--revised", action="store_true")
     args = p.parse_args()
     with gpu():
-        qualify(args.ids, args.repeats, STORE / (args.out + ".json"))
+        name = args.out or (
+            "uppercut_margin"
+            if args.target_margin
+            else "combat_revised"
+            if args.revised
+            else "combat_check"
+        )
+        qualify(
+            args.ids,
+            args.repeats,
+            STORE / (name + ".json"),
+            travel=args.target_margin,
+            revised=args.revised,
+        )

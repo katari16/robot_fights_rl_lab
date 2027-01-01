@@ -24,14 +24,16 @@ BOXING = (
     "selfplay_entry",
     "combat33",
     "combat33_close",
+    "combat33_revised",
 )
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
 
 def archive(run: str, step: int, folder: Path, store=STORE):
-    if run not in BOXING + REFERENCE or step not in (
-        (0, 16, 32) if run in BOXING else (0, 16)
-    ):
+    checkpoints = (0, 16, 32) if run in BOXING else (0, 16)
+    if run == "combat33_revised":
+        checkpoints = (*checkpoints, 4)
+    if run not in BOXING + REFERENCE or step not in checkpoints:
         raise ValueError("Only measured checkpoints at designated updates are eligible")
     label = f"step_{step:06}"
     report = json.loads((store / f"dev_{run}" / f"{label}.json").read_text())
@@ -43,21 +45,32 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         from .boxing import ACTIONS_BOX, CLEAN, FIT, FITTED, PUNCHES, TOUCH, VERSION
         from .punches import contract
 
-        fitted = run in ("selfplay_fitted", "combat33", "combat33_close")
+        fitted = run in (
+            "selfplay_fitted",
+            "combat33",
+            "combat33_close",
+            "combat33_revised",
+        )
         schema = FITTED if fitted else VERSION
         panel = "boxing_dev_v1"
         allowed = ACTIONS_BOX
-        if run in ("combat33", "combat33_close"):
+        if run in ("combat33", "combat33_close", "combat33_revised"):
             from .repertoire import COMMANDS, admitted
             from .repertoire import VERSION as COMBAT
 
             registry = COMMANDS
-            screen = json.loads((store / "combat_check.json").read_text())
+            revised = run == "combat33_revised"
+            screen = json.loads(
+                (
+                    store / ("combat_revised.json" if revised else "combat_check.json")
+                ).read_text()
+            )
             allowed = tuple(admitted(screen))
             schema = COMBAT
             panel = "combat_dev_v2"
             if not (
-                config.get("opening")
+                config.get("revised", False) == revised
+                and config.get("opening")
                 == ("quarter_close_v1" if run == "combat33_close" else None)
                 and report["motion_sha256"]
                 == config["motion_sha256"]
@@ -235,6 +248,6 @@ if __name__ == "__main__":
         "run",
         choices=(*REFERENCE, *BOXING, "specialist"),
     )
-    parser.add_argument("--step", type=int, default=16, choices=[0, 16, 32])
+    parser.add_argument("--step", type=int, default=16, choices=[0, 4, 16, 32])
     args = parser.parse_args()
     publish(args.run, args.step)

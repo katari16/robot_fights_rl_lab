@@ -238,6 +238,8 @@ class Arena:
             self.repertoire.contact(self)
         for punch in self.punches:
             punch.apply(self)
+        if self.repertoire is not None and self.repertoire.travel:
+            self.repertoire.guide(self)
 
     def _physics(self):
         d = self.d

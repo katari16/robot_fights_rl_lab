@@ -15,6 +15,7 @@ from .task import Match
 from .tracker import clips
 
 VERSION = "rsl.g1.combat33.v1"
+TRAVEL = "uppercut_margin_v1"
 COMMANDS = (
     "continue",
     "neutral",
@@ -269,7 +270,29 @@ def rush(stride, hook, offset=38, frames=86):
     return q
 
 
-def references(guard):
+def supported_kick(original, values):
+    """Shift the trunk and supporting hip together through single support."""
+    q = original.copy()
+    phase = np.linspace(0, 1, len(q))
+    weight = smooth((phase - 0.15) / 0.22) * smooth((0.89 - phase) / 0.19)
+    q[:, [14, 18, 20, 8, 19]] += weight[:, None] * np.asarray(values[:5])
+    idx = np.linspace(0, len(q) - 1, round(len(q) / values[5]))
+    q = PchipInterpolator(np.arange(len(q)), q, axis=0)(idx)
+    q[:, 3:7] /= np.linalg.norm(q[:, 3:7], axis=1, keepdims=True)
+    return q
+
+
+def compact_uppercut(base, values):
+    roll, pitch, elbow, wrist, frames = values
+    q = swing(base, kind="uppercut", frames=frames)
+    t = np.linspace(0, 1, frames)
+    q[:, [22, 23, 25, 27]] += curve(t, [0, 0.86, 1, 0.62, 0])[:, None] * np.array(
+        [pitch, roll, elbow, wrist]
+    )
+    return q
+
+
+def references(guard, *, revised=False):
     raw = clips()
     base = pack(raw["hold"])[0].copy()
     base[22:] = guard
@@ -290,6 +313,14 @@ def references(guard):
         q = swing(base, params[:-1], frames=params[-1])
         result[name] = reflect(q) if name.startswith("right") else q
     result["left_uppercut"] = swing(base, kind="uppercut")
+    if revised:
+        result["left_uppercut"] = compact_uppercut(base, (0.12, -0.04, -0.17, -0.2, 32))
+        result["left_side_kick"] = supported_kick(
+            result["left_side_kick"], (0.0796, -0.0772, 0.0465, -0.0421, 0.066, 1.0324)
+        )
+        result["right_hook"] = reflect(
+            swing(base, (0.622, 1.12, 0.83, 0.43, -1.11, -0.97, 0.72, 0.131), frames=35)
+        )
     result["right_uppercut"] = reflect(result["left_uppercut"])
     result["left_body_hook"] = swing(base, kind="body")
     result["rush"] = rush(pack(raw["step_forward"]), result["left_hook"])
@@ -304,13 +335,15 @@ def references(guard):
 
 
 class Repertoire:
-    def __init__(self, candidates=None):
+    def __init__(self, candidates=None, *, travel=False, revised=False):
+        self.revised = revised
+        self.travel = travel
         self.candidates = candidates or {}
 
     def install(self, a):
         tr = a.tracker
         device = tr.device
-        motion = references(tr.initial_guard.cpu().numpy())
+        motion = references(tr.initial_guard.cpu().numpy(), revised=self.revised)
         motion.update(self.candidates)
         self.names = (*NAMES, *(k for k in self.candidates if k not in NAMES))
         new = self.names[len(CLIPS) :]
@@ -352,7 +385,50 @@ class Repertoire:
         h = hashlib.sha256(str((VERSION, COMMANDS, PLANS, self.lens)).encode())
         for table in (tr.joints, tr.pos, tr.rot, self.limb, self.window):
             h.update(table.cpu().numpy().round(5).tobytes())
+        if self.travel:
+            h.update(TRAVEL.encode())
+            self.guidance_enabled = torch.ones(2 * a.n, device=device, dtype=torch.bool)
+            self.protected = torch.tensor([20, 27], device=device)
+            self.profiles = torch.tensor(
+                [
+                    [name == "left_uppercut", name == "right_uppercut"]
+                    for name in self.names
+                ],
+                device=device,
+            )
+            self.limits = a.bounds[self.protected].T.contiguous()
+            self.reserve = a.q.new_tensor([0.38, 0.38])
+            self.preview = a.q.new_tensor([0.04, 0.04])
+            for t in (
+                self.protected,
+                self.profiles,
+                self.limits,
+                self.reserve,
+                self.preview,
+            ):
+                h.update(t.cpu().numpy().tobytes())
         self.digest = h.hexdigest()
+
+    def guide(self, a):
+        # Restrict the position request as the joint approaches a stop.
+        # Neither the measured pose nor the motor model is edited.
+        j = self.protected
+        q = a.q[:, 7:][:, j]
+        travel = a.v[:, 6:][:, j] * self.preview
+        lower, upper = self.limits.unbind()
+        near_hi = (q + travel.clamp_min(0) - upper + self.reserve).clamp_min(0)
+        near_lo = (lower + self.reserve - q - travel.clamp_max(0)).clamp_min(0)
+        aim = a.targets[:, j]
+        high = upper - self.reserve - 1.6 * near_hi
+        low = lower + self.reserve + 1.6 * near_lo
+        # Always permit a return toward the centre.
+        guided = torch.clamp(aim, min=low.clamp_max(0), max=high.clamp_min(0))
+        enabled = (
+            self.profiles[a.tracker.skill] & (a.active & self.guidance_enabled)[:, None]
+        )
+        # Fade in corrections only in the last part of the predicted travel.
+        w = ((near_hi + near_lo) / self.reserve).clamp(0, 1)
+        a.targets[:, j] = torch.where(enabled, torch.lerp(aim, guided, w), aim)
 
     def contact(self, a):
         tr = a.tracker
@@ -361,7 +437,7 @@ class Repertoire:
         a.contact_role.copy_(torch.where((t >= lo) & (t <= hi), self.limb[tr.skill], 0))
 
 
-def arena(n, candidates=None):
+def arena(n, candidates=None, *, travel=False, revised=False):
     from .arena import Arena
 
     return Arena(
@@ -370,7 +446,7 @@ def arena(n, candidates=None):
         range_step=True,
         boxing=True,
         fitted=True,
-        repertoire=Repertoire(candidates),
+        repertoire=Repertoire(candidates, travel=travel, revised=revised),
     )
 
 
@@ -506,16 +582,16 @@ def close_opening(n, seed):
     return gap, delays, yaw
 
 
-def checked_combat(n):
+def checked_combat(n, *, revised=False):
     import json
 
     from . import STORE
     from .boxing import DATA
 
-    path = STORE / "combat_check.json"
+    path = STORE / ("combat_revised.json" if revised else "combat_check.json")
     report = json.loads((path if path.exists() else DATA / path.name).read_text())
     enabled = admitted(report)
-    a = arena(n)
+    a = arena(n, revised=revised)
     if (
         a.repertoire.digest != report["motion_sha256"]
         or a.punch_hashes != report["adapters"]

@@ -58,6 +58,57 @@ class CombatTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             admitted(report)
 
+    def test_revised_screen_and_queue(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+
+        from fighter.planner.supervise import next_job
+
+        earlier = json.loads((DATA / "combat_check.json").read_text())
+        later = json.loads((DATA / "combat_revised.json").read_text())
+        self.assertTrue(later["revised"])
+        self.assertEqual(admitted(later), list(range(33)))
+        self.assertNotEqual(later["motion_sha256"], earlier["motion_sha256"])
+        self.assertEqual(later["adapters"], earlier["adapters"])
+        self.assertEqual(later["groups"]["double_uppercut"]["frames"], 64)
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch("fighter.planner.supervise.STORE", Path(folder)),
+        ):
+            for run in ("combat33", "combat33_close", "combat33_revised"):
+                _, _, args, _ = next_job(run)
+                self.assertIn("--combat", args)
+                self.assertEqual("--revised" in args, run == "combat33_revised")
+                self.assertEqual("--close-starts" in args, run == "combat33_close")
+
+    def test_revised_clips_match_screened_candidates(self):
+        from fighter.planner.motion_search import candidates
+        from fighter.planner.refine_hook import replacement
+        from fighter.planner.repertoire import clips, pack, references
+        from fighter.planner.uppercut_test import variants
+
+        g = pack(clips()["guard"])[55, 22:].copy()
+        g[[0, 7]] = 0.02
+        g[[1, 8]] = 0.25, -0.25
+        g[[3, 10]] = -0.15
+        earlier = references(g)
+        later = references(g, revised=True)
+        changed = {k for k in later if not np.array_equal(earlier[k], later[k])}
+        self.assertEqual(
+            changed, {"right_hook", "left_uppercut", "right_uppercut", "left_side_kick"}
+        )
+        expected = replacement(DATA / "right_refit_41892.json")
+        expected["left_side_kick"] = candidates("plant", 20, 77112)[0][
+            "left_side_kick@19"
+        ]
+        options = variants()
+        for side in ("left", "right"):
+            expected[side + "_uppercut"] = options[side + "_uppercut@9"]
+        for key in changed:
+            np.testing.assert_array_equal(later[key], expected[key])
+            self.assertTrue(np.isfinite(later[key]).all())
+
     def test_close_changes_only_quarter_of_training_distances(self):
         from fighter.planner.boxing import opening
         from fighter.planner.repertoire import close_opening

@@ -71,6 +71,8 @@ def train(args):
     out = args.run
     out.mkdir(exist_ok=True, parents=True)
     n, h = args.worlds, args.horizon
+    if args.revised and not args.combat:
+        raise ValueError("--revised requires --combat")
     if args.close_starts and not args.combat:
         raise ValueError("--close-starts requires --combat")
     if args.combat:
@@ -134,7 +136,9 @@ def train(args):
 
             opening = close_opening
             config["opening"] = "quarter_close_v1"
-        a, enabled = checked_combat(n)
+        if args.revised:
+            config["revised"] = True
+        a, enabled = checked_combat(n, revised=args.revised)
         config.update(enabled=enabled, schema=COMBAT, motion_sha256=a.repertoire.digest)
     if args.range_step:
         config["footwork"] = "range_step_v1"
@@ -316,6 +320,11 @@ def main():
         "--close-starts",
         action="store_true",
         help="Begin one quarter of combat arenas at knee range",
+    )
+    parser.add_argument(
+        "--revised",
+        action="store_true",
+        help="Use the screened wider right hook, compact uppercuts and supported left kick",
     )
     parser.add_argument("--self-play", action="store_true")
     parser.add_argument(

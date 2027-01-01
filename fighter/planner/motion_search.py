@@ -24,7 +24,21 @@ def candidates(mode, count, seed, refine=False):
     base[22:] = guard
     motions = {}
     params = {}
-    if mode == "entry":
+    if mode == "plant":
+        from .repertoire import references, supported_kick
+
+        original = references(guard)["left_side_kick"]
+        for i in range(count):
+            values = rng.uniform(
+                [-0.12, -0.15, -0.14, -0.12, -0.09, 0.92],
+                [0.12, 0.15, 0.14, 0.12, 0.09, 1.08],
+            ).round(4)
+            q = supported_kick(original, values)
+            name = f"left_side_kick@{i}"
+            motions[name] = q
+            params[name] = values.tolist()
+        params["left_side_kick"] = []
+    elif mode == "entry":
         from .repertoire import HOOKS, rush
 
         values = HOOKS["left_hook"]
@@ -187,7 +201,7 @@ def evaluate(mode, names, trials, seed, motions=None, independent=False):
         if mode in ("legs", "support") or trials <= 8
         else np.where(k < 8, 0, np.where(k % 4 < 2, 0.055, -0.055))
     )
-    if mode in ("entry", "side"):
+    if mode in ("entry", "side", "plant"):
         from .combat_check import grid
 
         gap = grid([27 if mode == "entry" else 16] * len(names), trials)[2]
@@ -321,7 +335,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
         "--mode",
-        choices=("entry", "side", "legs", "support", "hooks", "right", "compare"),
+        choices=(
+            "plant",
+            "entry",
+            "side",
+            "legs",
+            "support",
+            "hooks",
+            "right",
+            "compare",
+        ),
         required=True,
     )
     p.add_argument("--count", type=int, default=16)

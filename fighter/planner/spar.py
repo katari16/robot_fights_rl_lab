@@ -396,7 +396,10 @@ def main():
         if len({c["schema"] for c in configs}) != 1:
             raise ValueError("Compare one boxing reference at a time")
         if configs[0]["schema"] == COMBAT:
-            a, enabled = checked_combat(512)
+            versions = {c.get("revised", False) for c in configs}
+            if len(versions) != 1:
+                raise ValueError("Compare one motion set at a time")
+            a, enabled = checked_combat(512, revised=versions.pop())
             a.screened = enabled
         else:
             a = checked_arena(512, configs[0]["schema"])
