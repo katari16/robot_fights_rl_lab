@@ -1,0 +1,149 @@
+{
+  "protocol": "rsl.impact32.v1",
+  "opponent": "Impact 32",
+  "weights_sha256": "4fafdb05e2fc36cd844398edba3d9feb64aaae6b0c2c6cee0068b08bb4d3122c",
+  "type": "float32",
+  "inputs": {
+    "obs": [
+      1,
+      223
+    ],
+    "mask": [
+      1,
+      33
+    ]
+  },
+  "outputs": {
+    "logits": [
+      1,
+      33
+    ]
+  },
+  "selection": "Highest finite logit among mask=1, lowest index on ties. Absolute limit 1e6. Index 0 is always legal.",
+  "memory": "Optional state_NAME inputs and next_NAME outputs with identical fixed float32 shapes. Zeroed per bout, updated at 50 Hz including busy ticks.",
+  "physics_hz": 500,
+  "policy_hz": 50,
+  "ticks": 600,
+  "commands": [
+    "continue",
+    "neutral",
+    "forward",
+    "backward",
+    "strafe_left",
+    "strafe_right",
+    "turn_left",
+    "turn_right",
+    "forward_turn_left",
+    "forward_turn_right",
+    "backward_turn_left",
+    "backward_turn_right",
+    "strafe_left_turn_left",
+    "strafe_left_turn_right",
+    "strafe_right_turn_left",
+    "strafe_right_turn_right",
+    "left_side_kick",
+    "left_front_kick",
+    "right_side_kick",
+    "right_knee",
+    "left_hook",
+    "left_jab",
+    "double_uppercut",
+    "right_hook",
+    "right_jab",
+    "left_jab_right_uppercut",
+    "six_punch",
+    "run_and_punch",
+    "left_right_jab",
+    "left_right_hook",
+    "left_hook_right_jab",
+    "double_hook",
+    "emote"
+  ],
+  "starts_m_seed_rad": [
+    [
+      0.41,
+      7316813,
+      -0.07
+    ],
+    [
+      0.56,
+      2409283,
+      0.11
+    ],
+    [
+      0.67,
+      8316301,
+      -0.13
+    ],
+    [
+      0.83,
+      4808111,
+      0.04
+    ]
+  ],
+  "joint_order": [
+    "left_hip_pitch_joint",
+    "left_hip_roll_joint",
+    "left_hip_yaw_joint",
+    "left_knee_joint",
+    "left_ankle_pitch_joint",
+    "left_ankle_roll_joint",
+    "right_hip_pitch_joint",
+    "right_hip_roll_joint",
+    "right_hip_yaw_joint",
+    "right_knee_joint",
+    "right_ankle_pitch_joint",
+    "right_ankle_roll_joint",
+    "waist_yaw_joint",
+    "waist_roll_joint",
+    "waist_pitch_joint",
+    "left_shoulder_pitch_joint",
+    "left_shoulder_roll_joint",
+    "left_shoulder_yaw_joint",
+    "left_elbow_joint",
+    "left_wrist_roll_joint",
+    "left_wrist_pitch_joint",
+    "left_wrist_yaw_joint",
+    "right_shoulder_pitch_joint",
+    "right_shoulder_roll_joint",
+    "right_shoulder_yaw_joint",
+    "right_elbow_joint",
+    "right_wrist_roll_joint",
+    "right_wrist_pitch_joint",
+    "right_wrist_yaw_joint"
+  ],
+  "coordinates": "Observer heading frame unless specified. Positions relative to arena centre. Values clipped to [-10,10]. Slices exclude the end index. Pairs are self then opponent.",
+  "body_blocks": {
+    "self": "0:86",
+    "opponent": "86:172"
+  },
+  "body_offsets": {
+    "0:2": "xy / 2",
+    "2": "height",
+    "3:9": "first two rotation columns, row major",
+    "9:12": "linear velocity / 3",
+    "12:15": "body angular velocity / 5",
+    "15:44": "joint angles / 3",
+    "44:73": "joint velocities / 20",
+    "73:82": "left hand, right hand and right foot offsets from pelvis, xyz",
+    "82": "upright cosine",
+    "83": "ready",
+    "84": "clip phase",
+    "85": "down ticks / 75, capped at 1"
+  },
+  "shared": {
+    "172:184": "two blocks of forward, left, turn, left hand, right hand, leg",
+    "184:202": "two blocks of left hand, right hand, right foot velocity xyz / 5",
+    "202:206": "front, left, rear, right wall distance / 4",
+    "206:208": "opponent relative xy / 2",
+    "208": "distance / 2",
+    "209:211": "points / 10",
+    "211:213": "point increments",
+    "213:215": "recent impulse / 5, decay 0.94 per tick",
+    "215:217": "nonnegative contact age / 100 ms",
+    "217:219": "down flags",
+    "219:221": "active guard",
+    "221": "time remaining fraction",
+    "222": "point lead / 10"
+  }
+}

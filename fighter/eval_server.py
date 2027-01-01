@@ -35,6 +35,10 @@ def save(path, data):
 
 
 class Experiments:
+    worker = Worker
+    protocol = PROTOCOL
+    contract = staticmethod(schema)
+
     def __init__(self, root, world):
         self.root = root
         self.world = world
@@ -64,7 +68,7 @@ class Experiments:
             for m in self.models.values():
                 if m["username"] == user and m["sha256"] == digest:
                     return m
-        with Worker(raw):
+        with self.worker(raw):
             pass
         model = {
             "id": uuid.uuid4().hex,
@@ -81,12 +85,15 @@ class Experiments:
             self.models[model["id"]] = model
         return model
 
-    def submit(self, message):
-        if not isinstance(message, dict):
-            raise TypeError("Expected trial settings")
-        key = message.get("model")
-        if not isinstance(key, str) or not ID.fullmatch(key):
-            raise ValueError("Upload a checkpoint first")
+    def info(self, site):
+        return {
+            "backend": self.world.backend,
+            "protocol": self.protocol,
+            "history": self.history(),
+            "baseline": (site / "gigabrain.onnx").exists(),
+        }
+
+    def plan(self, message):
         schedule = cases(
             message.get("skill"),
             message.get("force"),
@@ -94,6 +101,22 @@ class Experiments:
             message.get("phase"),
             message.get("repeats", 1),
         )
+        return schedule, {"skill": message["skill"], "count": len(schedule)}
+
+    def evaluate_job(self, raw, schedule, progress):
+        result = evaluate(self.world, raw, schedule, progress)
+        return result, {
+            "clean": result["clean_passes"],
+            "pushed": result["pushed_passes"],
+        }
+
+    def submit(self, message):
+        if not isinstance(message, dict):
+            raise TypeError("Expected trial settings")
+        key = message.get("model")
+        if not isinstance(key, str) or not ID.fullmatch(key):
+            raise ValueError("Upload a checkpoint first")
+        schedule, fields = self.plan(message)
         with self.lock:
             if key not in self.models:
                 raise ValueError("Checkpoint unavailable. Upload it again.")
@@ -106,9 +129,8 @@ class Experiments:
                 "sha256": m["sha256"],
                 "created": datetime.now(UTC).isoformat(),
                 "backend": self.world.backend,
-                "protocol": PROTOCOL,
-                "skill": message["skill"],
-                "count": len(schedule),
+                "protocol": self.protocol,
+                **fields,
                 "status": "queued",
                 "progress": 0,
             }
@@ -137,15 +159,14 @@ class Experiments:
                         key, current=skill, index=i + 1, progress=round(fraction, 3)
                     )
 
-                result = evaluate(self.world, raw, schedule, progress)
+                result, fields = self.evaluate_job(raw, schedule, progress)
                 folder = self.root / key
                 folder.mkdir(mode=0o700)
                 summary = dict(
                     record,
                     status="done",
                     progress=1,
-                    clean=result["clean_passes"],
-                    pushed=result["pushed_passes"],
+                    **fields,
                 )
                 result["submission"] = summary
                 save(folder / "result.json", result)
@@ -196,16 +217,9 @@ def serve(app, site, port, browser=True):
                 return self.respond({"error": "Use the local evaluator URL"}, 403)
             path = urlsplit(self.path).path
             if path == "/api/info":
-                return self.respond(
-                    {
-                        "backend": app.world.backend,
-                        "protocol": PROTOCOL,
-                        "history": app.history(),
-                        "baseline": (site / "gigabrain.onnx").exists(),
-                    }
-                )
+                return self.respond(app.info(site))
             if path == "/api/contract":
-                return self.respond(schema())
+                return self.respond(app.contract())
             match = re.fullmatch(r"/api/(status|result)/([a-f0-9]{32})", path)
             if match:
                 kind, key = match.groups()

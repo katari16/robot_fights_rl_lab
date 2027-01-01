@@ -15,6 +15,9 @@ from fighter.trackers import MAX_BYTES, OBS_WIDTH
 class Worker:
     """The child owns recurrent state. Only observation and action bytes cross the pipe."""
 
+    mode = "controller"
+    width = OBS_WIDTH
+
     def __init__(self, raw):
         if not 0 < len(raw) <= MAX_BYTES:
             raise ValueError("Choose one ONNX file up to 64 MiB")
@@ -23,7 +26,8 @@ class Worker:
                 sys.executable,
                 "-I",
                 str(Path(__file__).with_name("onnx_worker.py").resolve()),
-                str(OBS_WIDTH),
+                str(self.width),
+                self.mode,
             ],
             cwd="/",
             env={
@@ -112,3 +116,32 @@ class Worker:
 
     def __exit__(self, *args):
         self.close()
+
+
+class PlannerWorker(Worker):
+    """Eight independent recurrent states, one for each simultaneous bout."""
+
+    mode = "planner"
+    width = 223
+    worlds = 8
+
+    def predict(self, obs, mask):
+        data = np.column_stack((obs, mask)).astype("<f4", copy=False)
+        if (
+            obs.shape != (self.worlds, self.width)
+            or mask.shape != (self.worlds, 33)
+            or not np.isfinite(data).all()
+        ):
+            raise ValueError("Invalid planner observations or mask")
+        self.send(b"P" + data.tobytes())
+        logits = np.frombuffer(
+            self.reply(b"A", self.worlds * 33 * 4, 2), "<f4"
+        ).reshape(self.worlds, 33)
+        if (
+            not np.isfinite(logits).all()
+            or np.abs(logits).max() > 1e6
+            or not mask.any(1).all()
+        ):
+            raise ValueError("Invalid planner logits or empty mask")
+        self.requests += 1
+        return np.where(mask, logits, -np.inf).argmax(1)
