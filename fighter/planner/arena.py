@@ -55,6 +55,7 @@ class Arena:
         boxing=False,
         mirror_right=False,
         fitted=False,
+        repertoire=None,
     ):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
@@ -173,6 +174,17 @@ class Arena:
                 from .boxing import FIT
 
                 self.punch_hashes.extend(contract([FIT]))
+        # Legacy checkpoints use skill index 4 for both right shin and foot.
+        self.contact_role = self.tracker.skill
+        self.knee_body = model.body("g1_0/right_knee_link").id
+        self.knee_stride = model.body("g1_1/right_knee_link").id - self.knee_body
+        self.contact_pos = wp.to_torch(d.contact.pos)
+        self.body_pos = wp.to_torch(d.xpos)
+        self.repertoire = repertoire
+        if repertoire is not None:
+            if not (boxing and fitted and range_step):
+                raise ValueError("Full actions require the fitted stance and footwork")
+            repertoire.install(self)
         self.reset(np.full(n, 0.7), np.arange(n))
         for _ in range(3):
             self._control()
@@ -222,6 +234,8 @@ class Arena:
     def _control(self):
         self.targets.copy_(self.tracker.step(self.q, self.v))
         self.active.copy_(self.tracker.busy())
+        if self.repertoire is not None:
+            self.repertoire.contact(self)
         for punch in self.punches:
             punch.apply(self)
 
@@ -248,7 +262,12 @@ class Arena:
             d.naconmax,
             *self.contact_args,
             self.codes,
-            self.tracker.skill,
+            self.contact_role,
+            self.contact_pos,
+            self.body_pos,
+            self.knee_body,
+            self.knee_stride,
+            self.model.nbody,
             self.samples,
             d.naconmax,
             self.contact_args[4].size(1),

@@ -21,10 +21,12 @@ extern "C" __global__ void motors(
 
 // For the elliptic cone the first three constraint rows are normal and
 // tangential force. Contact frame rows are expressed in world coordinates.
-// geom_code: signed robot ID times role (1 target, 2/3 glove, 4 shin/foot).
+// Signed role per seat. Targets 1, gloves 2/3, feet 4/5, shins 7/8.
+// Legacy rings use 4 for both right shin and foot and leave the left uncoded.
 extern "C" __global__ void contacts(const int* count, const int* world,
     const int* geom, const int* dim, const int* adr, const float* frame,
     const float* efc, const int* codes, const long long* skill,
+    const float* pos, const float* body, int knee, int body_stride, int nbody,
     float* samples, int capacity, int stride, int njmax) {
     int k = blockIdx.x * blockDim.x + threadIdx.x;
     if (k >= capacity || k >= count[0]) return;
@@ -33,7 +35,16 @@ extern "C" __global__ void contacts(const int* count, const int* world,
     int sign = 1;
     if (abs(a)==1) { int tmp=a; a=b; b=tmp; sign=-1; }
     int w=world[k], side=2*w+(a<0);
-    if (abs(b)!=1 || abs(a)<2 || abs(a)!=skill[side]) return;
+    if (abs(b)!=1 || abs(a)<2) return;
+    // New repertoire separates the two shins and feet. A knee must contact
+    // through the proximal part of the actual shin shell, never through a foot.
+    int limb = abs(a), move = (int)skill[side];
+    if (move == 6) {
+        if (limb != 7) return;
+        int offset = 3*(w*nbody + knee + (side%2)*body_stride);
+        float dx=pos[3*k]-body[offset], dy=pos[3*k+1]-body[offset+1], dz=pos[3*k+2]-body[offset+2];
+        if (dx*dx+dy*dy+dz*dz > .11f*.11f) return;
+    } else if (limb!=move && !(move==4 && limb==7) && !(move==5 && limb==8)) return;
     int first = adr[stride*k];
     if (first < 0 || first >= njmax) return;
     float normal=efc[njmax*w+first];

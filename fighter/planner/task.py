@@ -183,7 +183,6 @@ class Match:
         return obs.clamp(-10, 10), mask, dummy
 
     def advance(self, actions, mask):
-        a = self.a
         ok = mask.gather(1, actions[:, None]).squeeze(1)
         self.errors.logical_or_(~ok)
         accept = (actions != 0) & ok
@@ -193,6 +192,10 @@ class Match:
         self.cycle.add_(accept & (choices >= 2) & (choices <= 4)).remainder_(
             len(ATTACKS)
         )
+        return self.execute(choices, accept)
+
+    def execute(self, choices, accept):
+        a = self.a
         a.lane[:, 3].masked_fill_(accept, -1.0)
         a.lane[:, 6].masked_fill_(accept, 0.0)
         a.tracker.start(a.q, choices, accept)
