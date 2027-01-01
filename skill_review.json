@@ -2,341 +2,6 @@
   "version": "g1.exchange.v1",
   "recent": [
     {
-      "number": 176,
-      "completed": 1798837559.8871422,
-      "skill": "right_hook",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 63,
-        "received": 39,
-        "forward_ns": 1.6368846893310547,
-        "received_ns": 0.7260035872459412,
-        "flags": 0,
-        "passed": 192
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 64,
-        "received": 38,
-        "forward_ns": 1.8887804746627808,
-        "received_ns": 0.848728597164154,
-        "flags": 0,
-        "passed": 192
-      },
-      "gain_ns": {
-        "delta_ns": 0.2518957853317261,
-        "interval95": [
-          -0.13514271043241022,
-          0.6198036164045336
-        ]
-      }
-    },
-    {
-      "number": 177,
-      "completed": 1798837973.4015903,
-      "skill": "right_knee",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 34,
-        "received": 40,
-        "forward_ns": 0.4599265158176422,
-        "received_ns": 0.7659748196601868,
-        "flags": 55,
-        "passed": 137
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 31,
-        "received": 36,
-        "forward_ns": 0.4514141082763672,
-        "received_ns": 0.7209396362304688,
-        "flags": 60,
-        "passed": 132
-      },
-      "gain_ns": {
-        "delta_ns": -0.008512391708791256,
-        "interval95": [
-          -0.0831161504611373,
-          0.06134852496907115
-        ]
-      }
-    },
-    {
-      "number": 178,
-      "completed": 1798838349.9204357,
-      "skill": "left_hook",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 62,
-        "received": 37,
-        "forward_ns": 2.061100959777832,
-        "received_ns": 0.8680248856544495,
-        "flags": 0,
-        "passed": 192
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 69,
-        "received": 40,
-        "forward_ns": 2.137665271759033,
-        "received_ns": 0.7786124348640442,
-        "flags": 0,
-        "passed": 192
-      },
-      "gain_ns": {
-        "delta_ns": 0.07656418532133102,
-        "interval95": [
-          -0.06437542382627726,
-          0.2461027681827546
-        ]
-      }
-    },
-    {
-      "number": 179,
-      "completed": 1798838728.939011,
-      "skill": "left_side_kick",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 66,
-        "received": 40,
-        "forward_ns": 1.5847810506820679,
-        "received_ns": 1.136433720588684,
-        "flags": 31,
-        "passed": 161
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 70,
-        "received": 40,
-        "forward_ns": 1.6903728246688843,
-        "received_ns": 1.1390924453735352,
-        "flags": 29,
-        "passed": 163
-      },
-      "gain_ns": {
-        "delta_ns": 0.10559192299842834,
-        "interval95": [
-          0.005747572425752879,
-          0.21847551688551906
-        ]
-      }
-    },
-    {
-      "number": 180,
-      "completed": 1798839107.9654512,
-      "skill": "right_side_kick",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 72,
-        "received": 54,
-        "forward_ns": 2.4334352016448975,
-        "received_ns": 1.6031603813171387,
-        "flags": 50,
-        "passed": 141
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 73,
-        "received": 52,
-        "forward_ns": 2.3518898487091064,
-        "received_ns": 1.5731490850448608,
-        "flags": 32,
-        "passed": 160
-      },
-      "gain_ns": {
-        "delta_ns": -0.08154521137475967,
-        "interval95": [
-          -0.3684107087552547,
-          0.19385942667722705
-        ]
-      }
-    },
-    {
-      "number": 181,
-      "completed": 1798839487.0260866,
-      "skill": "left_front_kick",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 68,
-        "received": 53,
-        "forward_ns": 1.9653936624526978,
-        "received_ns": 1.4506031274795532,
-        "flags": 16,
-        "passed": 176
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 71,
-        "received": 52,
-        "forward_ns": 2.100552797317505,
-        "received_ns": 1.4496798515319824,
-        "flags": 11,
-        "passed": 181
-      },
-      "gain_ns": {
-        "delta_ns": 0.13515903055667877,
-        "interval95": [
-          0.057372523564845325,
-          0.22722077965736392
-        ]
-      }
-    },
-    {
-      "number": 182,
-      "completed": 1798839911.3177154,
-      "skill": "right_hook",
-      "decision": "admission",
-      "accepted": false,
-      "failed_commands": [
-        "left_side_kick",
-        "right_hook",
-        "six_punch",
-        "left_right_hook"
-      ],
-      "current": {
-        "n": 192,
-        "hits": 74,
-        "received": 23,
-        "forward_ns": 2.084813356399536,
-        "received_ns": 0.5327478051185608,
-        "flags": 0,
-        "passed": 192
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 81,
-        "received": 24,
-        "forward_ns": 2.636927604675293,
-        "received_ns": 0.6367021203041077,
-        "flags": 0,
-        "passed": 192
-      },
-      "gain_ns": {
-        "delta_ns": 0.5521141886711121,
-        "interval95": [
-          0.20160546749830247,
-          0.9157153889536858
-        ]
-      }
-    },
-    {
-      "number": 183,
-      "completed": 1798840289.9814818,
-      "skill": "right_knee",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 37,
-        "received": 33,
-        "forward_ns": 0.49686065316200256,
-        "received_ns": 0.6106935739517212,
-        "flags": 47,
-        "passed": 145
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 31,
-        "received": 32,
-        "forward_ns": 0.4629058539867401,
-        "received_ns": 0.5938250422477722,
-        "flags": 43,
-        "passed": 149
-      },
-      "gain_ns": {
-        "delta_ns": -0.033954769372940063,
-        "interval95": [
-          -0.10080696288496256,
-          0.026064726756885655
-        ]
-      }
-    },
-    {
-      "number": 184,
-      "completed": 1798840664.322404,
-      "skill": "left_hook",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 95,
-        "received": 31,
-        "forward_ns": 3.318775177001953,
-        "received_ns": 0.594327986240387,
-        "flags": 0,
-        "passed": 192
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 93,
-        "received": 23,
-        "forward_ns": 3.155285596847534,
-        "received_ns": 0.44605422019958496,
-        "flags": 0,
-        "passed": 192
-      },
-      "gain_ns": {
-        "delta_ns": -0.1634897142648697,
-        "interval95": [
-          -0.2953059129416943,
-          -0.038238993752747745
-        ]
-      }
-    },
-    {
-      "number": 185,
-      "completed": 1798841043.6104345,
-      "skill": "left_side_kick",
-      "decision": "confirmation",
-      "accepted": false,
-      "failed_commands": [],
-      "current": {
-        "n": 192,
-        "hits": 80,
-        "received": 54,
-        "forward_ns": 1.9118231534957886,
-        "received_ns": 1.3876938819885254,
-        "flags": 26,
-        "passed": 166
-      },
-      "candidate": {
-        "n": 192,
-        "hits": 73,
-        "received": 54,
-        "forward_ns": 1.8466805219650269,
-        "received_ns": 1.3926209211349487,
-        "flags": 22,
-        "passed": 167
-      },
-      "gain_ns": {
-        "delta_ns": -0.06514257937669754,
-        "interval95": [
-          -0.19951920844614504,
-          0.0622264538891614
-        ]
-      }
-    },
-    {
       "number": 186,
       "completed": 1798841422.9958832,
       "skill": "right_side_kick",
@@ -399,6 +64,336 @@
         "interval95": [
           0.0016965497517958301,
           0.15743385441601276
+        ]
+      }
+    },
+    {
+      "number": 188,
+      "completed": 1798842184.0869794,
+      "skill": "right_hook",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 77,
+        "received": 26,
+        "forward_ns": 1.9842866659164429,
+        "received_ns": 0.5864567160606384,
+        "flags": 0,
+        "passed": 192
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 76,
+        "received": 26,
+        "forward_ns": 1.450758457183838,
+        "received_ns": 0.6185431480407715,
+        "flags": 0,
+        "passed": 192
+      },
+      "gain_ns": {
+        "delta_ns": -0.5335281491279602,
+        "interval95": [
+          -0.7822949528694153,
+          -0.3106416314840316
+        ]
+      }
+    },
+    {
+      "number": 189,
+      "completed": 1798842562.8554206,
+      "skill": "right_knee",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 27,
+        "received": 28,
+        "forward_ns": 0.38462719321250916,
+        "received_ns": 0.49451741576194763,
+        "flags": 48,
+        "passed": 144
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 28,
+        "received": 32,
+        "forward_ns": 0.4674200713634491,
+        "received_ns": 0.5867510437965393,
+        "flags": 50,
+        "passed": 141
+      },
+      "gain_ns": {
+        "delta_ns": 0.08279287070035934,
+        "interval95": [
+          -0.022890544310212136,
+          0.1932911101728678
+        ]
+      }
+    },
+    {
+      "number": 190,
+      "completed": 1798842937.542433,
+      "skill": "left_hook",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 79,
+        "received": 37,
+        "forward_ns": 2.567450761795044,
+        "received_ns": 0.8786139488220215,
+        "flags": 0,
+        "passed": 192
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 73,
+        "received": 35,
+        "forward_ns": 2.324134588241577,
+        "received_ns": 0.8655956387519836,
+        "flags": 0,
+        "passed": 191
+      },
+      "gain_ns": {
+        "delta_ns": -0.24331627786159515,
+        "interval95": [
+          -0.4161122336983681,
+          -0.0914910864084959
+        ]
+      }
+    },
+    {
+      "number": 191,
+      "completed": 1798843316.199996,
+      "skill": "left_side_kick",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 67,
+        "received": 42,
+        "forward_ns": 1.6816457509994507,
+        "received_ns": 1.0278056859970093,
+        "flags": 30,
+        "passed": 162
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 67,
+        "received": 42,
+        "forward_ns": 1.729257583618164,
+        "received_ns": 1.0323160886764526,
+        "flags": 23,
+        "passed": 166
+      },
+      "gain_ns": {
+        "delta_ns": 0.04761185124516487,
+        "interval95": [
+          -0.019410224026069043,
+          0.11454025711864234
+        ]
+      }
+    },
+    {
+      "number": 192,
+      "completed": 1798843695.9114919,
+      "skill": "right_side_kick",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 78,
+        "received": 56,
+        "forward_ns": 2.727097749710083,
+        "received_ns": 1.610674262046814,
+        "flags": 31,
+        "passed": 161
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 80,
+        "received": 56,
+        "forward_ns": 2.648357629776001,
+        "received_ns": 1.609113335609436,
+        "flags": 27,
+        "passed": 165
+      },
+      "gain_ns": {
+        "delta_ns": -0.07874051481485367,
+        "interval95": [
+          -0.20157595723867416,
+          0.035705425217747694
+        ]
+      }
+    },
+    {
+      "number": 193,
+      "completed": 1798844074.4160843,
+      "skill": "left_front_kick",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 62,
+        "received": 53,
+        "forward_ns": 1.7719730138778687,
+        "received_ns": 1.4541311264038086,
+        "flags": 13,
+        "passed": 179
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 65,
+        "received": 50,
+        "forward_ns": 1.6848653554916382,
+        "received_ns": 1.4117751121520996,
+        "flags": 15,
+        "passed": 177
+      },
+      "gain_ns": {
+        "delta_ns": -0.08710771054029465,
+        "interval95": [
+          -0.2622587889432907,
+          0.08618096578866244
+        ]
+      }
+    },
+    {
+      "number": 194,
+      "completed": 1798844448.66154,
+      "skill": "right_hook",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 81,
+        "received": 24,
+        "forward_ns": 2.055978536605835,
+        "received_ns": 0.5391143560409546,
+        "flags": 0,
+        "passed": 192
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 77,
+        "received": 22,
+        "forward_ns": 1.9224271774291992,
+        "received_ns": 0.5178975462913513,
+        "flags": 0,
+        "passed": 192
+      },
+      "gain_ns": {
+        "delta_ns": -0.13355113565921783,
+        "interval95": [
+          -0.309684132039547,
+          0.02467568684369329
+        ]
+      }
+    },
+    {
+      "number": 195,
+      "completed": 1798844832.639717,
+      "skill": "right_knee",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 28,
+        "received": 30,
+        "forward_ns": 0.5149204134941101,
+        "received_ns": 0.3615384101867676,
+        "flags": 45,
+        "passed": 146
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 27,
+        "received": 29,
+        "forward_ns": 0.4640014171600342,
+        "received_ns": 0.3710290491580963,
+        "flags": 49,
+        "passed": 143
+      },
+      "gain_ns": {
+        "delta_ns": -0.05091901496052742,
+        "interval95": [
+          -0.16852815300226212,
+          0.04601697716861963
+        ]
+      }
+    },
+    {
+      "number": 196,
+      "completed": 1798845211.8101752,
+      "skill": "left_hook",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 99,
+        "received": 26,
+        "forward_ns": 3.271878957748413,
+        "received_ns": 0.5878772139549255,
+        "flags": 0,
+        "passed": 192
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 89,
+        "received": 26,
+        "forward_ns": 3.1731646060943604,
+        "received_ns": 0.5648329854011536,
+        "flags": 0,
+        "passed": 192
+      },
+      "gain_ns": {
+        "delta_ns": -0.09871426969766617,
+        "interval95": [
+          -0.28995692133903506,
+          0.0929056627675891
+        ]
+      }
+    },
+    {
+      "number": 197,
+      "completed": 1798845590.6462033,
+      "skill": "left_side_kick",
+      "decision": "confirmation",
+      "accepted": false,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 76,
+        "received": 44,
+        "forward_ns": 1.5216830968856812,
+        "received_ns": 1.158011794090271,
+        "flags": 35,
+        "passed": 156
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 61,
+        "received": 41,
+        "forward_ns": 1.3356448411941528,
+        "received_ns": 1.168049931526184,
+        "flags": 21,
+        "passed": 171
+      },
+      "gain_ns": {
+        "delta_ns": -0.18603819608688354,
+        "interval95": [
+          -0.6277058467268943,
+          0.2478582095354797
         ]
       }
     }
