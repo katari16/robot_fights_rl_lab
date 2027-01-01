@@ -71,6 +71,8 @@ def train(args):
     out = args.run
     out.mkdir(exist_ok=True, parents=True)
     n, h = args.worlds, args.horizon
+    if args.close_starts and not args.combat:
+        raise ValueError("--close-starts requires --combat")
     if args.combat:
         args.self_play = args.clean = args.fitted = True
     actions = permitted() if not args.self_play else []
@@ -127,6 +129,11 @@ def train(args):
         from .repertoire import COMMANDS, Combat, checked_combat
         from .repertoire import VERSION as COMBAT
 
+        if args.close_starts:
+            from .repertoire import close_opening
+
+            opening = close_opening
+            config["opening"] = "quarter_close_v1"
         a, enabled = checked_combat(n)
         config.update(enabled=enabled, schema=COMBAT, motion_sha256=a.repertoire.digest)
     if args.range_step:
@@ -304,6 +311,11 @@ def main():
         "--combat",
         action="store_true",
         help="Shared self play with the screened 33 command repertoire",
+    )
+    parser.add_argument(
+        "--close-starts",
+        action="store_true",
+        help="Begin one quarter of combat arenas at knee range",
     )
     parser.add_argument("--self-play", action="store_true")
     parser.add_argument(

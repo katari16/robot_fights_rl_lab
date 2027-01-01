@@ -25,21 +25,27 @@ LINES = (("sample", "sample"), ("greedy", "greedy")) + tuple(
     for rival in ("left", "right", "double")
 )
 FIXED = {"left": 21, "right": 24, "double": COMBO}
+COMBAT_FIXED = {**FIXED, "kick": 18}
+COMBAT_LINES = (
+    LINES
+    + tuple((name, "kick") for name in ("sample", "greedy", *FIXED))
+    + tuple(("kick", rival) for rival in COMBAT_FIXED)
+)
 TICKS = 600
 
 
-def schedule(seeds=8):
+def schedule(seeds=8, lines=LINES):
     rng = np.random.default_rng(763419)
     gaps = rng.uniform(0.52, 0.84, seeds)
     yaw = rng.uniform(-0.15, 0.15, seeds)
     delays = rng.integers(10**6, 10**7, seeds)
-    case = np.arange(seeds * 2 * len(LINES))
-    group = case // (2 * len(LINES))
-    return gaps[group], delays[group], yaw[group], case % 2, case // 2 % len(LINES)
+    case = np.arange(seeds * 2 * len(lines))
+    group = case // (2 * len(lines))
+    return gaps[group], delays[group], yaw[group], case % 2, case // 2 % len(lines)
 
 
 def fixed(mask, target):
-    """Repeat one punch type. Turn and approach if the opponent is out of range."""
+    """Repeat one strike type. Turn and approach if the opponent is out of range."""
     alt = torch.where(
         mask[:, 6], 6, torch.where(mask[:, 7], 7, torch.where(mask[:, 2], 2, 0))
     )
@@ -127,13 +133,18 @@ def evaluate(t, a, path, out):
             ],
             device=m.device,
         )
-    gaps, seeds, yaw, side, line = schedule()
+    lines = COMBAT_LINES if combat else LINES
+    opponents = COMBAT_FIXED if combat else FIXED
+    gaps, seeds, yaw, side, line = schedule(lines=lines)
     count = len(gaps)
     # PufferLib requires a power of two. Discard padding from every statistic.
     m.start(*(np.resize(x, a.n) for x in (gaps, seeds, yaw)))
     device = a.q.device
     roles = np.array(
-        [[FIXED.get(k, -1 if k == "sample" else -2) for k in LINES[j]] for j in line]
+        [
+            [opponents.get(k, -1 if k == "sample" else -2) for k in lines[j]]
+            for j in line
+        ]
     )
     roles[side == 1] = roles[side == 1, ::-1]
     controller = torch.as_tensor(np.resize(roles, (a.n, 2)).reshape(-1), device=device)
@@ -230,7 +241,7 @@ def evaluate(t, a, path, out):
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "schema": config["schema"],
         "ticks": TICKS,
-        "panel": "combat_dev_v1" if combat else "boxing_dev_v1",
+        "panel": "combat_dev_v2" if combat else "boxing_dev_v1",
         **(
             {"motion_sha256": a.repertoire.digest, "commands": COMMANDS}
             if combat
@@ -240,27 +251,34 @@ def evaluate(t, a, path, out):
         "punch_adapters": config["punch_adapters"],
         "footwork": config["footwork"],
         "seed_groups": len(np.unique(seeds)),
-        "lines": LINES,
+        "lines": lines,
         "mirrors": {},
         "controls": {},
         "examples": {},
         "actions": {},
         "paired": {},
     }
-    for key in ("sample", "greedy", "left", "right", "double"):
-        mask = np.array([LINES[j][0] == key and j >= 2 for j in line])
+    for key in ("sample", "greedy", *opponents):
+        mask = np.array([lines[j][0] == key and j >= 2 for j in line])
         report["controls"][key] = summarize(mask, stats)
+        if combat:
+            report.setdefault("by_opponent", {})[key] = {
+                rival: summarize(
+                    mask & np.array([lines[j][1] == rival for j in line]), stats
+                )
+                for rival in opponents
+            }
         report["actions"][key] = np.bincount(
             decision[:, mask, side[mask]].flatten(), minlength=len(ACTIONS)
         ).tolist()
     for key in ("sample", "greedy"):
 
         def scores(name):
-            chosen = np.array([LINES[j][0] == name and j >= 2 for j in line])
-            return result[chosen].reshape(-1, 6).mean(1)
+            chosen = np.array([lines[j][0] == name and j >= 2 for j in line])
+            return result[chosen].reshape(-1, 2 * len(opponents)).mean(1)
 
         report["paired"][key] = {}
-        for rival in FIXED:
+        for rival in opponents:
             diff = (scores(key) - scores(rival)) / 2
             idx = np.random.default_rng(5843).integers(
                 len(diff), size=(10000, len(diff))

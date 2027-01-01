@@ -497,6 +497,15 @@ def admitted(report):
     return enabled
 
 
+def close_opening(n, seed):
+    """Change one in four training starts. Preserve all motor delays and headings."""
+    from .boxing import opening
+
+    gap, delays, yaw = opening(n, seed)
+    gap[::4] = np.random.default_rng(seed + 9106).uniform(0.335, 0.371, len(gap[::4]))
+    return gap, delays, yaw
+
+
 def checked_combat(n):
     import json
 

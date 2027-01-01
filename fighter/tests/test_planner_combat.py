@@ -58,6 +58,35 @@ class CombatTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             admitted(report)
 
+    def test_close_changes_only_quarter_of_training_distances(self):
+        from fighter.planner.boxing import opening
+        from fighter.planner.repertoire import close_opening
+
+        gaps, delays, yaw = opening(256, 419)
+        other, delays2, yaw2 = close_opening(256, 419)
+        np.testing.assert_array_equal(delays, delays2)
+        np.testing.assert_array_equal(yaw, yaw2)
+        np.testing.assert_array_equal(
+            np.flatnonzero(gaps != other), np.arange(0, 256, 4)
+        )
+        self.assertTrue(((other[::4] >= 0.335) & (other[::4] <= 0.371)).all())
+        self.assertEqual(len(other), 256)
+
+    def test_combat_panel_includes_fixed_kick(self):
+        from fighter.planner.spar import COMBAT_FIXED, COMBAT_LINES, schedule
+
+        self.assertEqual(COMBAT_FIXED["kick"], 18)
+        _, seeds, _, side, line = schedule(lines=COMBAT_LINES)
+        self.assertEqual(len(seeds), 416)
+        for key in ("sample", "greedy", *COMBAT_FIXED):
+            for rival in COMBAT_FIXED:
+                pairs = [
+                    (s, i)
+                    for s, i, j in zip(seeds, side, line, strict=True)
+                    if COMBAT_LINES[j] == (key, rival)
+                ]
+                self.assertEqual(len(set(pairs)), 16)
+
     def test_leg_strike_confirmation(self):
         starts = np.zeros((21, 2), dtype=int)
         starts[0] = [16, 19]

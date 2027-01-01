@@ -23,6 +23,7 @@ BOXING = (
     "selfplay_fitted",
     "selfplay_entry",
     "combat33",
+    "combat33_close",
 )
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
@@ -42,11 +43,11 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         from .boxing import ACTIONS_BOX, CLEAN, FIT, FITTED, PUNCHES, TOUCH, VERSION
         from .punches import contract
 
-        fitted = run in ("selfplay_fitted", "combat33")
+        fitted = run in ("selfplay_fitted", "combat33", "combat33_close")
         schema = FITTED if fitted else VERSION
         panel = "boxing_dev_v1"
         allowed = ACTIONS_BOX
-        if run == "combat33":
+        if run in ("combat33", "combat33_close"):
             from .repertoire import COMMANDS, admitted
             from .repertoire import VERSION as COMBAT
 
@@ -54,9 +55,11 @@ def archive(run: str, step: int, folder: Path, store=STORE):
             screen = json.loads((store / "combat_check.json").read_text())
             allowed = tuple(admitted(screen))
             schema = COMBAT
-            panel = "combat_dev_v1"
+            panel = "combat_dev_v2"
             if not (
-                report["motion_sha256"]
+                config.get("opening")
+                == ("quarter_close_v1" if run == "combat33_close" else None)
+                and report["motion_sha256"]
                 == config["motion_sha256"]
                 == screen["motion_sha256"]
                 and tuple(report["commands"]) == registry
