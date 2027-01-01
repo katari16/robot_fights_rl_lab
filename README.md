@@ -31,15 +31,15 @@ Selection requires six pad and unloaded passes plus stable returns against a sec
 | Experiment | Training steps saved | Tested step | Passes | Upright | Selected step | N·s per attempt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | left_punch (retired) | 1000 | 1000 | 0 | 0 |  |  |
-| right_punch | 57000 | 57000 | 3 | 6 | 41000 | 0.98 |
+| right_punch | 62000 | 62000 | 5 | 6 | 41000 | 0.98 |
 | right_kick (retired) |  |  |  |  |  |  |
 | entry_left_punch (retired) | 1500 | 1500 | 0 | 0 |  |  |
-| impact_left_punch | 94000 | 93500 | 3 | 6 | 43000 | 0.95 |
-| assisted_left_punch | 94000 | 93500 | 6 | 6 | 84500 | 2.09 |
-| impact_right_punch | 97500 | 97500 | 5 | 6 | 68500 | 0.72 |
-| assisted_right_punch | 97500 | 97500 | 6 | 6 | 72500 | 0.77 |
-| impact_right_kick | 96000 | 95500 | 1 | 4 |  |  |
-| assisted_right_kick | 96000 | 95500 | 6 | 6 | 5000 | 7.15 |
+| impact_left_punch | 101500 | 101000 | 2 | 6 | 43000 | 0.95 |
+| assisted_left_punch | 101500 | 101000 | 6 | 6 | 84500 | 2.09 |
+| impact_right_punch | 105500 | 105000 | 0 | 3 | 68500 | 0.72 |
+| assisted_right_punch | 105500 | 105000 | 6 | 6 | 72500 | 0.77 |
+| impact_right_kick | 103500 | 103000 | 4 | 4 |  |  |
+| assisted_right_kick | 103500 | 103000 | 6 | 6 | 5000 | 7.15 |
 
 ## GigaBrain timing tests
 
