@@ -1,5 +1,7 @@
 # G1 physical training
 
+[Upload a planner to fight Impact 32](g1_policy_arena.md)
+
 [GigaBrain strike speed and full speed replays](g1_strike_speed.md)
 
 [Retargeted strikes and SuperMimic contact trials](g1_strike_tracking.md)

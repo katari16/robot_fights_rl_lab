@@ -51,3 +51,25 @@ To repeat the search, run the following in a fresh output directory. Contact out
 "$py" -m fighter.planner.velocity "$out/refined" --seed 28717 --count 14 --trials 36 --rounds 3 --confirm 144 --refine "$out/first/confirm"
 "$py" -m fighter.planner.velocity_final "$out/review" --searches "$out/first" "$out/extended" "$out/refined"
 ```
+
+## Further trials
+
+We varied the reviewed references over three more rounds of 36 starts. Each round kept the current reference and tested nine nearby variations per skill. A variation could advance only if it had no more failed motion checks than its parent. We then compared the finalists with the reviewed references on 216 separate starts per skill, matched across all conditions.
+
+| Skill | Hits | Forward speed at contact, m/s | Impulse per attempt, N·s | Counters | Joint flags |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Left punch | 98 → 100 | 1.29 → 1.28 | 3.87 → 4.07 | 18 → 18 | 0 → 0 |
+| Right punch | 80 → 82 | 1.34 → 1.36 | 3.48 → 3.57 | 38 → 35 | 0 → 0 |
+| Right kick | 143 → 144 | 1.53 → 1.51 | 4.42 → 4.66 | 29 → 26 | 14 → 12 |
+
+These are small changes. The kick made scoring contact about 20 ms earlier on average, with slightly lower forward speed at contact. Its worst joint excursion increased from 0.043 to 0.047 rad. We kept these candidates in **Practice · Refined strikes** in the [policy arena](g1_policy_arena.md). Ranked matches retain the original registry.
+
+[Watch a practice round](experiments/fighter/native5/challenge/refined.mp4) · [Compare measurements](experiments/fighter/native5/velocity/followup/comparison.json) · [Download paired trials](experiments/fighter/native5/velocity/followup/trials.npz) · [Inspect motion parameters](experiments/fighter/native5/velocity/followup/candidates.json)
+
+To repeat the search after preparing the references, run the following from the repository root.
+
+```bash
+fighter/.venv/bin/python -m fighter.planner.velocity_followup \
+  docs/experiments/fighter/native5/velocity/motions.json \
+  fighter/output/planner/speed_followup --seed 944820
+```
