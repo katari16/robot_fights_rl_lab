@@ -117,7 +117,6 @@ def videos(store=STORE):
 
 
 def combat_results(store, output):
-    rows = rollouts(store / "combat33")
     screen = store / "combat_check.json"
     if not screen.is_file():
         return ""
@@ -128,12 +127,20 @@ def combat_results(store, output):
     ]
     for stem, description in (
         (
-            "combat33_mixed",
-            "Selected exchange from a sampled round. Both robots use the same checkpoint.",
+            "combat33_revised_4",
+            "Revised motions at update 4. Both G1s use the same policy. Red opens with a side kick. Blue tries a front kick at eight seconds. This is the median sampled round by total points.",
         ),
         (
-            "combat_skills",
-            "Selected successful single command tests. Each cut resets the G1s to guard.",
+            "combat33_mixed_32",
+            "Original run at update 32. Red opens with alternating hooks. Blue throws a right side kick at 7.8 seconds. This selected round ended 3 to 3. Blue’s ankle crossed the joint tolerance.",
+        ),
+        (
+            "combat33_greedy_32",
+            "Update 32. Each robot picks its most likely legal action. This is the median round by total points. Red won 3 to 2.",
+        ),
+        (
+            "combat_revised",
+            "Revised motions. A wider right hook, shorter uppercuts and a left kick with an adjusted support leg. Each cut resets the G1s to guard.",
         ),
     ):
         if (output.parent / (stem + ".mp4")).is_file() and (
@@ -156,18 +163,77 @@ def combat_results(store, output):
         parts.append(
             "</table></div><p>The left hook has a clear impulse advantage. The right hook reaches a higher peak, with a smaller and less certain change in impulse.</p>"
         )
-    if rows:
+    for run, title in (
+        ("combat33", "Standard starts"),
+        ("combat33_close", "Close starts in one quarter of arenas"),
+        ("combat33_revised", "Revised motions with standard starts"),
+    ):
+        rows = rollouts(store / run)
+        if not rows:
+            continue
         counts = np.array([r["choices"] for r in rows]).sum(0)
+        elapsed = sum(row["wall_s"] for row in rows)
         parts.append(
-            f"<h3>Shared policy training</h3><p>Update {rows[-1]['epoch']} · {rows[-1]['steps']:,} player transitions · {counts[16:20].sum():,} leg commands · {counts[20:32].sum():,} boxing commands. One combination is one command.</p>"
+            f"<h3>{title}</h3><p>Update {rows[-1]['epoch']} · {rows[-1]['steps']:,} player transitions in {elapsed / 60:.1f} minutes · {rows[-1]['steps'] / elapsed:,.0f} per second · {counts[16:19].sum():,} kicks · {counts[19]:,} knees · {counts[20:32].sum():,} boxing commands. One combination is one command.</p>"
         )
-    for path in sorted((store / "dev_combat33").glob("step_*.json")):
-        panel = json.loads(path.read_text())
-        m = panel["mirrors"]["sample"]
-        fixed = panel["controls"]["sample"]
+        measurements = sorted((store / ("dev_" + run)).glob("step_*.json"))
+        if not measurements:
+            continue
         parts.append(
-            f"<p>Update {int(path.stem[5:])} · {m['hook_starts']} hooks and {m['leg_starts']} leg strikes in {m['bouts']} sampled mirror bouts. Against fixed opponents the sampled policy won {fixed['wins']}, lost {fixed['losses']} and drew {fixed['draws']}.</p>"
+            "<p>Each row covers 16 same policy bouts and a separate set of bouts against fixed strategies. The original run used three punching opponents at update 4. The main panel also includes the right side kick. A draw counts half. Joint flags count robots that reached 0.02 rad beyond a limit in mirror bouts, once per robot per round.</p><div><table><tr><th>Update</th><th>Selection</th><th>Hooks</th><th>Leg strikes</th><th>Both repeat</th><th>Joint flags</th><th>Wins / losses / draws</th><th>Match score</th><th>Best fixed</th></tr>"
         )
+        for path in measurements:
+            panel = json.loads(path.read_text())
+            if panel["panel"] not in ("combat_dev_v1", "combat_dev_v2"):
+                raise ValueError("Mixed evaluation panels")
+            best = max(
+                v["match_score"]
+                for k, v in panel["controls"].items()
+                if k not in ("sample", "greedy")
+            )
+            for key in ("sample", "greedy"):
+                m = panel["mirrors"][key]
+                c = panel["controls"][key]
+                parts.append(
+                    f"<tr><td>{int(path.stem[5:])}</td><td>{key}</td><td>{m['hook_starts']}</td><td>{m['leg_starts']}</td><td>{m['both_repeat']} / {m['bouts']}</td><td>{sum(m['joint_excursion_over_tolerance'])}</td><td>{c['wins']} / {c['losses']} / {c['draws']}</td><td>{c['match_score']:.1%}</td><td>{best:.1%}</td></tr>"
+                )
+        parts.append("</table></div>")
+        if run == "combat33" and (store / "dev_combat33/step_000032.json").is_file():
+            parts.append(
+                "<p>By update 32 the most likely choice shifted from a right hook to a left hook followed by a right jab. This won more bouts against fixed strategies, but left kicks unused. The sampled policy used its legs and crossed the joint tolerance in eight of 16 rounds. Five first crossings came during uppercuts and three during kicks.</p>"
+            )
+        if (
+            run == "combat33_close"
+            and (store / "dev_combat33_close/step_000032.json").is_file()
+        ):
+            parts.append(
+                "<p>Closer openings encouraged knee attempts. At update 32 the most likely commands still favored a repeated right hook. Standard starts gave a higher match score, so we kept them for the next run.</p>"
+            )
+        if run == "combat33_revised" and (store / "uppercut_confirm_9.json").is_file():
+            pair = json.loads((store / "uppercut_confirm_9.json").read_text())["groups"]
+            parts.append(
+                f"<p>We shortened uppercuts after measuring wrist excursions against incoming hooks. In {pair['9']['n']} new tests per motion, joint flags fell from {pair['base']['joint_flags']} to {pair['9']['joint_flags']}. Clean hits fell from {pair['base']['clean']} to {pair['9']['clean']}. This run also changes the right hook and left side kick.</p>"
+            )
+        for suffix, description in (
+            (
+                "mixed_4" if run == "combat33_revised" else "mixed",
+                "Selected exchange at update 4",
+            ),
+            (
+                "mixed_32" if run == "combat33_close" else "32",
+                "Selected exchange at update 32"
+                if run == "combat33_close"
+                else "Median sampled round at update 32",
+            ),
+            ("mixed_16", "Selected exchange at update 16"),
+        ):
+            stem = f"{run}_{suffix}"
+            if (output.parent / (stem + ".mp4")).is_file() and (
+                output.parent / (stem + ".jpg")
+            ).is_file():
+                parts.append(
+                    f'<p>{description}</p><video controls muted playsinline preload="metadata" poster="{stem}.jpg" src="{stem}.mp4"></video>'
+                )
     return "".join(parts)
 
 

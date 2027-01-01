@@ -2,6 +2,149 @@
 
 [Experiment diary](experiments/fighter/native5/index.html) · [Initial rollout](experiments/fighter/native5/random.mp4) · [Previous league](state_league.md) · [Contact specialists](g1_specialists.md)
 
+## Hooks and kicks
+
+[Watch the skill trials](experiments/fighter/native5/combat_skills.mp4) · [Read the physical screen](experiments/fighter/native5/combat_check.json) · [Inspect the paired data](experiments/fighter/native5/paired_hooks.npz)
+
+The original boxing policy could choose nine commands. It could jab from either side, but it had no way to ask for a hook or a kick. The new policy chooses among 33 commands. Both G1s use the same policy with separate observations and memory. This experiment runs entirely in simulation.
+
+### What the policy chose
+
+[Selected round at update 32](experiments/fighter/native5/combat33_mixed_32.mp4) · [Most likely actions](experiments/fighter/native5/combat33_greedy_32.mp4) · [Median sampled round](experiments/fighter/native5/combat33_32.mp4) · [Download the measured policies](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/combat33)
+
+At [update 4](experiments/fighter/native5/combat33_mixed.mp4), blue used a right side kick. At [update 16](experiments/fighter/native5/combat33_mixed_16.mp4), red opened with a left side kick. By update 32 red opened with hooks from both hands and blue threw a right side kick at 7.8 seconds. These are complete 12 second rounds. We chose the examples for variety, favoring rounds without falls, then a mix of hooks and leg strikes, then scoring by both robots. The two median replays use total points alone.
+
+For each policy we also ran 64 separate bouts against repeated left jabs, right jabs, one two combinations and right side kicks. Each opponent faced both starting sides on eight seeds. A draw counts half in the match score. The preliminary update 4 used only the three punching opponents, so it is excluded here.
+
+| Checkpoint | Selection | Wins | Losses | Draws | Match score |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Initial](experiments/fighter/native5/combat33/step_000000.json) | Sampled | 25 | 30 | 9 | 46.1% |
+| Initial | Most likely | 22 | 25 | 17 | 47.7% |
+| [Update 16](experiments/fighter/native5/combat33/step_000016.json) | Sampled | 22 | 30 | 12 | 43.8% |
+| Update 16 | Most likely | 38 | 17 | 9 | 66.4% |
+| [Update 32](experiments/fighter/native5/combat33/step_000032.json) | Sampled | 24 | 25 | 15 | 49.2% |
+| Update 32 | Most likely | 47 | 11 | 6 | 78.1% |
+
+At update 16 the most likely action was usually a right hook. By update 32 the policy favored a left hook followed by a right jab. It won 15 of 16 bouts against the fixed left jab and 9 of 16 against the right jab. The strongest fixed strategy scored 63.3% on the same panel. With eight seed groups the paired 95% interval for our advantage still spans −3.1 to +34.4 percentage points.
+
+Both robots attacked repeatedly in all 16 sampled mirror bouts at update 32. They started 122 hooks and 11 leg strikes. The most likely choices instead produced 214 hooks and no kicks. Neither mode produced a fall or ring exit. Eight sampled bouts and zero greedy bouts crossed our 0.02 rad joint tolerance. Five first crossings came during uppercuts and three during kicks. Blue's supporting ankle crossed the tolerance in the selected 3 to 3 round. The report records the first crossing during simulation because replaying the commands alone can change contact timing.
+
+### Starting distance
+
+We trained two runs with the same seed, reward, motor delays and evaluation starts. Each collected 4,194,304 player steps. The [standard run](experiments/fighter/native5/combat33/progress.jsonl) used 0.52 to 0.84 m between pelvis centres. In the [second run](experiments/fighter/native5/combat33_close/progress.jsonl), one quarter of arenas started at 0.335 to 0.371 m.
+
+| Starts | Kicks in training | Knees in training | Sampled match score | Most likely match score |
+| --- | ---: | ---: | ---: | ---: |
+| Standard | 2,668 | 2 | 49.2% | 78.1% |
+| [Closer](experiments/fighter/native5/combat33_close/step_000032.json) | 2,348 | 202 | 52.3% | 64.8% |
+
+More time at knee range helped the policy try the knee. At evaluation the closer run still favored a repeated right hook. We kept standard starts for the next run. [Watch the closer run](experiments/fighter/native5/combat33_close_mixed_32.mp4) or [compare its median round](experiments/fighter/native5/combat33_close_32.mp4).
+
+### How much the swing changes contact
+
+The new hooks start with a small dip and a turn away from the target. The waist reverses while the elbow comes around. The other glove stays up. We searched over the timing, waist rotation, shoulder path and elbow angle on each side. GigaBrain tracks the resulting references. The existing SuperMimic corrections still apply to the jabs.
+
+We compared each hook with the jab on the same side. For each of 80 new distance and heading pairs we swapped seats and used the same motor delays across skills. Starts span 0.49 to 0.62 m and ±0.12 radians. All 640 trials finished with both robots stable. Means include misses.
+
+| Motion | Clean hits in 160 | Mean forward impulse | Mean peak force | Mean waist rotation range |
+| --- | ---: | ---: | ---: | ---: |
+| Left jab | 84 | 2.97 N·s | 105 N | 8.9° |
+| Left hook | 86 | 3.67 N·s | 187 N | 50.6° |
+| Right jab | 99 | 2.61 N·s | 92 N | 10.2° |
+| Right hook | 96 | 2.80 N·s | 168 N | 46.4° |
+
+The [paired comparison](experiments/fighter/native5/paired_hooks.json) gives an average gain of 0.44 N·s across hands, about 16%. Its 95% bootstrap interval runs from 0.28 to 0.62 N·s. On the right alone the interval runs from −0.10 to 0.47 N·s. A high force peak can still be a glancing blow.
+
+### Revised motions
+
+[Watch the revised strikes](experiments/fighter/native5/combat_revised.mp4) · [Inspect all 528 trials](experiments/fighter/native5/combat_revised.json)
+
+We changed four clips after the first two runs. Earlier checkpoints keep their original references. Each training run records a motion digest and rejects a different motion set on evaluation.
+
+* **Right hook.** We tried [40 variations](experiments/fighter/native5/right_refit_41892.json), then tested one on 256 new starts. A wider swing raised clean hits from 141 to 178 and mean peak force from 158 to 192 N. Mean forward impulse rose from 2.51 to 2.66 N·s. The paired 95% interval for that difference spans −0.11 to +0.42 N·s. In the [combination screen](experiments/fighter/native5/right_refit_41892_screen.json), the six punch sequence landed 18 of 96 component strikes versus 19 before. It often lost reach after the second strike.
+* **Uppercuts.** Both hands faced incoming jabs and hooks. [Changing wrist targets](experiments/fighter/native5/uppercut_duel.json) left 59 flags in 512 trials. We tried [11 changes in shoulder, elbow and wrist motion](experiments/fighter/native5/uppercut_search.json). On [new starts](experiments/fighter/native5/uppercut_confirm_9.json) the shorter arc cut flags from 59 to zero. Both G1s recovered in all 512 pairs per version. Clean hits went from 109 to 104 and mean impulse from 0.80 to 0.68 N·s.
+* **Left side kick.** The original supporting ankle ran close to its limit and sometimes crossed it in repeated screens. A [search over 55 variations](experiments/fighter/native5/support_kick.json) changed the supporting hip, ankle, torso and timing. In the complete screen the worst excursion fell from 0.0193 to 0.014 rad. Both versions scored 13 of 16, with mean impulse falling from 6.43 to 5.69 N·s.
+
+The revised screen admitted all 33 IDs, including 51 scoring contacts across 64 leg strikes. These are controlled starts against a second G1. The training run below uses these motions with the original start distribution.
+
+At [update 4](experiments/fighter/native5/combat33_revised/step_000004.json), the [median sampled fight](experiments/fighter/native5/combat33_revised_4.mp4) included two kicks. Red won 3 to 1. A [selected second bout](experiments/fighter/native5/combat33_revised_mixed_4.mp4) ended 3 to 3. Across 16 sampled mirror bouts the G1s started 100 hooks and 14 leg strikes. Both attacked repeatedly in every round. One front kick crossed the ankle tolerance. Against fixed opponents the sampled policy scored 35.2% and the most likely commands scored 56.3%. The latter still repeated right hooks.
+
+### The 33 commands
+
+The IDs follow the published [PufferLib category table](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/g1_semantic_action_table.c) and [motion routes](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native_motion_routes.c). The [G1 references and scheduler](../fighter/planner/repertoire.py) are independent. Timing, observations, weights and scoring are specific to this simulator. The new checkpoint contract is `rsl.g1.combat33.v1`. Earlier checkpoints keep their original interpretation of slots 18 and 32.
+
+| IDs | Commands in order |
+| --- | --- |
+| 0, 1 | Continue, neutral |
+| 2 to 7 | Forward, backward, strafe left, strafe right, turn left, turn right |
+| 8 to 15 | Forward, backward, strafe left and strafe right, each combined first with a left turn and then with a right turn |
+| 16 to 19 | Left side kick, left front kick, right side kick, right knee |
+| 20 to 24 | Left hook, left jab, double uppercut, right hook, right jab |
+| 25 to 28 | Left jab then right uppercut, six punches, run and punch, left then right jab |
+| 29 to 32 | Left then right hook, left hook then right jab, double hook, emote |
+
+The planner runs at 50 Hz. Each movement holds a direction for one stride. The planner can renew it at the next boundary. Strikes and combinations lock until recovery. A new component gets its own contact window. At the bell, the queue clears for that arena alone. Distance, direction, wall clearance and current motion restrict the next choice. The approach punch overlaps the swing with a fast step. The double hook goes from a left body hook to a higher left hook.
+
+### What passed in physics
+
+Each command ran 16 times with the attacking seat alternating. The screen checks the exact sequence, movement direction, both robots’ balance, recovery, joint travel, speed and motor saturation. Strike commands must also score at least once across the 16 starts. A full command can pass even when parts of its combination miss. In the six punch sequence just 19 of 96 punches scored. The first two punches accounted for 16 of those points.
+
+| Leg command | Clean hits in 16 | Mean forward impulse | Duration |
+| --- | ---: | ---: | ---: |
+| Left side kick | 13 | 6.43 N·s | 2.10 s |
+| Left front kick | 12 | 5.66 N·s | 2.16 s |
+| Right side kick | 12 | 3.53 N·s | 2.08 s |
+| Right knee | 13 | 2.14 N·s | 1.96 s |
+
+These starts helped select the leg references. The knee starts closer and the right side kick farther out. The table measures each move in its own range. The video shows selected successful trials with a reset at each cut. The G1s use the same delayed motor model, collision surfaces and torque limits throughout.
+
+At 500 Hz, the scorer integrates signed force toward the opponent for 100 ms from a qualifying contact. One strike can earn one point at 1 N·s. A kick needs the correct shin or foot. The knee needs the right shin within 11 cm of the knee joint. Only contact with a legal target counts. The [CPU and CUDA check](experiments/fighter/native5/combat_contacts.json) covers both seats for the two hooks and four leg moves.
+
+### Reproduce the combat run
+
+Follow [setup](#reproduce) and [download the verified punch actor](#reproduce-the-punch-comparisons) first. The training command uses the recorded screen if there is no local screen. A different motion digest or adapter set stops the run. To generate a fresh screen, its replay and the matched hook comparison, run these commands from the repository root.
+
+```bash
+py=fighter/.venv/bin/python
+s=fighter/output/planner
+export MUJOCO_GL=egl
+$py -m fighter.planner.combat_check
+$py -m fighter.planner.combat_contacts
+$py -m fighter.planner.combat_video
+$py -m fighter.planner.motion_search --mode compare --trials 160 --seed 1877154
+$py -m fighter.planner.supervise --queue combat33 --until "$(($(date +%s) + 10800))"
+$py -m fighter.planner.report
+```
+
+To test the revised motions separately, use the same environment and run the following. All search and comparison data stay separate from the original screen.
+
+```bash
+$py -m fighter.planner.refine_hook
+$py -m fighter.planner.refine_hook --screen "$s/right_refit_41892.json"
+$py -m fighter.planner.uppercut_test --mode margin
+$py -m fighter.planner.uppercut_test --mode search
+$py -m fighter.planner.uppercut_test --mode confirm_9
+$py -m fighter.planner.motion_search --mode plant --count 55 --seed 77112 --trials 16 --out support_kick
+$py -m fighter.planner.combat_check --revised
+$py -m fighter.planner.combat_video --panel "$s/combat_revised.json" --out "$s/combat_revised.mp4" --ids 29 18 23 22 17 16 19 26
+$py -m fighter.planner.supervise --queue combat33_revised --until "$(($(date +%s) + 10800))"
+```
+
+The supervisor saves 32 updates, evaluates updates 0, 16 and 32, and renders a sampled round. The local diary is `fighter/output/planner/index.html`. The [search tool](../fighter/planner/motion_search.py) can compare new references without changing the registered ones. GPU contacts vary slightly between runs. Recheck the admitted IDs before comparing checkpoints.
+
+To replay the selected update 16 exchange from the recorded poses, load the matching exported weights and measurement. The verifier checks the checkpoint digest, both controller identities, score changes and strike starts before rendering.
+
+```bash
+ref=9bfae3d4f1f08bc793895a483ce8b41e9b664c43
+mkdir -p "$s/combat_export"
+git fetch origin native5-results
+for suffix in npz json; do
+  git show "$ref:combat33/step_000016.$suffix" > "$s/combat_export/step_000016.$suffix"
+done
+$py -m fighter.planner.spar_video docs/experiments/fighter/native5/combat33/step_000016.json \
+  --mode mixed --checkpoint "$s/combat_export/step_000016.npz" --out "$s/replay16.mp4"
+```
+
 ## Shared policy boxing
 
 [Watch update 16](experiments/fighter/native5/selfplay_clean_16.mp4) · [Watch update 32](experiments/fighter/native5/selfplay_clean_32.mp4) · [Download the inference checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/2bb1cf9af5641a69b303beea7f840d0577472b9c/selfplay_clean)
