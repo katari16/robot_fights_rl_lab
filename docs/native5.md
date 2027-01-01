@@ -91,6 +91,10 @@ We changed one motion at a time. Each cycle compared 15 variations and the curre
 | [Right hook](experiments/fighter/native5/skill_loop/000002/confirm.json) | 54 → 76 | 1.17 → 1.83 N·s | 0 → 0 | Reject after combinations |
 | [Right knee](experiments/fighter/native5/skill_loop/000003/confirm.json) | 24 → 21 | 0.34 → 0.26 N·s | 47 → 51 | Reject |
 | [Left hook](experiments/fighter/native5/skill_loop/000004/confirm.json) | 79 → 85 | 2.31 → 2.71 N·s | 0 → 0 | Train separately |
+| [Left side kick](experiments/fighter/native5/skill_loop/000005/confirm.json) | 69 → 72 | 1.72 → 1.71 N·s | 36 → 38 | Reject |
+| [Right side kick](experiments/fighter/native5/skill_loop/000006/confirm.json) | 88 → 99 | 2.68 → 3.00 N·s | 22 → 20 | Reject |
+
+The right side kick still stressed the supporting ankle. We tried [six changes to knee bend](experiments/fighter/native5/skill_loop/right_pitch/diagnostic.json), keeping the sum of hip, knee and ankle pitch constant. An extra 0.05 radians of bend reduced flags from 11 to 9 in 96 exchanges. On [192 fresh exchanges](experiments/fighter/native5/skill_loop/right_pitch/confirm.json) the original, cycle 6 and deeper bend landed 93, 107 and 109 hits. They recorded 16, 22 and 21 flags. Both G1s recovered every time. The added bend gained 0.07 N·s over cycle 6 with a paired 95% interval from −0.02 to +0.17 N·s. The supporting ankle still rolled too far. Neither change qualified for training.
 
 The [right hook](experiments/fighter/native5/right_hook_2.mp4) looked promising during exchanges. In the [full screen](experiments/fighter/native5/skill_loop/000002/admission.json) it scored eight times from guard versus 12 previously, and the six punch sequence lost two hits. The unchanged right knee also exceeded the joint tolerance in one trial. The [knee diagnostic](experiments/fighter/native5/skill_loop/knee_diagnostic/confirm.json) showed frequent crossings at the supporting ankle and the opponent’s wrist. The [next sweep](experiments/fighter/native5/skill_loop/knee_support/screen.json) shifted roll between the supporting ankle and hip. It selected the same unsuccessful candidate. Repeated contact solves vary slightly.
 

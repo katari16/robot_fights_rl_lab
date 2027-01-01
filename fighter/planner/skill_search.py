@@ -49,7 +49,7 @@ COLUMNS = (
 VERSION = "g1.exchange.v1"
 
 
-def proposals(skill, center, count, seed, scale, *, support=False):
+def proposals(skill, center, count, seed, scale, *, support=False, pitch=False):
     rng = np.random.default_rng(seed)
     if skill.endswith("hook"):
         default = HOOKS[skill] if skill == "left_hook" else REVISED_RIGHT_HOOK
@@ -59,6 +59,11 @@ def proposals(skill, center, count, seed, scale, *, support=False):
         default = (0, 0, 0, 0, 0, 1)
         low = [-0.12, -0.15, -0.14, -0.12, -0.1, 0.92]
         high = [0.12, 0.15, 0.14, 0.12, 0.1, 1.1]
+        if pitch:
+            low.append(-0.06)
+            high.append(0.10)
+            if center is None or len(center) == 6:
+                center = [*(default if center is None else center), 0.0]
     center = np.array(center if center is not None else default)
     delta = (np.array(high) - low) * scale
     v = np.clip(center + rng.normal(size=(count, len(center))) * delta, low, high)
@@ -73,6 +78,14 @@ def proposals(skill, center, count, seed, scale, *, support=False):
         v[:n] = center
         v[:n, 1] = np.linspace(0.02, 0.12, n)
         v[:n, 0] = np.clip(center[0] - 0.65 * (v[:n, 1] - center[1]), low[0], high[0])
+        if pitch:
+            # Compare matched knee bends around the last promising support pose.
+            # Leave the remaining candidates free to explore roll and timing.
+            v[:n] = center
+            v[:n, 6] = np.linspace(
+                max(low[6], center[6] - 0.05), min(high[6], center[6] + 0.05), n
+            )
+            v[:n, 1] = v[:n, 1].clip(ankle_floor, 0.12)
     return v.round(4).tolist()
 
 
@@ -281,6 +294,7 @@ def evaluate(config, stage, path):
                 seed,
                 config["scale"],
                 support=config.get("support", False),
+                pitch=config.get("pitch", False),
             ),
         ]
         trials = 32

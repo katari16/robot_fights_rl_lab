@@ -95,6 +95,27 @@ class SkillTests(unittest.TestCase):
                 (values[:, 1] >= (0.015 if name == "left_side_kick" else -0.05)).all()
             )
 
+    def test_support_pitch_preserves_guard_and_summed_pitch(self):
+        old = loop.plan(6, [])
+        self.assertFalse(old["pitch"])
+        self.assertTrue(loop.plan(12, [{**old, "accepted": False}])["pitch"])
+        for center in (None, [0] * 5 + [1], [0] * 5 + [1, -0.025]):
+            grid = search.proposals(
+                "right_side_kick", center, 15, 41, 0.12, support=True, pitch=True
+            )
+            self.assertEqual(np.shape(grid), (15, 7))
+            self.assertTrue(all(-0.06 <= p[6] <= 0.10 for p in grid))
+        for name, joints in (
+            ("right_side_kick", [7, 10, 11]),
+            ("left_side_kick", [13, 16, 17]),
+        ):
+            original, changed = search.trajectories(name, [grid[0][:6], grid[0]])
+            np.testing.assert_array_equal(original[[0, -1]], changed[[0, -1]])
+            np.testing.assert_allclose(
+                original[:, joints].sum(1), changed[:, joints].sum(1), atol=1e-6
+            )
+            self.assertGreater(np.max(abs(original - changed)), 0.01)
+
     def test_pause_prevents_launch(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

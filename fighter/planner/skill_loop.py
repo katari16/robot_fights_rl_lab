@@ -73,6 +73,7 @@ def plan(number, past):
         "seed": 7100000 + 3 * number,
         "scale": scale,
         "support": not skill.endswith("hook"),
+        "pitch": bool(previous) and not skill.endswith("hook"),
         "center": start,
         "explore_cycle": focus["number"] if focus else None,
         "parent": parent["candidate"] if parent else None,

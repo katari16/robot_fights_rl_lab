@@ -277,6 +277,10 @@ def supported_kick(original, values):
     phase = np.linspace(0, 1, len(q))
     weight = smooth((phase - 0.15) / 0.22) * smooth((0.89 - phase) / 0.19)
     q[:, [14, 18, 20, 8, 19]] += weight[:, None] * np.asarray(values[:5])
+    if len(values) == 7:
+        # Extend the supporting knee while keeping the summed pitch unchanged.
+        # Leg trials are mirrored to left strikes before applying this offset.
+        q[:, [13, 16, 17]] += weight[:, None] * values[6] * np.array([1, -2, 1])
     idx = np.linspace(0, len(q) - 1, round(len(q) / values[5]))
     q = PchipInterpolator(np.arange(len(q)), q, axis=0)(idx)
     q[:, 3:7] /= np.linalg.norm(q[:, 3:7], axis=1, keepdims=True)
