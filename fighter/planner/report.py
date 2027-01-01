@@ -116,6 +116,61 @@ def videos(store=STORE):
                 target.replace(output)
 
 
+def combat_results(store, output):
+    rows = rollouts(store / "combat33")
+    screen = store / "combat_check.json"
+    if not screen.is_file():
+        return ""
+    data = json.loads(screen.read_text())
+    enabled = [v for v in data["groups"].values() if v["accepted"]]
+    parts = [
+        f"<h2>G1 hooks and kicks</h2><p>{len(enabled)} of 33 commands qualified in two robot trials. Each move must finish and both robots must recover. A point requires at least 1 N·s of signed forward impulse in 100 ms.</p>"
+    ]
+    for stem, description in (
+        (
+            "combat33_mixed",
+            "Selected exchange from a sampled round. Both robots use the same checkpoint.",
+        ),
+        (
+            "combat_skills",
+            "Selected successful single command tests. Each cut resets the G1s to guard.",
+        ),
+    ):
+        if (output.parent / (stem + ".mp4")).is_file() and (
+            output.parent / (stem + ".jpg")
+        ).is_file():
+            parts.append(
+                f'<video controls muted playsinline preload="metadata" poster="{stem}.jpg" src="{stem}.mp4"></video><p>{description}</p>'
+            )
+    pairs = store / "paired_hooks.json"
+    if pairs.is_file():
+        report = json.loads(pairs.read_text())
+        groups = report["groups"]
+        parts.append(
+            f"<h3>Impact from guard</h3><p>Each motion ran on {report['trials_per_motion']} matched starts. Misses count as zero. Waist travel is measured on the simulated robot.</p><div><table><tr><th>Move</th><th>Clean hits</th><th>Impulse</th><th>Mean peak</th><th>Waist travel</th></tr>"
+        )
+        for name, g in groups.items():
+            parts.append(
+                f"<tr><td>{html.escape(name.replace('_', ' ').title())}</td><td>{g['hits']}</td><td>{g['impulse_ns']:.2f} N·s</td><td>{g['mean_peak_n']:.0f} N</td><td>{np.degrees(g['waist_rad']):.1f}°</td></tr>"
+            )
+        parts.append(
+            "</table></div><p>The left hook has a clear impulse advantage. The right hook reaches a higher peak, with a smaller and less certain change in impulse.</p>"
+        )
+    if rows:
+        counts = np.array([r["choices"] for r in rows]).sum(0)
+        parts.append(
+            f"<h3>Shared policy training</h3><p>Update {rows[-1]['epoch']} · {rows[-1]['steps']:,} player transitions · {counts[16:20].sum():,} leg commands · {counts[20:32].sum():,} boxing commands. One combination is one command.</p>"
+        )
+    for path in sorted((store / "dev_combat33").glob("step_*.json")):
+        panel = json.loads(path.read_text())
+        m = panel["mirrors"]["sample"]
+        fixed = panel["controls"]["sample"]
+        parts.append(
+            f"<p>Update {int(path.stem[5:])} · {m['hook_starts']} hooks and {m['leg_starts']} leg strikes in {m['bouts']} sampled mirror bouts. Against fixed opponents the sampled policy won {fixed['wins']}, lost {fixed['losses']} and drew {fixed['draws']}.</p>"
+        )
+    return "".join(parts)
+
+
 def boxing_results(store, output):
     """Report each referee separately. A mirrored outcome is an activity check."""
     panels = []
@@ -220,9 +275,10 @@ def render(store=STORE, output=None):
     svg{width:100%}b{font-size:23px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
     td,th{text-align:right;border-bottom:1px solid #344851;padding:9px}td:first-child,th:first-child{text-align:left}
     div{overflow-x:auto}meter{width:55%;accent-color:#58e1cb}td{white-space:nowrap}strong{color:#fbcc83}
-    </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 31 December 2026</small><h1>G1 physical training</h1>
+    </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 1 January 2027</small><h1>G1 physical training</h1>
     <p>Can a recurrent policy beat repeated strikes? Both G1s use frozen GigaBrain control in the same MuJoCo Warp arena. Native PufferLib 5 selects commands at 50 Hz. Each decision advances ten physics steps.</p>"""
     ]
+    parts.append(combat_results(store, output))
     parts.append(boxing_results(store, output))
     if (output.parent / "random.mp4").exists():
         parts.append(
