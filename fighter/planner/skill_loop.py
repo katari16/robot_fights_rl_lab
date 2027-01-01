@@ -19,10 +19,27 @@ def read(path):
     return json.loads(path.read_text())
 
 
+def parent_for(previous):
+    """Match the revised control first, then improve on our last qualified parent."""
+    baseline = read(DATA / "combat33_revised/step_000032.json")["controls"]
+    best = {k: baseline[k]["match_score"] for k in ("greedy", "sample")}
+    parent = None
+    for row in previous:
+        score = row.get("match_score", {})
+        if (
+            row["accepted"]
+            and all(score.get(k, -1) >= v for k, v in best.items())
+            and any(score[k] > v for k, v in best.items())
+        ):
+            parent = row
+            best = {k: score[k] for k in best}
+    return parent
+
+
 def plan(number, past):
     skill = SKILLS[(number - 1) % len(SKILLS)]
     previous = [r for r in past if r["skill"] == skill and r["version"] == VERSION]
-    parent = next((r for r in reversed(previous) if r["accepted"]), None)
+    parent = parent_for(previous)
     stale = len(previous) - (previous.index(parent) + 1 if parent else 0)
     # After an unsuccessful search, try a tighter local fit then a wider restart.
     scale = (0.12, 0.06, 0.2, 0.08, 0.28)[stale % 5]
@@ -180,6 +197,12 @@ def cycle(folder, lock):
     }
     if accepted:
         summary["match_score"] = training(folder, lock)
+        previous = (
+            [read(folder.parent / f"{cfg['parent_cycle']:06d}" / "result.json")]
+            if cfg["parent_cycle"]
+            else []
+        )
+        summary["parent_eligible"] = parent_for([*previous, summary]) is summary
     return summary
 
 
@@ -249,6 +272,7 @@ def publish_review():
             summary["gain_ns"] = r["changes"][-1]
         if "match_score" in r:
             summary["match_score"] = r["match_score"]
+            summary["parent_eligible"] = r.get("parent_eligible", parent_for([r]) is r)
         rows.append(summary)
     if not rows or stopped():
         return

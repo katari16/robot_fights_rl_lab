@@ -60,9 +60,22 @@ class SkillTests(unittest.TestCase):
             self.assertEqual(loop.next_cycle(root).name, "000002")
             self.assertIsNone(loop.plan(7, [failed])["parent"])
             self.assertNotEqual(loop.plan(7, [failed])["scale"], cfg["scale"])
-            passed = {**cfg, "accepted": True, "candidate": [1]}
+            passed = {
+                **cfg,
+                "accepted": True,
+                "candidate": [1],
+                "match_score": {"greedy": 0.62, "sample": 0.5},
+            }
             self.assertEqual(loop.plan(13, [passed, failed])["parent"], [1])
             self.assertIsNone(loop.plan(14, [passed, failed])["parent"])
+
+    def test_physical_admission_is_not_match_improvement(self):
+        r = loop.read(DATA / "skill_loop/000004/result.json")
+        self.assertTrue(r["accepted"])
+        self.assertIsNone(loop.parent_for([r]))
+        improved = {**r, "match_score": {"greedy": 0.75, "sample": 0.51}}
+        regression = {**r, "match_score": {"greedy": 0.85, "sample": 0.48}}
+        self.assertIs(loop.parent_for([r, improved, regression]), improved)
 
     def test_rejected_clips_only_guide_exploration(self):
         r = {

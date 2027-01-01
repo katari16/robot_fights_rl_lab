@@ -179,6 +179,14 @@ def combat_results(store, output):
             "At update 32 the policy trained with impulse credit attempts a leg strike from each seat. Blue won this selected round 5 to 2. The greedy policy used no kicks in 16 mirror rounds.",
         ),
         (
+            "skill_loop/000004/mixed_32",
+            "Cycle 4 at update 32. The selected fight ended 3 to 3. Red tried two leg strikes. The greedy policy repeated the right hook and scored 56.3% against fixed opponents.",
+        ),
+        (
+            "skill_loop/000004/sample",
+            "Cycle 4 at update 32. This is the median sampled fight by total points. Red won 2 to 1.",
+        ),
+        (
             "skill_loop/000004/mixed_16",
             "Cycle 4 at update 16. Both G1s use the new left hook policy in a selected 3 to 3 round. Its most likely commands still favored the right hook.",
         ),

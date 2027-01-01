@@ -98,6 +98,10 @@ The longer left hook gained 0.40 N·s on average, including misses. A paired boo
 
 At [update 16](experiments/fighter/native5/skill_loop/000004/step_000016.json), the new policy scored 63.3% greedy and 40.6% sampled against fixed opponents. The previous revised run scored 61.7% and 35.2%. In 16 sampled mirror bouts it started 110 hooks and 11 leg strikes without a joint flag. Its greedy choices still repeated right hooks.
 
+At [update 32](experiments/fighter/native5/skill_loop/000004/step_000032.json) the greedy policy won 29, lost 21 and drew 14. Its 56.3% score fell short of the revised control at 57.8%. Sampling scored 42.2% versus 43.8%. In the 16 greedy mirror bouts it started 467 right hooks and zero leg strikes. The sampled policy used six leg strikes and crossed the joint tolerance in two bouts. We retained the revised control as the search reference. To become the next reference for its skill, a candidate must at least match both control scores and improve one of them.
+
+[Watch the median round](experiments/fighter/native5/skill_loop/000004/sample.mp4) · [Watch the selected round with two leg strikes](experiments/fighter/native5/skill_loop/000004/mixed_32.mp4) · [Download the measured policies](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/skill_loop/000004)
+
 ### Local supervisor
 
 Run after [setup](#reproduce) and [punch actor setup](#reproduce-the-punch-comparisons). The worker rotates through both hooks, three kicks and the right knee. The next local sweep can explore near a rejected motion. Only a confirmed candidate with all 33 commands qualified and no loss of clean hits in the affected combinations can start a separate training run. Old checkpoints keep their exact references.
