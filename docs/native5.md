@@ -1,5 +1,7 @@
 # G1 physical training
 
+[Retargeted strikes and SuperMimic contact trials](g1_strike_tracking.md)
+
 [Experiment diary](experiments/fighter/native5/index.html) · [Initial rollout](experiments/fighter/native5/random.mp4) · [Previous league](state_league.md) · [Contact specialists](g1_specialists.md)
 
 ## Hooks and kicks
