@@ -1,5 +1,7 @@
 # G1 strike tracking
 
+[GigaBrain strike speed and full speed replays](g1_strike_speed.md)
+
 [Selected contacts](experiments/fighter/native5/strikes/matched.mp4) · [Kinematic targets and simulated movement](experiments/fighter/native5/strikes/tracking.mp4) · [Knee collision surfaces](experiments/fighter/native5/strikes/knee.mp4)
 
 GigaBrain keeps the robot balanced and handles every walking and turning command. We fit four strike references to the boxing G1. A separate SuperMimic policy learns each strike against a movable pad. In the arena its correction fades in on the striking limb and fades out before the robot returns to guard.
