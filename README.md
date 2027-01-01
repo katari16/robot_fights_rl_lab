@@ -6,9 +6,9 @@ The three main learners use frozen GigaBrain controllers in contact physics. Eac
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 45.00 | 108,936 | 2,735,247 |
-| doubleq | 45.00 | 108,252 | 1,217,305 |
-| paired | 44.79 | 105,732 | 1,601,823 |
+| ppo | 46.00 | 110,844 | 2,800,733 |
+| doubleq | 45.98 | 110,556 | 1,245,542 |
+| paired | 45.79 | 107,676 | 1,653,376 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -16,21 +16,21 @@ Each dot shows a tested checkpoint on the same 144 development bouts. Lines conn
 
 ## Whole body control under contact
 
-A separate controller has trained on 297,120 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
+A separate controller has trained on 314,528 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
 
-### Development comparison at update 9280
+### Development comparison at update 9800
 
 Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
 
 | Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |
 |:---|---:|---:|---:|
-| Incoming pad | 60 / 80 | 61 / 80 | 80 / 80 |
+| Incoming pad | 60 / 80 | 63 / 80 | 80 / 80 |
 | Spring pad | 48 / 48 | 48 / 48 | 48 / 48 |
-| Unloaded | 18 / 20 | 20 / 20 | 0 / 0 |
+| Unloaded | 18 / 20 | 18 / 20 | 0 / 0 |
 
-Across both pad tests, the pass rate changed by +0.8 percentage points. The paired 95% interval was -3.9 to +5.5 points. [Cases and weights](balance_dev.json).
+Across both pad tests, the pass rate changed by +2.3 percentage points. The paired 95% interval was -3.1 to +8.6 points. [Cases and weights](balance_dev.json).
 
-Mean peak tilt changed from 9.39° to 7.99°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
+Mean peak tilt changed from 9.39° to 8.20°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
 
 [Update 4560](balance_best.json) passed the development checks.
 
@@ -77,9 +77,9 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 134,376 bouts and 67,188 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 137,328 bouts and 68,664 matched choices. Both robots can step during self play.
 
-At update 5500, the candidate scored 80.00% across 120 development bouts. The original selector scored 64.17%. The paired 95% interval for the difference was +10.00 to +21.67 percentage points.
+At update 5700, the candidate scored 81.25% across 120 development bouts. The original selector scored 55.42%. The paired 95% interval for the difference was +19.58 to +31.67 percentage points.
 
 The retained timing policy is [update 4600](timing.npz). It requires the timing runner and paired413.npz.
 
@@ -102,9 +102,9 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 63,312 bouts and 16,040 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 66,048 bouts and 16,785 matched choices. Its opening policy stays frozen at update 2300.
 
-At update 2600, the challenger scored 66.25% and the frozen opening scored 62.50% in development.
+At update 2700, the challenger scored 71.25% and the frozen opening scored 64.58% in development.
 Retained [update 1000](followup.npz).
 
 ## Additional starts
@@ -122,23 +122,23 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 77 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 78 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_002929 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
+| hold then left_punch then left_punch then hold | 1 | 31 | 0 | 51.6% |
+| hold then left_punch then right_punch then left_punch then hold | 0 | 32 | 0 | 50.0% |
 | hold then left_punch then hold | 0 | 32 | 0 | 50.0% |
-| hold then left_punch then left_punch then hold | 0 | 32 | 0 | 50.0% |
-| hold then left_punch then hold then right_punch | 0 | 32 | 0 | 50.0% |
-| left_punch then hold then left_punch | 0 | 28 | 4 | 43.8% |
+| hold then left_punch then right_punch then hold | 0 | 32 | 0 | 50.0% |
 
 ## Training adjustments
 
 | Method | Last evaluated selector | Most common action share | Current setting |
 |:---|:---|---:|:---|
-| ppo | ppo/step_003012 | 46.6% | standard |
-| doubleq | doubleq/step_002989 | 38.3% | standard |
-| paired | paired/step_002932 | 34.4% | standard |
+| ppo | ppo/step_003063 | 42.9% | standard |
+| doubleq | doubleq/step_003051 | 47.2% | standard |
+| paired | paired/step_002984 | 50.7% | standard |
 
 ## Response to kicks
 
@@ -196,7 +196,7 @@ This experiment stays separate from the three learners and their final test.
 | doubleq/step_002627 | 8 | 7 | 1 | 0 | 93.8% | 0.0% | 2.50 | 0.25 |
 | left_punch | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 1.62 | 0.25 |
 | paired/step_000696 | 8 | 7 | 1 | 0 | 93.8% | 0.0% | 3.12 | 0.38 |
-| ppo/step_002568 | 8 | 6 | 2 | 0 | 87.5% | 0.0% | 2.12 | 0.50 |
+| ppo/step_002929 | 8 | 4 | 2 | 2 | 62.5% | 0.0% | 1.50 | 1.12 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
 
 ## Development matches between learners
