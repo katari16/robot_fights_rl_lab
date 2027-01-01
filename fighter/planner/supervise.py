@@ -63,6 +63,7 @@ def next_job(queue="reference"):
         "combat33",
         "combat33_close",
         "combat33_revised",
+        "combat33_impact",
     }:
         run = STORE / queue
         lr = "0.0003" if queue == "selfplay_low" else "0.001"
@@ -84,10 +85,21 @@ def next_job(queue="reference"):
                     "--self-play",
                     *(
                         ["--combat"]
-                        if queue in ("combat33", "combat33_close", "combat33_revised")
+                        if queue
+                        in (
+                            "combat33",
+                            "combat33_close",
+                            "combat33_revised",
+                            "combat33_impact",
+                        )
                         else []
                     ),
-                    *(["--revised"] if queue == "combat33_revised" else []),
+                    *(
+                        ["--revised"]
+                        if queue in ("combat33_revised", "combat33_impact")
+                        else []
+                    ),
+                    *(["--impact"] if queue == "combat33_impact" else []),
                     *(["--close-starts"] if queue == "combat33_close" else []),
                     *(
                         ["--clean"]
@@ -262,6 +274,7 @@ if __name__ == "__main__":
             "combat33",
             "combat33_close",
             "combat33_revised",
+            "combat33_impact",
         ),
         default="reference",
     )

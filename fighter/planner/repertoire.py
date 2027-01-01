@@ -542,6 +542,13 @@ class Combat(Match):
         return new | follow
 
 
+def impact_margin(scored, forward_impulse):
+    """Bounded training credit for the first full scoring window of each strike."""
+    earned = scored * (forward_impulse - 1.0).clamp(0, 5) * 0.015
+    pairs = earned.view(-1, 2)
+    return (pairs - pairs.flip(1)).flatten()
+
+
 def admitted(report):
     if (
         report["schema"] != VERSION

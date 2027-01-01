@@ -71,6 +71,10 @@ def train(args):
     out = args.run
     out.mkdir(exist_ok=True, parents=True)
     n, h = args.worlds, args.horizon
+    if args.impact and (not args.combat or args.entry_bonus):
+        raise ValueError(
+            "--impact requires combat and cannot be combined with entry credit"
+        )
     if args.revised and not args.combat:
         raise ValueError("--revised requires --combat")
     if args.close_starts and not args.combat:
@@ -136,6 +140,10 @@ def train(args):
 
             opening = close_opening
             config["opening"] = "quarter_close_v1"
+        if args.impact:
+            from .repertoire import impact_margin
+
+            config["reward"] = "match_impact_v1"
         if args.revised:
             config["revised"] = True
         a, enabled = checked_combat(n, revised=args.revised)
@@ -194,6 +202,7 @@ def train(args):
             rew = torch.zeros(1, device="cuda")
             trace = []
             bonus = torch.zeros((), device="cuda") if entry is not None else None
+            impact = torch.zeros((), device=m.device) if args.impact else None
             for row in range(h):
                 obs, mask, dummy = m.observe()
                 # Adjacent GPU lanes are two independent recurrent players in one world.
@@ -208,6 +217,10 @@ def train(args):
                 decisions[row] = act
                 if args.self_play:
                     m.advance(act, mask)
+                    if args.impact:
+                        credit = impact_margin(m.delta, a.lane[:, 6])
+                        m.reward.add_(credit)
+                        impact.add_(credit[::2].abs().sum())
                     if entry is not None:
                         b = entry.step(a.q[:, :2], a.upright(), m.terminal.bool())
                         m.reward.add_(b)
@@ -273,6 +286,8 @@ def train(args):
                 **metrics,
                 **machine(),
             )
+            if args.impact:
+                record["impact_margin_abs"] = impact.item()
             if entry is not None:
                 record["range_entries"] = round(bonus.item() / 0.06)
             log.write(json.dumps(record, allow_nan=False) + "\n")
@@ -325,6 +340,11 @@ def main():
         "--revised",
         action="store_true",
         help="Use the screened wider right hook, compact uppercuts and supported left kick",
+    )
+    parser.add_argument(
+        "--impact",
+        action="store_true",
+        help="Add bounded credit for forward impulse on confirmed scores during training",
     )
     parser.add_argument("--self-play", action="store_true")
     parser.add_argument(

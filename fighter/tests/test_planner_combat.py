@@ -58,6 +58,20 @@ class CombatTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             admitted(report)
 
+    def test_impact_reward_is_bounded_and_only_for_new_scores(self):
+        from fighter.planner.repertoire import impact_margin
+
+        scored = torch.tensor([0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 1.0, 1.0])
+        impulse = torch.tensor([90.0, 0.0, 7.0, 50.0, 5.0, 2.0, 1.0, 100.0])
+        credit = impact_margin(scored, impulse)
+        torch.testing.assert_close(
+            credit[::2], torch.tensor([0.0, 0.075, 0.045, -0.075])
+        )
+        torch.testing.assert_close(credit[::2], -credit[1::2])
+        torch.testing.assert_close(
+            impact_margin(torch.zeros_like(scored), impulse), torch.zeros_like(scored)
+        )
+
     def test_revised_screen_and_queue(self):
         import tempfile
         from pathlib import Path
@@ -76,10 +90,18 @@ class CombatTests(unittest.TestCase):
             tempfile.TemporaryDirectory() as folder,
             patch("fighter.planner.supervise.STORE", Path(folder)),
         ):
-            for run in ("combat33", "combat33_close", "combat33_revised"):
+            for run in (
+                "combat33",
+                "combat33_close",
+                "combat33_revised",
+                "combat33_impact",
+            ):
                 _, _, args, _ = next_job(run)
                 self.assertIn("--combat", args)
-                self.assertEqual("--revised" in args, run == "combat33_revised")
+                self.assertEqual(
+                    "--revised" in args, run in ("combat33_revised", "combat33_impact")
+                )
+                self.assertEqual("--impact" in args, run == "combat33_impact")
                 self.assertEqual("--close-starts" in args, run == "combat33_close")
 
     def test_revised_clips_match_screened_candidates(self):

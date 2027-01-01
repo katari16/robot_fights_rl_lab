@@ -25,6 +25,7 @@ BOXING = (
     "combat33",
     "combat33_close",
     "combat33_revised",
+    "combat33_impact",
 )
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
@@ -50,16 +51,17 @@ def archive(run: str, step: int, folder: Path, store=STORE):
             "combat33",
             "combat33_close",
             "combat33_revised",
+            "combat33_impact",
         )
         schema = FITTED if fitted else VERSION
         panel = "boxing_dev_v1"
         allowed = ACTIONS_BOX
-        if run in ("combat33", "combat33_close", "combat33_revised"):
+        if run in ("combat33", "combat33_close", "combat33_revised", "combat33_impact"):
             from .repertoire import COMMANDS, admitted
             from .repertoire import VERSION as COMBAT
 
             registry = COMMANDS
-            revised = run == "combat33_revised"
+            revised = run in ("combat33_revised", "combat33_impact")
             screen = json.loads(
                 (
                     store / ("combat_revised.json" if revised else "combat_check.json")
@@ -84,7 +86,10 @@ def archive(run: str, step: int, folder: Path, store=STORE):
             or tuple(config["enabled"]) != allowed
             or config["round_ticks"] != 600
             or config["reward"]
-            != ("match_entry_v1" if run == "selfplay_entry" else "match_margin_v1")
+            != {
+                "selfplay_entry": "match_entry_v1",
+                "combat33_impact": "match_impact_v1",
+            }.get(run, "match_margin_v1")
             or config["punch_adapters"]
             != contract((*PUNCHES, FIT) if fitted else PUNCHES)
             or config["footwork"] != "range_step_v1"
