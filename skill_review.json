@@ -104,6 +104,43 @@
           -0.0031722807674668687
         ]
       }
+    },
+    {
+      "number": 4,
+      "completed": 1798768060.5996442,
+      "skill": "left_hook",
+      "decision": "train",
+      "accepted": true,
+      "failed_commands": [],
+      "current": {
+        "n": 192,
+        "hits": 79,
+        "received": 27,
+        "forward_ns": 2.3143720626831055,
+        "received_ns": 0.6523061394691467,
+        "flags": 0,
+        "passed": 192
+      },
+      "candidate": {
+        "n": 192,
+        "hits": 85,
+        "received": 25,
+        "forward_ns": 2.71157169342041,
+        "received_ns": 0.6298051476478577,
+        "flags": 0,
+        "passed": 192
+      },
+      "gain_ns": {
+        "delta_ns": 0.39719972014427185,
+        "interval95": [
+          0.1316118374466896,
+          0.688239148259163
+        ]
+      },
+      "match_score": {
+        "sample": 0.421875,
+        "greedy": 0.5625
+      }
     }
   ]
 }
