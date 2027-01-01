@@ -34,6 +34,7 @@ class Specialist:
             self.reflect = Reflection(device)
         self.limb = LIMB_JOINTS[actor.skill]
         self.iteration = actor.iteration
+        self.reference_sha = actor.reference["sha256"]
         self.digest = hashlib.sha256(path.read_bytes()).hexdigest()
         self.frames = actor.frames
         self.peak = actor.reference["peak"]
