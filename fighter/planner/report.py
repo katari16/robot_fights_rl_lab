@@ -116,6 +116,50 @@ def videos(store=STORE):
                 target.replace(output)
 
 
+def skill_results(store, output):
+    path = store / "skill_loop/review.json"
+    if not path.exists():
+        return ""
+    recent = json.loads(path.read_text())["recent"]
+    if not recent:
+        return ""
+    lines = [
+        "<h2>Skill experiments</h2><p>Each row compares the current reference with a candidate on 192 fresh exchanges. Half use each starting side. The opponent holds, guards, jabs or hooks. Impulse includes misses. A joint flag counts the exchange once if either robot crosses the tolerance.</p>",
+        "<div><table><tr><th>Cycle</th><th>Skill</th><th>Hits</th><th>Hits received</th><th>Impulse given, N·s</th><th>Flags</th><th>Decision</th></tr>",
+    ]
+    for row in reversed(recent):
+        name = html.escape(row["skill"].replace("_", " "))
+        lines.append(f"<tr><td>{row['number']}</td><td>{name}</td>")
+        if "rows" not in row:
+            lines.append('<td colspan="5">Worker error</td></tr>')
+            continue
+        old, new = row["rows"][-2:]
+        for k in ("hits", "received", "forward_ns", "flags"):
+            fmt = ".2f" if k == "forward_ns" else "d"
+            lines.append(f"<td>{old[k]:{fmt}} → {new[k]:{fmt}}</td>")
+        decision = (
+            "Trained separately"
+            if row["accepted"]
+            else "Rejected at " + row["decision"]
+        )
+        lines.append(f"<td>{html.escape(decision)}</td></tr>")
+    lines.append(
+        "</table></div><p>After confirmation all 33 commands must qualify. The changed strike must also preserve the number of hits in each combination. A separate self play run tests qualifying candidates against fixed opponents.</p>"
+    )
+    for row in reversed(recent):
+        if "match_score" in row:
+            score = row["match_score"]
+            lines.append(
+                f"<p>Cycle {row['number']} scored {score['greedy']:.1%} with the most likely commands and {score['sample']:.1%} with sampling.</p>"
+            )
+            src = f"{row['number']:06d}/sample.mp4"
+            if (output.parent / src).is_file():
+                lines.append(
+                    f'<video controls muted playsinline preload="metadata" src="{src}"></video>'
+                )
+    return "".join(lines)
+
+
 def combat_results(store, output):
     screen = store / "combat_check.json"
     if not screen.is_file():
@@ -129,6 +173,22 @@ def combat_results(store, output):
         (
             "combat33_revised_mixed_16",
             "Revised motions at update 16. Red scores with a front kick, a side kick, an uppercut and two hooks. This selected fight ended 5 to 3. Neither robot crossed the joint tolerance in this round.",
+        ),
+        (
+            "combat33_impact_mixed_32",
+            "At update 32 the policy trained with impulse credit attempts a leg strike from each seat. Blue won this selected round 5 to 2. The greedy policy used no kicks in 16 mirror rounds.",
+        ),
+        (
+            "skill_loop/000004/mixed_16",
+            "Cycle 4 at update 16. Both G1s use the new left hook policy in a selected 3 to 3 round. Its most likely commands still favored the right hook.",
+        ),
+        (
+            "left_hook_4",
+            "Cycle 4. A longer reach improved the left hook on fresh starts. The full command screen admitted all 33 moves. These are selected trials from guard.",
+        ),
+        (
+            "right_hook_2",
+            "Cycle 2. Selected trials start from guard. The right hook improved in exchanges but lost hits in combinations, so it was rejected.",
         ),
         (
             "combat33_revised_4",
@@ -218,6 +278,13 @@ def combat_results(store, output):
             pair = json.loads((store / "uppercut_confirm_9.json").read_text())["groups"]
             parts.append(
                 f"<p>We shortened uppercuts after measuring wrist excursions against incoming hooks. In {pair['9']['n']} new tests per motion, joint flags fell from {pair['base']['joint_flags']} to {pair['9']['joint_flags']}. Clean hits fell from {pair['base']['clean']} to {pair['9']['clean']}. This run also changes the right hook and left side kick.</p>"
+            )
+        if (
+            run == "combat33_impact"
+            and (store / "dev_combat33_impact/step_000032.json").is_file()
+        ):
+            parts.append(
+                "<p>Impulse credit raised the revised greedy match score from 57.8% to 68.0%. The original still led at 78.1%. Mean impulse given fell from 8.08 to 7.15 N·s per bout while impulse received fell from 7.80 to 6.17 N·s. We retained the original benchmark.</p>"
             )
         for suffix, description in (
             (
@@ -351,6 +418,7 @@ def render(store=STORE, output=None):
     </style><main><small>RSL &nbsp; / &nbsp; Unitree G1 &nbsp; / &nbsp; 1 January 2027</small><h1>G1 physical training</h1>
     <p>Can a recurrent policy beat repeated strikes? Both G1s use frozen GigaBrain control in the same MuJoCo Warp arena. Native PufferLib 5 selects commands at 50 Hz. Each decision advances ten physics steps.</p>"""
     ]
+    parts.append(skill_results(store, output))
     parts.append(combat_results(store, output))
     parts.append(boxing_results(store, output))
     if (output.parent / "random.mp4").exists():
