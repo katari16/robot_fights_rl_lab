@@ -31,15 +31,15 @@ Selection requires six pad and unloaded passes plus stable returns against a sec
 | Experiment | Training steps saved | Tested step | Passes | Upright | Selected step | N·s per attempt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | left_punch (retired) | 1000 | 1000 | 0 | 0 |  |  |
-| right_punch | 45000 | 45000 | 5 | 6 | 41000 | 0.98 |
+| right_punch | 49000 | 49000 | 5 | 6 | 41000 | 0.98 |
 | right_kick (retired) |  |  |  |  |  |  |
 | entry_left_punch (retired) | 1500 | 1500 | 0 | 0 |  |  |
-| impact_left_punch | 73000 | 72500 | 6 | 6 | 43000 | 0.95 |
-| assisted_left_punch | 73000 | 72500 | 6 | 6 | 67500 | 2.03 |
-| impact_right_punch | 76000 | 75500 | 0 | 3 | 68500 | 0.72 |
-| assisted_right_punch | 76000 | 75500 | 6 | 6 | 72500 | 0.77 |
-| impact_right_kick | 75000 | 75000 | 1 | 1 |  |  |
-| assisted_right_kick | 75000 | 75000 | 6 | 6 | 5000 | 7.15 |
+| impact_left_punch | 80000 | 79500 | 5 | 6 | 43000 | 0.95 |
+| assisted_left_punch | 80000 | 79500 | 6 | 6 | 76000 | 2.03 |
+| impact_right_punch | 83500 | 83000 | 6 | 6 | 68500 | 0.72 |
+| assisted_right_punch | 83500 | 83000 | 6 | 6 | 72500 | 0.77 |
+| impact_right_kick | 82000 | 82000 | 0 | 0 |  |  |
+| assisted_right_kick | 82000 | 82000 | 6 | 6 | 5000 | 7.15 |
 
 ## GigaBrain timing tests
 
@@ -64,4 +64,4 @@ Development uses 14 fixed bouts at each checkpoint. The score counts each draw a
 
 **impact_selector**  16,000 training bouts. Development score 75.0% at step 1000. Per bout the policy delivered 2.07 N·s and received 0.66 N·s. Its 12 hits in 84 attempts averaged 0.34 N·s per attempt. The policy chose 84 × left punch. A fixed move can reproduce this behavior on these starts.
 
-**mirror_selector**  15,456 training bouts. Development score 71.4% at step 950. Per bout the policy delivered 1.93 N·s and received 0.56 N·s. Its 7 hits in 80 attempts averaged 0.34 N·s per attempt. The policy chose 52 × left punch, 28 × right punch.
+**mirror_selector**  16,000 training bouts. Development score 71.4% at step 1000. Per bout the policy delivered 2.47 N·s and received 0.56 N·s. Its 8 hits in 76 attempts averaged 0.45 N·s per attempt. The policy chose 28 × hold, 58 × left punch, 18 × right punch.
