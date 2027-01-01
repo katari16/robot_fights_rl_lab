@@ -69,6 +69,12 @@ The revised screen admitted all 33 IDs, including 51 scoring contacts across 64 
 
 At [update 4](experiments/fighter/native5/combat33_revised/step_000004.json), the [median sampled fight](experiments/fighter/native5/combat33_revised_4.mp4) included two kicks. Red won 3 to 1. A [selected second bout](experiments/fighter/native5/combat33_revised_mixed_4.mp4) ended 3 to 3. Across 16 sampled mirror bouts the G1s started 100 hooks and 14 leg strikes. Both attacked repeatedly in every round. One front kick crossed the ankle tolerance. Against fixed opponents the sampled policy scored 35.2% and the most likely commands scored 56.3%. The latter still repeated right hooks.
 
+At [update 16](experiments/fighter/native5/combat33_revised/step_000016.json), the revised policy scored 61.7% with the most likely commands versus 66.4% for the original at the same update. Sampled scores were 35.2% versus 43.8%. Two of 16 sampled rounds crossed joint tolerance, compared with five before. One involved a right uppercut and the other a left front kick. Neither robot fell. In a [selected round](experiments/fighter/native5/combat33_revised_mixed_16.mp4), red scored with both kicks, an uppercut and two hooks. Across the 16 sampled rounds we counted 120 hooks and 13 leg strikes. The most likely choices still produced no kicks.
+
+### Training credit for impulse
+
+The referee awards one point once a legal strike transfers at least 1 N·s. The standard reward gives the same credit to any scoring hit. A separate `combat33_impact` run keeps the revised motions, seed, start distribution and referee. It adds 0.015 per N·s above the threshold, capped at 0.075 per scoring strike. We subtract the opponent's credit and pay once, when the 100 ms contact window closes. Misses, repeated contact and unconfirmed hits earn no bonus. We still evaluate wins under the original point rules.
+
 ### The 33 commands
 
 The IDs follow the published [PufferLib category table](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/g1_semantic_action_table.c) and [motion routes](https://github.com/xinpw8/PufferLib/blob/05558657729a3776f693a795cbac0806efd12912/ocean/rek_g1/native_motion_routes.c). The [G1 references and scheduler](../fighter/planner/repertoire.py) are independent. Timing, observations, weights and scoring are specific to this simulator. The new checkpoint contract is `rsl.g1.combat33.v1`. Earlier checkpoints keep their original interpretation of slots 18 and 32.
@@ -130,18 +136,20 @@ $py -m fighter.planner.combat_video --panel "$s/combat_revised.json" --out "$s/c
 $py -m fighter.planner.supervise --queue combat33_revised --until "$(($(date +%s) + 10800))"
 ```
 
+For the impulse comparison, replace `--queue combat33_revised` with `--queue combat33_impact`. The two queues keep separate checkpoints.
+
 The supervisor saves 32 updates, evaluates updates 0, 16 and 32, and renders a sampled round. The local diary is `fighter/output/planner/index.html`. The [search tool](../fighter/planner/motion_search.py) can compare new references without changing the registered ones. GPU contacts vary slightly between runs. Recheck the admitted IDs before comparing checkpoints.
 
-To replay the selected update 16 exchange from the recorded poses, load the matching exported weights and measurement. The verifier checks the checkpoint digest, both controller identities, score changes and strike starts before rendering.
+To replay the revised 5 to 3 round at update 16 from the recorded poses, load the matching exported weights and measurement. The verifier checks the checkpoint digest, both controller identities, score changes and strike starts before rendering.
 
 ```bash
-ref=9bfae3d4f1f08bc793895a483ce8b41e9b664c43
+ref=1760731612a2fa9cf8b0b3a0c63aa54be28c14a4
 mkdir -p "$s/combat_export"
 git fetch origin native5-results
 for suffix in npz json; do
-  git show "$ref:combat33/step_000016.$suffix" > "$s/combat_export/step_000016.$suffix"
+  git show "$ref:combat33_revised/step_000016.$suffix" > "$s/combat_export/step_000016.$suffix"
 done
-$py -m fighter.planner.spar_video docs/experiments/fighter/native5/combat33/step_000016.json \
+$py -m fighter.planner.spar_video docs/experiments/fighter/native5/combat33_revised/step_000016.json \
   --mode mixed --checkpoint "$s/combat_export/step_000016.npz" --out "$s/replay16.mp4"
 ```
 

@@ -127,6 +127,10 @@ def combat_results(store, output):
     ]
     for stem, description in (
         (
+            "combat33_revised_mixed_16",
+            "Revised motions at update 16. Red scores with a front kick, a side kick, an uppercut and two hooks. This selected fight ended 5 to 3. Neither robot crossed the joint tolerance in this round.",
+        ),
+        (
             "combat33_revised_4",
             "Revised motions at update 4. Both G1s use the same policy. Red opens with a side kick. Blue tries a front kick at eight seconds. This is the median sampled round by total points.",
         ),
@@ -167,6 +171,7 @@ def combat_results(store, output):
         ("combat33", "Standard starts"),
         ("combat33_close", "Close starts in one quarter of arenas"),
         ("combat33_revised", "Revised motions with standard starts"),
+        ("combat33_impact", "Revised motions with impulse credit during training"),
     ):
         rows = rollouts(store / run)
         if not rows:
@@ -227,6 +232,8 @@ def combat_results(store, output):
             ),
             ("mixed_16", "Selected exchange at update 16"),
         ):
+            if run == "combat33_revised" and suffix == "mixed_16":
+                continue
             stem = f"{run}_{suffix}"
             if (output.parent / (stem + ".mp4")).is_file() and (
                 output.parent / (stem + ".jpg")

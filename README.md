@@ -2,11 +2,11 @@
 
 [G1 hooks and kicks](docs/native5.md#hooks-and-kicks) · [Experiment diary](docs/experiments/fighter/native5/index.html) · [Measured checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/combat33)
 
-[![Two simulated Unitree G1s exchanging kicks and hooks](docs/experiments/fighter/native5/combat33_revised_4.jpg)](docs/experiments/fighter/native5/combat33_revised_4.mp4)
+[![Two simulated Unitree G1s exchanging hooks and kicks](docs/experiments/fighter/native5/combat33_revised_mixed_16.jpg)](docs/experiments/fighter/native5/combat33_revised_mixed_16.mp4)
 
-[Watch both robots kick](docs/experiments/fighter/native5/combat33_revised_4.mp4) · [Watch the second round](docs/experiments/fighter/native5/combat33_revised_mixed_4.mp4) · [See the revised strikes individually](docs/experiments/fighter/native5/combat_revised.mp4)
+[Watch the 5 to 3 round](docs/experiments/fighter/native5/combat33_revised_mixed_16.mp4) · [Watch both robots kick](docs/experiments/fighter/native5/combat33_revised_4.mp4) · [See the revised strikes individually](docs/experiments/fighter/native5/combat_revised.mp4)
 
-Red opens with a left side kick. Blue closes the distance, then tries a front kick at eight seconds. Red wins 3 to 1. Both G1s sample moves from the same PufferLib 5 checkpoint. This is the median round by total points at update 4 of the revised run.
+Red scores with a front kick. Blue answers with two hooks. Red ties the score with a side kick and wins with an uppercut and two hooks. Both simulated G1s sample moves from the same PufferLib 5 checkpoint. We selected this uninterrupted 12 second round from update 16 for the variety of strikes. Neither robot crossed the joint tolerance in this round.
 
 The policy can choose 33 actions. In the [original run at 4.2 million player steps](docs/experiments/fighter/native5/combat33_greedy_32.mp4), choosing the most likely action won 47 of 64 bouts against four fixed strategies, with 11 losses and six draws. It favored a left hook followed by a right jab and skipped kicks. The [training notes](docs/native5.md#hooks-and-kicks) compare both modes, the starting distances and the revised motions.
 
