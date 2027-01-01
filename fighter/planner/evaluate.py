@@ -40,7 +40,10 @@ def panel(n, seed=961037):
 
 def weights(t, path):
     with np.load(path, allow_pickle=False) as data:
-        if str(data["revision"]) != REVISION or tuple(data["actions"]) != ACTIONS:
+        if (
+            str(data["revision"]) != REVISION
+            or tuple(data["actions"]) != t.actions_registry
+        ):
             raise ValueError("Incompatible checkpoint")
         state = t.state()
         state["weights"] = data["weights"]

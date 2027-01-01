@@ -60,6 +60,7 @@ def next_job(queue="reference"):
         "selfplay_clean",
         "selfplay_fitted",
         "selfplay_entry",
+        "combat33",
     }:
         run = STORE / queue
         lr = "0.0003" if queue == "selfplay_low" else "0.001"
@@ -79,6 +80,7 @@ def next_job(queue="reference"):
                     "--round-ticks",
                     "600",
                     "--self-play",
+                    *(["--combat"] if queue == "combat33" else []),
                     *(
                         ["--clean"]
                         if queue
@@ -249,6 +251,7 @@ if __name__ == "__main__":
             "selfplay_clean",
             "selfplay_fitted",
             "selfplay_entry",
+            "combat33",
         ),
         default="reference",
     )

@@ -71,7 +71,9 @@ def train(args):
     out = args.run
     out.mkdir(exist_ok=True, parents=True)
     n, h = args.worlds, args.horizon
-    actions = permitted()
+    if args.combat:
+        args.self_play = args.clean = args.fitted = True
+    actions = permitted() if not args.self_play else []
     config = {
         "seed": args.seed,
         "worlds": n,
@@ -121,6 +123,12 @@ def train(args):
             reward="match_entry_v1" if args.entry_bonus else "match_margin_v1",
             agents=2 * n,
         )
+    if args.combat:
+        from .repertoire import COMMANDS, Combat, checked_combat
+        from .repertoire import VERSION as COMBAT
+
+        a, enabled = checked_combat(n)
+        config.update(enabled=enabled, schema=COMBAT, motion_sha256=a.repertoire.digest)
     if args.range_step:
         config["footwork"] = "range_step_v1"
     if args.punch:
@@ -139,7 +147,10 @@ def train(args):
         raise ValueError("Use a new run for a changed configuration")
     atomic_json(out / "config.json", config)
     t = Trainer(n * players, h, args.seed, args.epochs, args.learning_rate)
-    if args.self_play:
+    if args.combat:
+        t.actions_registry = COMMANDS
+        m = Combat(a, round_ticks=args.round_ticks, enabled=enabled)
+    elif args.self_play:
         a = checked_arena(n, config["schema"])
         m = Boxing(a, round_ticks=args.round_ticks, clean=args.clean)
     else:
@@ -271,7 +282,9 @@ def train(args):
                     out / "random.npz",
                     qpos=arr[:, :72],
                     score=arr[:, 72:74].astype(int),
-                    active=np.array(CLIPS)[arr[:, 74:].astype(int)],
+                    active=np.array(getattr(m, "names", CLIPS))[
+                        arr[:, 74:].astype(int)
+                    ],
                     fps=[50.0],
                     robot_model="boxing_agile",
                     label="Initial self play"
@@ -287,6 +300,11 @@ def main():
     parser.add_argument("--epochs", type=int, default=16)
     parser.add_argument("--seed", type=int, default=419)
     parser.add_argument("--run", type=Path, default=STORE / "baseline")
+    parser.add_argument(
+        "--combat",
+        action="store_true",
+        help="Shared self play with the screened 33 command repertoire",
+    )
     parser.add_argument("--self-play", action="store_true")
     parser.add_argument(
         "--entry-bonus",

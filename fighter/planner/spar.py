@@ -15,6 +15,8 @@ from .arena import gpu
 from .boxing import CLEAN, COMBO, FITTED, TOUCH, VERSION, Boxing, checked_arena
 from .evaluate import weights
 from .puffer5 import Trainer
+from .repertoire import COMMANDS, LIMB, NAMES, Combat, checked_combat
+from .repertoire import VERSION as COMBAT
 
 # 17 worlds per seed and seat. The first pair are same-checkpoint matches.
 LINES = (("sample", "sample"), ("greedy", "greedy")) + tuple(
@@ -88,19 +90,43 @@ def configuration(path):
 
 def evaluate(t, a, path, out):
     config = configuration(path)
+    combat = config["schema"] == COMBAT
     if (
-        config["schema"] not in (VERSION, FITTED)
+        config["schema"] not in (VERSION, FITTED, COMBAT)
         or config["punch_adapters"] != a.punch_hashes
         or config["opponent"] != "shared_self_play"
         or config["round_ticks"] != TICKS
         or config["footwork"] != "range_step_v1"
     ):
         raise ValueError("Incompatible boxing run")
+    if combat:
+        if (
+            config["motion_sha256"] != a.repertoire.digest
+            or config["enabled"] != a.screened
+            or config["referee"] != CLEAN
+        ):
+            raise ValueError("Incompatible combat run")
+        t.actions_registry = COMMANDS
     weights(t, path)
     referee = config.get("referee", TOUCH)
     if referee not in (TOUCH, CLEAN):
         raise ValueError("Unknown boxing referee")
-    m = Boxing(a, TICKS, clean=referee == CLEAN)
+    m = (
+        Combat(a, TICKS, a.screened)
+        if combat
+        else Boxing(a, TICKS, clean=referee == CLEAN)
+    )
+    if combat:
+        # Keep the actual clip in the log. This second code is a strike counter by limb.
+        roles_by_clip = torch.tensor(
+            [
+                COMMANDS.index(k)
+                if LIMB.get(k, 0) >= 4
+                else {2: 21, 3: 24}.get(LIMB.get(k), 0)
+                for k in NAMES
+            ],
+            device=m.device,
+        )
     gaps, seeds, yaw, side, line = schedule()
     count = len(gaps)
     # PufferLib requires a power of two. Discard padding from every statistic.
@@ -117,6 +143,7 @@ def evaluate(t, a, path, out):
     trace = []
     decisions = []
     actual = []
+    pieces = []
     for tick in range(TICKS):
         if tick % 50 == 0 and (STORE / "STOP").exists():
             raise InterruptedError("Stopped by user")
@@ -134,8 +161,14 @@ def evaluate(t, a, path, out):
         live = ~a.done
         decisions.append(act[: count * 2].view(count, 2).clone())
         m.advance(act, mask)
-        actual.append(m.started[: count * 2].view(count, 2).clone())
-        attempts += (m.started == 21) | (m.started == 24)
+        if combat:
+            pieces.append(m.started[: count * 2].view(count, 2).clone())
+            strikes = roles_by_clip[m.started]
+            attempts += strikes != 0
+        else:
+            strikes = m.started
+            attempts += (m.started == 21) | (m.started == 24)
+        actual.append(strikes[: count * 2].view(count, 2).clone())
         trace.append(
             torch.cat(
                 (
@@ -174,6 +207,8 @@ def evaluate(t, a, path, out):
     decision = torch.stack(decisions).cpu().numpy().astype(np.uint8)
     started = torch.stack(actual).cpu().numpy().astype(np.uint8)
     replay = torch.stack(trace).cpu().numpy()
+    if combat:
+        clips = torch.stack(pieces).cpu().numpy().astype(np.uint8)
     if not np.isfinite(stats).all() or not np.isfinite(replay).all():
         raise ValueError("Nonfinite bout")
     out.mkdir(parents=True, exist_ok=True)
@@ -183,6 +218,7 @@ def evaluate(t, a, path, out):
         stats=stats,
         decisions=decision,
         started=started,
+        **({"clip_starts": clips, "clip_names": NAMES} if combat else {}),
         gaps=gaps,
         seeds=seeds,
         yaw=yaw,
@@ -194,7 +230,12 @@ def evaluate(t, a, path, out):
         "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
         "schema": config["schema"],
         "ticks": TICKS,
-        "panel": "boxing_dev_v1",
+        "panel": "combat_dev_v1" if combat else "boxing_dev_v1",
+        **(
+            {"motion_sha256": a.repertoire.digest, "commands": COMMANDS}
+            if combat
+            else {}
+        ),
         "referee": referee,
         "punch_adapters": config["punch_adapters"],
         "footwork": config["footwork"],
@@ -228,13 +269,31 @@ def evaluate(t, a, path, out):
                 "delta": float(diff.mean()),
                 "interval95": np.quantile(diff[idx].mean(1), [0.025, 0.975]).tolist(),
             }
-    for i, name in enumerate(("sample", "greedy")):
-        mask = line == i
-        report["mirrors"][name] = summarize(mask, stats)
+    for name in ("sample", "greedy", "mixed") if combat else ("sample", "greedy"):
+        mask = line == int(name == "greedy")
+        if name != "mixed":
+            report["mirrors"][name] = summarize(mask, stats)
         # One uninterrupted bout near the median number of legal hits. No cuts.
         ix = np.flatnonzero(mask)
         totals = points[ix].sum(1)
         world = int(ix[np.argmin(abs(totals - np.median(totals)))])
+        if combat:
+            kick = np.isin(started[:, ix], (16, 17, 18, 19))
+            hook = np.isin(
+                clips[:, ix],
+                [NAMES.index(k) for k in ("left_hook", "right_hook", "left_body_hook")],
+            )
+            if name == "mixed":
+                # A variety example in addition to the predeclared median replay.
+                kinds = kick.any((0, 2)).astype(int) + hook.any((0, 2))
+                pick = np.lexsort((totals, points[ix].min(1), kinds, ~lost[ix].any(1)))[
+                    -1
+                ]
+                world = int(ix[pick])
+            else:
+                report["mirrors"][name].update(
+                    leg_starts=int(kick.sum()), hook_starts=int(hook.sum())
+                )
         arr = replay[:, np.flatnonzero(mirrors == world)[0]]
         arr = arr[arr[:, 78] == 1]
         target = points[world, :: (-1 if side[world] else 1)]
@@ -251,12 +310,17 @@ def evaluate(t, a, path, out):
             "left": (shown == 21).sum(0).tolist(),
             "right": (shown == 24).sum(0).tolist(),
             "ticks": len(arr),
+            **(
+                {"legs": np.isin(shown, (16, 17, 18, 19)).sum(0).tolist()}
+                if combat
+                else {}
+            ),
         }
         np.savez_compressed(
             out / (path.stem + "_" + name + ".npz"),
             qpos=arr[:, :72],
             score=arr[:, 72:74].astype(int),
-            active=np.array(CLIPS)[arr[:, 74:76].astype(int)],
+            active=np.array(NAMES if combat else CLIPS)[arr[:, 74:76].astype(int)],
             impulse=arr[:, 76:78],
             starts=shown,
             fps=[50.0],
@@ -277,7 +341,11 @@ def main():
         configs = [configuration(path) for path in args.checkpoints]
         if len({c["schema"] for c in configs}) != 1:
             raise ValueError("Compare one boxing reference at a time")
-        a = checked_arena(512, configs[0]["schema"])
+        if configs[0]["schema"] == COMBAT:
+            a, enabled = checked_combat(512)
+            a.screened = enabled
+        else:
+            a = checked_arena(512, configs[0]["schema"])
         t = Trainer(2 * a.n)
         initial = t.state()
         for path in args.checkpoints:

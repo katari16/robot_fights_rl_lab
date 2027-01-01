@@ -15,10 +15,10 @@ from . import STORE
 from .boxing import CLEAN
 
 
-def check_points(points, impulse, starts):
-    """Independently account for signed impulse since each actual hand start."""
+def check_points(points, impulse, starts, strike_ids=(21, 24)):
+    """Independently account for signed impulse since each actual strike start."""
     index = np.maximum.accumulate(
-        np.where(np.isin(starts, (21, 24)), np.arange(len(starts))[:, None], -1),
+        np.where(np.isin(starts, strike_ids), np.arange(len(starts))[:, None], -1),
         axis=0,
     )
     prev = np.vstack((np.zeros((1, 2)), impulse[:-1]))
@@ -70,7 +70,8 @@ def verify(panel, name, checkpoint=None):
     i = example["world"]
     with np.load(panel.with_suffix(".npz"), allow_pickle=False) as data:
         if (
-            report["lines"][data["line"][i]] != [name, name]
+            report["lines"][data["line"][i]]
+            != (["sample", "sample"] if name == "mixed" else [name, name])
             or int(data["seeds"][i]) != example["seed"]
         ):
             raise ValueError("Not a same-policy bout")
@@ -92,14 +93,20 @@ def verify(panel, name, checkpoint=None):
         np.testing.assert_array_equal(starts, clip["starts"])
         np.testing.assert_array_equal((starts == 21).sum(0), example["left"])
         np.testing.assert_array_equal((starts == 24).sum(0), example["right"])
-        n = np.cumsum((starts == 21) | (starts == 24), axis=0)
+        combat = "legs" in example
+        strike_ids = (16, 17, 18, 19, 21, 24) if combat else (21, 24)
+        if combat:
+            np.testing.assert_array_equal(
+                np.isin(starts, (16, 17, 18, 19)).sum(0), example["legs"]
+            )
+        n = np.cumsum(np.isin(starts, strike_ids), axis=0)
         if (points > n).any() or (np.diff(points, axis=0) < 0).any():
             raise ValueError("Invalid contact count")
         if report.get("referee") == CLEAN:
-            check_points(points, impulse, starts)
+            check_points(points, impulse, starts, strike_ids)
         trace = []
         for t in range(len(q)):
-            details = f"Punches   {n[t, 0]} / {n[t, 1]}       Forward impulse   {impulse[t, 0]:.1f} / {impulse[t, 1]:.1f} N·s"
+            details = f"Strikes   {n[t, 0]} / {n[t, 1]}       Forward impulse   {impulse[t, 0]:.1f} / {impulse[t, 1]:.1f} N·s"
             trace.append((q[t], points[t], active[t], details))
     return trace, example
 
@@ -110,7 +117,9 @@ def movie(panel, name, output, checkpoint=None):
     poster = min(
         int(first[0] * 0.6) + 1 if len(first) else 60, round(len(trace) * 0.6) - 1
     )
-    label = "Sampled" if name == "sample" else "Greedy"
+    label = {"sample": "Sampled", "mixed": "Selected exchange", "greedy": "Greedy"}[
+        name
+    ]
     temp = output.with_name(output.stem + ".render.mp4")
     render(
         build_spec("boxing_agile").compile(),
@@ -134,7 +143,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", type=Path)
     parser.add_argument("--out", type=Path, default=STORE / "selfplay.mp4")
-    parser.add_argument("--mode", choices=("sample", "greedy"), default="sample")
+    parser.add_argument(
+        "--mode", choices=("sample", "greedy", "mixed"), default="sample"
+    )
     parser.add_argument(
         "--checkpoint", type=Path, help="Override the local training path"
     )

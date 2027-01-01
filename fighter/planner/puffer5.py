@@ -39,6 +39,7 @@ class Trainer:
             )
         if not 0 < learning_rate <= 0.01:
             raise ValueError("Invalid starting learning rate")
+        self.actions_registry = ACTIONS
         self.learning_rate = learning_rate
         if torch.cuda.current_device() != 0:
             raise ValueError("Select one GPU with CUDA_VISIBLE_DEVICES")
@@ -146,7 +147,7 @@ class Trainer:
                 out,
                 revision=REVISION,
                 learning_rate=self.learning_rate,
-                actions=ACTIONS,
+                actions=self.actions_registry,
                 worlds=self.n,
                 horizon=self.horizon,
                 seed=self.seed,
@@ -162,7 +163,7 @@ class Trainer:
                 float(data.get("learning_rate", 0.0001)) != self.learning_rate
                 or int(data["epochs"]) != self.epochs
                 or str(data["revision"]) != REVISION
-                or tuple(data["actions"]) != ACTIONS
+                or tuple(data["actions"]) != self.actions_registry
                 or (int(data["worlds"]), int(data["horizon"]), int(data["seed"]))
                 != (self.n, self.horizon, self.seed)
             ):

@@ -22,6 +22,7 @@ BOXING = (
     "selfplay_clean",
     "selfplay_fitted",
     "selfplay_entry",
+    "combat33",
 )
 REFERENCE = ("baseline", "short", "rate", "punches", "footwork")
 
@@ -36,22 +37,42 @@ def archive(run: str, step: int, folder: Path, store=STORE):
     source = store / run / f"{label}.npz"
     config = json.loads((source.parent / "config.json").read_text())
     schema = SCHEMA
+    registry = ACTIONS
     if run in BOXING:
         from .boxing import ACTIONS_BOX, CLEAN, FIT, FITTED, PUNCHES, TOUCH, VERSION
         from .punches import contract
 
-        fitted = run == "selfplay_fitted"
+        fitted = run in ("selfplay_fitted", "combat33")
         schema = FITTED if fitted else VERSION
+        panel = "boxing_dev_v1"
+        allowed = ACTIONS_BOX
+        if run == "combat33":
+            from .repertoire import COMMANDS, admitted
+            from .repertoire import VERSION as COMBAT
+
+            registry = COMMANDS
+            screen = json.loads((store / "combat_check.json").read_text())
+            allowed = tuple(admitted(screen))
+            schema = COMBAT
+            panel = "combat_dev_v1"
+            if not (
+                report["motion_sha256"]
+                == config["motion_sha256"]
+                == screen["motion_sha256"]
+                and tuple(report["commands"]) == registry
+                and screen["adapters"] == config["punch_adapters"]
+            ):
+                raise ValueError("Unmatched combat references")
         if (
             config["opponent"] != "shared_self_play"
-            or tuple(config["enabled"]) != ACTIONS_BOX
+            or tuple(config["enabled"]) != allowed
             or config["round_ticks"] != 600
             or config["reward"]
             != ("match_entry_v1" if run == "selfplay_entry" else "match_margin_v1")
             or config["punch_adapters"]
             != contract((*PUNCHES, FIT) if fitted else PUNCHES)
             or config["footwork"] != "range_step_v1"
-            or report["panel"] != "boxing_dev_v1"
+            or report["panel"] != panel
             or report["schema"] != schema
             or report.get("referee", TOUCH) != config.get("referee", TOUCH)
             or config.get("referee", TOUCH)
@@ -77,7 +98,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
         raise ValueError("Unmatched measurement or configuration")
     with np.load(source, allow_pickle=False) as data:
         if (
-            tuple(data["actions"]) != ACTIONS
+            tuple(data["actions"]) != registry
             or str(data["revision"]) != REVISION
             or int(data["epoch"]) != step
             or int(data["seed"]) != config["seed"]
@@ -101,7 +122,7 @@ def archive(run: str, step: int, folder: Path, store=STORE):
             path,
             revision=REVISION,
             schema=schema,
-            actions=ACTIONS,
+            actions=registry,
             weights=weights,
             source_sha256=report["sha256"],
         )
