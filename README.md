@@ -6,9 +6,9 @@ The three main learners use frozen GigaBrain controllers in contact physics. Eac
 
 | Method | Active hours | Training bouts | Skill choices |
 |:---|---:|---:|---:|
-| ppo | 52.00 | 123,156 | 3,227,606 |
-| doubleq | 51.98 | 123,120 | 1,392,293 |
-| paired | 51.79 | 119,592 | 1,999,071 |
+| ppo | 52.01 | 123,192 | 3,228,769 |
+| doubleq | 52.00 | 123,156 | 1,392,676 |
+| paired | 52.01 | 120,132 | 2,013,536 |
 
 ![Development scores and left punch use by training bout](progress.png)
 
@@ -16,9 +16,9 @@ Each dot shows a tested checkpoint on the same 144 development bouts. Lines conn
 
 ## Whole body control under contact
 
-A separate controller has trained on 420,352 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
+A separate controller has trained on 424,928 MuJoCo trials. It adjusts GigaBrain joint targets 50 times per second. The league above still uses the original controller.
 
-### Development comparison at update 13120
+### Development comparison at update 13240
 
 Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
 
@@ -30,7 +30,7 @@ Each controller runs separately in both lanes on the same starts. A pass require
 
 Across both pad tests, the pass rate changed by +0.0 percentage points. The paired 95% interval was -5.5 to +6.2 points. [Cases and weights](balance_dev.json).
 
-Mean peak tilt changed from 9.39° to 8.09°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
+Mean peak tilt changed from 9.39° to 8.17°. The G1 settled in 128 of 128 loaded trials with GigaBrain and 128 with the correction.
 
 [Update 12280](balance_best.json) passed the development checks.
 
@@ -47,6 +47,20 @@ Each controller runs separately in both lanes on the same starts. A pass require
 Across both pad tests, the pass rate changed by +0.5 percentage points. The paired 95% interval was -3.1 to +4.2 points. [Cases and weights](balance_replication.json).
 
 Mean peak tilt changed from 10.38° to 8.88°. The G1 settled in 191 of 192 loaded trials with GigaBrain and 190 with the correction.
+
+### Held out comparison at update 12280
+
+Each controller runs separately in both lanes on the same starts. A pass requires the expected contact, movement completion, balance, recovery and joint checks.
+
+| Test | GigaBrain passes | With correction | Contacts per controller, base / corrected |
+|:---|---:|---:|---:|
+| Incoming pad | 177 / 240 | 171 / 240 | 240 / 240 |
+| Spring pad | 144 / 144 | 144 / 144 | 144 / 144 |
+| Unloaded | 60 / 60 | 60 / 60 | 0 / 0 |
+
+Across both pad tests, the pass rate changed by -1.6 percentage points. The paired 95% interval was -3.6 to +0.0 points. [Cases and weights](balance_final.json).
+
+Mean peak tilt changed from 9.71° to 8.81°. The G1 settled in 381 of 384 loaded trials with GigaBrain and 380 with the correction.
 
 ### Effect of contact during training
 
@@ -77,7 +91,7 @@ Each start was played from both sides. The [first comparison](step_confirm.json)
 
 ### Learned timing
 
-The separate timing policy has trained on 156,960 bouts and 78,480 matched choices. Both robots can step during self play.
+The separate timing policy has trained on 157,896 bouts and 78,948 matched choices. Both robots can step during self play.
 
 At update 6500, the candidate scored 71.67% across 120 development bouts. The original selector scored 63.75%. The paired 95% interval for the difference was +3.75 to +12.92 percentage points.
 
@@ -102,7 +116,7 @@ Each comparison uses 64 starts and both sides. Only timing 2300 has a step in th
 
 ### Second approach
 
-The follow up policy has trained on 82,224 bouts and 20,873 matched choices. Its opening policy stays frozen at update 2300.
+The follow up policy has trained on 83,016 bouts and 21,060 matched choices. Its opening policy stays frozen at update 2300.
 
 At update 3400, the challenger scored 75.42% and the frozen opening scored 72.92% in development.
 Retained [update 3100](followup.npz).
@@ -122,15 +136,15 @@ Each selector played both sides against all six opponents on 64 additional start
 
 ## Opening search
 
-The search has completed 88 rounds. The training pool now includes 8 of the tested openings.
+The search has completed 89 rounds. The training pool now includes 8 of the tested openings.
 The last round tested the following finalists against ppo/step_003346 on 32 fresh bouts each.
 
 | Opening | Wins | Draws | Losses | Score |
 |:---|---:|---:|---:|---:|
-| hold then right_punch then left_punch | 1 | 31 | 0 | 51.6% |
+| hold then right_punch then left_punch | 1 | 30 | 1 | 50.0% |
 | hold then left_punch then left_punch then hold then hold | 0 | 32 | 0 | 50.0% |
-| left_punch then left_punch | 0 | 31 | 1 | 48.4% |
-| left_punch then hold then right_punch | 0 | 22 | 10 | 34.4% |
+| hold then left_punch then left_punch then left_punch then hold | 0 | 31 | 1 | 48.4% |
+| left_punch then right_punch then left_punch | 0 | 27 | 5 | 42.2% |
 
 ## Training adjustments
 
@@ -199,6 +213,24 @@ This experiment stays separate from the three learners and their final test.
 | ppo/step_002929 | 8 | 4 | 2 | 2 | 62.5% | 0.0% | 1.50 | 1.12 |
 | reference | 8 | 0 | 6 | 2 | 37.5% | 0.0% | 0.62 | 0.88 |
 
+## MuJoCo final
+
+| Selector | Bouts | Wins | Draws | Losses | Score | Falls | Points for | Points against |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| doubleq/step_002627 | 768 | 468 | 265 | 35 | 78.2% | 0.0% | 2.25 | 0.76 |
+| left_punch | 768 | 455 | 264 | 49 | 76.4% | 0.0% | 2.03 | 0.69 |
+| paired/step_000696 | 768 | 451 | 262 | 55 | 75.8% | 0.0% | 2.01 | 0.70 |
+| ppo/step_003346 | 768 | 514 | 224 | 30 | 81.5% | 0.0% | 2.70 | 0.71 |
+| reference | 768 | 131 | 391 | 246 | 42.5% | 0.0% | 1.08 | 1.38 |
+
+| Selector | Hold | Guard | Left punch | Right punch | Right kick |
+|:---|---:|---:|---:|---:|---:|
+| doubleq/step_002627 | 1694 | 738 | 3049 | 1940 | 334 |
+| left_punch | 0 | 0 | 6144 | 0 | 0 |
+| paired/step_000696 | 6195 | 2044 | 3162 | 454 | 154 |
+| ppo/step_003346 | 2981 | 0 | 3658 | 2402 | 0 |
+| reference | 0 | 0 | 0 | 5371 | 768 |
+
 ## Development matches between learners
 
 Results are from the first selector’s perspective.
@@ -209,7 +241,17 @@ Results are from the first selector’s perspective.
 | ppo/step_003346 | paired/step_000696 | 2 | 14 | 0 | 56.2% |
 | doubleq/step_002627 | paired/step_000696 | 1 | 15 | 0 | 53.1% |
 
-Development scores are used for checkpoint selection. The final test is pending.
+## Final matches between learners
+
+Results are from the first selector’s perspective.
+
+| First selector | Opponent | Wins | Draws | Losses | Score |
+|:---|:---|---:|---:|---:|---:|
+| ppo/step_003346 | doubleq/step_002627 | 4 | 60 | 0 | 53.1% |
+| ppo/step_003346 | paired/step_000696 | 13 | 51 | 0 | 60.2% |
+| doubleq/step_002627 | paired/step_000696 | 3 | 60 | 1 | 51.6% |
+
+The preselected policy passed the held out CPU comparison. GPU scores are a separate check.
 
 ## Contact check
 
