@@ -188,6 +188,7 @@ def evaluate(t, a, path, out):
                     a.tracker.skill.view(a.n, 2)[ids],
                     a.score[:, 1].view(a.n, 2)[ids],
                     live[ids, None],
+                    a.safety[:, 2].view(a.n, 2)[ids],
                 ),
                 1,
             )
@@ -258,6 +259,41 @@ def evaluate(t, a, path, out):
         "actions": {},
         "paired": {},
     }
+    if combat:
+        # Keep the original solver history. Re-running a subset of worlds can
+        # change contacts, so attach the first crossing to the live clips.
+        bounds = a.bounds.cpu().numpy()
+        report["excursions"] = []
+        for i, world in enumerate(mirrors):
+            arr = replay[:, i]
+            for seat in range(2):
+                crosses = np.flatnonzero(
+                    (arr[:, 78] == 1) & (arr[:, 79 + seat] >= 0.02)
+                )
+                if not len(crosses):
+                    continue
+                tick = int(crosses[0])
+                row = arr[tick]
+                q = row[36 * seat + 7 : 36 * seat + 36]
+                err = np.maximum(bounds[:, 0] - q, q - bounds[:, 1])
+                j = int(err.argmax())
+                report["excursions"].append(
+                    {
+                        "mode": lines[line[world]][0],
+                        "world": int(world),
+                        "seat": seat,
+                        "tick": tick,
+                        "active": NAMES[int(row[74 + seat])],
+                        "opponent": NAMES[int(row[75 - seat])],
+                        "max_rad": float(row[79 + seat]),
+                        "frame_max_rad": float(err[j]),
+                        "frame_joint": a.model.joint(
+                            a.model.actuator_trnid[j, 0]
+                        ).name.split("/")[-1]
+                        if err[j] > 0
+                        else None,
+                    }
+                )
     for key in ("sample", "greedy", *opponents):
         mask = np.array([lines[j][0] == key and j >= 2 for j in line])
         report["controls"][key] = summarize(mask, stats)
