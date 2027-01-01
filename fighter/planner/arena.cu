@@ -122,3 +122,32 @@ extern "C" __global__ void restore(float* dst, const float* src, const bool* res
     int i=blockIdx.x*blockDim.x+threadIdx.x;
     if(i<count && reset[(i/width)%worlds]) dst[i]=src[i];
 }
+
+// For single-strike trials only. geom_xpos describes the pre-integration pose
+// used by the contact solver. Sample every substep, including outside the window,
+// so the first eligible sample has a real preceding position.
+extern "C" __global__ void velocity(
+    const float* geom, const long long* ids, const long long* role,
+    const float* lane, const float* q, const int* tick, float* last,
+    float* out, int ngeom, int agents, int hz) {
+    int a=blockIdx.x*blockDim.x+threadIdx.x;
+    if(a>=agents) return;
+    const float* r=lane+13*a;
+    float* stats=out+4*a;
+    for(int j=0;j<3;j++) {
+        const float* p=geom+3*(ngeom*(a/2)+ids[3*(a%2)+j]);
+        float* prev=last+9*a+3*j;
+        if(role[a]==j+2 && r[3]<=1.f) {
+            float vx=(p[0]-prev[0])*hz, vy=(p[1]-prev[1])*hz, vz=(p[2]-prev[2])*hz;
+            float dx=q[36*(a^1)]-q[36*a], dy=q[36*(a^1)+1]-q[36*a+1];
+            float forward=(vx*dx+vy*dy)*rsqrtf(fmaxf(1e-18f,dx*dx+dy*dy));
+            stats[0]=fmaxf(stats[0],forward);
+            if(r[3]==1.f) {
+                stats[1]=forward;
+                stats[2]=sqrtf(vx*vx+vy*vy+vz*vz);
+                stats[3]=(tick[0]-1.f)/hz;
+            }
+        }
+        for(int k=0;k<3;k++) prev[k]=p[k];
+    }
+}
