@@ -10,7 +10,7 @@ from scipy.spatial.transform import Rotation
 from scipy.special import expit
 
 from fighter.controller import Controller
-from fighter.specialists import REVISION, ROOT, SKILLS
+from fighter.specialists import RETARGETED, REVISION, ROOT, SKILLS, STRIKES
 
 
 def rotation(q):
@@ -37,13 +37,16 @@ class Actor:
             raise ValueError("Unknown actor protocol")
         self.iteration = int(arrays.pop("iteration"))
         self.skill = self.reference["name"]
+        retargeted = self.reference.get("source") == "retargeted_v2"
         if (
-            self.skill not in SKILLS
+            self.skill not in (STRIKES if retargeted else SKILLS)
             or self.reference["upstream"] != REVISION
             or arrays.pop("joints").tolist() != list(EXPECTED_DOF_NAMES)
         ):
             raise ValueError("Unexpected specialist contract")
-        source = ROOT / "fighter/skills" / (self.skill + ".npz")
+        source = (RETARGETED if retargeted else ROOT / "fighter/skills") / (
+            self.skill + ".npz"
+        )
         if hashlib.sha256(source.read_bytes()).hexdigest() != self.reference["sha256"]:
             raise ValueError("Reference fingerprint mismatch")
         if any(not np.isfinite(a).all() for a in arrays.values()):
@@ -96,6 +99,7 @@ LIMB_JOINTS = {
     "left_punch": slice(15, 22),
     "right_punch": slice(22, 29),
     "right_kick": slice(6, 12),
+    "right_knee": slice(6, 12),
 }
 
 
