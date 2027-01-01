@@ -231,6 +231,16 @@ This experiment stays separate from the three learners and their final test.
 | ppo/step_003346 | 2981 | 0 | 3658 | 2402 | 0 |
 | reference | 0 | 0 | 0 | 5371 | 768 |
 
+## mjlab final
+
+| Selector | Bouts | Wins | Draws | Losses | Score | Falls | Points for | Points against |
+|:---|---:|---:|---:|---:|---:|---:|---:|---:|
+| doubleq/step_002627 | 48 | 34 | 14 | 0 | 85.4% | 0.0% | 2.25 | 0.65 |
+| left_punch | 48 | 31 | 17 | 0 | 82.3% | 0.0% | 1.79 | 0.40 |
+| paired/step_000696 | 48 | 35 | 12 | 1 | 85.4% | 0.0% | 1.88 | 0.48 |
+| ppo/step_003346 | 48 | 32 | 14 | 2 | 81.2% | 0.0% | 2.50 | 0.58 |
+| reference | 48 | 5 | 25 | 18 | 36.5% | 0.0% | 0.54 | 1.23 |
+
 ## Development matches between learners
 
 Results are from the first selector’s perspective.
