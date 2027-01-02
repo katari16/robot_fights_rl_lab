@@ -151,3 +151,36 @@ extern "C" __global__ void velocity(
         for(int k=0;k<3;k++) prev[k]=p[k];
     }
 }
+
+// Optional read-only diagnostic. Run after measure, so tick is the completed
+// physical substep. Keep both the first >=.02 rad event and the worst event.
+// Contact forces describe eligible outgoing limb/target contacts, not all contacts.
+extern "C" __global__ void joint_events(
+    const float* q, const float* v, const float* target, const float* history,
+    const int* delay, const float* ctrl, const float* params, const float* limits,
+    const int* tick, const long long* skill, const long long* frame,
+    const bool* active, const float* samples, const int* nefc,
+    float* events, int agents, int depth) {
+    int a=blockIdx.x*blockDim.x+threadIdx.x;
+    if(a>=agents) return;
+    for(int j=0;j<29;j++) {
+        float angle=q[36*a+7+j], lo=limits[2*j], hi=limits[2*j+1];
+        float excess=fmaxf(lo-angle,angle-hi);
+        if(excess<.02f) continue;
+        for(int kind=0;kind<2;kind++) {
+            float* out=events+(2*a+kind)*20;
+            if(out[1]>=0 && (kind==0 || excess<=out[0])) continue;
+            int prev=max(0,tick[0]-1-delay[29*a+j])%depth;
+            out[0]=excess; out[1]=j; out[2]=tick[0];
+            out[3]=(angle<lo)?-1.f:1.f; out[4]=angle;
+            out[5]=lo; out[6]=hi; out[7]=target[29*a+j];
+            out[8]=history[prev*agents*29+29*a+j];
+            out[9]=v[35*a+6+j]; out[10]=ctrl[29*a+j];
+            out[11]=fabsf(ctrl[29*a+j])/params[58+j];
+            out[12]=(float)skill[a]; out[13]=(float)frame[a];
+            out[14]=active[a]?1.f:0.f;
+            for(int k=0;k<4;k++) out[15+k]=samples[4*a+k];
+            out[19]=(float)nefc[a/2];
+        }
+    }
+}

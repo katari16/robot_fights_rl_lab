@@ -99,7 +99,7 @@ def duel(m, own, player, opponent, steps, *, record=False):
 # Offsets to the recurrent action scores. Choice and windup timing depend only
 # on the observable 223-vector, never on a future pose or opponent command.
 class Counter:
-    def __init__(self, m, rows, checkpoint, params):
+    def __init__(self, m, rows, checkpoint, params, *, defense=None):
         self.a = m.a
         self.rows = rows
         self.base = Frozen(checkpoint, len(rows))
@@ -107,6 +107,18 @@ class Counter:
         self.last = self.a.q.new_zeros(len(rows), 2)
         self.cooldown = self.a.q.new_zeros(len(rows))
         self.a.reserve[rows, 0] = self.params[:, 8]
+        # Named optional controls preserve the positional Pursuit parameter contract.
+        self.defense = None
+        if defense is not None:
+            if set(defense) - {"left_scale", "left_start"}:
+                raise ValueError("Unknown defense setting")
+            self.defense = {}
+            for key, default in (("left_scale", 1.0), ("left_start", 0.0)):
+                value = self.a.q.new_tensor(defense.get(key, default))
+                value = torch.broadcast_to(value, (len(rows),)).clone()
+                if not torch.isfinite(value).all() or ((value < 0) | (value > 1)).any():
+                    raise ValueError(f"{key} must be finite and in [0, 1]")
+                self.defense[key] = value
         self.prev_phase = self.a.q.new_ones(len(rows))
         self.far = torch.zeros_like(self.prev_phase, dtype=torch.bool)
 
@@ -129,7 +141,16 @@ class Counter:
         enabled = early & (obs[:, 177] < 0.5)
         if self.params.shape[1] > 15:
             enabled &= ~self.far | (self.params[:, 15] == 0)
+        gain = None
+        if self.defense is not None:
+            # Use only the observed hand indicators and current clip phase.
+            # Simultaneous two-hand preparation retains the original response.
+            incoming_left = left > right
+            enabled &= ~incoming_left | (phase >= self.defense["left_start"])
+            gain = torch.where(incoming_left, self.defense["left_scale"], 1.0)
         signal = torch.stack(((right - left) * roll, -lean), 1) * enabled[:, None]
+        if gain is not None:
+            signal *= gain[:, None]
         self.last.lerp_(signal, 0.38)
         self.last.masked_fill_(self.last.abs() < 0.002, 0.0)
         self.a.slip[self.rows] = self.last
@@ -139,6 +160,8 @@ class Counter:
             posture = torch.stack(
                 ((right - left) * roll * weight, -lean * weight, cover, dip), 1
             )
+            if gain is not None:
+                posture *= gain[:, None]
             self.a.guard[self.rows] = torch.lerp(
                 self.a.guard[self.rows], posture * evade[:, None], 0.52
             )

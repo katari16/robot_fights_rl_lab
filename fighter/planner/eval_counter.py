@@ -173,7 +173,7 @@ def weight_sha(path):
         return hashlib.sha256(data["weights"]).hexdigest()
 
 
-def evaluate(path, seed, pairs, checkpoint, params, steps, opponent):
+def evaluate(path, seed, pairs, checkpoint, params, steps, opponent, diagnostics=False):
     variants = {
         "impact": [0.0] * 12,
         "ppo": [0.0] * 12,
@@ -194,7 +194,7 @@ def evaluate(path, seed, pairs, checkpoint, params, steps, opponent):
         variants["prior"] = prior + [0.0] * (len(params) - len(prior))
     msize = pairs * 2
     n = msize * len(variants)
-    match = ReferenceMatch(n, steps)
+    match = ReferenceMatch(n, steps, diagnostics=diagnostics)
     own = torch.arange(n, device="cuda")
     own = 2 * own + own % 2
     cases = [np.tile(np.repeat(arr, 2), len(variants)) for arr in starts(pairs, seed)]
@@ -222,6 +222,7 @@ def evaluate(path, seed, pairs, checkpoint, params, steps, opponent):
         "ticks": steps,
         "opponent": opponent,
         "physics": match.a.check(),
+        "joint_events": match.a.joint_report(),
         "motion_sha256": match.a.repertoire.digest,
         "weights": {
             k: weight_sha(p)
@@ -262,6 +263,7 @@ if __name__ == "__main__":
     p.add_argument("--seed", type=int, default=7340103)
     p.add_argument("--pairs", type=int, default=64)
     p.add_argument("--steps", type=int, default=600)
+    p.add_argument("--diagnostics", action="store_true")
     p.add_argument("--opponent", choices=("impact", "revised"), default="impact")
     args = p.parse_args()
     with gpu():
@@ -273,4 +275,5 @@ if __name__ == "__main__":
             json.loads(args.params.read_text())["params"],
             args.steps,
             args.opponent,
+            args.diagnostics,
         )

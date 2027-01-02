@@ -98,7 +98,7 @@ def frames(y, seat, opponent, agent="Counter 12"):
             yield img
 
 
-def probes(trace, ids, seats=None):
+def probes(trace, ids, seats=None, labels=("Guard only", "Reactive defense")):
     m = scene()
     d = mj.MjData(m)
     with mj.Renderer(m, 720, 640) as renderer:
@@ -119,7 +119,7 @@ def probes(trace, ids, seats=None):
                 draw.rectangle((0, 0, 1280, 56), fill=NAVY)
                 draw.rectangle((639, 56, 641, 677), fill=NAVY)
                 draw.rectangle((0, 677, 1280, 720), fill=NAVY)
-                for k, name in enumerate(("Guard only", "Reactive defense")):
+                for k, name in enumerate(labels):
                     points = int(trace[idx + k * (len(trace) // 2), i, 80 - seat * 8])
                     draw.text(
                         (24 + 640 * k, 28), name, font=BOLD, anchor="lm", fill="white"

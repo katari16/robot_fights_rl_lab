@@ -56,6 +56,7 @@ class Arena:
         mirror_right=False,
         fitted=False,
         repertoire=None,
+        diagnostics=False,
     ):
         if hz not in (200, 500):
             raise ValueError("Use 200 or 500 Hz")
@@ -126,6 +127,9 @@ class Arena:
             dtype=torch.float32,
         )
         self.safety = torch.zeros(2 * n, 5, device="cuda")
+        self.joint_events = (
+            torch.zeros(2 * n, 2, 20, device="cuda") if diagnostics else None
+        )
         self.history = torch.zeros((2 * self.substeps, 2 * n, 29), device="cuda")
         self.targets = torch.empty_like(self.history[0])
         self.active = torch.zeros(2 * n, device="cuda", dtype=torch.bool)
@@ -220,6 +224,9 @@ class Arena:
         self.samples.zero_()
         self.tick.zero_()
         self.safety.zero_()
+        if self.joint_events is not None:
+            self.joint_events.zero_()
+            self.joint_events[:, :, 1] = -1
         self.lane.zero_()
         self.lane[:, 3] = -1.0
         self.lane[:, 11:] = 1.0
@@ -295,6 +302,73 @@ class Arena:
             self.bounds,
             self.safety,
         )
+
+        if self.joint_events is not None:
+            self.k.launch(
+                "joint_events",
+                2 * self.n,
+                self.q,
+                self.v,
+                self.targets,
+                self.history,
+                self.delay,
+                self.ctrl,
+                self.params,
+                self.bounds,
+                self.tick,
+                self.tracker.skill,
+                self.tracker.frame,
+                self.active,
+                self.samples,
+                self.nefc,
+                self.joint_events,
+                2 * self.n,
+                len(self.history),
+            )
+
+    def joint_report(self):
+        """Return first and worst events per robot, including settling events."""
+        if self.joint_events is None:
+            return []
+        keys = (
+            "excess_rad",
+            "joint_index",
+            "physics_tick",
+            "direction",
+            "angle_rad",
+            "lower_rad",
+            "upper_rad",
+            "target_rad",
+            "delayed_target_rad",
+            "velocity_rad_s",
+            "torque_nm",
+            "effort_ratio",
+            "skill_index",
+            "clip_frame",
+            "active",
+            "outgoing_force_x",
+            "outgoing_force_y",
+            "outgoing_force_z",
+            "outgoing_contact",
+            "world_constraint_count",
+        )
+        result = []
+        for agent, records in enumerate(self.joint_events.cpu().tolist()):
+            for kind, values in zip(("first", "worst"), records, strict=True):
+                if values[1] < 0:
+                    continue
+                row = dict(zip(keys, values, strict=True))
+                joint = int(
+                    self.model.actuator_trnid[29 * (agent % 2) + int(values[1]), 0]
+                )
+                row.update(
+                    world=agent // 2,
+                    seat=agent % 2,
+                    event=kind,
+                    joint_name=self.model.joint(joint).name,
+                )
+                result.append(row)
+        return result
 
     def step(self, frames):
         for _ in range(frames):

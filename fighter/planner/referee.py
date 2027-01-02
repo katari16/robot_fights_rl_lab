@@ -117,7 +117,7 @@ REFINED = {
 
 
 class RefereeArena(Arena):
-    def __init__(self, n, fast=False):
+    def __init__(self, n, fast=False, diagnostics=False):
         self.rules = Rules()
         super().__init__(
             n,
@@ -126,6 +126,7 @@ class RefereeArena(Arena):
             boxing=True,
             fitted=True,
             repertoire=Repertoire(refined() if fast else None, revised=True),
+            diagnostics=diagnostics,
         )
 
     def reset(self, *args):
@@ -241,8 +242,8 @@ class RefereeArena(Arena):
 
 
 class ReferenceMatch(Combat):
-    def __init__(self, n, round_ticks=600, *, fast=False):
-        super().__init__(RefereeArena(n, fast), round_ticks)
+    def __init__(self, n, round_ticks=600, *, fast=False, diagnostics=False):
+        super().__init__(RefereeArena(n, fast, diagnostics), round_ticks)
         if fast:
             for name in REFINED:
                 i = self.names.index(name)
