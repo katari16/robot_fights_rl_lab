@@ -1,5 +1,7 @@
 # G1 physical training
 
+[Public G1 scoring, pursuit and reactive defense](g1_counter.md)
+
 [Upload a planner to fight Impact 32](g1_policy_arena.md)
 
 [GigaBrain strike speed and full speed replays](g1_strike_speed.md)

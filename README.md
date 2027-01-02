@@ -1,5 +1,7 @@
 # Robot fights RL lab
 
+[Watch Pursuit 12 fight Impact 32](docs/experiments/fighter/native5/counter/pursuit.mp4) · [Self play](docs/experiments/fighter/native5/counter/mirror.mp4) · [Compare defensive reactions](docs/experiments/fighter/native5/counter/evasion.mp4) · [Training and results](docs/g1_counter.md)
+
 [Challenge the trained G1](docs/g1_policy_arena.md) · [Watch a ranked bout](docs/experiments/fighter/native5/challenge/ranked.mp4) · [Download an ONNX challenger](fighter/checkpoints/challenge/revised32.onnx)
 
 [G1 hooks and kicks](docs/native5.md#hooks-and-kicks) · [Experiment diary](docs/experiments/fighter/native5/index.html) · [Measured checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/combat33)
