@@ -540,11 +540,14 @@ class Combat(Match):
         )
         self.queue[:, -1].masked_fill_(follow, 0)
         self.execute(self.started, new | follow)
+        self.assign_reward()
+        self.queue.masked_fill_(self.terminal.bool()[:, None], 0)
+        return new | follow
+
+    def assign_reward(self):
         self.reward = match_reward(
             self.delta, self.a.lost, self.a.score[:, 0], self.a.done
         )
-        self.queue.masked_fill_(self.terminal.bool()[:, None], 0)
-        return new | follow
 
 
 def impact_margin(scored, forward_impulse):

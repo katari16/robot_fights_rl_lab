@@ -201,9 +201,12 @@ class Tracker:
         delta = (self.pos[ix] - self.pos[prev, None]) @ self.rot[prev]
         # The benchmark selects mode 1. Its export masks the robot-relative
         # position block (selector <= 0), while preserving reference offsets.
+        joints = self.joints[ix]
+        if hasattr(self, "defense"):
+            joints = joints + self.defense[:, None, :]
         encoded = torch.cat(
             (
-                self.joints[ix],
+                joints,
                 rel[..., :2].flatten(2),
                 delta,
                 torch.zeros_like(delta),
