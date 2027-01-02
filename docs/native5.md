@@ -1,6 +1,6 @@
 # G1 physical training
 
-[Public G1 scoring, pursuit and reactive defense](g1_counter.md)
+[Public G1 scoring, pursuit and reactive defense](g1_counter.md) · [Engineering handoff](g1_handoff.md)
 
 [Upload a planner to fight Impact 32](g1_policy_arena.md)
 
