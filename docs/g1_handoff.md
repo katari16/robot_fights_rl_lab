@@ -1,5 +1,7 @@
 # G1 fighter engineering handoff
 
+**Continuation, 2 January 2027:** [Hand-specific defense experiments](g1_defense_side.md) add 1,920 controlled probes, 960 full fights, and 500 Hz joint diagnostics. Delayed left-hand response improved controlled defense. Full-fight superiority remains unproven. Keep Pursuit 12 as the default.
+
 Snapshot on 2 January 2027. The measured code and results are at [ac10f4ca](https://github.com/katari16/robot_fights_rl_lab/commit/ac10f4cab2404faea64ad06071b27877774a8d0a). Newer work may exist. Verify the branch, workers and local output before starting a job.
 
 [Watch the latest fight](experiments/fighter/native5/counter/pursuit.mp4) · [Watch self play](experiments/fighter/native5/counter/mirror.mp4) · [Watch two defensive successes and a failure](experiments/fighter/native5/counter/evasion.mp4) · [Read the experiment report](g1_counter.md)
