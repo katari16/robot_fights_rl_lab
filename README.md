@@ -31,7 +31,7 @@ Selection requires six pad and unloaded passes plus stable returns against a sec
 | Experiment | Training steps saved | Tested step | Passes | Upright | Selected step | N·s per attempt |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | left_punch (retired) | 1000 | 1000 | 0 | 0 |  |  |
-| right_punch | 236000 | 235000 | 6 | 6 | 105000 | 1.30 |
+| right_punch | 245000 | 245000 | 6 | 6 | 105000 | 1.30 |
 | right_kick (retired) |  |  |  |  |  |  |
 | entry_left_punch (retired) | 1500 | 1500 | 0 | 0 |  |  |
 | impact_left_punch | 320000 | 320000 | 6 | 6 | 138000 | 1.25 |
