@@ -1,0 +1,39 @@
+{
+  "smoke-repeat": {
+    "counter": {
+      "initial_max_qpos_delta": 0.00029774010181427,
+      "final_max_qpos_delta": 0.3439617156982422
+    },
+    "attack": {
+      "initial_max_qpos_delta": 0.0002750903367996216,
+      "final_max_qpos_delta": 0.7349502444267273
+    },
+    "impact": {
+      "initial_max_qpos_delta": 0.0003762245178222656,
+      "final_max_qpos_delta": 0.5530996322631836
+    },
+    "prior": {
+      "initial_max_qpos_delta": 0.00038000941276550293,
+      "final_max_qpos_delta": 1.5109773874282837
+    }
+  },
+  "smoke-diagnostics": {
+    "counter": {
+      "initial_max_qpos_delta": 0.0002645552158355713,
+      "final_max_qpos_delta": 0.5659621357917786
+    },
+    "attack": {
+      "initial_max_qpos_delta": 0.00044815242290496826,
+      "final_max_qpos_delta": 0.43440893292427063
+    },
+    "impact": {
+      "initial_max_qpos_delta": 0.0002683773636817932,
+      "final_max_qpos_delta": 0.5276716351509094
+    },
+    "prior": {
+      "initial_max_qpos_delta": 0.00022622942924499512,
+      "final_max_qpos_delta": 0.3926042318344116
+    }
+  },
+  "note": "Off-to-off and off-to-on reruns both diverge. These smoke panels do not establish trajectory parity. The CUDA test separately verifies that all diagnostic inputs remain bit-identical."
+}

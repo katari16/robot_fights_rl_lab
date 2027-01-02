@@ -67,7 +67,7 @@ The current library contains guard, left punch, right punch and right kick, plus
 
 ## Train with PufferLib
 
-The new experiment uses actual PuffeRL from pinned PufferLib 3, with four mjlab workers and a CUDA learner. Its Python API can host our existing controller. PufferLib 5's native environments need a different integration. CPU advantage calculation is used when the CUDA compiler is absent.
+The earlier experiment uses PuffeRL from pinned PufferLib 3, with four mjlab workers and a CUDA learner. Its Python API can host our existing controller. The [native PufferLib 5 experiment](native5.md) batches both controllers and physics on the GPU. CPU advantage calculation is used when the CUDA compiler is absent.
 
 ```bash
 uv sync --project fighter --extra mjlab --extra puffer --locked

@@ -1,5 +1,35 @@
 # Robot fights RL lab
 
+[Watch Pursuit 12 fight Impact 32](docs/experiments/fighter/native5/counter/pursuit.mp4) · [Self play](docs/experiments/fighter/native5/counter/mirror.mp4) · [Compare defensive reactions](docs/experiments/fighter/native5/counter/evasion.mp4) · [Training and results](docs/g1_counter.md)
+
+[Challenge the trained G1](docs/g1_policy_arena.md) · [Watch a ranked bout](docs/experiments/fighter/native5/challenge/ranked.mp4) · [Download an ONNX challenger](fighter/checkpoints/challenge/revised32.onnx)
+
+[G1 hooks and kicks](docs/native5.md#hooks-and-kicks) · [Experiment diary](docs/experiments/fighter/native5/index.html) · [Measured checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/native5-results/combat33)
+
+[![Two simulated Unitree G1s exchanging hooks and kicks](docs/experiments/fighter/native5/combat33_revised_mixed_16.jpg)](docs/experiments/fighter/native5/combat33_revised_mixed_16.mp4)
+
+[Watch the 5 to 3 round](docs/experiments/fighter/native5/combat33_revised_mixed_16.mp4) · [Watch both robots kick](docs/experiments/fighter/native5/combat33_revised_4.mp4) · [See the revised strikes individually](docs/experiments/fighter/native5/combat_revised.mp4)
+
+Red scores with a front kick. Blue answers with two hooks. Red ties the score with a side kick and wins with an uppercut and two hooks. Both simulated G1s sample moves from the same PufferLib 5 checkpoint. We selected this uninterrupted 12 second round from update 16 for the variety of strikes. Neither robot crossed the joint tolerance in this round.
+
+The policy can choose 33 actions. In the [original run at 4.2 million player steps](docs/experiments/fighter/native5/combat33_greedy_32.mp4), choosing the most likely action won 47 of 64 bouts against four fixed strategies, with 11 losses and six draws. It favored a left hook followed by a right jab and skipped kicks. The [training notes](docs/native5.md#hooks-and-kicks) compare both modes, the starting distances and the revised motions.
+
+In matched simulation trials the hooks rotated the waist about five times as far as the jabs and transferred 16% more forward impulse on average. Most of the gain came from the left hand.
+
+## Earlier boxing experiment
+
+[![Red and blue G1s boxing under the same policy](docs/experiments/fighter/native5/selfplay_clean_16.jpg)](docs/experiments/fighter/native5/selfplay_clean_16.mp4)
+
+[Watch the full round](docs/experiments/fighter/native5/selfplay_clean_16.mp4) · [Watch the final checkpoint](docs/experiments/fighter/native5/selfplay_clean_32.mp4) · [Review the hand and footwork test](docs/experiments/fighter/native5/approach_repeat.mp4)
+
+Both simulated G1s use the same PufferLib 5 policy. Each sees the fight from its own position and samples a move independently. In this earlier video, red starts 11 punches and blue starts seven. Three legal contacts transfer enough forward impulse to score. Red wins 2 to 1.
+
+After 3,328 self play rounds, the final sampled policy won 23, lost 17 and drew eight against fixed opponents. Both robots attacked repeatedly in all 16 sampled matches against themselves. Always choosing the most likely move still left both robots guarding outside reach in some rounds. The [training notes](docs/native5.md#shared-policy-boxing) show the decisions, complete results and limitations.
+
+The earlier scripted benchmark runs two G1s under GigaBrain control in each of 512 MuJoCo Warp arenas. In [matched trials](docs/native5.md#supermimic-punches), SuperMimic corrections increased mean forward impulse by 26% on the [left punch](docs/experiments/fighter/native5/left_punch.mp4) and 37% on the [right punch](docs/experiments/fighter/native5/right_punch.mp4). Both returned to a stable stance in all 96 trials per arm.
+
+The [first PufferLib 5 policy](docs/experiments/fighter/native5/baseline_step_000016.mp4) never attacked in 128 short tests. A [higher learning rate](docs/experiments/fighter/native5/rate_step_000016.mp4) led to 143 strike attempts and three wins. A fixed right jab still wins more often. The older playable policy remains available below.
+
 [G1 simulation training](docs/state_league.md) · [Current scores and playable checkpoints](https://github.com/katari16/robot_fights_rl_lab/tree/state-league-results)
 
 [![Two G1s using the same learned timing policy in MuJoCo](docs/experiments/fighter/league-selfplay.jpg)](docs/experiments/fighter/league-selfplay.mp4)

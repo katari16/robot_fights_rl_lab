@@ -2,7 +2,7 @@
 
 import numpy as np
 
-from fighter.specialists import SKILLS
+from fighter.specialists import contact_point
 
 # A residual of 0.6 in the upstream action coordinates corresponds to 0.045
 # to 0.33 radians, depending on the joint. The existing motor limits still apply.
@@ -34,7 +34,6 @@ def pad_bonus(before, after, mass, tip, center, half_size):
 def install(session, skill, size):
     """Install on this trainer instance before either physics or imagination runs."""
     import torch
-    from supermimic.envs.box import CONTACT_POINTS
     from supermimic.envs.tracking_env_cfg import TRACKED_BODIES
     from supermimic.kinematics.rotations import quat_apply, quat_apply_inverse
 
@@ -52,7 +51,7 @@ def install(session, skill, size):
         return goal[..., :29] / scale + BOUND * torch.tanh(raw)
 
     session.policy.forward = residual
-    link, offset = CONTACT_POINTS[(0, 1, 3)[SKILLS.index(skill)]]
+    link, offset = contact_point(skill)
     index = TRACKED_BODIES.index(link)
     offset = scale.new_tensor(offset)
     half = scale.new_tensor(size)

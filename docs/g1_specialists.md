@@ -1,5 +1,7 @@
 # G1 contact specialists
 
+[Retargeted strikes and SuperMimic contact trials](g1_strike_tracking.md)
+
 [![Both right punches land on the second G1. The overlay shows peak force and forward impulse.](experiments/fighter/specialists/punch-paired.jpg)](experiments/fighter/specialists/punch-paired.mp4)
 
 [Both punches land](experiments/fighter/specialists/punch-paired.mp4) · [Punch against a guard](experiments/fighter/specialists/punch-impact.mp4) · [Kick comparison](experiments/fighter/specialists/kick-impact.mp4) · [Live results](https://github.com/katari16/robot_fights_rl_lab/tree/specialist-results) · [Experiment diary](experiments/fighter/index.html)

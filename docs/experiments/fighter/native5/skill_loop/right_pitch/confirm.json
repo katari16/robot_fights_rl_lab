@@ -1,0 +1,418 @@
+{
+  "max_effort_ratio": 1.0,
+  "physics_ticks": 2190,
+  "motion_sha256": "526db263739dedc2bb2fb6bd47ac81502e12a943ce3b7c2e61e23d31abf2dbb7",
+  "adapters": [
+    "7b683ac6a2dd139a478edb3cdee42407e0323394d001cbb6a8f243e9323a2e21",
+    "ac376e6fe62d5085c0ca360e0de917eda2fe8c8cfdd19abd03f2d0066bb68a04",
+    "d1a28475b3722cd8ce043595bd1e5ff4376ca0450d6defae1cf72db9693b446e"
+  ],
+  "rows": [
+    {
+      "n": 192,
+      "passed": 176,
+      "hits": 93,
+      "received": 38,
+      "forward_ns": 2.8225510120391846,
+      "received_ns": 0.9647733569145203,
+      "peak_n": 178.35072326660156,
+      "recovered": 192,
+      "max_speed": 0.8815038800239563,
+      "max_rad": 0.057273268699645996,
+      "max_saturation": 0.024117527529597282,
+      "flags": 16
+    },
+    {
+      "n": 192,
+      "passed": 170,
+      "hits": 107,
+      "received": 38,
+      "forward_ns": 3.3484439849853516,
+      "received_ns": 0.9372797012329102,
+      "peak_n": 181.2578582763672,
+      "recovered": 192,
+      "max_speed": 0.9059547185897827,
+      "max_rad": 0.05286669731140137,
+      "max_saturation": 0.020261170342564583,
+      "flags": 22
+    },
+    {
+      "n": 192,
+      "passed": 171,
+      "hits": 109,
+      "received": 38,
+      "forward_ns": 3.4184763431549072,
+      "received_ns": 0.9444573521614075,
+      "peak_n": 186.6882781982422,
+      "recovered": 192,
+      "max_speed": 0.9328747987747192,
+      "max_rad": 0.042787015438079834,
+      "max_saturation": 0.02036319114267826,
+      "flags": 21
+    }
+  ],
+  "changes": [
+    {
+      "delta_ns": 0.5959250926971436,
+      "interval95": [
+        0.13619151562452317,
+        1.07260779440403
+      ]
+    },
+    {
+      "delta_ns": 0.07003216445446014,
+      "interval95": [
+        -0.01957016950473189,
+        0.17176439724862574
+      ]
+    }
+  ],
+  "eligible": false,
+  "by_rival": {
+    "hold": [
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 21,
+        "received": 0,
+        "forward_ns": 4.698978424072266,
+        "received_ns": 0.0,
+        "peak_n": 250.88632202148438,
+        "recovered": 32,
+        "max_speed": 0.8172311782836914,
+        "max_rad": 0.043473899364471436,
+        "max_saturation": 0.024117527529597282,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 21,
+        "received": 0,
+        "forward_ns": 4.603423118591309,
+        "received_ns": 0.0,
+        "peak_n": 205.87161254882812,
+        "recovered": 32,
+        "max_speed": 0.8036608695983887,
+        "max_rad": 0.028328299522399902,
+        "max_saturation": 0.020261170342564583,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 21,
+        "received": 0,
+        "forward_ns": 4.738799571990967,
+        "received_ns": 0.0,
+        "peak_n": 219.30435180664062,
+        "recovered": 32,
+        "max_speed": 0.7822640538215637,
+        "max_rad": 0.033407896757125854,
+        "max_saturation": 0.02036319114267826,
+        "flags": 2
+      }
+    ],
+    "left_punch": [
+      {
+        "n": 32,
+        "passed": 28,
+        "hits": 9,
+        "received": 10,
+        "forward_ns": 1.5967217683792114,
+        "received_ns": 1.6707597970962524,
+        "peak_n": 116.5003662109375,
+        "recovered": 32,
+        "max_speed": 0.8815038800239563,
+        "max_rad": 0.04726815223693848,
+        "max_saturation": 0.010385635308921337,
+        "flags": 4
+      },
+      {
+        "n": 32,
+        "passed": 27,
+        "hits": 16,
+        "received": 10,
+        "forward_ns": 2.1320462226867676,
+        "received_ns": 1.5917328596115112,
+        "peak_n": 133.61480712890625,
+        "recovered": 32,
+        "max_speed": 0.9059547185897827,
+        "max_rad": 0.04666167497634888,
+        "max_saturation": 0.01171189546585083,
+        "flags": 5
+      },
+      {
+        "n": 32,
+        "passed": 29,
+        "hits": 17,
+        "received": 10,
+        "forward_ns": 2.2860305309295654,
+        "received_ns": 1.5888062715530396,
+        "peak_n": 141.69960021972656,
+        "recovered": 32,
+        "max_speed": 0.9328747987747192,
+        "max_rad": 0.04251110553741455,
+        "max_saturation": 0.011977147310972214,
+        "flags": 3
+      }
+    ],
+    "right_punch": [
+      {
+        "n": 32,
+        "passed": 31,
+        "hits": 13,
+        "received": 14,
+        "forward_ns": 1.264676570892334,
+        "received_ns": 1.937142014503479,
+        "peak_n": 87.09559631347656,
+        "recovered": 32,
+        "max_speed": 0.7143611311912537,
+        "max_rad": 0.027068614959716797,
+        "max_saturation": 0.011834319680929184,
+        "flags": 1
+      },
+      {
+        "n": 32,
+        "passed": 28,
+        "hits": 17,
+        "received": 14,
+        "forward_ns": 1.48207688331604,
+        "received_ns": 1.9669554233551025,
+        "peak_n": 104.62515258789062,
+        "recovered": 32,
+        "max_speed": 0.7252416014671326,
+        "max_rad": 0.025112539529800415,
+        "max_saturation": 0.010548867285251617,
+        "flags": 4
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 17,
+        "received": 14,
+        "forward_ns": 1.5691282749176025,
+        "received_ns": 1.995575189590454,
+        "peak_n": 108.02305603027344,
+        "recovered": 32,
+        "max_speed": 0.7242895364761353,
+        "max_rad": 0.0243988037109375,
+        "max_saturation": 0.010712099261581898,
+        "flags": 2
+      }
+    ],
+    "left_hook": [
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 22,
+        "received": 4,
+        "forward_ns": 4.085696220397949,
+        "received_ns": 0.9048876166343689,
+        "peak_n": 277.5557861328125,
+        "recovered": 32,
+        "max_speed": 0.8763076663017273,
+        "max_rad": 0.057273268699645996,
+        "max_saturation": 0.013976738788187504,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 21,
+        "received": 4,
+        "forward_ns": 4.366970062255859,
+        "received_ns": 0.9182000756263733,
+        "peak_n": 259.52490234375,
+        "recovered": 32,
+        "max_speed": 0.7507025003433228,
+        "max_rad": 0.02653723955154419,
+        "max_saturation": 0.013180983252823353,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 29,
+        "hits": 21,
+        "received": 4,
+        "forward_ns": 4.513998031616211,
+        "received_ns": 0.9001960754394531,
+        "peak_n": 272.68182373046875,
+        "recovered": 32,
+        "max_speed": 0.8191148042678833,
+        "max_rad": 0.042787015438079834,
+        "max_saturation": 0.012834114953875542,
+        "flags": 3
+      }
+    ],
+    "right_hook": [
+      {
+        "n": 32,
+        "passed": 27,
+        "hits": 16,
+        "received": 10,
+        "forward_ns": 3.7183046340942383,
+        "received_ns": 1.2758502960205078,
+        "peak_n": 189.86297607421875,
+        "recovered": 32,
+        "max_speed": 0.7522955536842346,
+        "max_rad": 0.04497861862182617,
+        "max_saturation": 0.010956947691738605,
+        "flags": 5
+      },
+      {
+        "n": 32,
+        "passed": 26,
+        "hits": 15,
+        "received": 10,
+        "forward_ns": 4.772511959075928,
+        "received_ns": 1.146789789199829,
+        "peak_n": 219.63742065429688,
+        "recovered": 32,
+        "max_speed": 0.7658685445785522,
+        "max_rad": 0.05286669731140137,
+        "max_saturation": 0.011365027166903019,
+        "flags": 6
+      },
+      {
+        "n": 32,
+        "passed": 25,
+        "hits": 15,
+        "received": 10,
+        "forward_ns": 4.692538261413574,
+        "received_ns": 1.1821668148040771,
+        "peak_n": 218.8096923828125,
+        "recovered": 32,
+        "max_speed": 0.7432203888893127,
+        "max_rad": 0.04066777229309082,
+        "max_saturation": 0.011834319680929184,
+        "flags": 7
+      }
+    ],
+    "guard": [
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 12,
+        "received": 0,
+        "forward_ns": 1.5709290504455566,
+        "received_ns": 0.0,
+        "peak_n": 148.20333862304688,
+        "recovered": 32,
+        "max_speed": 0.7576010823249817,
+        "max_rad": 0.02394738793373108,
+        "max_saturation": 0.008182003162801266,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 29,
+        "hits": 17,
+        "received": 0,
+        "forward_ns": 2.7336373329162598,
+        "received_ns": 0.0,
+        "peak_n": 164.27317810058594,
+        "recovered": 32,
+        "max_speed": 0.7101583480834961,
+        "max_rad": 0.031223177909851074,
+        "max_saturation": 0.016527239233255386,
+        "flags": 3
+      },
+      {
+        "n": 32,
+        "passed": 28,
+        "hits": 18,
+        "received": 0,
+        "forward_ns": 2.7103631496429443,
+        "received_ns": 0.0,
+        "peak_n": 159.61105346679688,
+        "recovered": 32,
+        "max_speed": 0.7069987058639526,
+        "max_rad": 0.03069150447845459,
+        "max_saturation": 0.008936951868236065,
+        "flags": 4
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "robot": "striker",
+      "flags_500hz": [
+        13,
+        21,
+        19
+      ],
+      "joints_50hz": {
+        "left_ankle_pitch_joint": [
+          3,
+          1,
+          1
+        ],
+        "left_ankle_roll_joint": [
+          5,
+          7,
+          9
+        ],
+        "right_ankle_pitch_joint": [
+          0,
+          0,
+          1
+        ],
+        "right_ankle_roll_joint": [
+          0,
+          1,
+          1
+        ],
+        "waist_roll_joint": [
+          2,
+          0,
+          0
+        ],
+        "waist_pitch_joint": [
+          1,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "robot": "opponent",
+      "flags_500hz": [
+        3,
+        2,
+        2
+      ],
+      "joints_50hz": {
+        "right_wrist_yaw_joint": [
+          2,
+          2,
+          2
+        ]
+      }
+    }
+  ],
+  "skill": "right_side_kick",
+  "version": "g1.exchange.v1",
+  "params": [
+    null,
+    [
+      -0.042,
+      0.004,
+      0.023,
+      0.0029,
+      0.045,
+      1.058
+    ],
+    [
+      -0.042,
+      0.004,
+      0.023,
+      0.0029,
+      0.045,
+      1.058,
+      -0.025
+    ]
+  ],
+  "seed": 7100021,
+  "raw_sha256": "f35391d0f4fe731da281a8c038c81b4fba193936c46329c508dbd865207e76e3"
+}

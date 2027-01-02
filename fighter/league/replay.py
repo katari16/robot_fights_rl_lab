@@ -39,7 +39,16 @@ def record(env, name, rival, seed, checkpoint=None):
 
 
 def render(
-    model, traces, names, rival, seed, output, *, poster_frame=45, panel="Development"
+    model,
+    traces,
+    names,
+    rival,
+    seed,
+    output,
+    *,
+    poster_frame=45,
+    panel="Development",
+    footer=None,
 ):
     single = len(traces) == 1
     w, h = (1152, 648) if single else (768, 552)
@@ -125,7 +134,7 @@ def render(
                 draw.line((w, 0, w, h + 148), fill="#243347", width=3)
             draw.text(
                 (24, h + 129),
-                f"{panel} start {seed}"
+                (footer or f"{panel} start {seed}")
                 if single
                 else f"{panel} start {seed}   /   {rival.replace('_', ' ')} opponent",
                 anchor="lm",

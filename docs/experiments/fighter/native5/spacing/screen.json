@@ -1,0 +1,569 @@
+{
+  "utc": "2027-01-02T11:29:29Z",
+  "revision": "8949ed3d8b6c5671ad953470e0bd3bba92a7924c",
+  "code": {
+    "spacing.py": "b3923c8ef1c7ff5122c3121c3ca0c68a5859cd0f23b9964513254148f4677743",
+    "eval_spacing.py": "cd203db7e74680e0282ba6021b4597184da358ed116293dfd7372af6f0a7776d"
+  },
+  "hypothesis": "A scripted exit and realignment can create space for a return attack.",
+  "seed": 2061101,
+  "pairs": 16,
+  "steps": 600,
+  "worlds": 160,
+  "modes": [
+    "pursuit",
+    "open",
+    "face",
+    "reset",
+    "selective"
+  ],
+  "opponent": "impact",
+  "versions": {
+    "torch": "2.15.0+cu132",
+    "mujoco": "3.5.0",
+    "mujoco_warp": "3.5.0",
+    "warp": "1.12.0"
+  },
+  "referee": "05558657729a3776f693a795cbac0806efd12912",
+  "weights": "77efe3c9e3e1dd3e0ee1533d33f14a56180e1cf88fd4268038e1953f9a8fefef",
+  "rival_weights": "4fafdb05e2fc36cd844398edba3d9feb64aaae6b0c2c6cee0068b08bb4d3122c",
+  "motion_sha256": "3e1378d77edea47557c3fdb1bafd88940d1b5b4d4f5e12682c6f7c5bf1d7a24b",
+  "params": [
+    2.880608524770821,
+    0.6058764368324403,
+    0.7105055186458465,
+    0.2980849769679194,
+    0.3745546953908667,
+    0.06,
+    0.22,
+    0.024698356433813434,
+    0.16,
+    0.22272396484430357,
+    0.49631956236058095,
+    0.46,
+    1.0,
+    1.15,
+    0.0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6.0,
+    0,
+    0
+  ],
+  "starts": [
+    [
+      0.4814469541009106,
+      9748270.0,
+      -0.06470021926762705
+    ],
+    [
+      0.7633109983620945,
+      8922320.0,
+      -0.0816739296925828
+    ],
+    [
+      0.4597188085205005,
+      5824031.0,
+      -0.08207943293555509
+    ],
+    [
+      0.8726918967034261,
+      2843344.0,
+      -0.03370612396513842
+    ],
+    [
+      0.410311365046554,
+      5861074.0,
+      0.1012430342460364
+    ],
+    [
+      0.7125546995965187,
+      5471052.0,
+      -0.04041556813190869
+    ],
+    [
+      0.746553821742503,
+      3991794.0,
+      0.08008942800806892
+    ],
+    [
+      0.5280519653792972,
+      8891850.0,
+      -0.12825065573843472
+    ],
+    [
+      0.5861962231888138,
+      3083139.0,
+      0.135980106437433
+    ],
+    [
+      0.620319437978381,
+      3243079.0,
+      0.07210716884570095
+    ],
+    [
+      0.6858057891394675,
+      4199719.0,
+      0.11314748191959137
+    ],
+    [
+      0.43651318642620474,
+      7919334.0,
+      0.09582819927269076
+    ],
+    [
+      0.7291459716707038,
+      4629731.0,
+      -0.04141492891560776
+    ],
+    [
+      0.7218874306726281,
+      2187548.0,
+      0.042028504797059385
+    ],
+    [
+      0.47909663950555176,
+      2216265.0,
+      0.017801433598090638
+    ],
+    [
+      0.8103124834509878,
+      1389119.0,
+      0.0402784051277264
+    ]
+  ],
+  "summary": {
+    "pursuit": {
+      "n": 32,
+      "wins": 24,
+      "losses": 3,
+      "draws": 5,
+      "mean_margin": 2.0625,
+      "points": 121,
+      "against": 55,
+      "hits": 79,
+      "kick_hits": 42,
+      "opponent_hits": 55,
+      "attacks": 229,
+      "kicks": 56,
+      "falls": 0,
+      "dodges": 135,
+      "active_dodges": 80,
+      "defenses": 242,
+      "flagged": 5,
+      "both_clear": 26
+    },
+    "open": {
+      "n": 32,
+      "wins": 22,
+      "losses": 5,
+      "draws": 5,
+      "mean_margin": 2.125,
+      "points": 113,
+      "against": 45,
+      "hits": 76,
+      "kick_hits": 37,
+      "opponent_hits": 45,
+      "attacks": 222,
+      "kicks": 47,
+      "falls": 0,
+      "dodges": 133,
+      "active_dodges": 79,
+      "defenses": 222,
+      "flagged": 5,
+      "both_clear": 26
+    },
+    "face": {
+      "n": 32,
+      "wins": 20,
+      "losses": 5,
+      "draws": 7,
+      "mean_margin": 1.2188,
+      "points": 102,
+      "against": 63,
+      "hits": 67,
+      "kick_hits": 35,
+      "opponent_hits": 63,
+      "attacks": 187,
+      "kicks": 52,
+      "falls": 0,
+      "dodges": 129,
+      "active_dodges": 73,
+      "defenses": 253,
+      "flagged": 7,
+      "both_clear": 25
+    },
+    "reset": {
+      "n": 32,
+      "wins": 10,
+      "losses": 14,
+      "draws": 8,
+      "mean_margin": -0.0312,
+      "points": 69,
+      "against": 70,
+      "hits": 50,
+      "kick_hits": 19,
+      "opponent_hits": 70,
+      "attacks": 159,
+      "kicks": 42,
+      "falls": 0,
+      "dodges": 124,
+      "active_dodges": 79,
+      "defenses": 239,
+      "flagged": 6,
+      "both_clear": 25
+    },
+    "selective": {
+      "n": 32,
+      "wins": 22,
+      "losses": 2,
+      "draws": 8,
+      "mean_margin": 1.25,
+      "points": 99,
+      "against": 59,
+      "hits": 64,
+      "kick_hits": 35,
+      "opponent_hits": 59,
+      "attacks": 177,
+      "kicks": 54,
+      "falls": 0,
+      "dodges": 117,
+      "active_dodges": 63,
+      "defenses": 219,
+      "flagged": 7,
+      "both_clear": 24
+    }
+  },
+  "paired": {
+    "open": {
+      "margin": [
+        0.0625,
+        -0.6562,
+        0.75
+      ],
+      "points": [
+        -0.25,
+        -1.0938,
+        0.6562
+      ],
+      "against": [
+        -0.3125,
+        -0.9375,
+        0.2812
+      ],
+      "hits": [
+        -0.0938,
+        -0.7188,
+        0.5312
+      ],
+      "opponent_hits": [
+        -0.3125,
+        -0.9375,
+        0.2812
+      ],
+      "dodges": [
+        -0.0625,
+        -0.782,
+        0.7188
+      ],
+      "attacks": [
+        -0.2188,
+        -1.9688,
+        1.6562
+      ],
+      "flagged": [
+        0.0,
+        -0.1562,
+        0.1562
+      ],
+      "match_score": [
+        -0.0625,
+        -0.1875,
+        0.0625
+      ]
+    },
+    "face": {
+      "margin": [
+        -0.8438,
+        -1.6562,
+        -0.0312
+      ],
+      "points": [
+        -0.5938,
+        -1.3125,
+        0.125
+      ],
+      "against": [
+        0.25,
+        -0.4062,
+        0.9375
+      ],
+      "hits": [
+        -0.375,
+        -0.8125,
+        0.0625
+      ],
+      "opponent_hits": [
+        0.25,
+        -0.4062,
+        0.9375
+      ],
+      "dodges": [
+        -0.1875,
+        -1.0938,
+        0.6875
+      ],
+      "attacks": [
+        -1.3125,
+        -2.4375,
+        -0.125
+      ],
+      "flagged": [
+        0.0625,
+        -0.0938,
+        0.2188
+      ],
+      "match_score": [
+        -0.0938,
+        -0.2188,
+        0.0469
+      ]
+    },
+    "reset": {
+      "margin": [
+        -2.0938,
+        -3.0625,
+        -1.0312
+      ],
+      "points": [
+        -1.625,
+        -2.6875,
+        -0.4688
+      ],
+      "against": [
+        0.4688,
+        -0.2188,
+        1.0625
+      ],
+      "hits": [
+        -0.9062,
+        -1.5625,
+        -0.25
+      ],
+      "opponent_hits": [
+        0.4688,
+        -0.2188,
+        1.0625
+      ],
+      "dodges": [
+        -0.3438,
+        -1.0938,
+        0.3758
+      ],
+      "attacks": [
+        -2.1875,
+        -3.375,
+        -1.0938
+      ],
+      "flagged": [
+        0.0312,
+        -0.0625,
+        0.125
+      ],
+      "match_score": [
+        -0.3906,
+        -0.5625,
+        -0.2031
+      ]
+    },
+    "selective": {
+      "margin": [
+        -0.8125,
+        -1.625,
+        0.0312
+      ],
+      "points": [
+        -0.6875,
+        -1.5625,
+        0.2812
+      ],
+      "against": [
+        0.125,
+        -0.4688,
+        0.6562
+      ],
+      "hits": [
+        -0.4688,
+        -1.0938,
+        0.2188
+      ],
+      "opponent_hits": [
+        0.125,
+        -0.4688,
+        0.6562
+      ],
+      "dodges": [
+        -0.5625,
+        -1.2188,
+        0.125
+      ],
+      "attacks": [
+        -1.625,
+        -2.8125,
+        -0.4688
+      ],
+      "flagged": [
+        0.0625,
+        -0.0938,
+        0.2188
+      ],
+      "match_score": [
+        -0.0156,
+        -0.125,
+        0.0938
+      ]
+    }
+  },
+  "physics": {
+    "max_effort_ratio": 1.0,
+    "physics_ticks": 6500
+  },
+  "elapsed_seconds": 46.544229215011,
+  "arena_ticks_per_second": 2062.5542976880793,
+  "status": "complete",
+  "spacing": {
+    "pursuit": {
+      "totals": {
+        "facing_ticks": 15109,
+        "total_ticks": 19200,
+        "aligned_attacks": 162,
+        "attack_commands": 229,
+        "exits": 4,
+        "opened": 0,
+        "returned": 0,
+        "scored": 0,
+        "clean_exits": 0,
+        "facing_fraction": 0.7869270833333334,
+        "aligned_fraction": 0.7074235807860262
+      }
+    },
+    "open": {
+      "totals": {
+        "facing_ticks": 14170,
+        "total_ticks": 19200,
+        "aligned_attacks": 158,
+        "attack_commands": 222,
+        "exits": 63,
+        "opened": 32,
+        "returned": 15,
+        "scored": 3,
+        "clean_exits": 31,
+        "facing_fraction": 0.7380208333333333,
+        "aligned_fraction": 0.7117117117117117
+      },
+      "paired_facing": {
+        "facing_ticks": [
+          -0.04890625000000004,
+          -0.14136197916666668,
+          0.03942838541666665
+        ],
+        "aligned_attacks": [
+          0.004288130925685474,
+          -0.08257573074582032,
+          0.08637771619178486
+        ]
+      }
+    },
+    "face": {
+      "totals": {
+        "facing_ticks": 16426,
+        "total_ticks": 19200,
+        "aligned_attacks": 170,
+        "attack_commands": 187,
+        "exits": 0,
+        "opened": 0,
+        "returned": 0,
+        "scored": 0,
+        "clean_exits": 0,
+        "facing_fraction": 0.8555208333333333,
+        "aligned_fraction": 0.9090909090909091
+      },
+      "paired_facing": {
+        "facing_ticks": [
+          0.0685937499999999,
+          -0.015111979166666692,
+          0.15099999999999986
+        ],
+        "aligned_attacks": [
+          0.20166732830488288,
+          0.11440211915483411,
+          0.27989833822091886
+        ]
+      }
+    },
+    "reset": {
+      "totals": {
+        "facing_ticks": 16257,
+        "total_ticks": 19200,
+        "aligned_attacks": 149,
+        "attack_commands": 159,
+        "exits": 24,
+        "opened": 22,
+        "returned": 20,
+        "scored": 8,
+        "clean_exits": 10,
+        "facing_fraction": 0.84671875,
+        "aligned_fraction": 0.9371069182389937
+      },
+      "paired_facing": {
+        "facing_ticks": [
+          0.059791666666666576,
+          -0.03645833333333326,
+          0.1579700520833333
+        ],
+        "aligned_attacks": [
+          0.22968333745296754,
+          0.15519362570889036,
+          0.30061376989820304
+        ]
+      }
+    },
+    "selective": {
+      "totals": {
+        "facing_ticks": 15292,
+        "total_ticks": 19200,
+        "aligned_attacks": 155,
+        "attack_commands": 177,
+        "exits": 1,
+        "opened": 1,
+        "returned": 1,
+        "scored": 1,
+        "clean_exits": 0,
+        "facing_fraction": 0.7964583333333334,
+        "aligned_fraction": 0.8757062146892656
+      },
+      "paired_facing": {
+        "facing_ticks": [
+          0.009531249999999991,
+          -0.07734635416666671,
+          0.09869791666666661
+        ],
+        "aligned_attacks": [
+          0.1682826339032394,
+          0.10105731436383834,
+          0.23674253971325004
+        ]
+      }
+    }
+  },
+  "implementation": "0fdad7ff",
+  "arena_ticks": 96000,
+  "physics_substeps_including_settling": 1040000
+}

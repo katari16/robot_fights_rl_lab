@@ -1,0 +1,1025 @@
+{
+  "manifest": {
+    "utc": "2027-01-02T02:21:28Z",
+    "revision": "76ca84854e439933469fe85ab586febfef8f9a24",
+    "source_sha256": {
+      "fighter/planner/tactics.py": "e515320c3814c38a6cfb14e3eef89faf0ee599cfdf279085fcda6c2610651c21",
+      "fighter/planner/defense_side.py": "bcdcf9c37d614440abbbb723a369897645c22b471edef5f7f210d374982271d3"
+    },
+    "hypothesis": "Reduce left-hand response without losing right-hand defense",
+    "seed": 9201704,
+    "pairs": 64,
+    "modes": [
+      "pursuit",
+      "left_delay",
+      "stationary"
+    ],
+    "fight": true,
+    "opponent": "revised",
+    "steps": 600,
+    "status": "complete",
+    "diagnostics": true,
+    "python": "3.12.16",
+    "torch": "2.15.0+cu132",
+    "numpy": "1.26.4",
+    "mujoco": "3.5.0",
+    "mujoco_warp": "3.5.0",
+    "warp": "1.12.0",
+    "checkpoint": "fighter/checkpoints/challenge/counter12.npz",
+    "weights": "77efe3c9e3e1dd3e0ee1533d33f14a56180e1cf88fd4268038e1953f9a8fefef",
+    "params": [
+      2.880608524770821,
+      0.6058764368324403,
+      0.7105055186458465,
+      0.2980849769679194,
+      0.3745546953908667,
+      0.06,
+      0.22,
+      0.024698356433813434,
+      0.16,
+      0.22272396484430357,
+      0.49631956236058095,
+      0.46,
+      1.0,
+      1.15,
+      0.0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6.0,
+      0,
+      0
+    ],
+    "referee": "05558657729a3776f693a795cbac0806efd12912",
+    "opponent_weights": "bb67bfe88becc49a2ab0cab40f3d324e712c778b228c5071da4e95207b7f7041",
+    "elapsed_seconds": 78.92313528060913,
+    "worlds": 384,
+    "transitions": 230400,
+    "physics_substeps": 2496000,
+    "motion_sha256": "3e1378d77edea47557c3fdb1bafd88940d1b5b4d4f5e12682c6f7c5bf1d7a24b",
+    "physics": {
+      "max_effort_ratio": 1.0,
+      "physics_ticks": 6500
+    },
+    "starts": [
+      [
+        0.5652683463158987,
+        4945994.0,
+        0.10648619252341682
+      ],
+      [
+        0.6896594711068991,
+        2333292.0,
+        0.02439984470983869
+      ],
+      [
+        0.6797529096505475,
+        3718693.0,
+        -0.11655615538029405
+      ],
+      [
+        0.5578387607509747,
+        2468896.0,
+        0.0893540524919812
+      ],
+      [
+        0.5891567399713746,
+        6567894.0,
+        -0.1465652468080268
+      ],
+      [
+        0.48411239892893587,
+        1289691.0,
+        -0.1069282712613198
+      ],
+      [
+        0.4909316464392315,
+        2311838.0,
+        -0.11939033169589006
+      ],
+      [
+        0.5444956829540488,
+        2020022.0,
+        0.14322398779574105
+      ],
+      [
+        0.44594760513877224,
+        5082665.0,
+        -0.02773019630939562
+      ],
+      [
+        0.5963049887525389,
+        5818598.0,
+        0.03430131774602385
+      ],
+      [
+        0.7369079581039131,
+        4429433.0,
+        -0.066387230173951
+      ],
+      [
+        0.3715279427536644,
+        3736000.0,
+        -0.0026028252972216115
+      ],
+      [
+        0.8683844951285151,
+        3943747.0,
+        0.03769645493099544
+      ],
+      [
+        0.678414591331783,
+        4056596.0,
+        0.027687624055291682
+      ],
+      [
+        0.544367186044789,
+        8891913.0,
+        0.13051902138978558
+      ],
+      [
+        0.7320641250306021,
+        9601878.0,
+        -0.09152320811205858
+      ],
+      [
+        0.8315235015023992,
+        7043965.0,
+        0.07489588221973525
+      ],
+      [
+        0.5348141553062185,
+        7072498.0,
+        -0.010000902298094139
+      ],
+      [
+        0.5553013950500987,
+        8019934.0,
+        -0.12650570945774617
+      ],
+      [
+        0.5545809748781039,
+        8585787.0,
+        0.10484540654084903
+      ],
+      [
+        0.6172160924845296,
+        6824566.0,
+        -0.08603761958708346
+      ],
+      [
+        0.512355201320834,
+        8787851.0,
+        0.14798020303222323
+      ],
+      [
+        0.7473412730742379,
+        8075135.0,
+        -0.09574038466076285
+      ],
+      [
+        0.590063698146918,
+        7767981.0,
+        0.005437899704516247
+      ],
+      [
+        0.8201987503831516,
+        7694802.0,
+        0.11256689247120041
+      ],
+      [
+        0.42199187374902125,
+        8590369.0,
+        -0.09436695304071395
+      ],
+      [
+        0.4582521335366409,
+        1083687.0,
+        0.08721445916268653
+      ],
+      [
+        0.5836012381855549,
+        3447623.0,
+        0.0751946526200529
+      ],
+      [
+        0.7170161243977295,
+        2053568.0,
+        0.1115871866204585
+      ],
+      [
+        0.4078976664605804,
+        2219672.0,
+        0.06805529781575304
+      ],
+      [
+        0.5008454621828148,
+        4330036.0,
+        0.0748817703122033
+      ],
+      [
+        0.5998772139293808,
+        8274970.0,
+        0.13403818350944444
+      ],
+      [
+        0.37705313785639444,
+        9430295.0,
+        0.14028287168961426
+      ],
+      [
+        0.7752531005081622,
+        3892000.0,
+        -0.10126005853622713
+      ],
+      [
+        0.6931315609229387,
+        9556246.0,
+        -0.1476335213203346
+      ],
+      [
+        0.5917343903907947,
+        7828405.0,
+        0.003711130371508331
+      ],
+      [
+        0.4659151762560025,
+        8687001.0,
+        0.13565116015655646
+      ],
+      [
+        0.4935930068381271,
+        2548399.0,
+        0.02865201474636342
+      ],
+      [
+        0.7274191485844823,
+        7133118.0,
+        0.1122448218350375
+      ],
+      [
+        0.5380320253221802,
+        6694473.0,
+        -0.03160539192901696
+      ],
+      [
+        0.5467503871164405,
+        5051647.0,
+        -0.0010104771374237487
+      ],
+      [
+        0.6638821493082182,
+        9987853.0,
+        -0.007395211709478822
+      ],
+      [
+        0.5156551574707726,
+        7674936.0,
+        0.057608125894271806
+      ],
+      [
+        0.7630739631916403,
+        4936359.0,
+        -0.08722656177349261
+      ],
+      [
+        0.5837918242914202,
+        9206524.0,
+        0.01883289412289782
+      ],
+      [
+        0.39882931424662843,
+        7385418.0,
+        0.05594231434574021
+      ],
+      [
+        0.8910870619229774,
+        6762714.0,
+        0.049022304922962445
+      ],
+      [
+        0.7837295207627606,
+        7886331.0,
+        -0.03641127577254209
+      ],
+      [
+        0.4201027780445261,
+        4529575.0,
+        -0.06950806450928804
+      ],
+      [
+        0.47811163067626206,
+        3938970.0,
+        0.14644358676269445
+      ],
+      [
+        0.4644021579283178,
+        7304696.0,
+        0.017448786009692657
+      ],
+      [
+        0.504137876132465,
+        8329497.0,
+        -0.08467489875750561
+      ],
+      [
+        0.7990578776886454,
+        4199876.0,
+        -0.12301305351429621
+      ],
+      [
+        0.4356959650270834,
+        2527704.0,
+        0.061370287227710985
+      ],
+      [
+        0.8401123228184004,
+        1928145.0,
+        0.03541832203188683
+      ],
+      [
+        0.3700421260570863,
+        9298852.0,
+        -0.08439984957404184
+      ],
+      [
+        0.5567868804673227,
+        7781982.0,
+        -0.04364334754874173
+      ],
+      [
+        0.7445147496122471,
+        1328260.0,
+        0.015286328125492993
+      ],
+      [
+        0.770112829593975,
+        6501755.0,
+        -0.08006179950796878
+      ],
+      [
+        0.8641624149418434,
+        3333953.0,
+        -0.019728825289510976
+      ],
+      [
+        0.8495229497116994,
+        1870850.0,
+        0.02056477304691065
+      ],
+      [
+        0.6971926710541569,
+        8262655.0,
+        -0.07801554565477915
+      ],
+      [
+        0.9016674827034882,
+        3336786.0,
+        -0.010893475102985883
+      ],
+      [
+        0.4729674545549306,
+        9283340.0,
+        0.08133626637688798
+      ]
+    ],
+    "code_state": "Working tree based on recorded revision; source digests identify the experiment files before final formatting."
+  },
+  "summary": {
+    "pursuit": {
+      "n": 128,
+      "wins": 70,
+      "losses": 19,
+      "draws": 39,
+      "mean_margin": 1.2578,
+      "points": 320,
+      "against": 159,
+      "hits": 208,
+      "kick_hits": 112,
+      "opponent_hits": 159,
+      "attacks": 1231,
+      "kicks": 193,
+      "falls": 0,
+      "dodges": 891,
+      "active_dodges": 672,
+      "defenses": 1307,
+      "flagged": 23,
+      "both_clear": 99
+    },
+    "left_delay": {
+      "n": 128,
+      "wins": 75,
+      "losses": 16,
+      "draws": 37,
+      "mean_margin": 1.3359,
+      "points": 327,
+      "against": 156,
+      "hits": 209,
+      "kick_hits": 118,
+      "opponent_hits": 156,
+      "attacks": 1271,
+      "kicks": 185,
+      "falls": 0,
+      "dodges": 913,
+      "active_dodges": 692,
+      "defenses": 1311,
+      "flagged": 22,
+      "both_clear": 105
+    },
+    "stationary": {
+      "n": 128,
+      "wins": 77,
+      "losses": 8,
+      "draws": 43,
+      "mean_margin": 1.5312,
+      "points": 362,
+      "against": 166,
+      "hits": 231,
+      "kick_hits": 131,
+      "opponent_hits": 166,
+      "attacks": 1205,
+      "kicks": 208,
+      "falls": 0,
+      "dodges": 763,
+      "active_dodges": 0,
+      "defenses": 1340,
+      "flagged": 23,
+      "both_clear": 104
+    }
+  },
+  "bouts": {
+    "pursuit": [
+      {"seat":0,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":9,"dodges":8,"active_dodges":4,"limit_rad":0.026578,"speed_ratio":0.637352,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":9,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":10,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.631464,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":0,"margin":6,"falls":0,"attacks":6,"kicks":3,"hits":4,"kick_hits":2,"opponent_hits":0,"defenses":9,"dodges":8,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.678366,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":4,"margin":3,"falls":0,"attacks":8,"kicks":3,"hits":4,"kick_hits":3,"opponent_hits":4,"defenses":9,"dodges":4,"active_dodges":2,"limit_rad":0.020387,"speed_ratio":0.682264,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":7,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":5,"dodges":4,"active_dodges":3,"limit_rad":0.018799,"speed_ratio":0.814485,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":8,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":13,"dodges":8,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.677384,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":6,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":8,"dodges":6,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.669582,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":13,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":1,"defenses":16,"dodges":14,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.827227,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.275711,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":12,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":7,"dodges":5,"active_dodges":5,"limit_rad":0.030864,"speed_ratio":0.663841,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":10,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.426819,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":6,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":14,"dodges":9,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.437023,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.325877,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":8,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":13,"dodges":8,"active_dodges":6,"limit_rad":0.027205,"speed_ratio":0.680916,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":16,"active_dodges":16,"limit_rad":0.0,"speed_ratio":0.254986,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":11,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.017631,"speed_ratio":0.671186,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":3,"margin":-3,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":3,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.429137,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.43034,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":3,"margin":-3,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":3,"defenses":9,"dodges":4,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.691333,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":7,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":7,"active_dodges":3,"limit_rad":0.021712,"speed_ratio":0.985061,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":6,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":3,"dodges":1,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.710271,"flagged":false,"both_clear":false},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":6,"dodges":5,"active_dodges":4,"limit_rad":0.039816,"speed_ratio":0.741446,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":3,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":5,"dodges":3,"active_dodges":0,"limit_rad":0.028058,"speed_ratio":0.727954,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":8,"kicks":5,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":9,"dodges":8,"active_dodges":1,"limit_rad":0.01189,"speed_ratio":0.70075,"flagged":false,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":10,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.669628,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":10,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":10,"dodges":10,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.819227,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":4,"margin":1,"falls":0,"attacks":11,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":4,"defenses":9,"dodges":3,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.676386,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":6,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":9,"dodges":8,"active_dodges":3,"limit_rad":0.010362,"speed_ratio":0.672781,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":12,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":12,"dodges":9,"active_dodges":5,"limit_rad":0.027316,"speed_ratio":0.645737,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":10,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":10,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.689641,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":5,"kicks":2,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":4,"active_dodges":1,"limit_rad":0.017368,"speed_ratio":0.668197,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":2,"margin":-2,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":2,"defenses":11,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.673427,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":2,"margin":-1,"falls":0,"attacks":9,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":2,"defenses":10,"dodges":8,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.64574,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":9,"dodges":7,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.687784,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.360944,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":13,"kicks":1,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.668108,"flagged":false,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":2,"margin":-2,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":2,"defenses":14,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.437919,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":15,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":4,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.351025,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.638241,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":5,"margin":-1,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":5,"defenses":14,"dodges":7,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.684848,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":1,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":1,"active_dodges":0,"limit_rad":0.028306,"speed_ratio":0.892106,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":7,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":14,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.685519,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":8,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":11,"dodges":8,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.654562,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":1,"margin":6,"falls":0,"attacks":10,"kicks":4,"hits":4,"kick_hits":3,"opponent_hits":1,"defenses":11,"dodges":8,"active_dodges":3,"limit_rad":0.019203,"speed_ratio":0.739272,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":10,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":7,"dodges":5,"active_dodges":4,"limit_rad":0.001231,"speed_ratio":0.720255,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":6,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":4,"active_dodges":3,"limit_rad":0.021434,"speed_ratio":0.683891,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":10,"kicks":5,"hits":4,"kick_hits":2,"opponent_hits":2,"defenses":14,"dodges":11,"active_dodges":5,"limit_rad":0.027537,"speed_ratio":0.683652,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":5,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":1,"active_dodges":0,"limit_rad":0.000191,"speed_ratio":0.655349,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":6,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":1,"defenses":5,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.719405,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":4,"margin":3,"falls":0,"attacks":5,"kicks":3,"hits":4,"kick_hits":3,"opponent_hits":4,"defenses":10,"dodges":4,"active_dodges":2,"limit_rad":0.001218,"speed_ratio":0.664167,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":10,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.48486,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":12,"kicks":1,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.485151,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":2,"margin":-1,"falls":0,"attacks":15,"kicks":1,"hits":1,"kick_hits":0,"opponent_hits":2,"defenses":14,"dodges":9,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.679428,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":3,"margin":4,"falls":0,"attacks":12,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":3,"defenses":14,"dodges":8,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.758299,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":10,"kicks":3,"hits":4,"kick_hits":2,"opponent_hits":2,"defenses":14,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.678942,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":7,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":10,"dodges":8,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.675343,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":7,"against":0,"margin":7,"falls":0,"attacks":8,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":0,"defenses":6,"dodges":4,"active_dodges":4,"limit_rad":0.024987,"speed_ratio":0.707893,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":8,"kicks":4,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":7,"dodges":5,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.67562,"flagged":false,"both_clear":false},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":7,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":10,"dodges":7,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.730269,"flagged":false,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":4,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":6,"dodges":4,"active_dodges":0,"limit_rad":0.015664,"speed_ratio":0.948,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":2,"margin":-1,"falls":0,"attacks":14,"kicks":1,"hits":1,"kick_hits":0,"opponent_hits":2,"defenses":14,"dodges":10,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.676881,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":15,"active_dodges":15,"limit_rad":0.0,"speed_ratio":0.275188,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.644236,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":14,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":16,"dodges":14,"active_dodges":13,"limit_rad":0.0,"speed_ratio":0.583208,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":14,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":12,"dodges":7,"active_dodges":6,"limit_rad":0.025737,"speed_ratio":0.676645,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":4,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":3,"kick_hits":1,"opponent_hits":4,"defenses":12,"dodges":6,"active_dodges":5,"limit_rad":0.029414,"speed_ratio":0.728349,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.403193,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":1,"active_dodges":0,"limit_rad":0.028125,"speed_ratio":0.848623,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.870575,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":2,"margin":-2,"falls":0,"attacks":5,"kicks":3,"hits":0,"kick_hits":0,"opponent_hits":2,"defenses":7,"dodges":5,"active_dodges":1,"limit_rad":0.0,"speed_ratio":0.669983,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":6,"margin":-2,"falls":0,"attacks":14,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":6,"defenses":14,"dodges":6,"active_dodges":4,"limit_rad":0.012196,"speed_ratio":0.675452,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":10,"kicks":4,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":11,"dodges":9,"active_dodges":3,"limit_rad":0.065837,"speed_ratio":0.691251,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":6,"against":3,"margin":3,"falls":0,"attacks":11,"kicks":1,"hits":5,"kick_hits":1,"opponent_hits":3,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.010181,"speed_ratio":0.638943,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":6,"margin":1,"falls":0,"attacks":10,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":6,"defenses":11,"dodges":4,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.653553,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":7,"active_dodges":4,"limit_rad":0.029927,"speed_ratio":0.643693,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":7,"kicks":3,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.633121,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":12,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":14,"dodges":12,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.648754,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":15,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":14,"active_dodges":14,"limit_rad":0.0,"speed_ratio":0.214802,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":9,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.409694,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":6,"kicks":1,"hits":3,"kick_hits":1,"opponent_hits":0,"defenses":9,"dodges":7,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.668976,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.695447,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":10,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.69636,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":8,"against":1,"margin":7,"falls":0,"attacks":7,"kicks":3,"hits":5,"kick_hits":3,"opponent_hits":1,"defenses":11,"dodges":8,"active_dodges":3,"limit_rad":0.027494,"speed_ratio":0.91763,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":11,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.698076,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.666774,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":11,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":13,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.660428,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":2,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":1,"active_dodges":0,"limit_rad":0.027339,"speed_ratio":0.679783,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":5,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":6,"dodges":4,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.674493,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":0,"margin":6,"falls":0,"attacks":6,"kicks":4,"hits":3,"kick_hits":3,"opponent_hits":0,"defenses":9,"dodges":7,"active_dodges":2,"limit_rad":0.021203,"speed_ratio":0.809618,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":6,"kicks":4,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":11,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.673653,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":11,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":2,"defenses":11,"dodges":7,"active_dodges":5,"limit_rad":0.008814,"speed_ratio":0.882322,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":10,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":9,"dodges":5,"active_dodges":2,"limit_rad":0.008256,"speed_ratio":0.638105,"flagged":false,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":5,"margin":-2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":5,"defenses":12,"dodges":4,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.676435,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":11,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":11,"dodges":10,"active_dodges":8,"limit_rad":0.016912,"speed_ratio":0.857926,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":16,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":13,"active_dodges":13,"limit_rad":0.0,"speed_ratio":0.324155,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":16,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":14,"active_dodges":14,"limit_rad":0.0,"speed_ratio":0.344771,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":6,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.638927,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.533688,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":7,"against":4,"margin":3,"falls":0,"attacks":10,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":4,"defenses":14,"dodges":8,"active_dodges":6,"limit_rad":0.023223,"speed_ratio":0.651496,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":10,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":11,"dodges":8,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.666576,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":12,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":15,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.711859,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":5,"margin":2,"falls":0,"attacks":9,"kicks":4,"hits":5,"kick_hits":2,"opponent_hits":5,"defenses":14,"dodges":6,"active_dodges":3,"limit_rad":0.010561,"speed_ratio":0.74661,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.381702,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.357941,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":3,"margin":-1,"falls":0,"attacks":8,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":3,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.70238,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.720402,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":5,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":7,"dodges":3,"active_dodges":1,"limit_rad":0.0,"speed_ratio":0.702642,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":8,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":8,"dodges":5,"active_dodges":4,"limit_rad":0.01593,"speed_ratio":0.716444,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":14,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":14,"dodges":12,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.737516,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":3,"kick_hits":0,"opponent_hits":3,"defenses":12,"dodges":8,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.671043,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":15,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":9,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.715397,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":10,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.522322,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":14,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":11,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.338389,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":15,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.538086,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":9,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":10,"active_dodges":6,"limit_rad":0.038389,"speed_ratio":0.810724,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":10,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":9,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.632268,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.503624,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":3,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.486632,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":10,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":4,"limit_rad":0.034748,"speed_ratio":0.773568,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":11,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":11,"dodges":9,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.672121,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":13,"kicks":1,"hits":4,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.714337,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":16,"kicks":0,"hits":2,"kick_hits":0,"opponent_hits":1,"defenses":14,"dodges":12,"active_dodges":12,"limit_rad":0.0,"speed_ratio":0.410792,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":11,"dodges":9,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.744775,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":2,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":3,"limit_rad":0.016177,"speed_ratio":0.730737,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":10,"kicks":2,"hits":2,"kick_hits":0,"opponent_hits":1,"defenses":9,"dodges":5,"active_dodges":2,"limit_rad":0.00539,"speed_ratio":0.697904,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":4,"margin":-2,"falls":0,"attacks":7,"kicks":3,"hits":1,"kick_hits":1,"opponent_hits":4,"defenses":10,"dodges":5,"active_dodges":2,"limit_rad":0.009863,"speed_ratio":0.690803,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":12,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":1,"defenses":10,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.654631,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":17,"dodges":16,"active_dodges":16,"limit_rad":0.0,"speed_ratio":0.269651,"flagged":false,"both_clear":true}
+    ],
+    "left_delay": [
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":5,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":7,"dodges":6,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.634799,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":6,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":6,"dodges":5,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.630121,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":6,"kicks":4,"hits":3,"kick_hits":3,"opponent_hits":2,"defenses":9,"dodges":3,"active_dodges":2,"limit_rad":0.005979,"speed_ratio":0.662762,"flagged":false,"both_clear":false},
+      {"seat":1,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":8,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":2,"defenses":12,"dodges":7,"active_dodges":2,"limit_rad":0.018838,"speed_ratio":0.664756,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":1,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":1,"active_dodges":0,"limit_rad":0.032536,"speed_ratio":0.816491,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":8,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.695259,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":9,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":3,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.671339,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":10,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.812351,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":13,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.366175,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":13,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":5,"active_dodges":5,"limit_rad":0.044241,"speed_ratio":0.660512,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":7,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":12,"dodges":9,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.547927,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.496293,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":10,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.458463,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":12,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":9,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.356946,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":17,"active_dodges":17,"limit_rad":0.0,"speed_ratio":0.247237,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":15,"active_dodges":15,"limit_rad":0.0,"speed_ratio":0.265445,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":11,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.42914,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":12,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.430097,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":3,"margin":1,"falls":0,"attacks":2,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":3,"defenses":3,"dodges":1,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.692228,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":10,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":1,"defenses":12,"dodges":10,"active_dodges":5,"limit_rad":0.046201,"speed_ratio":0.768615,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":2,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.690667,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":7,"kicks":1,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":6,"dodges":6,"active_dodges":4,"limit_rad":0.02465,"speed_ratio":0.668543,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":6,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":7,"dodges":4,"active_dodges":2,"limit_rad":0.026546,"speed_ratio":0.666654,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":7,"dodges":5,"active_dodges":1,"limit_rad":0.008662,"speed_ratio":0.716961,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":8,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.692543,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":9,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":10,"dodges":8,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.778799,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":7,"kicks":4,"hits":3,"kick_hits":3,"opponent_hits":2,"defenses":9,"dodges":7,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.676385,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":1,"margin":6,"falls":0,"attacks":8,"kicks":4,"hits":4,"kick_hits":3,"opponent_hits":1,"defenses":12,"dodges":8,"active_dodges":1,"limit_rad":0.0,"speed_ratio":0.672879,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":14,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":16,"dodges":14,"active_dodges":11,"limit_rad":0.014069,"speed_ratio":0.789074,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":10,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":11,"dodges":10,"active_dodges":7,"limit_rad":0.027337,"speed_ratio":0.847831,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":7,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":4,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.704185,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":4,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":11,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.673489,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":13,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":11,"active_dodges":11,"limit_rad":0.0,"speed_ratio":0.377187,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":2,"margin":-2,"falls":0,"attacks":12,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":2,"defenses":11,"dodges":9,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.761363,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.360919,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":16,"kicks":1,"hits":2,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.671247,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.373941,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":6,"active_dodges":6,"limit_rad":0.015234,"speed_ratio":0.346184,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":9,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":1,"defenses":10,"dodges":8,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.663294,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":7,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":9,"dodges":4,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.702554,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":1,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":1,"active_dodges":0,"limit_rad":0.035605,"speed_ratio":0.881416,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":5,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":11,"dodges":7,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.683376,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":13,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":14,"dodges":6,"active_dodges":6,"limit_rad":0.034075,"speed_ratio":0.698652,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":11,"dodges":9,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.792434,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":4,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":6,"dodges":4,"active_dodges":3,"limit_rad":0.024339,"speed_ratio":0.66867,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":6,"dodges":3,"active_dodges":2,"limit_rad":0.020847,"speed_ratio":0.682274,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":7,"against":0,"margin":7,"falls":0,"attacks":10,"kicks":5,"hits":5,"kick_hits":2,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":2,"limit_rad":0.021689,"speed_ratio":0.660212,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":10,"kicks":4,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":9,"active_dodges":4,"limit_rad":0.020152,"speed_ratio":0.788726,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":8,"kicks":3,"hits":4,"kick_hits":2,"opponent_hits":1,"defenses":3,"dodges":3,"active_dodges":1,"limit_rad":0.0,"speed_ratio":0.657738,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":6,"against":4,"margin":2,"falls":0,"attacks":7,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":4,"defenses":10,"dodges":6,"active_dodges":5,"limit_rad":0.022713,"speed_ratio":0.65499,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":9,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.485157,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":9,"kicks":0,"hits":3,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.485399,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":7,"dodges":4,"active_dodges":3,"limit_rad":0.006938,"speed_ratio":0.736508,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":5,"margin":0,"falls":0,"attacks":9,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":5,"defenses":12,"dodges":7,"active_dodges":4,"limit_rad":0.002597,"speed_ratio":0.745941,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":3,"margin":-1,"falls":0,"attacks":9,"kicks":3,"hits":1,"kick_hits":1,"opponent_hits":3,"defenses":11,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.696635,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":16,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.667931,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":2,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":3,"dodges":2,"active_dodges":1,"limit_rad":0.02684,"speed_ratio":0.697117,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":8,"kicks":3,"hits":4,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":5,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.755848,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":3,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":6,"dodges":4,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.731738,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":11,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":9,"dodges":5,"active_dodges":2,"limit_rad":0.018237,"speed_ratio":0.948052,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":0,"margin":6,"falls":0,"attacks":12,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":0,"defenses":14,"dodges":12,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.673559,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":17,"dodges":16,"active_dodges":16,"limit_rad":0.0,"speed_ratio":0.275164,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":3,"margin":3,"falls":0,"attacks":10,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":3,"defenses":14,"dodges":8,"active_dodges":4,"limit_rad":0.009979,"speed_ratio":0.692563,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":12,"dodges":11,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.666765,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":14,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":12,"active_dodges":10,"limit_rad":0.023793,"speed_ratio":0.668871,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":12,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":11,"dodges":9,"active_dodges":5,"limit_rad":0.029093,"speed_ratio":0.699388,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":6,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.696656,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":2,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":1,"active_dodges":0,"limit_rad":0.034685,"speed_ratio":0.899218,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":5,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.862301,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":6,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":12,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.67074,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":5,"margin":-5,"falls":0,"attacks":13,"kicks":3,"hits":0,"kick_hits":0,"opponent_hits":5,"defenses":14,"dodges":8,"active_dodges":6,"limit_rad":0.02426,"speed_ratio":0.675851,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":8,"kicks":4,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":12,"dodges":12,"active_dodges":4,"limit_rad":0.013544,"speed_ratio":0.70858,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":10,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":9,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.639943,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":6,"against":4,"margin":2,"falls":0,"attacks":12,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":4,"defenses":11,"dodges":6,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.621668,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":11,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.651414,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":4,"margin":0,"falls":0,"attacks":7,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":4,"defenses":9,"dodges":5,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.64903,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":15,"kicks":0,"hits":2,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":13,"active_dodges":13,"limit_rad":0.0,"speed_ratio":0.259651,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":5,"margin":-3,"falls":0,"attacks":9,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":5,"defenses":11,"dodges":7,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.672235,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":10,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.398665,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":9,"kicks":0,"hits":2,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.35182,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":5,"limit_rad":0.010953,"speed_ratio":0.793,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":10,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":13,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.652688,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":10,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":0,"defenses":7,"dodges":4,"active_dodges":3,"limit_rad":0.027767,"speed_ratio":0.719515,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":8,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":11,"dodges":7,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.699697,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":13,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.662917,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":2,"margin":-1,"falls":0,"attacks":12,"kicks":3,"hits":1,"kick_hits":0,"opponent_hits":2,"defenses":14,"dodges":10,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.663146,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":2,"active_dodges":1,"limit_rad":0.018442,"speed_ratio":0.674484,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":10,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":7,"dodges":5,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.673862,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":9,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":1,"defenses":14,"dodges":9,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.687159,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":2,"margin":5,"falls":0,"attacks":12,"kicks":3,"hits":6,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":8,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.676965,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":9,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":11,"dodges":8,"active_dodges":4,"limit_rad":0.010638,"speed_ratio":0.712694,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":13,"dodges":10,"active_dodges":7,"limit_rad":0.010255,"speed_ratio":0.744719,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":11,"dodges":7,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.698112,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":12,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":13,"dodges":11,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.881009,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":13,"dodges":11,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.703395,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":11,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":12,"dodges":11,"active_dodges":8,"limit_rad":0.030764,"speed_ratio":0.777024,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":12,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.34815,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.453869,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":14,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":11,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.701457,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":5,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":7,"dodges":6,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.654371,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":11,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":2,"defenses":15,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.711855,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":9,"against":3,"margin":6,"falls":0,"attacks":10,"kicks":3,"hits":6,"kick_hits":3,"opponent_hits":3,"defenses":9,"dodges":5,"active_dodges":2,"limit_rad":0.010544,"speed_ratio":0.755076,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.376386,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":7,"active_dodges":7,"limit_rad":0.0,"speed_ratio":0.353656,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":10,"active_dodges":9,"limit_rad":0.0,"speed_ratio":0.698509,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":9,"dodges":7,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.731334,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":8,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":9,"dodges":6,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.730713,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":11,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":12,"dodges":8,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.75262,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":8,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.739385,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":11,"dodges":6,"active_dodges":4,"limit_rad":0.010071,"speed_ratio":0.703425,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":15,"kicks":0,"hits":2,"kick_hits":0,"opponent_hits":1,"defenses":9,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.395942,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":11,"active_dodges":11,"limit_rad":0.0,"speed_ratio":0.436697,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":8,"limit_rad":0.005565,"speed_ratio":0.382811,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":14,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":6,"limit_rad":0.0,"speed_ratio":0.32304,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":10,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":9,"dodges":6,"active_dodges":4,"limit_rad":0.0,"speed_ratio":0.893223,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":9,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.636223,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":8,"limit_rad":0.0,"speed_ratio":0.504407,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":16,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":4,"active_dodges":4,"limit_rad":0.01401,"speed_ratio":0.449048,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":11,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":12,"dodges":11,"active_dodges":9,"limit_rad":0.006519,"speed_ratio":0.77662,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":14,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":14,"dodges":13,"active_dodges":10,"limit_rad":0.0,"speed_ratio":0.666683,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":16,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":14,"dodges":14,"active_dodges":14,"limit_rad":0.0,"speed_ratio":0.439285,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":4,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":3,"kick_hits":1,"opponent_hits":4,"defenses":10,"dodges":5,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.748412,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":5,"limit_rad":0.0,"speed_ratio":0.744763,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":9,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":6,"dodges":3,"active_dodges":2,"limit_rad":0.023407,"speed_ratio":0.751315,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":8,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":9,"dodges":7,"active_dodges":3,"limit_rad":0.0,"speed_ratio":0.960122,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":6,"margin":-4,"falls":0,"attacks":6,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":6,"defenses":9,"dodges":4,"active_dodges":2,"limit_rad":0.0,"speed_ratio":0.698634,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":18,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":17,"dodges":14,"active_dodges":14,"limit_rad":0.0,"speed_ratio":0.242715,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":16,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":17,"dodges":14,"active_dodges":12,"limit_rad":0.020146,"speed_ratio":0.781171,"flagged":true,"both_clear":false}
+    ],
+    "stationary": [
+      {"seat":0,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":9,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":12,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.626561,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":12,"dodges":6,"active_dodges":0,"limit_rad":0.010789,"speed_ratio":0.632252,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":7,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":2,"defenses":10,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.65937,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":9,"against":1,"margin":8,"falls":0,"attacks":10,"kicks":4,"hits":5,"kick_hits":4,"opponent_hits":1,"defenses":14,"dodges":8,"active_dodges":0,"limit_rad":0.022362,"speed_ratio":0.661996,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":5,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":3,"active_dodges":0,"limit_rad":0.018818,"speed_ratio":0.814858,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":4,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":4,"dodges":3,"active_dodges":0,"limit_rad":0.010797,"speed_ratio":0.824817,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":10,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.666751,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":5,"margin":2,"falls":0,"attacks":9,"kicks":3,"hits":4,"kick_hits":3,"opponent_hits":5,"defenses":12,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.712097,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.527064,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.373012,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.454085,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":14,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.339525,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":12,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.645621,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":14,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.451396,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":17,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":17,"dodges":16,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.613668,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":10,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.681506,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":1,"margin":-1,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":1,"defenses":10,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.431615,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":8,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.43009,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":7,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":8,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.692624,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":3,"margin":1,"falls":0,"attacks":10,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":3,"defenses":13,"dodges":9,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.985495,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":7,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.528873,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":2,"active_dodges":0,"limit_rad":0.019395,"speed_ratio":0.73552,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":7,"against":2,"margin":5,"falls":0,"attacks":7,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":2,"defenses":6,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.6762,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":8,"against":4,"margin":4,"falls":0,"attacks":16,"kicks":1,"hits":8,"kick_hits":0,"opponent_hits":4,"defenses":14,"dodges":0,"active_dodges":0,"limit_rad":0.018969,"speed_ratio":0.736474,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":11,"kicks":1,"hits":3,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.687158,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":12,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":13,"dodges":11,"active_dodges":0,"limit_rad":0.020943,"speed_ratio":0.790628,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":7,"against":2,"margin":5,"falls":0,"attacks":9,"kicks":3,"hits":4,"kick_hits":3,"opponent_hits":2,"defenses":9,"dodges":2,"active_dodges":0,"limit_rad":0.02527,"speed_ratio":0.676383,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":7,"kicks":4,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":7,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.672787,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":9,"against":3,"margin":6,"falls":0,"attacks":12,"kicks":4,"hits":6,"kick_hits":3,"opponent_hits":3,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.876034,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":6,"against":0,"margin":6,"falls":0,"attacks":12,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":0,"defenses":17,"dodges":13,"active_dodges":0,"limit_rad":0.017023,"speed_ratio":0.760085,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":5,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":7,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.701305,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":5,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.67343,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":11,"kicks":1,"hits":2,"kick_hits":0,"opponent_hits":1,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.699662,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.686754,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.630049,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":8,"dodges":5,"active_dodges":0,"limit_rad":0.024168,"speed_ratio":0.765242,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":10,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":5,"active_dodges":0,"limit_rad":0.046502,"speed_ratio":0.827507,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":10,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.468615,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":4,"margin":2,"falls":0,"attacks":10,"kicks":3,"hits":3,"kick_hits":3,"opponent_hits":4,"defenses":14,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.807249,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":7,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":11,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.694034,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":1,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":2,"dodges":1,"active_dodges":0,"limit_rad":0.031762,"speed_ratio":0.892804,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":10,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":10,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.68552,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":9,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":10,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.691412,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":9,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.636935,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":3,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":2,"dodges":2,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.726388,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":6,"dodges":2,"active_dodges":0,"limit_rad":0.022075,"speed_ratio":0.683454,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":7,"against":2,"margin":5,"falls":0,"attacks":11,"kicks":4,"hits":6,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.682643,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":4,"margin":-3,"falls":0,"attacks":13,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":4,"defenses":12,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.672949,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":7,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":1,"defenses":4,"dodges":2,"active_dodges":0,"limit_rad":0.014205,"speed_ratio":0.916628,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":4,"margin":-1,"falls":0,"attacks":5,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":4,"defenses":9,"dodges":3,"active_dodges":0,"limit_rad":0.014675,"speed_ratio":0.696444,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.485147,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.536352,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":2,"margin":4,"falls":0,"attacks":9,"kicks":3,"hits":4,"kick_hits":2,"opponent_hits":2,"defenses":14,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.688092,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":4,"margin":-2,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":0,"opponent_hits":4,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.021338,"speed_ratio":0.73479,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":14,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":14,"dodges":11,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.675343,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":7,"kicks":4,"hits":2,"kick_hits":2,"opponent_hits":2,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.014289,"speed_ratio":0.721458,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":7,"against":4,"margin":3,"falls":0,"attacks":9,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":4,"defenses":11,"dodges":3,"active_dodges":0,"limit_rad":0.00053,"speed_ratio":0.674008,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":0,"defenses":12,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.670946,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":14,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":9,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.744936,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":9,"kicks":3,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":10,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.72923,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":14,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":14,"dodges":10,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.677661,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":12,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.008761,"speed_ratio":0.782545,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":12,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":10,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.650604,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":12,"kicks":2,"hits":4,"kick_hits":2,"opponent_hits":1,"defenses":12,"dodges":7,"active_dodges":0,"limit_rad":0.026388,"speed_ratio":0.686308,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":12,"kicks":3,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":11,"active_dodges":0,"limit_rad":0.02483,"speed_ratio":0.70112,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":12,"dodges":6,"active_dodges":0,"limit_rad":0.025244,"speed_ratio":0.740587,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.702653,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":9,"dodges":4,"active_dodges":0,"limit_rad":0.033347,"speed_ratio":0.895021,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":4,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":10,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.745539,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":7,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.669976,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":10,"kicks":4,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":14,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.67657,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":8,"against":0,"margin":8,"falls":0,"attacks":7,"kicks":4,"hits":4,"kick_hits":4,"opponent_hits":0,"defenses":12,"dodges":8,"active_dodges":0,"limit_rad":0.028135,"speed_ratio":0.736499,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":6,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":7,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.633189,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":7,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.640436,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":6,"margin":0,"falls":0,"attacks":8,"kicks":3,"hits":4,"kick_hits":2,"opponent_hits":6,"defenses":14,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.64523,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":12,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":13,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.646253,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":7,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":6,"active_dodges":0,"limit_rad":0.010588,"speed_ratio":0.675462,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":11,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":10,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.690214,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":1,"against":2,"margin":-1,"falls":0,"attacks":12,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":2,"defenses":9,"dodges":2,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.333393,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":9,"kicks":0,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.359648,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":13,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.62636,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.662839,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":10,"against":0,"margin":10,"falls":0,"attacks":10,"kicks":3,"hits":7,"kick_hits":3,"opponent_hits":0,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.027504,"speed_ratio":0.719575,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":5,"against":1,"margin":4,"falls":0,"attacks":9,"kicks":4,"hits":3,"kick_hits":2,"opponent_hits":1,"defenses":10,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.698085,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":11,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.712291,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":4,"margin":0,"falls":0,"attacks":8,"kicks":3,"hits":2,"kick_hits":2,"opponent_hits":4,"defenses":14,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.674364,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":3,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":3,"dodges":2,"active_dodges":0,"limit_rad":0.023648,"speed_ratio":0.676216,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":1,"against":0,"margin":1,"falls":0,"attacks":5,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":0,"defenses":4,"dodges":2,"active_dodges":0,"limit_rad":0.01052,"speed_ratio":0.671319,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":6,"against":1,"margin":5,"falls":0,"attacks":7,"kicks":4,"hits":3,"kick_hits":3,"opponent_hits":1,"defenses":11,"dodges":5,"active_dodges":0,"limit_rad":0.020358,"speed_ratio":1.000765,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":4,"against":0,"margin":4,"falls":0,"attacks":11,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":0,"defenses":11,"dodges":3,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.67942,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":8,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":13,"dodges":7,"active_dodges":0,"limit_rad":0.048157,"speed_ratio":0.837965,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":7,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":9,"dodges":7,"active_dodges":0,"limit_rad":0.045627,"speed_ratio":0.966556,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":4,"against":2,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":3,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.706844,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":1,"margin":6,"falls":0,"attacks":11,"kicks":3,"hits":4,"kick_hits":3,"opponent_hits":1,"defenses":14,"dodges":12,"active_dodges":0,"limit_rad":0.019074,"speed_ratio":0.69003,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":15,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.723853,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":10,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.791218,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.717782,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.348142,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":5,"against":2,"margin":3,"falls":0,"attacks":8,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":2,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.700376,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":3,"margin":2,"falls":0,"attacks":10,"kicks":2,"hits":3,"kick_hits":2,"opponent_hits":3,"defenses":14,"dodges":9,"active_dodges":0,"limit_rad":0.02155,"speed_ratio":0.681573,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":3,"against":3,"margin":0,"falls":0,"attacks":11,"kicks":3,"hits":2,"kick_hits":1,"opponent_hits":3,"defenses":13,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.711859,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":7,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":6,"active_dodges":0,"limit_rad":0.026528,"speed_ratio":0.793885,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":13,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.428824,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":7,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.323431,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":9,"kicks":3,"hits":1,"kick_hits":1,"opponent_hits":2,"defenses":9,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.751306,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":7,"against":1,"margin":6,"falls":0,"attacks":8,"kicks":2,"hits":5,"kick_hits":2,"opponent_hits":1,"defenses":6,"dodges":2,"active_dodges":0,"limit_rad":0.00636,"speed_ratio":0.730585,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":4,"against":3,"margin":1,"falls":0,"attacks":12,"kicks":2,"hits":2,"kick_hits":2,"opponent_hits":3,"defenses":12,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.676169,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":5,"against":4,"margin":1,"falls":0,"attacks":7,"kicks":3,"hits":3,"kick_hits":2,"opponent_hits":4,"defenses":12,"dodges":6,"active_dodges":0,"limit_rad":0.025815,"speed_ratio":0.754152,"flagged":true,"both_clear":false},
+      {"seat":0,"ticks":600,"points":1,"against":1,"margin":0,"falls":0,"attacks":8,"kicks":2,"hits":1,"kick_hits":0,"opponent_hits":1,"defenses":8,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.669705,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.715032,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":2,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.45813,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":8,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.466091,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":12,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":8,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.464818,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":11,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.486896,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":10,"kicks":3,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":12,"dodges":8,"active_dodges":0,"limit_rad":0.024856,"speed_ratio":0.868254,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":13,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":10,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.632977,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":9,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":14,"dodges":7,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.503648,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":13,"kicks":0,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":7,"dodges":1,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.460611,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":1,"margin":1,"falls":0,"attacks":6,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":1,"defenses":7,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.79235,"flagged":false,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":8,"kicks":2,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":8,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.681761,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":2,"margin":0,"falls":0,"attacks":12,"kicks":2,"hits":2,"kick_hits":0,"opponent_hits":2,"defenses":12,"dodges":9,"active_dodges":0,"limit_rad":0.032074,"speed_ratio":0.714259,"flagged":true,"both_clear":false},
+      {"seat":1,"ticks":600,"points":3,"against":1,"margin":2,"falls":0,"attacks":11,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":9,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.725848,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":2,"against":0,"margin":2,"falls":0,"attacks":8,"kicks":1,"hits":1,"kick_hits":1,"opponent_hits":0,"defenses":10,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.744762,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":0,"against":0,"margin":0,"falls":0,"attacks":8,"kicks":1,"hits":0,"kick_hits":0,"opponent_hits":0,"defenses":10,"dodges":6,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.730745,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":0,"margin":3,"falls":0,"attacks":16,"kicks":0,"hits":3,"kick_hits":0,"opponent_hits":0,"defenses":11,"dodges":5,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.440048,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":2,"against":5,"margin":-3,"falls":0,"attacks":6,"kicks":2,"hits":1,"kick_hits":1,"opponent_hits":5,"defenses":9,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.703364,"flagged":false,"both_clear":true},
+      {"seat":0,"ticks":600,"points":3,"against":2,"margin":1,"falls":0,"attacks":12,"kicks":1,"hits":2,"kick_hits":1,"opponent_hits":2,"defenses":14,"dodges":4,"active_dodges":0,"limit_rad":0.0,"speed_ratio":0.762187,"flagged":false,"both_clear":true},
+      {"seat":1,"ticks":600,"points":4,"against":1,"margin":3,"falls":0,"attacks":11,"kicks":2,"hits":3,"kick_hits":1,"opponent_hits":1,"defenses":12,"dodges":9,"active_dodges":0,"limit_rad":0.019623,"speed_ratio":0.896939,"flagged":false,"both_clear":true}
+    ]
+  },
+  "paired": {
+    "left_delay": {
+      "margin": [
+        0.0781,
+        -0.3281,
+        0.4844
+      ],
+      "points": [
+        0.0547,
+        -0.2969,
+        0.4064
+      ],
+      "against": [
+        -0.0234,
+        -0.2422,
+        0.1955
+      ],
+      "hits": [
+        0.0078,
+        -0.2188,
+        0.2344
+      ],
+      "opponent_hits": [
+        -0.0234,
+        -0.2422,
+        0.1955
+      ],
+      "dodges": [
+        0.1719,
+        -0.3359,
+        0.6562
+      ],
+      "attacks": [
+        0.3125,
+        -0.2188,
+        0.8125
+      ],
+      "flagged": [
+        -0.0078,
+        -0.0703,
+        0.0547
+      ],
+      "match_score": [
+        0.0312,
+        -0.043,
+        0.1094
+      ],
+      "prevented": [
+        11,
+        12,
+        15,
+        28,
+        32,
+        34,
+        36,
+        43,
+        46,
+        60,
+        63,
+        71,
+        82,
+        87,
+        112,
+        119
+      ],
+      "introduced": [
+        0,
+        2,
+        9,
+        10,
+        27,
+        30,
+        38,
+        47,
+        77,
+        78,
+        81,
+        83,
+        84,
+        85,
+        88,
+        89,
+        94,
+        123
+      ]
+    },
+    "stationary": {
+      "margin": [
+        0.2734,
+        -0.125,
+        0.6721
+      ],
+      "points": [
+        0.3281,
+        -0.0938,
+        0.7344
+      ],
+      "against": [
+        0.0547,
+        -0.1953,
+        0.3125
+      ],
+      "hits": [
+        0.1797,
+        -0.1172,
+        0.4688
+      ],
+      "opponent_hits": [
+        0.0547,
+        -0.1953,
+        0.3125
+      ],
+      "dodges": [
+        -1.0,
+        -1.4531,
+        -0.5391
+      ],
+      "attacks": [
+        -0.2031,
+        -0.7969,
+        0.4219
+      ],
+      "flagged": [
+        0.0,
+        -0.0703,
+        0.0781
+      ],
+      "match_score": [
+        0.0703,
+        0.0,
+        0.1406
+      ],
+      "prevented": [
+        11,
+        12,
+        13,
+        15,
+        31,
+        34,
+        36,
+        42,
+        43,
+        57,
+        69,
+        71,
+        82,
+        87,
+        110,
+        112,
+        124
+      ],
+      "introduced": [
+        0,
+        2,
+        14,
+        27,
+        30,
+        38,
+        47,
+        55,
+        56,
+        61,
+        68,
+        76,
+        77,
+        78,
+        83,
+        84,
+        85,
+        88,
+        94,
+        95,
+        118
+      ]
+    }
+  },
+  "per_attack": {}
+}

@@ -9,6 +9,7 @@ logs/
 !fighter/checkpoints/robostriker/*.pt
 *.onnx
 !fighter/checkpoints/eval/student.onnx
+!fighter/checkpoints/challenge/revised32.onnx
 .pytest_cache/
 simulation/output/
 simulation/data/
@@ -18,3 +19,7 @@ fighter/output/
 fighter/models/
 fighter/skills/generated/
 external/RoboStriker-Preview/
+
+# Optional existing model and environment links in a separate worktree
+/fighter/.venv
+/fighter/models

@@ -1,5 +1,7 @@
 # G1 controller evaluation
 
+For head to head matches, submit a skill planner in the [G1 policy arena](g1_policy_arena.md).
+
 Can a controller finish a kick when the robot gets pushed? Upload one ONNX file and request the same motion from two simulated Unitree G1s. The left robot runs without a push. The right robot receives a timed force on its torso. Each robot has its own observations, action history and recurrent state.
 
 ![Evaluation of a GigaBrain kick with and without a 120 N push](assets/g1-controller-evaluation.png)

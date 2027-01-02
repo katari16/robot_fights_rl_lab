@@ -1,0 +1,1470 @@
+{
+  "checkpoint": "step_000032.npz",
+  "sha256": "c1115f945b6d3083dd6c6f25f2202ccbe228f34ac97da92af57bfb6166285db4",
+  "schema": "rsl.g1.combat33.v1",
+  "ticks": 600,
+  "panel": "combat_dev_v2",
+  "motion_sha256": "20c1ec8554f2ad8b88942c099ac51531083a4c95f56d9d31028b537c1abd566d",
+  "commands": [
+    "continue",
+    "neutral",
+    "forward",
+    "backward",
+    "strafe_left",
+    "strafe_right",
+    "turn_left",
+    "turn_right",
+    "forward_turn_left",
+    "forward_turn_right",
+    "backward_turn_left",
+    "backward_turn_right",
+    "strafe_left_turn_left",
+    "strafe_left_turn_right",
+    "strafe_right_turn_left",
+    "strafe_right_turn_right",
+    "left_side_kick",
+    "left_front_kick",
+    "right_side_kick",
+    "right_knee",
+    "left_hook",
+    "left_jab",
+    "double_uppercut",
+    "right_hook",
+    "right_jab",
+    "left_jab_right_uppercut",
+    "six_punch",
+    "run_and_punch",
+    "left_right_jab",
+    "left_right_hook",
+    "left_hook_right_jab",
+    "double_hook",
+    "emote"
+  ],
+  "referee": "complete_impulse_1ns",
+  "punch_adapters": [
+    "7b683ac6a2dd139a478edb3cdee42407e0323394d001cbb6a8f243e9323a2e21",
+    "ac376e6fe62d5085c0ca360e0de917eda2fe8c8cfdd19abd03f2d0066bb68a04",
+    "d1a28475b3722cd8ce043595bd1e5ff4376ca0450d6defae1cf72db9693b446e"
+  ],
+  "footwork": "range_step_v1",
+  "seed_groups": 8,
+  "lines": [
+    [
+      "sample",
+      "sample"
+    ],
+    [
+      "greedy",
+      "greedy"
+    ],
+    [
+      "sample",
+      "left"
+    ],
+    [
+      "sample",
+      "right"
+    ],
+    [
+      "sample",
+      "double"
+    ],
+    [
+      "greedy",
+      "left"
+    ],
+    [
+      "greedy",
+      "right"
+    ],
+    [
+      "greedy",
+      "double"
+    ],
+    [
+      "left",
+      "left"
+    ],
+    [
+      "left",
+      "right"
+    ],
+    [
+      "left",
+      "double"
+    ],
+    [
+      "right",
+      "left"
+    ],
+    [
+      "right",
+      "right"
+    ],
+    [
+      "right",
+      "double"
+    ],
+    [
+      "double",
+      "left"
+    ],
+    [
+      "double",
+      "right"
+    ],
+    [
+      "double",
+      "double"
+    ],
+    [
+      "sample",
+      "kick"
+    ],
+    [
+      "greedy",
+      "kick"
+    ],
+    [
+      "left",
+      "kick"
+    ],
+    [
+      "right",
+      "kick"
+    ],
+    [
+      "double",
+      "kick"
+    ],
+    [
+      "kick",
+      "left"
+    ],
+    [
+      "kick",
+      "right"
+    ],
+    [
+      "kick",
+      "double"
+    ],
+    [
+      "kick",
+      "kick"
+    ]
+  ],
+  "mirrors": {
+    "sample": {
+      "bouts": 16,
+      "wins": 5,
+      "losses": 7,
+      "draws": 4,
+      "match_score": 0.4375,
+      "points": [
+        1.6875,
+        1.9375
+      ],
+      "attempts": [
+        7.6875,
+        8.4375
+      ],
+      "impulse_ns": [
+        7.8489392548799515,
+        9.15890408679843
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 16,
+      "joint_excursion_over_tolerance": [
+        0,
+        2
+      ],
+      "max_speed_ratio": 0.8760384321212769,
+      "leg_starts": 6,
+      "hook_starts": 117
+    },
+    "greedy": {
+      "bouts": 16,
+      "wins": 2,
+      "losses": 2,
+      "draws": 12,
+      "match_score": 0.5,
+      "points": [
+        0.8125,
+        0.8125
+      ],
+      "attempts": [
+        15.375,
+        15.3125
+      ],
+      "impulse_ns": [
+        1.8698625057004392,
+        1.8809468867257237
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 16,
+      "joint_excursion_over_tolerance": [
+        0,
+        0
+      ],
+      "max_speed_ratio": 0.6668136715888977,
+      "leg_starts": 0,
+      "hook_starts": 467
+    }
+  },
+  "controls": {
+    "sample": {
+      "bouts": 64,
+      "wins": 18,
+      "losses": 28,
+      "draws": 18,
+      "match_score": 0.421875,
+      "points": [
+        1.421875,
+        1.953125
+      ],
+      "attempts": [
+        7.65625,
+        7.0
+      ],
+      "impulse_ns": [
+        5.673081544897286,
+        8.712246729061007
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 61,
+      "joint_excursion_over_tolerance": [
+        4,
+        4
+      ],
+      "max_speed_ratio": 0.883858859539032
+    },
+    "greedy": {
+      "bouts": 64,
+      "wins": 29,
+      "losses": 21,
+      "draws": 14,
+      "match_score": 0.5625,
+      "points": [
+        1.953125,
+        1.59375
+      ],
+      "attempts": [
+        10.484375,
+        7.640625
+      ],
+      "impulse_ns": [
+        7.025180199998431,
+        7.642571379663423
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 58,
+      "joint_excursion_over_tolerance": [
+        1,
+        2
+      ],
+      "max_speed_ratio": 0.8508278727531433
+    },
+    "left": {
+      "bouts": 64,
+      "wins": 12,
+      "losses": 27,
+      "draws": 25,
+      "match_score": 0.3828125,
+      "points": [
+        0.78125,
+        1.25
+      ],
+      "attempts": [
+        9.390625,
+        7.921875
+      ],
+      "impulse_ns": [
+        2.3755414821207523,
+        4.4161999225616455
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 60,
+      "joint_excursion_over_tolerance": [
+        0,
+        2
+      ],
+      "max_speed_ratio": 0.8916081190109253
+    },
+    "right": {
+      "bouts": 64,
+      "wins": 24,
+      "losses": 11,
+      "draws": 29,
+      "match_score": 0.6015625,
+      "points": [
+        1.765625,
+        1.265625
+      ],
+      "attempts": [
+        8.578125,
+        7.875
+      ],
+      "impulse_ns": [
+        6.239953489974141,
+        3.756119491881691
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 60,
+      "joint_excursion_over_tolerance": [
+        0,
+        2
+      ],
+      "max_speed_ratio": 0.8672809600830078
+    },
+    "double": {
+      "bouts": 64,
+      "wins": 28,
+      "losses": 16,
+      "draws": 20,
+      "match_score": 0.59375,
+      "points": [
+        1.90625,
+        1.4375
+      ],
+      "attempts": [
+        10.21875,
+        8.546875
+      ],
+      "impulse_ns": [
+        6.07076192740351,
+        4.004254076629877
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 64,
+      "joint_excursion_over_tolerance": [
+        0,
+        1
+      ],
+      "max_speed_ratio": 0.7252212762832642
+    },
+    "kick": {
+      "bouts": 64,
+      "wins": 13,
+      "losses": 24,
+      "draws": 27,
+      "match_score": 0.4140625,
+      "points": [
+        1.078125,
+        1.40625
+      ],
+      "attempts": [
+        2.265625,
+        5.734375
+      ],
+      "impulse_ns": [
+        6.953222608892247,
+        7.851129494607449
+      ],
+      "exits_or_falls": [
+        0,
+        0
+      ],
+      "both_repeat": 46,
+      "joint_excursion_over_tolerance": [
+        10,
+        2
+      ],
+      "max_speed_ratio": 0.909707248210907
+    }
+  },
+  "examples": {
+    "sample": {
+      "world": 1,
+      "seed": 7093686,
+      "score": [
+        2,
+        1
+      ],
+      "left": [
+        4,
+        3
+      ],
+      "right": [
+        3,
+        1
+      ],
+      "ticks": 600,
+      "legs": [
+        0,
+        1
+      ]
+    },
+    "greedy": {
+      "world": 2,
+      "seed": 7093686,
+      "score": [
+        2,
+        0
+      ],
+      "left": [
+        1,
+        1
+      ],
+      "right": [
+        15,
+        12
+      ],
+      "ticks": 600,
+      "legs": [
+        0,
+        0
+      ]
+    },
+    "mixed": {
+      "world": 208,
+      "seed": 2427936,
+      "score": [
+        3,
+        3
+      ],
+      "left": [
+        2,
+        8
+      ],
+      "right": [
+        1,
+        3
+      ],
+      "ticks": 600,
+      "legs": [
+        2,
+        0
+      ]
+    }
+  },
+  "actions": {
+    "sample": [
+      37910,
+      38,
+      42,
+      3,
+      13,
+      18,
+      7,
+      22,
+      11,
+      8,
+      0,
+      0,
+      7,
+      10,
+      7,
+      18,
+      9,
+      6,
+      14,
+      0,
+      11,
+      14,
+      17,
+      36,
+      25,
+      19,
+      24,
+      28,
+      21,
+      17,
+      27,
+      16,
+      2
+    ],
+    "greedy": [
+      37602,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      49,
+      2,
+      0,
+      0,
+      5,
+      47,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      587,
+      0,
+      0,
+      0,
+      84,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "left": [
+      37662,
+      0,
+      58,
+      0,
+      0,
+      0,
+      12,
+      67,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      601,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "right": [
+      37708,
+      0,
+      72,
+      0,
+      0,
+      0,
+      19,
+      52,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      549,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "double": [
+      37952,
+      0,
+      51,
+      0,
+      0,
+      0,
+      3,
+      42,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      352,
+      0,
+      0,
+      0,
+      0
+    ],
+    "kick": [
+      38015,
+      0,
+      60,
+      0,
+      0,
+      0,
+      59,
+      121,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      145,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "paired": {
+    "sample": {
+      "left": {
+        "delta": 0.0390625,
+        "interval95": [
+          -0.21875,
+          0.2578125
+        ]
+      },
+      "right": {
+        "delta": -0.1796875,
+        "interval95": [
+          -0.2890625,
+          -0.046875
+        ]
+      },
+      "double": {
+        "delta": -0.171875,
+        "interval95": [
+          -0.2890625,
+          -0.015625
+        ]
+      },
+      "kick": {
+        "delta": 0.0078125,
+        "interval95": [
+          -0.109375,
+          0.15625
+        ]
+      }
+    },
+    "greedy": {
+      "left": {
+        "delta": 0.1796875,
+        "interval95": [
+          -0.09375,
+          0.421875
+        ]
+      },
+      "right": {
+        "delta": -0.0390625,
+        "interval95": [
+          -0.1875,
+          0.109375
+        ]
+      },
+      "double": {
+        "delta": -0.03125,
+        "interval95": [
+          -0.140625,
+          0.0859375
+        ]
+      },
+      "kick": {
+        "delta": 0.1484375,
+        "interval95": [
+          0.0,
+          0.28125
+        ]
+      }
+    }
+  },
+  "excursions": [
+    {
+      "mode": "sample",
+      "world": 53,
+      "seat": 0,
+      "tick": 65,
+      "active": "left_front_kick",
+      "opponent": "right_punch",
+      "max_rad": 0.0279884934425354,
+      "frame_max_rad": 0.0279884934425354,
+      "frame_joint": "waist_pitch_joint"
+    },
+    {
+      "mode": "sample",
+      "world": 105,
+      "seat": 0,
+      "tick": 174,
+      "active": "rush",
+      "opponent": "rush",
+      "max_rad": 0.021852701902389526,
+      "frame_max_rad": 0.021301239728927612,
+      "frame_joint": "left_ankle_roll_joint"
+    }
+  ],
+  "by_opponent": {
+    "sample": {
+      "left": {
+        "bouts": 16,
+        "wins": 9,
+        "losses": 4,
+        "draws": 3,
+        "match_score": 0.65625,
+        "points": [
+          1.75,
+          1.0625
+        ],
+        "attempts": [
+          7.8125,
+          8.4375
+        ],
+        "impulse_ns": [
+          7.229443684220314,
+          3.371129833161831
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          1,
+          0
+        ],
+        "max_speed_ratio": 0.883858859539032
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 3,
+        "losses": 11,
+        "draws": 2,
+        "match_score": 0.25,
+        "points": [
+          1.125,
+          2.9375
+        ],
+        "attempts": [
+          7.0625,
+          7.625
+        ],
+        "impulse_ns": [
+          4.718023929744959,
+          11.191753402352333
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.8422102928161621
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 1,
+        "losses": 10,
+        "draws": 5,
+        "match_score": 0.21875,
+        "points": [
+          1.0625,
+          2.25
+        ],
+        "attempts": [
+          8.5625,
+          9.1875
+        ],
+        "impulse_ns": [
+          3.89071942307055,
+          7.600890725851059
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          1,
+          0
+        ],
+        "max_speed_ratio": 0.8540350794792175
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 5,
+        "losses": 3,
+        "draws": 8,
+        "match_score": 0.5625,
+        "points": [
+          1.75,
+          1.5625
+        ],
+        "attempts": [
+          7.1875,
+          2.75
+        ],
+        "impulse_ns": [
+          6.854139142553322,
+          12.685212954878807
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 13,
+        "joint_excursion_over_tolerance": [
+          2,
+          4
+        ],
+        "max_speed_ratio": 0.8652340769767761
+      }
+    },
+    "greedy": {
+      "left": {
+        "bouts": 16,
+        "wins": 11,
+        "losses": 4,
+        "draws": 1,
+        "match_score": 0.71875,
+        "points": [
+          3.1875,
+          1.125
+        ],
+        "attempts": [
+          11.125,
+          9.3125
+        ],
+        "impulse_ns": [
+          11.746242329478264,
+          5.459555988200009
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6667052507400513
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 2,
+        "losses": 10,
+        "draws": 4,
+        "match_score": 0.25,
+        "points": [
+          0.625,
+          2.25
+        ],
+        "attempts": [
+          10.8125,
+          9.125
+        ],
+        "impulse_ns": [
+          2.329111989121884,
+          9.975016489624977
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6665675044059753
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 5,
+        "losses": 7,
+        "draws": 4,
+        "match_score": 0.4375,
+        "points": [
+          1.5625,
+          2.125
+        ],
+        "attempts": [
+          12.25,
+          10.1875
+        ],
+        "impulse_ns": [
+          5.790065195411444,
+          8.567033618688583
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6666821837425232
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 11,
+        "losses": 0,
+        "draws": 5,
+        "match_score": 0.84375,
+        "points": [
+          2.4375,
+          0.875
+        ],
+        "attempts": [
+          7.75,
+          1.9375
+        ],
+        "impulse_ns": [
+          8.235301285982132,
+          6.5686794221401215
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 10,
+        "joint_excursion_over_tolerance": [
+          1,
+          2
+        ],
+        "max_speed_ratio": 0.8508278727531433
+      }
+    },
+    "left": {
+      "left": {
+        "bouts": 16,
+        "wins": 0,
+        "losses": 1,
+        "draws": 15,
+        "match_score": 0.46875,
+        "points": [
+          0.6875,
+          0.75
+        ],
+        "attempts": [
+          11.0625,
+          11.0625
+        ],
+        "impulse_ns": [
+          1.7237427234649658,
+          1.6324371695518494
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6666617393493652
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 4,
+        "losses": 10,
+        "draws": 2,
+        "match_score": 0.3125,
+        "points": [
+          1.0625,
+          1.6875
+        ],
+        "attempts": [
+          9.0,
+          8.4375
+        ],
+        "impulse_ns": [
+          3.377950958907604,
+          5.676157742738724
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6666205525398254
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 4,
+        "losses": 9,
+        "draws": 3,
+        "match_score": 0.34375,
+        "points": [
+          0.625,
+          1.5625
+        ],
+        "attempts": [
+          10.5,
+          10.1875
+        ],
+        "impulse_ns": [
+          1.9219080209732056,
+          4.144651606678963
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6666498780250549
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 4,
+        "losses": 7,
+        "draws": 5,
+        "match_score": 0.40625,
+        "points": [
+          0.75,
+          1.0
+        ],
+        "attempts": [
+          7.0,
+          2.0
+        ],
+        "impulse_ns": [
+          2.4785642251372337,
+          6.211553171277046
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 12,
+        "joint_excursion_over_tolerance": [
+          0,
+          2
+        ],
+        "max_speed_ratio": 0.8916081190109253
+      }
+    },
+    "right": {
+      "left": {
+        "bouts": 16,
+        "wins": 10,
+        "losses": 4,
+        "draws": 2,
+        "match_score": 0.6875,
+        "points": [
+          1.875,
+          1.1875
+        ],
+        "attempts": [
+          8.4375,
+          8.625
+        ],
+        "impulse_ns": [
+          6.00697748363018,
+          3.5728931576013565
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6667499542236328
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 1,
+        "losses": 0,
+        "draws": 15,
+        "match_score": 0.53125,
+        "points": [
+          1.1875,
+          1.125
+        ],
+        "attempts": [
+          10.0625,
+          10.0625
+        ],
+        "impulse_ns": [
+          3.059889994561672,
+          2.72151593118906
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6665070652961731
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 1,
+        "losses": 6,
+        "draws": 9,
+        "match_score": 0.34375,
+        "points": [
+          1.1875,
+          1.9375
+        ],
+        "attempts": [
+          9.0,
+          10.5625
+        ],
+        "impulse_ns": [
+          3.488439381122589,
+          5.166489887982607
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6668164134025574
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 12,
+        "losses": 1,
+        "draws": 3,
+        "match_score": 0.84375,
+        "points": [
+          2.8125,
+          0.8125
+        ],
+        "attempts": [
+          6.8125,
+          2.25
+        ],
+        "impulse_ns": [
+          12.404507100582123,
+          3.56357899075374
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 12,
+        "joint_excursion_over_tolerance": [
+          0,
+          2
+        ],
+        "max_speed_ratio": 0.8672809600830078
+      }
+    },
+    "double": {
+      "left": {
+        "bouts": 16,
+        "wins": 9,
+        "losses": 3,
+        "draws": 4,
+        "match_score": 0.6875,
+        "points": [
+          1.5625,
+          0.5625
+        ],
+        "attempts": [
+          10.4375,
+          10.875
+        ],
+        "impulse_ns": [
+          4.057300515472889,
+          1.4032584875822067
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6662163138389587
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 5,
+        "losses": 7,
+        "draws": 4,
+        "match_score": 0.4375,
+        "points": [
+          1.625,
+          1.5625
+        ],
+        "attempts": [
+          10.8125,
+          9.5625
+        ],
+        "impulse_ns": [
+          5.056052636355162,
+          3.946664035320282
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6666781902313232
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 2,
+        "losses": 4,
+        "draws": 10,
+        "match_score": 0.4375,
+        "points": [
+          2.3125,
+          2.5
+        ],
+        "attempts": [
+          10.9375,
+          10.9375
+        ],
+        "impulse_ns": [
+          5.293779373168945,
+          6.2932693138718605
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          0
+        ],
+        "max_speed_ratio": 0.6667506098747253
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 12,
+        "losses": 2,
+        "draws": 2,
+        "match_score": 0.8125,
+        "points": [
+          2.125,
+          1.125
+        ],
+        "attempts": [
+          8.6875,
+          2.8125
+        ],
+        "impulse_ns": [
+          9.875915184617043,
+          4.373824469745159
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 16,
+        "joint_excursion_over_tolerance": [
+          0,
+          1
+        ],
+        "max_speed_ratio": 0.7252212762832642
+      }
+    },
+    "kick": {
+      "left": {
+        "bouts": 16,
+        "wins": 9,
+        "losses": 3,
+        "draws": 4,
+        "match_score": 0.6875,
+        "points": [
+          1.125,
+          0.5
+        ],
+        "attempts": [
+          2.125,
+          6.625
+        ],
+        "impulse_ns": [
+          8.439126409590244,
+          2.0916478037834167
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 10,
+        "joint_excursion_over_tolerance": [
+          1,
+          0
+        ],
+        "max_speed_ratio": 0.8361142873764038
+      },
+      "right": {
+        "bouts": 16,
+        "wins": 0,
+        "losses": 12,
+        "draws": 4,
+        "match_score": 0.125,
+        "points": [
+          0.6875,
+          2.3125
+        ],
+        "attempts": [
+          2.5,
+          6.25
+        ],
+        "impulse_ns": [
+          3.876486695371568,
+          11.213220000267029
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 14,
+        "joint_excursion_over_tolerance": [
+          2,
+          0
+        ],
+        "max_speed_ratio": 0.8581398725509644
+      },
+      "double": {
+        "bouts": 16,
+        "wins": 4,
+        "losses": 9,
+        "draws": 3,
+        "match_score": 0.34375,
+        "points": [
+          1.5625,
+          1.875
+        ],
+        "attempts": [
+          2.875,
+          8.625
+        ],
+        "impulse_ns": [
+          7.095099214464426,
+          9.669640988111496
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 15,
+        "joint_excursion_over_tolerance": [
+          5,
+          0
+        ],
+        "max_speed_ratio": 0.8988299369812012
+      },
+      "kick": {
+        "bouts": 16,
+        "wins": 0,
+        "losses": 0,
+        "draws": 16,
+        "match_score": 0.5,
+        "points": [
+          0.9375,
+          0.9375
+        ],
+        "attempts": [
+          1.5625,
+          1.4375
+        ],
+        "impulse_ns": [
+          8.40217811614275,
+          8.430009186267853
+        ],
+        "exits_or_falls": [
+          0,
+          0
+        ],
+        "both_repeat": 7,
+        "joint_excursion_over_tolerance": [
+          2,
+          2
+        ],
+        "max_speed_ratio": 0.909707248210907
+      }
+    }
+  }
+}

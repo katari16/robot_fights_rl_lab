@@ -1,0 +1,67 @@
+{
+  "version": "g1.exchange.v1",
+  "number": 4,
+  "skill": "left_hook",
+  "seed": 7100012,
+  "scale": 0.12,
+  "parent": null,
+  "parent_cycle": null,
+  "candidate": [
+    0.4888,
+    1.1123,
+    1.3672,
+    0.241,
+    -1.247,
+    0.0679,
+    0.6403,
+    0.1612,
+    36.0
+  ],
+  "accepted": true,
+  "decision": "train",
+  "failed_commands": [],
+  "rows": [
+    {
+      "n": 192,
+      "passed": 192,
+      "hits": 79,
+      "received": 27,
+      "forward_ns": 2.3143720626831055,
+      "received_ns": 0.6523061394691467,
+      "peak_n": 136.4970703125,
+      "recovered": 192,
+      "max_speed": 0.5453101992607117,
+      "max_rad": 0.018766134977340698,
+      "max_saturation": 0.0051446049474179745,
+      "flags": 0
+    },
+    {
+      "n": 192,
+      "passed": 192,
+      "hits": 85,
+      "received": 25,
+      "forward_ns": 2.71157169342041,
+      "received_ns": 0.6298051476478577,
+      "peak_n": 139.74429321289062,
+      "recovered": 192,
+      "max_speed": 0.6377438306808472,
+      "max_rad": 0.012754887342453003,
+      "max_saturation": 0.0062013347633183,
+      "flags": 0
+    }
+  ],
+  "changes": [
+    {
+      "delta_ns": 0.39719972014427185,
+      "interval95": [
+        0.1316118374466896,
+        0.688239148259163
+      ]
+    }
+  ],
+  "match_score": {
+    "sample": 0.421875,
+    "greedy": 0.5625
+  },
+  "completed": 1798768060.5996442
+}

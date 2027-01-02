@@ -1,7 +1,9 @@
 """CAD contact shells must enclose their source and preserve G1 dynamics."""
 
 import unittest
+
 import numpy as np
+
 from fighter.cad import shell
 from fighter.model import build_spec
 
@@ -32,6 +34,27 @@ class CadTests(unittest.TestCase):
         # Explicit torques: no second implicit position/damping controller.
         np.testing.assert_array_equal(corrected.actuator_gainprm[:, 0], 1)
         np.testing.assert_array_equal(corrected.actuator_biasprm, 0)
+
+    def test_leg_contacts_use_mode15_shells_on_both_robots(self):
+        model = build_spec("boxing_agile").compile()
+        for side in ("left", "right"):
+            for name, link in (
+                ("hip_yaw_link", "hip_yaw_link"),
+                ("shin", "knee_link"),
+                ("foot", "ankle_roll_link"),
+            ):
+                _, _, audit = shell(f"{side}_{link}.STL")
+                self.assertLessEqual(audit["max_cad_halfspace_violation_m"], 0)
+                self.assertLessEqual(audit["max_sampled_support_excess_m"], 0.005)
+                for player in range(2):
+                    prefix = f"g1_{player}/{side}_"
+                    geom = model.geom(prefix + name + "_collision_cad")
+                    self.assertEqual(int(geom.bodyid[0]), model.body(prefix + link).id)
+                    self.assertEqual(int(geom.contype[0]), 2 << player)
+                    self.assertTrue(int(geom.conaffinity[0]) & (4 >> player))
+                    self.assertEqual(
+                        int(model.geom(prefix + "shin_collision").contype[0]), 0
+                    )
 
     def test_torso_and_pelvis_shells_enclose_the_cad(self):
         for filename in ("pelvis_ver0529.STL", "torso_link_rev_1_0.STL"):

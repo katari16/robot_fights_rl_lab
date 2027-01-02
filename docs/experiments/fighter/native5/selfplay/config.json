@@ -1,0 +1,31 @@
+{
+  "seed": 419,
+  "worlds": 256,
+  "horizon": 256,
+  "epochs": 32,
+  "puffer": "64e45702080a4fd60873ba0fbd0de6f08a16520b",
+  "schema": "guard_v3",
+  "enabled": [
+    0,
+    2,
+    3,
+    6,
+    7,
+    21,
+    24,
+    28,
+    32
+  ],
+  "physics_hz": 500,
+  "policy_hz": 50,
+  "reward": "match_margin_v1",
+  "opponent": "shared_self_play",
+  "agents": 512,
+  "footwork": "range_step_v1",
+  "punch_adapters": [
+    "7b683ac6a2dd139a478edb3cdee42407e0323394d001cbb6a8f243e9323a2e21",
+    "ac376e6fe62d5085c0ca360e0de917eda2fe8c8cfdd19abd03f2d0066bb68a04"
+  ],
+  "learning_rate": 0.001,
+  "round_ticks": 600
+}

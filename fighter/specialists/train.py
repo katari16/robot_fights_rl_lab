@@ -10,7 +10,17 @@ import time
 import numpy as np
 from scipy.spatial.transform import Rotation, Slerp
 
-from fighter.specialists import REVISION, ROOT, SKILLS, STORE, UPSTREAM, run_name
+from fighter.specialists import (
+    RETARGETED,
+    REVISION,
+    ROOT,
+    SKILLS,
+    STORE,
+    STRIKES,
+    UPSTREAM,
+    contact_point,
+    run_name,
+)
 
 # Joint targets are only used to construct references. Training advances physics.
 PAD = (0.075, 0.19, 0.15)
@@ -39,7 +49,31 @@ def pad_errors(box_pos, box_quat, ref_pos, ref_quat):
     return (ref_pos - box_pos).square().sum(-1), v.square().sum(-1)
 
 
-def reference(skill, tempo):
+def reference(skill, tempo, retargeted=False):
+    if retargeted:
+        if skill not in STRIKES or tempo != 1:
+            raise ValueError("Retargeting accepts only strikes at source cadence")
+        source = RETARGETED / (skill + ".npz")
+        sha = hashlib.sha256(source.read_bytes()).hexdigest()
+        info = json.loads((RETARGETED / "manifest.json").read_text())[skill]
+        with np.load(source, allow_pickle=False) as archive:
+            q = archive["qpos"].astype(float)
+            if (
+                sha != info["sha256"]
+                or archive["fps"].item() != RATE
+                or q.shape != (info["frames"], 36)
+                or len(q) < 12
+                or not np.isfinite(q).all()
+                or not np.allclose(q[0], q[-1])
+                or not np.allclose(np.linalg.norm(q[:, 3:7], axis=1), 1)
+                or info["speed_ratio"] > 1
+                or info["support_drift_m"] > 0.002
+                or info["floor_overlap_m"] > 0.005
+            ):
+                raise ValueError("Invalid retargeted strike")
+        return q, sha
+    if skill not in SKILLS:
+        raise ValueError("Unknown legacy reference")
     source = ROOT / "fighter/skills" / (skill + ".npz")
     sha = hashlib.sha256(source.read_bytes()).hexdigest()
     report = json.loads((source.parent / "qualification.json").read_text())
@@ -60,7 +94,7 @@ def reference(skill, tempo):
     return out, sha
 
 
-def pad_spec():
+def pad_spec(*, boxing=False, size=PAD):
     import mujoco
     from supermimic.envs import box
 
@@ -72,28 +106,27 @@ def pad_spec():
     body.add_geom(
         name=box.BOX_GEOM,
         type=mujoco.mjtGeom.mjGEOM_BOX,
-        size=PAD,
+        size=size,
         mass=box.BOX_NOMINAL_MASS,
         friction=(0.8, 0.005, 0.0001),
         condim=3,
         priority=1,
-        contype=1,
-        conaffinity=1,
+        contype=4 if boxing else 1,
+        conaffinity=2 if boxing else 1,
         solref=[0.025, 1.0],
     )
     return spec
 
 
-def prepare(skill, tempo, destination):
+def prepare(skill, tempo, destination, retargeted=False):
     from supermimic.data.motion_convert import (
         G1_JOINT_NAMES,
         forward_kinematics,
         load_g1_model,
         resample_motion,
     )
-    from supermimic.envs.box import CONTACT_POINTS
 
-    q, sha = reference(skill, tempo)
+    q, sha = reference(skill, tempo, retargeted)
     limits = json.loads((ROOT / "fighter/mode15_limits.json").read_text())["joints"]
     velocity = np.array([limits[name]["velocity"] for name in G1_JOINT_NAMES])
     motion = resample_motion(q[:, np.r_[0:3, 4:7, 3, 7:36]], RATE, RATE)
@@ -101,14 +134,25 @@ def prepare(skill, tempo, destination):
     if ratio > 1.0:
         raise ValueError("Reference exceeds the mode 15 joint speed screen")
     bodies = forward_kinematics(load_g1_model(), motion)
-    link, offset = CONTACT_POINTS[(0, 1, 3)[SKILLS.index(skill)]]
+    link, offset = contact_point(skill)
     i = bodies.body_names.index(link)
     tip = bodies.pos_w[:, i] + Rotation.from_quat(
         bodies.quat_w[:, i][:, [1, 2, 3, 0]]
     ).apply(offset)
     peak = int(tip[:, 0].argmax())
+    if skill == "right_knee":
+        # Pick the rising pass when the knee crosses the same X on recovery.
+        high = np.flatnonzero(tip[:, 2] > tip[:, 2].max() - 0.085)
+        peak = int(high[0])
     center = tip[peak].copy()
-    center[0] += PAD[0] - 0.05
+    pad = PAD
+    if skill == "right_knee":
+        # A torso sized pad clips the G1 glove even before the knee lifts.
+        pad = (0.055, 0.105, 0.065)
+        center[0] += pad[0] - 0.012
+        center[2] -= 0.055
+    else:
+        center[0] += pad[0] - 0.05
     # A goal for modest displacement, never a command to the physical object.
     u = np.clip((np.arange(len(q)) - peak + 9) / 16, 0, 1)
     goal = np.tile(center, (len(q), 1))
@@ -144,7 +188,7 @@ def prepare(skill, tempo, destination):
         "peak": peak,
         "speed_ratio": ratio,
         "center": center.tolist(),
-        "pad": list(PAD),
+        "pad": list(pad),
         "upstream": REVISION,
     }
 
@@ -165,6 +209,7 @@ def train(
     entry=False,
     eager=False,
     impact=False,
+    retargeted=False,
 ):
     import torch
     from supermimic.config import TrainConfig
@@ -180,9 +225,25 @@ def train(
         raise ValueError("Expected the pinned upstream revision")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable")
-    run = STORE / run_name(skill, entry, impact)
+    if retargeted and (entry or not impact or tempo != 1):
+        raise ValueError("Use --impact --tempo 1 for retargeted strikes")
+    if retargeted:
+        from fighter.specialists.pad_robot import install
+
+        install()
+    run = STORE / (
+        ("retargeted_v2_" if retargeted else "") + run_name(skill, entry, impact)
+    )
     clips = run / "clips"
-    info = prepare(skill, tempo, clips)
+    spec = run / "reference.json"
+    if retargeted and spec.exists():
+        saved = json.loads(spec.read_text())
+        if saved["sha256"] != reference(skill, tempo, True)[1]:
+            raise ValueError("Existing run uses a different retargeted reference")
+    info = prepare(skill, tempo, clips, retargeted)
+    if retargeted:
+        info["source"] = "retargeted_v2"
+        info["pad_contacts"] = "mode15_cad_holoboxing"
     info.update(workers=workers, steps=steps, protocol=1)
     if impact:
         from fighter.specialists import residual
@@ -202,20 +263,21 @@ def train(
         install(bank)
     if eager:
         info["eager"] = True
-    spec = run / "reference.json"
     if spec.exists() and json.loads(spec.read_text()) != info:
         raise ValueError("Incompatible reference or training configuration")
     atomic_json(spec, info)
     print("G1 training", info, torch.cuda.get_device_name(0), flush=True)
     from supermimic.envs.mdp import rewards
 
-    box.get_box_spec = pad_spec
+    box.get_box_spec = (
+        (lambda: pad_spec(boxing=True, size=info["pad"])) if retargeted else pad_spec
+    )
     box.box_errors = pad_errors
     rewards.quat_box_minus = rotation_error
     cfg = TrainConfig()
     cfg.run_name = run.name
     cfg.log_root = STORE
-    cfg.seed = 57 + SKILLS.index(skill)
+    cfg.seed = 57 + STRIKES.index(skill)
     cfg.data.npz_dir = clips
     cfg.env.num_envs = workers
     cfg.env.box = True
@@ -289,7 +351,7 @@ def train(
 
     session = Session(cfg)
     if impact:
-        residual.install(session, skill, PAD)
+        residual.install(session, skill, info["pad"])
     session.run()
 
 
@@ -346,7 +408,8 @@ def export(trainer, run, info):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("skill", choices=SKILLS)
+    p.add_argument("skill", choices=STRIKES)
+    p.add_argument("--retargeted", action="store_true")
     p.add_argument("--tempo", type=float, default=1.30)
     p.add_argument("--workers", type=int, default=1024)
     p.add_argument("--steps", type=int, default=STEPS)

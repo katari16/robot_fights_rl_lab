@@ -38,7 +38,7 @@ def restrict():
         raise RuntimeError("Cannot enable seccomp")
 
 
-def session(raw, width):
+def session(raw, width, planner=False):
     model = onnx.load_model_from_string(raw)
     g = model.graph
     if (
@@ -93,7 +93,19 @@ def session(raw, width):
         return result
 
     inputs, outputs = shapes(g.input), shapes(g.output)
-    if inputs.pop("obs", None) != (1, width) or outputs.pop("action", None) != (1, 29):
+    if planner:
+        if (
+            inputs.pop("obs", None) != (1, width)
+            or inputs.pop("mask", None) != (1, 33)
+            or outputs.pop("logits", None) != (1, 33)
+        ):
+            raise ValueError(
+                "Expected planner obs [1, 223], mask [1, 33] and logits [1, 33]. Joint controllers use the balance evaluator."
+            )
+    elif inputs.pop("obs", None) != (1, width) or outputs.pop("action", None) != (
+        1,
+        29,
+    ):
         raise ValueError(
             f"Expected obs [1, {width}] and action [1, 29]. See the controller contract."
         )
@@ -123,21 +135,29 @@ def main():
     size = int.from_bytes(src.read(4), "little")
     if not 0 < size <= 64 * 1024**2:
         raise ValueError("Invalid ONNX file size")
-    s, shapes = session(src.read(size), width)
-    keys = ["action", *("next_" + k[6:] for k in shapes)]
+    planner = sys.argv[2:] == ["planner"]
+    worlds = 8 if planner else 2
+    s, shapes = session(src.read(size), width, planner)
+    keys = ["logits" if planner else "action", *("next_" + k[6:] for k in shapes)]
 
     def reset():
         return {k: np.zeros(v, np.float32) for k, v in shapes.items()}
 
-    def predict(obs, mem):
-        out = s.run(keys, {"obs": obs, **mem})
+    def predict(obs, mem, mask=None):
+        feeds = {"obs": obs, **mem}
+        if planner:
+            feeds["mask"] = np.ones((1, 33), np.float32) if mask is None else mask
+        out = s.run(keys, feeds)
         if any(
             a.dtype != np.float32 or a.shape != shape or not np.isfinite(a).all()
-            for a, shape in zip(out, [(1, 29), *shapes.values()], strict=True)
+            for a, shape in zip(
+                out, [(1, 33 if planner else 29), *shapes.values()], strict=True
+            )
         ):
             raise ValueError("Invalid or nonfinite model output")
-        if np.max(np.abs(out[0])) > 100:
-            raise ValueError("Action exceeds the numerical guard of 100")
+        limit = 1000000 if planner else 100
+        if np.max(np.abs(out[0])) > limit:
+            raise ValueError(f"Action exceeds the numerical guard of {limit}")
         mem.update(zip(shapes, out[1:], strict=True))
         return out[0].tobytes()
 
@@ -146,13 +166,25 @@ def main():
         raise ValueError("Repeated inference after reset must be deterministic")
     dest.write(b"OK\n")
     dest.flush()
-    memory = [reset(), reset()]
+    memory = [reset() for _ in range(worlds)]
     while op := src.read(1):
         if op == b"R":
-            memory = [reset(), reset()]
+            memory = [reset() for _ in range(worlds)]
             continue
-        obs = np.frombuffer(src.read(width * 4), dtype=np.float32).reshape(1, width)
-        dest.write(b"A" + predict(obs, memory[int(op)]))
+        if planner:
+            if op != b"P":
+                raise ValueError("Unknown planner request")
+            block = np.frombuffer(
+                src.read(worlds * (width + 33) * 4), dtype="<f4"
+            ).reshape(worlds, 1, width + 33)
+            actions = b"".join(
+                predict(row[:, :width], mem, row[:, width:])
+                for row, mem in zip(block, memory, strict=True)
+            )
+        else:
+            obs = np.frombuffer(src.read(width * 4), dtype=np.float32).reshape(1, width)
+            actions = predict(obs, memory[int(op)])
+        dest.write(b"A" + actions)
         dest.flush()
 
 

@@ -1,0 +1,63 @@
+{
+  "implementation_commit": "421cee385be9aea658a5f4ea315f18c71f90dead",
+  "tests": {
+    "passed": 54,
+    "native_gpu_enabled": true
+  },
+  "panels": {
+    "impact-development": {
+      "robot_histories_checked": 384,
+      "event_records": 58,
+      "scores_match": true,
+      "worst_events_match_running_maxima": true
+    },
+    "impact-holdout": {
+      "robot_histories_checked": 768,
+      "event_records": 154,
+      "scores_match": true,
+      "worst_events_match_running_maxima": true
+    },
+    "revised-holdout": {
+      "robot_histories_checked": 768,
+      "event_records": 168,
+      "scores_match": true,
+      "worst_events_match_running_maxima": true
+    }
+  },
+  "clips": {
+    "fight": {
+      "folder": "impact-holdout",
+      "bout": 5,
+      "variant": "left_delay",
+      "frames": 600,
+      "fps": 50.0,
+      "duration_seconds": 12.0,
+      "sha256": "4e8c312fdccc19fb64f40b7da6b691a8924e9fda4c20be4a0c415c1de6c06e5b"
+    },
+    "failure": {
+      "folder": "revised-holdout",
+      "bout": 10,
+      "variant": "left_delay",
+      "frames": 600,
+      "fps": 50.0,
+      "duration_seconds": 12.0,
+      "sha256": "7ca3064d3fb9ee8138877c7844af32138ebbf795e0ede5bf8ff8820658c53a99"
+    },
+    "defense": {
+      "folder": "development-v3",
+      "probes": [
+        130,
+        138,
+        66
+      ],
+      "variants": [
+        "pursuit",
+        "left_delay"
+      ],
+      "frames": 285,
+      "fps": 50.0,
+      "duration_seconds": 5.7,
+      "sha256": "4d7695cd2604fe6a51f708d84c147d4c80aac854375b66270efa80490c1e64e9"
+    }
+  }
+}

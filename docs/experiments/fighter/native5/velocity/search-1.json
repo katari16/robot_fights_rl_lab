@@ -1,0 +1,378 @@
+{
+  "seed": 91512,
+  "trials": 120,
+  "physics": {
+    "max_effort_ratio": 1.0,
+    "physics_ticks": 2190
+  },
+  "sha256": "3cb75b51ab2253269fcb595d897f60029326d19e02597974e9c385c4c368c574",
+  "motion_sha256": "07b4abaabeca709e20d8da1961ef0b618aa756613a840b46753f8f3b2e6361bb",
+  "results": {
+    "left_punch": {
+      "existing": {
+        "n": 120,
+        "passed": 120,
+        "hits": 58,
+        "received": 11,
+        "forward_ns": 2.656428575515747,
+        "received_ns": 0.25107985734939575,
+        "peak_n": 94.8123550415039,
+        "recovered": 120,
+        "max_speed": 0.5612823963165283,
+        "max_rad": 0.008290618658065796,
+        "max_saturation": 0.0038563557900488377,
+        "flags": 0,
+        "peak_mps": 1.1010639667510986,
+        "score": 1.5323226109302293,
+        "contact_forward_mps": 0.8978673219680786,
+        "contact_mps": 1.4140197038650513,
+        "contact_s": 0.1750689595937729
+      },
+      "fitted": {
+        "n": 120,
+        "passed": 119,
+        "hits": 55,
+        "received": 23,
+        "forward_ns": 2.6613335609436035,
+        "received_ns": 0.6303631067276001,
+        "peak_n": 96.10646057128906,
+        "recovered": 120,
+        "max_speed": 0.6086711883544922,
+        "max_rad": 0.022967815399169922,
+        "max_saturation": 0.0033666598610579967,
+        "flags": 1,
+        "peak_mps": 1.350307583808899,
+        "score": 1.4952009494105976,
+        "contact_forward_mps": 1.195858120918274,
+        "contact_mps": 1.2573508024215698,
+        "contact_s": 0.2497090846300125
+      },
+      "x0": {
+        "n": 120,
+        "passed": 120,
+        "hits": 70,
+        "received": 8,
+        "forward_ns": 4.497771263122559,
+        "received_ns": 0.18838781118392944,
+        "peak_n": 164.2129364013672,
+        "recovered": 120,
+        "max_speed": 0.46755537390708923,
+        "max_rad": 0.0,
+        "max_saturation": 0.0026729239616543055,
+        "flags": 0,
+        "peak_mps": 1.4396051168441772,
+        "score": 2.4179489264885583,
+        "contact_forward_mps": 1.2522932291030884,
+        "contact_mps": 1.4159290790557861,
+        "contact_s": 0.1761142909526825
+      },
+      "comparison": {
+        "rows": [
+          {
+            "n": 120,
+            "passed": 120,
+            "hits": 58,
+            "received": 11,
+            "forward_ns": 2.656428575515747,
+            "received_ns": 0.25107985734939575,
+            "peak_n": 94.8123550415039,
+            "recovered": 120,
+            "max_speed": 0.5612823963165283,
+            "max_rad": 0.008290618658065796,
+            "max_saturation": 0.0038563557900488377,
+            "flags": 0
+          },
+          {
+            "n": 120,
+            "passed": 119,
+            "hits": 55,
+            "received": 23,
+            "forward_ns": 2.6613335609436035,
+            "received_ns": 0.6303631067276001,
+            "peak_n": 96.10646057128906,
+            "recovered": 120,
+            "max_speed": 0.6086711883544922,
+            "max_rad": 0.022967815399169922,
+            "max_saturation": 0.0033666598610579967,
+            "flags": 1
+          },
+          {
+            "n": 120,
+            "passed": 120,
+            "hits": 70,
+            "received": 8,
+            "forward_ns": 4.497771263122559,
+            "received_ns": 0.18838781118392944,
+            "peak_n": 164.2129364013672,
+            "recovered": 120,
+            "max_speed": 0.46755537390708923,
+            "max_rad": 0.0,
+            "max_saturation": 0.0026729239616543055,
+            "flags": 0
+          }
+        ],
+        "changes": [
+          {
+            "delta_ns": 1.8413424491882324,
+            "interval95": [
+              1.4029793739318848,
+              2.26086043715477
+            ]
+          },
+          {
+            "delta_ns": 1.836437702178955,
+            "interval95": [
+              1.3510853320360183,
+              2.3166234850883485
+            ]
+          }
+        ],
+        "eligible": true
+      }
+    },
+    "right_punch": {
+      "existing": {
+        "n": 120,
+        "passed": 120,
+        "hits": 46,
+        "received": 9,
+        "forward_ns": 1.7451831102371216,
+        "received_ns": 0.32221174240112305,
+        "peak_n": 57.2553596496582,
+        "recovered": 120,
+        "max_speed": 0.47688552737236023,
+        "max_rad": 0.009197205305099487,
+        "max_saturation": 0.021424198523163795,
+        "flags": 0,
+        "peak_mps": 1.0600659847259521,
+        "score": 1.0754522484416762,
+        "contact_forward_mps": 0.8090576529502869,
+        "contact_mps": 1.3578647375106812,
+        "contact_s": 0.1954347789287567
+      },
+      "fitted": {
+        "n": 120,
+        "passed": 120,
+        "hits": 46,
+        "received": 18,
+        "forward_ns": 2.29758620262146,
+        "received_ns": 0.7934374213218689,
+        "peak_n": 82.08870697021484,
+        "recovered": 120,
+        "max_speed": 0.44603055715560913,
+        "max_rad": 0.011160492897033691,
+        "max_saturation": 0.012242399156093597,
+        "flags": 0,
+        "peak_mps": 1.3609344959259033,
+        "score": 1.3380562499165536,
+        "contact_forward_mps": 1.2885828018188477,
+        "contact_mps": 1.4320143461227417,
+        "contact_s": 0.18060865998268127
+      },
+      "x0": {
+        "n": 120,
+        "passed": 120,
+        "hits": 54,
+        "received": 18,
+        "forward_ns": 3.8775136470794678,
+        "received_ns": 0.9348611235618591,
+        "peak_n": 160.04493713378906,
+        "recovered": 120,
+        "max_speed": 0.494223952293396,
+        "max_rad": 0.0,
+        "max_saturation": 0.0033666598610579967,
+        "flags": 0,
+        "peak_mps": 1.704099416732788,
+        "score": 1.9890823930967598,
+        "contact_forward_mps": 1.5318547487258911,
+        "contact_mps": 1.743498682975769,
+        "contact_s": 0.1631111204624176
+      },
+      "comparison": {
+        "rows": [
+          {
+            "n": 120,
+            "passed": 120,
+            "hits": 46,
+            "received": 9,
+            "forward_ns": 1.7451831102371216,
+            "received_ns": 0.32221174240112305,
+            "peak_n": 57.2553596496582,
+            "recovered": 120,
+            "max_speed": 0.47688552737236023,
+            "max_rad": 0.009197205305099487,
+            "max_saturation": 0.021424198523163795,
+            "flags": 0
+          },
+          {
+            "n": 120,
+            "passed": 120,
+            "hits": 46,
+            "received": 18,
+            "forward_ns": 2.29758620262146,
+            "received_ns": 0.7934374213218689,
+            "peak_n": 82.08870697021484,
+            "recovered": 120,
+            "max_speed": 0.44603055715560913,
+            "max_rad": 0.011160492897033691,
+            "max_saturation": 0.012242399156093597,
+            "flags": 0
+          },
+          {
+            "n": 120,
+            "passed": 120,
+            "hits": 54,
+            "received": 18,
+            "forward_ns": 3.8775136470794678,
+            "received_ns": 0.9348611235618591,
+            "peak_n": 160.04493713378906,
+            "recovered": 120,
+            "max_speed": 0.494223952293396,
+            "max_rad": 0.0,
+            "max_saturation": 0.0033666598610579967,
+            "flags": 0
+          }
+        ],
+        "changes": [
+          {
+            "delta_ns": 2.1323304176330566,
+            "interval95": [
+              1.4329922139644622,
+              2.8358239829540253
+            ]
+          },
+          {
+            "delta_ns": 1.5799274444580078,
+            "interval95": [
+              1.1061624705791473,
+              2.080801504850388
+            ]
+          }
+        ],
+        "eligible": false
+      }
+    },
+    "right_kick": {
+      "existing": {
+        "n": 120,
+        "passed": 105,
+        "hits": 55,
+        "received": 26,
+        "forward_ns": 3.023303747177124,
+        "received_ns": 1.0002939701080322,
+        "peak_n": 171.26077270507812,
+        "recovered": 120,
+        "max_speed": 0.8305786848068237,
+        "max_rad": 0.07171988487243652,
+        "max_saturation": 0.020812079310417175,
+        "flags": 15,
+        "peak_mps": 3.0623526573181152,
+        "score": 0.847042312566191,
+        "contact_forward_mps": 1.4408833980560303,
+        "contact_mps": 2.223437786102295,
+        "contact_s": 0.883309006690979
+      },
+      "fitted": {
+        "n": 120,
+        "passed": 109,
+        "hits": 65,
+        "received": 18,
+        "forward_ns": 4.277674674987793,
+        "received_ns": 0.5337333083152771,
+        "peak_n": 229.3404998779297,
+        "recovered": 119,
+        "max_speed": 0.9413212537765503,
+        "max_rad": 0.04261738061904907,
+        "max_saturation": 0.02577025070786476,
+        "flags": 11,
+        "peak_mps": 3.388099431991577,
+        "score": 1.5448028222347299,
+        "contact_forward_mps": 1.4503858089447021,
+        "contact_mps": 2.332371950149536,
+        "contact_s": 0.6537845730781555
+      },
+      "x0": {
+        "n": 120,
+        "passed": 108,
+        "hits": 75,
+        "received": 25,
+        "forward_ns": 3.8701741695404053,
+        "received_ns": 0.6955810785293579,
+        "peak_n": 220.84173583984375,
+        "recovered": 120,
+        "max_speed": 0.9249576330184937,
+        "max_rad": 0.04155147075653076,
+        "max_saturation": 0.02291369065642357,
+        "flags": 12,
+        "peak_mps": 3.545522928237915,
+        "score": 2.0038668163275966,
+        "contact_forward_mps": 1.970354437828064,
+        "contact_mps": 2.694316864013672,
+        "contact_s": 0.6577066779136658
+      },
+      "comparison": {
+        "rows": [
+          {
+            "n": 120,
+            "passed": 105,
+            "hits": 55,
+            "received": 26,
+            "forward_ns": 3.023303747177124,
+            "received_ns": 1.0002939701080322,
+            "peak_n": 171.26077270507812,
+            "recovered": 120,
+            "max_speed": 0.8305786848068237,
+            "max_rad": 0.07171988487243652,
+            "max_saturation": 0.020812079310417175,
+            "flags": 15
+          },
+          {
+            "n": 120,
+            "passed": 109,
+            "hits": 65,
+            "received": 18,
+            "forward_ns": 4.277674674987793,
+            "received_ns": 0.5337333083152771,
+            "peak_n": 229.3404998779297,
+            "recovered": 119,
+            "max_speed": 0.9413212537765503,
+            "max_rad": 0.04261738061904907,
+            "max_saturation": 0.02577025070786476,
+            "flags": 11
+          },
+          {
+            "n": 120,
+            "passed": 108,
+            "hits": 75,
+            "received": 25,
+            "forward_ns": 3.8701741695404053,
+            "received_ns": 0.6955810785293579,
+            "peak_n": 220.84173583984375,
+            "recovered": 120,
+            "max_speed": 0.9249576330184937,
+            "max_rad": 0.04155147075653076,
+            "max_saturation": 0.02291369065642357,
+            "flags": 12
+          }
+        ],
+        "changes": [
+          {
+            "delta_ns": 0.8468703031539917,
+            "interval95": [
+              -0.22804916091263291,
+              1.9048625469207765
+            ]
+          },
+          {
+            "delta_ns": -0.4075007140636444,
+            "interval95": [
+              -1.4948340743780135,
+              0.7052269786596299
+            ]
+          }
+        ],
+        "eligible": false
+      }
+    }
+  }
+}

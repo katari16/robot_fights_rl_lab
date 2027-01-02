@@ -1,0 +1,247 @@
+{
+  "max_effort_ratio": 1.0,
+  "physics_ticks": 2230,
+  "motion_sha256": "102b3369f0f52d7aa7c99341da8433081d2e8350fbadf321d51bfc7ad3a404d3",
+  "adapters": [
+    "7b683ac6a2dd139a478edb3cdee42407e0323394d001cbb6a8f243e9323a2e21",
+    "ac376e6fe62d5085c0ca360e0de917eda2fe8c8cfdd19abd03f2d0066bb68a04",
+    "d1a28475b3722cd8ce043595bd1e5ff4376ca0450d6defae1cf72db9693b446e"
+  ],
+  "rows": [
+    {
+      "n": 192,
+      "passed": 178,
+      "hits": 58,
+      "received": 47,
+      "forward_ns": 1.6560455560684204,
+      "received_ns": 1.3307310342788696,
+      "peak_n": 98.072998046875,
+      "recovered": 191,
+      "max_speed": 0.9068460464477539,
+      "max_rad": 0.04002612829208374,
+      "max_saturation": 0.021467013284564018,
+      "flags": 14
+    },
+    {
+      "n": 192,
+      "passed": 175,
+      "hits": 58,
+      "received": 46,
+      "forward_ns": 1.550271987915039,
+      "received_ns": 1.3266555070877075,
+      "peak_n": 95.6507568359375,
+      "recovered": 192,
+      "max_speed": 0.8939495086669922,
+      "max_rad": 0.045676589012145996,
+      "max_saturation": 0.012676899321377277,
+      "flags": 17
+    }
+  ],
+  "changes": [
+    {
+      "delta_ns": -0.10577366501092911,
+      "interval95": [
+        -0.23892549462616444,
+        0.012013426329940558
+      ]
+    }
+  ],
+  "eligible": false,
+  "by_rival": {
+    "hold": [
+      {
+        "n": 32,
+        "passed": 31,
+        "hits": 6,
+        "received": 0,
+        "forward_ns": 1.2701826095581055,
+        "received_ns": 0.0,
+        "peak_n": 74.94952392578125,
+        "recovered": 31,
+        "max_speed": 0.8702672123908997,
+        "max_rad": 0.030572712421417236,
+        "max_saturation": 0.021467013284564018,
+        "flags": 1
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 6,
+        "received": 0,
+        "forward_ns": 1.2267367839813232,
+        "received_ns": 0.0,
+        "peak_n": 73.01763916015625,
+        "recovered": 32,
+        "max_speed": 0.8747094869613647,
+        "max_rad": 0.02280890941619873,
+        "max_saturation": 0.012676899321377277,
+        "flags": 2
+      }
+    ],
+    "left_punch": [
+      {
+        "n": 32,
+        "passed": 31,
+        "hits": 8,
+        "received": 10,
+        "forward_ns": 1.1758298873901367,
+        "received_ns": 1.9388535022735596,
+        "peak_n": 76.7478256225586,
+        "recovered": 32,
+        "max_speed": 0.8759738206863403,
+        "max_rad": 0.026501119136810303,
+        "max_saturation": 0.007434722036123276,
+        "flags": 1
+      },
+      {
+        "n": 32,
+        "passed": 31,
+        "hits": 8,
+        "received": 10,
+        "forward_ns": 1.076411247253418,
+        "received_ns": 1.9363033771514893,
+        "peak_n": 75.41023254394531,
+        "recovered": 32,
+        "max_speed": 0.8841058611869812,
+        "max_rad": 0.02549821138381958,
+        "max_saturation": 0.0066175009123981,
+        "flags": 1
+      }
+    ],
+    "right_punch": [
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 12,
+        "received": 10,
+        "forward_ns": 2.481834888458252,
+        "received_ns": 1.7609021663665771,
+        "peak_n": 127.02143096923828,
+        "recovered": 32,
+        "max_speed": 0.9068460464477539,
+        "max_rad": 0.03795665502548218,
+        "max_saturation": 0.007414789870381355,
+        "flags": 2
+      },
+      {
+        "n": 32,
+        "passed": 30,
+        "hits": 12,
+        "received": 10,
+        "forward_ns": 2.5082263946533203,
+        "received_ns": 1.7635338306427002,
+        "peak_n": 121.74285888671875,
+        "recovered": 32,
+        "max_speed": 0.8867117762565613,
+        "max_rad": 0.022277921438217163,
+        "max_saturation": 0.00827187579125166,
+        "flags": 2
+      }
+    ],
+    "left_hook": [
+      {
+        "n": 32,
+        "passed": 26,
+        "hits": 10,
+        "received": 18,
+        "forward_ns": 1.007539987564087,
+        "received_ns": 2.8568115234375,
+        "peak_n": 75.021484375,
+        "recovered": 32,
+        "max_speed": 0.8529470562934875,
+        "max_rad": 0.038432776927948,
+        "max_saturation": 0.007235399913042784,
+        "flags": 6
+      },
+      {
+        "n": 32,
+        "passed": 24,
+        "hits": 9,
+        "received": 16,
+        "forward_ns": 0.7858942747116089,
+        "received_ns": 2.793370485305786,
+        "peak_n": 72.44698333740234,
+        "recovered": 32,
+        "max_speed": 0.8721033930778503,
+        "max_rad": 0.045676589012145996,
+        "max_saturation": 0.007235399913042784,
+        "flags": 8
+      }
+    ],
+    "right_hook": [
+      {
+        "n": 32,
+        "passed": 28,
+        "hits": 8,
+        "received": 9,
+        "forward_ns": 1.3449095487594604,
+        "received_ns": 1.4278180599212646,
+        "peak_n": 97.50016784667969,
+        "recovered": 32,
+        "max_speed": 0.8796473741531372,
+        "max_rad": 0.04002612829208374,
+        "max_saturation": 0.011361371725797653,
+        "flags": 4
+      },
+      {
+        "n": 32,
+        "passed": 29,
+        "hits": 9,
+        "received": 10,
+        "forward_ns": 1.239347219467163,
+        "received_ns": 1.4667253494262695,
+        "peak_n": 85.26252746582031,
+        "recovered": 32,
+        "max_speed": 0.8744943737983704,
+        "max_rad": 0.029341578483581543,
+        "max_saturation": 0.010643811896443367,
+        "flags": 3
+      }
+    ],
+    "guard": [
+      {
+        "n": 32,
+        "passed": 32,
+        "hits": 14,
+        "received": 0,
+        "forward_ns": 2.6559770107269287,
+        "received_ns": 0.0,
+        "peak_n": 137.19757080078125,
+        "recovered": 32,
+        "max_speed": 0.8941984176635742,
+        "max_rad": 0.01846972107887268,
+        "max_saturation": 0.007893163710832596,
+        "flags": 0
+      },
+      {
+        "n": 32,
+        "passed": 31,
+        "hits": 14,
+        "received": 0,
+        "forward_ns": 2.4650156497955322,
+        "received_ns": 0.0,
+        "peak_n": 146.02430725097656,
+        "recovered": 32,
+        "max_speed": 0.8939495086669922,
+        "max_rad": 0.020079612731933594,
+        "max_saturation": 0.00805262103676796,
+        "flags": 1
+      }
+    ]
+  },
+  "skill": "left_front_kick",
+  "version": "g1.exchange.v1",
+  "params": [
+    null,
+    [
+      0.0052,
+      -0.0558,
+      -0.0449,
+      -0.0393,
+      0.0175,
+      1.0055
+    ]
+  ],
+  "seed": 7100004,
+  "raw_sha256": "2f6362f0de2d7ad0b150789fe07d364ddb0a5ec6fb135c6cf3b74a7687e57e0c"
+}

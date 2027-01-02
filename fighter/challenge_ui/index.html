@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>G1 policy arena · RSL</title>
+  <link rel="icon" href="rsl.svg">
+  <link rel="stylesheet" href="arena.css">
+</head>
+<body>
+<header><div class="wrap line">
+  <img width="58" src="rsl.svg" alt="RSL">
+  <h1>G1 policy arena</h1>
+  <span class="spacer"></span><span class="online" id="service">Connecting</span>
+  <a href="contract.json" download>Policy contract ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="layout">
+    <article class="arena card">
+      <div class="stage">
+        <div id="viewport"></div>
+        <div id="loading" role="status">Loading the arena…</div>
+        <div class="hud">
+          <div class="seat"><b id="name0">Challenger</b><span id="clip0">Ready</span></div>
+          <div class="score"><strong id="score0">0</strong><span id="clock">12.00</span><strong id="score1">0</strong></div>
+          <div class="seat"><b id="name1">Impact 32</b><span id="clip1">Ready</span></div>
+        </div>
+        <div class="viewbar">
+          <span id="badge">Arena preview</span>
+          <select id="camera" aria-label="Camera"><option value="side">Ringside</option><option value="angle">Corner</option><option value="top">Overhead</option></select>
+        </div>
+      </div>
+      <div id="controls" class="line">
+        <button id="play" aria-label="Play replay" disabled>▶</button>
+        <div class="track"><div id="markers"></div><input id="seek" type="range" min="0" max="600" value="0" step="1" disabled aria-label="Replay timeline"></div>
+        <output id="time">0.00 / 12 s</output>
+        <select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      </div>
+      <section id="results" hidden>
+        <div class="line summary">
+          <div><h2 id="match"></h2><p id="run"></p></div>
+          <span class="spacer"></span><a id="download" download>Replay JSON ↓</a>
+        </div>
+        <div id="bouts" aria-label="Select bout"></div>
+        <p id="detail"></p>
+        <p id="commands"></p>
+        <p id="flags" hidden></p>
+      </section>
+      <p class="empty" id="empty">Run a match to see all eight bouts here.</p>
+    </article>
+    <aside class="card">
+      <h2>Challenge Impact 32</h2>
+      <p>Face a trained G1 in eight simulated bouts. Each starting position is played from both sides.</p>
+      <form id="form">
+        <fieldset id="fields">
+          <label for="username">Username</label>
+          <input id="username" placeholder="Your name" required maxlength="32" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]{0,31}" autocomplete="username">
+          <label for="file">Planner checkpoint</label>
+          <div id="drop">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            <b id="filename">Choose or drop an ONNX file</b>
+            <span id="filesize">223 observations · 33 skills · 64 MiB max</span>
+            <input id="file" type="file" accept=".onnx" aria-label="Upload planner checkpoint">
+          </div>
+          <div class="line examples">Try <button type="button" data-style="jab">Jab</button><button type="button" data-style="mixed">Mixed</button><button type="button" data-style="revised32">Revised 32</button></div>
+          <label for="mode">Match format</label>
+          <select id="mode">
+            <option value="ranked">Ranked · Standard skills</option>
+            <option value="practice">Practice · Experimental strikes</option>
+            <option value="refined">Practice · Refined strikes</option>
+          </select>
+          <p id="hint">The latest result for each name and checkpoint enters the standings.</p>
+          <button type="submit" class="primary" id="submit">Run match</button>
+        </fieldset>
+        <progress id="progress" max="1" hidden></progress>
+        <div id="status" role="status"></div>
+      </form>
+      <details>
+        <summary>Rules and starter files</summary>
+        <p>One point per valid strike with at least 1 N·s of forward impulse over 100 ms. A ring exit or 1.5 s down loses the bout. Otherwise the most points after 12 s wins.</p>
+        <p>The score is the percentage of wins plus half credit for draws. Joint travel and speed flags are diagnostics.</p>
+        <p>Submit a skill planner. Both robots use GigaBrain with the same motion set. Joint controllers need the separate balance evaluator.</p>
+        <nav><a href="starter.py" download>Python source ↓</a><a href="jab.onnx" download>Jab ↓</a><a href="mixed.onnx" download>Mixed ↓</a></nav>
+        <p><a href="revised32.onnx" download>Trained Revised 32 checkpoint ↓</a></p>
+      </details>
+    </aside>
+  </div>
+  <section class="card board">
+    <div class="line tabs">
+      <button id="ranking" aria-pressed="true">Standings</button><button id="history" aria-pressed="false">Match history</button>
+      <span class="spacer"></span><span id="meta">Impact 32</span>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th id="number">Rank</th><th>Challenger</th><th>Checkpoint</th><th>Format</th><th>W / D / L</th><th>Score</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="empty" id="nobody" hidden>No matches yet.</p>
+  </section>
+  <footer class="line"><span>MuJoCo Warp · PufferLib 5 · mjswan</span><span class="spacer"></span><span>Simulation only</span></footer>
+</main>
+<script type="module" src="arena.js"></script>
+</body></html>
